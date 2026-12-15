@@ -664,8 +664,8 @@ let NONPRIMITIVE_VALUATION = prove
 (* the "cyclotomic value" cyclo a b n, characterised by the product identity  *)
 (*   product of cyclo a b d over all divisors d of n  =  a^n - b^n.           *)
 (* We DEFINE it by the (nat) DIV recursion cyclo a b n = (a^n - b^n) DIV       *)
-(* (product over proper divisors) and prove the product identity CYCLO_PRODUCT *)
-(* (which rests on the exactness lemma CYCLO_PDIV).                            *)
+(* (product over proper divisors) and prove the product identity             *)
+(* CYCLO_PRODUCT.                                                            *)
 (* ========================================================================= *)
 
 let cyclo = new_specification ["cyclo"] (prove
@@ -741,10 +741,10 @@ let CYCLO_1 = prove
     REWRITE_TAC[NPRODUCT_CLAUSES; DIV_1]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* EXACTNESS of the cyclotomic-value product (CYCLO_PDIV).                     *)
+(* EXACTNESS of the cyclotomic-value product.                                *)
 (*                                                                            *)
-(* We derive CYCLO_PDIV from the stronger CYCLO_FULL_PRODUCT (the full         *)
-(* divisor-product identity), which we prove by strong induction on n using   *)
+(* We prove CYCLO_FULL_PRODUCT (the full divisor-product identity) by strong *)
+(* induction on n using                                                      *)
 (* the p-adic valuation criterion DIVIDES_INDEX.  The reduction is to the    *)
 (* single per-prime valuation bound CYCLO_PPB (below), the statement         *)
 (*    sum_{d | n, d < n} v_p(Phi_d)  <=  v_p(a^n - b^n)                        *)
@@ -1248,7 +1248,7 @@ let CYCLO_FULL_PRODUCT = prove
   DISCH_TAC THEN FIRST_X_ASSUM(fun th -> MP_TAC(SPEC `d:num` th)) THEN
   ASM_REWRITE_TAC[]);;
 
-(* THE FOUNDATIONAL IDENTITY (carries coprime(a,b) to CYCLO_PDIV).           *)
+(* THE FOUNDATIONAL IDENTITY.                                                *)
 let CYCLO_PRODUCT = prove
  (`!a b n. coprime(a,b) /\ b < a /\ 1 <= n
         ==> nproduct {d | d divides n} (\d. cyclo a b d) = a EXP n - b EXP n`,
@@ -1747,21 +1747,9 @@ let ROOTS_UNITY_PRODUCT = prove
     REWRITE_TAC[COMPLEX_SUB_0]]);;
 
 (* ========================================================================= *)
-(* K2: partition the n-th roots of unity by multiplicative                   *)
-(* order, and the complex cyclotomic-value divisor product.                   *)
+(* K2: partition the n-th roots of unity by multiplicative order.            *)
 (*                                                                            *)
 (*   corder z    = least e>=1 with z^e = 1 (the multiplicative order).         *)
-(*   cyclo_C w n = prod over PRIMITIVE n-th roots zeta of (w - zeta).          *)
-(*                                                                            *)
-(* MAIN K2 = CYCLO_C_DIVISOR_PRODUCT:                                          *)
-(*   !n w. 1<=n ==> cproduct (divisors of n) (\d. cyclo_C w d) = w^n - 1.      *)
-(* Proof: the set of n-th roots of unity is the disjoint union over d dividing *)
-(* n of the primitive-d-root fibers of corder, since every n-th root has a     *)
-(* unique multiplicative order dividing n.                                     *)
-(* Via ITERATE_IMAGE_GEN (product over s = product over IMAGE corder s of the  *)
-(* fiber products) + ITERATE_SUPERSET (extend the index set from IMAGE corder  *)
-(* s up to all divisors of n; the extra fibers are empty, factor 1) + K1       *)
-(* (ROOTS_UNITY_PRODUCT: product over the n-th roots of (w-z) equals w^n-1).   *)
 (* ========================================================================= *)
 
 let corder = new_definition
@@ -1917,7 +1905,7 @@ let HOMOG_ROOTS_PRODUCT = prove
 
 (* -- homogeneous K2: divisor product of the prim-d-root products of          *)
 (* (A - z B) equals A pow n - B pow n.  Same partition-by-order argument as    *)
-(* K2 (CYCLO_C_DIVISOR_PRODUCT), with the homogeneous factor A - z B and       *)
+(* K2, with the homogeneous factor A - z B and                               *)
 (* HOMOG_ROOTS_PRODUCT in place of K1.                                         *)
 let HOMOG_DIVISOR_PRODUCT = prove
  (`!A B n:num. ~(B = Cx(&0)) /\ 1 <= n
@@ -2097,9 +2085,6 @@ let CYCLO_NAT_EQ_COMPLEX = prove
 (* ========================================================================= *)
 (* K4: LEMMA 7, the modulus bound.                                           *)
 (*                                                                            *)
-(*   MAIN K4a = CYCLO_LOWER_BOUND:                                            *)
-(*     coprime(a,b) and b<a and 1<=b and 1<=n imply                          *)
-(*       (a - b) EXP (phi n) <= cyclo a b n.                                  *)
 (*   MAIN K4b = CYCLO_LOWER_STRICT (strict form, for the endgame):            *)
 (*     coprime(a,b) and b<a and 1<=b and 3<=n imply                          *)
 (*       (a - b) EXP (phi n) < cyclo a b n.                                   *)
@@ -2900,8 +2885,6 @@ let CYCLO_SIZE_CASEA = prove
 (* we do it Moebius-free).                                                   *)
 (*                                                                            *)
 (* Route to SUM_PRIM_RE_LE_1 (all via the complex root-of-unity stack):        *)
-(*   ROOTSUM_ZERO       : sum of ALL n-th roots is 0        (n >= 2)           *)
-(*   PRIMSUM_DIVISOR_SUM: sum over d | n of (primitive-d-root sum) = 0         *)
 (*   two reduction identities on the complex primitive-root vector-sum V(n):   *)
 (*     PRIMSUM_SQ_ZERO  : p^2 | n  ==>  V(n) = 0            (coset grouping)    *)
 (*     PRIMSUM_REDUCE   : p || n   ==>  V(n) = --V(n DIV p)  (CRT bijection)    *)

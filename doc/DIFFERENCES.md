@@ -98,7 +98,7 @@ labels that the files carried while the proof was made (each name was looked up 
 | Sections 1 to 3: reduction, Frey curve, switch | 31 | 18 | 44,768 | 27,736 |
 | Section 4: the six steps | 279 | 8 | 719,570 | 7,397 |
 | Analysis on the adeles (under section 4) | 157 | 105 | 315,088 | 232,488 |
-| Section 5: modularity lifting | 257 | 31 | 400,114 | 66,083 |
+| Section 5: modularity lifting | 257 | 31 | 400,091 | 66,083 |
 | Galois representations, Galois cohomology | 95 | 46 | 246,668 | 96,285 |
 | Class field theory, local fields | 113 | 69 | 289,317 | 144,278 |
 | Hopf algebras, the flat condition | 31 | 13 | 114,638 | 64,808 |
@@ -109,10 +109,10 @@ labels that the files carried while the proof was made (each name was looked up 
 | Elliptic curves, the Tate curve | 151 | 53 | 314,353 | 108,515 |
 | Section 7: irreducibility | 80 | 8 | 51,824 | 3,324 |
 | Section 8: level lowering | 32 | 6 | 30,246 | 3,041 |
-| Commutative algebra, general lemmas | 92 | 57 | 60,041 | 36,108 |
+| Commutative algebra, general lemmas | 92 | 57 | 60,024 | 36,108 |
 | Files that set the state of the parser | 28 | 0 | 5,682 | 0 |
 | Library directories other than `Elliptic/` | 120 | 4 | 330,968 | 42,763 |
-| all | 2,834 | 1,185 | 4,041,734 | 1,465,644 |
+| all | 2,834 | 1,185 | 4,041,694 | 1,465,644 |
 
 (The lines are those of the files in this repository; `LEAN-files.tsv` has the count file
 by file. The library of HOL Light is not in the table.) In words:

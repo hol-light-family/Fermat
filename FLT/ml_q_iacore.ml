@@ -1,57 +1,36 @@
 (* ========================================================================= *)
-(* Modularity lifting, at q: THE CORE OF THE                                 *)
-(* HEAD OF THE IHARA-AVOIDANCE ROUTE AT TOP LEVEL. No new mathematics.       *)
+(* Modularity lifting, at q: lemmas for the head of the Ihara-avoidance      *)
+(* route (FLT/ml_q_iahead.ml, ML_IA_HEAD). No new mathematics.               *)
 (*                                                                           *)
-(* FLT/iaavoid.ml proves IHARA_AVOIDANCE_LEVEL_LOWERING in ONE phrase        *)
-(* of 190 local bindings. The hypotheses of that theorem are jointly         *)
-(* contradictory, so it is of no use; but its local lemmas are sound, and    *)
-(* the corrected head (FLT/ml_q_iahead.ml, ML_IA_HEAD) needs them. A         *)
-(* local binding cannot be cited from another file: this file holds copies   *)
-(* at top level. The comment line before each binding gives the local name   *)
-(* and its class (V, K or A: see the parts below).                           *)
+(* NAMES. A theorem is ML_IAC_ followed by a short name in capitals          *)
+(* (ML_IAC_RA70_IA). A value that is not a theorem (a string, a list of      *)
+(* theorems, a tactic, a function) is ml_iac_ followed by a short name       *)
+(* (ml_iac_ra105_frac). The comment line before each binding gives its       *)
+(* class (V, K or A: see the parts below).                                   *)
 (*                                                                           *)
-(* NAMES. A theorem is ML_IAC_ followed by the local name in capitals        *)
-(* (ra70_ia is ML_IAC_RA70_IA). A local value that is not a theorem (a       *)
-(* string, a list of theorems, a tactic, a function) is ml_iac_ followed by  *)
-(* the local name (ra105_frac is ml_iac_ra105_frac).                         *)
+(* ML_IAC_RA82_STEPD is stated with ml_ia_steinberg_hyp of FLT/ml_q_defs.ml, *)
+(* and the determinant clause of its antecedent has the diamond hop (INR     *)
+(* (&l rem &L)), L the level: for l >= L the index &l is no generator of     *)
+(* the Hecke polynomial ring (see ml_q_defs.ml).                             *)
 (*                                                                           *)
-(* THE TEXT is that of iaavoid.ml, in its order within each part. What       *)
-(* differs: the head of each binding and its final "in"; the names of the    *)
-(* local bindings where they are used; two columns less of indentation;      *)
-(* lines over 79 columns are broken. Every statement but one is that of      *)
-(* iaavoid.ml, letter for letter. Variables keep their names.                *)
+(* PART 1. The 139 theorems of the classes V (abstract algebra, no Hecke     *)
+(* constant) or K (Hecke side, independent of what is patched).              *)
 (*                                                                           *)
-(* THE EXCEPTION is ML_IAC_RA82_STEPD (ra82_stepd). It is stated with        *)
-(* ml_ia_steinberg_hyp of FLT/ml_q_defs.ml in the place of                   *)
-(* ia_tw_steinberg_hyp, and the determinant clause of its antecedent has the *)
-(* diamond hop (INR (&l rem &L)), L the level, where iaavoid.ml has hop (INR *)
-(* (&l)): for l >= L the index &l is no generator of the Hecke polynomial    *)
-(* ring (see ml_q_defs.ml). Its proof unfolds the new constant and is        *)
-(* otherwise that of iaavoid.ml.                                             *)
+(* PART 2. The rank at the trivial character and the local values: 29        *)
+(* bindings. They are: the 7 bindings marked K that use bindings marked A    *)
+(* ("to adapt"): the theorems ML_IAC_RA105_PSIQ_INST, ML_IAC_RA105_N6_DIM,   *)
+(* ML_IAC_RA106_Z_NZ, ML_IAC_RA99_G4E and 3 tactics; the 4 bindings marked A *)
+(* that these use: ML_IAC_RA104_DIFF_SPAN, ml_iac_ra105_cspan,               *)
+(* ML_IAC_RA99_M0_DM, ml_iac_ra105_sM0; and the 18 other values that are not *)
+(* theorems (strings, tactics, functions; no theorem of part 1 uses one).    *)
+(* The head adapts the bindings marked A for a character psi; here they are  *)
+(* the forms for the trivial character.                                      *)
 (*                                                                           *)
-(* PART 1. The 143 theorems of the classes V (abstract algebra, no           *)
-(* Hecke constant) or K (Hecke side, independent of what is patched) and     *)
-(* that use no local binding outside this set: the largest set of V and K    *)
-(* theorems that is closed under use.                                        *)
-(*                                                                           *)
-(* PART 2. The rank at the trivial character and the local values: 31        *)
-(* bindings. They are: the 7                                                 *)
-(* bindings marked K that use bindings marked A ("to adapt"): the theorems   *)
-(* ML_IAC_RA105_PSIQ_INST, ML_IAC_RA105_N6_DIM, ML_IAC_RA106_Z_NZ,           *)
-(* ML_IAC_RA99_G4E and 3 tactics; the 4 bindings marked A that these use, in *)
-(* unchanged form: ML_IAC_RA104_DIFF_SPAN, ml_iac_ra105_cspan,               *)
-(* ML_IAC_RA99_M0_DM, ml_iac_ra105_sM0; and the 20 other local values that   *)
-(* are not theorems and lie in ranges marked V or K (strings, tactics,       *)
-(* functions; no theorem of part 1 uses one). The head adapts the bindings   *)
-(* marked A for a character psi; here they are the forms for the trivial     *)
-(* character.                                                                *)
-(*                                                                           *)
-(* NEEDS. FLT/iaavoid.ml: the constants and the theorems of the tree         *)
-(* that the proofs cite. FLT/ml_q_defs.ml: the constant                      *)
-(* ml_ia_steinberg_hyp of ML_IAC_RA82_STEPD.                                 *)
-(* The file pins the numeral priorities after its needs lines to the order   *)
-(* in which a fresh load of iaavoid.ml reads the phrase (complex, real, num, *)
-(* int from the top) and restores the interface at its end.                  *)
+(* NEEDS. FLT/iaavoid.ml: the constants and the theorems of the tree that    *)
+(* the proofs cite. FLT/ml_q_defs.ml: the constant ml_ia_steinberg_hyp of    *)
+(* ML_IAC_RA82_STEPD. The file pins the numeral priorities after its needs   *)
+(* lines (complex, real, num, int from the top) and restores the interface   *)
+(* at its end.                                                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 147 of 151 theorems of this file are kept.    *)
 
@@ -68,10 +47,10 @@ prioritize_num();;
 prioritize_complex();;
 
 (* ========================================================================= *)
-(* PART 1: the theorems marked V or K, closed under use (143 theorems).      *)
+(* PART 1: the theorems marked V or K (139 theorems).                        *)
 (* ========================================================================= *)
 
-(* ra70_ia: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA70_IA = prove
  (`!(O:L ring) mO (R:A ring) mR r n (js:num->((num->num)->L)->bool)
@@ -145,7 +124,7 @@ let ML_IAC_RA70_IA = prove
   ASM_SIMP_TAC[RING_IDEAL_IDEAL_GENERATED; IDEAL_GENERATED_INC_GEN; IN_SING;
                NOT_IN_EMPTY]);;
 
-(* ra81_frac_facts: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_FRAC_FACTS = prove
  (`!(r:R ring) M (S:num->bool) (k:K ring) (alg:R->K) (thetabar:num+int->K).
@@ -207,7 +186,7 @@ let ML_IAC_RA81_FRAC_FACTS = prove
     ASM_SIMP_TAC[POLY_CONST];
     ASM_REWRITE_TAC[]]);;
 
-(* ra82_tw_side: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA82_TW_SIDE = prove
  (`!(qb:A ring) (k:K ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) p n
@@ -244,7 +223,7 @@ let ML_IAC_RA82_TW_SIDE = prove
     ASM_REWRITE_TAC[I_THM] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
     REWRITE_TAC[divides] THEN MESON_TAC[]]);;
 
-(* ra82_frob_exists: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA82_FROB_EXISTS = prove
  (`!(k:A ring) p.
@@ -262,7 +241,7 @@ let ML_IAC_RA82_FROB_EXISTS = prove
     IS_FROBENIUS_AT_EXISTS) THEN
   ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
 
-(* ra82_slice_nonunit: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA82_SLICE_NONUNIT = prove
  (`!(r:A ring) v (x:A).
@@ -285,7 +264,7 @@ let ML_IAC_RA82_SLICE_NONUNIT = prove
     REWRITE_TAC[vfilt; IN_ELIM_THM] THEN ASM_SIMP_TAC[RING_1; VRING_1] THEN
     ASM_SMT_TAC[vring; ARITH_RULE `~(1 <= 0)`]]);;
 
-(* ra83_rinf_side: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA83_RINF_SIDE = prove
  (`!(r:R ring) nu (ks:X->bool) (xi:X->R) (y:X->num->V) (s:V->bool) rr.
@@ -343,7 +322,7 @@ let ML_IAC_RA83_RINF_SIDE = prove
               ==> a = b /\ i = j` (K ALL_TAC) THEN
   ASM_SIMP_TAC[]);;
 
-(* ra83_alpha_exists: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA83_ALPHA_EXISTS = prove
  (`!(qb:A ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (k:K ring) p n
@@ -387,7 +366,7 @@ let ML_IAC_RA83_ALPHA_EXISTS = prove
                   ring_mul r (ring_add r x y) x`) THEN
   ASM_REWRITE_TAC[]);;
 
-(* ra95_cs_nonunit: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA95_CS_NONUNIT = prove
  (`!(r:R ring) (s:V->bool) (Ri:C ring) (cs:((V->num)->R)->C) (mR:C->bool)
@@ -458,7 +437,7 @@ let ML_IAC_RA95_CS_NONUNIT = prove
     ring)`)) THEN
   REWRITE_TAC[TRIVIAL_RING_10] THEN MESON_TAC[]);;
 
-(* ra95_hs_in_mr: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA95_HS_IN_MR = prove
  (`!(r:R ring) (s:V->bool) (Ri:C ring) (cs:((V->num)->R)->C)
@@ -487,7 +466,7 @@ let ML_IAC_RA95_HS_IN_MR = prove
    [ASM_SMT_TAC[LOCAL_RING_MAXIMAL_IDEAL_NONUNITS]; ALL_TAC] THEN
   SIMP_TAC[IN_ELIM_THM]);;
 
-(* ra96_cross_sum: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA96_CROSS_SUM = prove
  (`!(G:M group) (E:K->bool) n (f:K->num->M).
@@ -517,7 +496,7 @@ let ML_IAC_RA96_CROSS_SUM = prove
     IN_ELIM_PAIR_THM] THEN
   CONV_TAC(REDEPTH_CONV GEN_BETA_CONV) THEN REWRITE_TAC[o_THM; FST; SND]);;
 
-(* ra97_tb_pre: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_TB_PRE = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (t:num->B) (w:num->A)
@@ -606,7 +585,7 @@ let ML_IAC_RA97_TB_PRE = prove
              THEN
   ASM_REWRITE_TAC[]);;
 
-(* ra97_gen: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_GEN = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (t:num->B)
@@ -721,7 +700,7 @@ let ML_IAC_RA97_GEN = prove
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   ASM_SIMP_TAC[POWSER_CONST; IN_CROSS; IN_ELIM_THM]);;
 
-(* ra85_de: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_DE = prove
  (`!(r:A ring) (E:(V->num)->bool) (C:(V->num)->(V->num)->A) (lam:(V->num)->A)
@@ -797,7 +776,7 @@ let ML_IAC_RA85_DE = prove
    [ASM_SIMP_TAC[GSYM RING_MUL_ASSOC; RING_INV; RING_MUL_RINV; RING_MUL_RID];
     MATCH_MP_TAC IN_RING_IDEAL_RMUL THEN ASM_SIMP_TAC[RING_INV]]);;
 
-(* ra85_var_pow_mul: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_VAR_POW_MUL = prove
  (`!(r:A ring) (p:(V->num)->A) (x:V).
@@ -834,7 +813,7 @@ let ML_IAC_RA85_VAR_POW_MUL = prove
     COND_CASES_TAC THEN REWRITE_TAC[] THEN
     COND_CASES_TAC THEN REWRITE_TAC[] THEN ASM_ARITH_TAC]);;
 
-(* ra86_mono_var: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA86_MONO_VAR = prove
  (`!(r:A ring) (s:V->bool) (x:V) (m:V->num).
@@ -883,7 +862,7 @@ let ML_IAC_RA86_MONO_VAR = prove
     DISCH_THEN(fun th -> REWRITE_TAC[GSYM th]) THEN
     ASM_CASES_TAC `1 <= (n:V->num) x` THEN ASM_REWRITE_TAC[]]);;
 
-(* ra86_mono_expand: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA86_MONO_EXPAND = prove
  (`!(r:A ring) (s:V->bool) E a.
@@ -934,7 +913,7 @@ let ML_IAC_RA86_MONO_EXPAND = prove
     MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `m:V->num` THEN DISCH_TAC THEN
     BETA_TAC THEN ASM_SIMP_TAC[]]);;
 
-(* ra86_mt_step: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA86_MT_STEP = prove
  (`!(r:A ring) rr (S:B ring) h t tb w c m x.
@@ -1170,7 +1149,7 @@ let ML_IAC_RA86_MT_STEP = prove
     ring_mul R (ring_mul R a b) (ring_mul R c d)`) THEN
   ASM_SIMP_TAC[]);;
 
-(* ra86_mt: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA86_MT = prove
  (`!(r:A ring) rr (S:B ring) h t tb w m.
@@ -1302,7 +1281,7 @@ let ML_IAC_RA86_MT = prove
   MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN
   GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[]);;
 
-(* ra86_mt_sum: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA86_MT_SUM = prove
  (`!(r:A ring) rr (S:B ring) h t tb w E a.
@@ -1433,7 +1412,7 @@ let ML_IAC_RA86_MT_SUM = prove
   BETA_TAC THEN CONV_TAC SYM_CONV THEN MATCH_MP_TAC RING_MUL_ASSOC THEN
   ASM_SIMP_TAC[]);;
 
-(* ra87_coords: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA87_COORDS = prove
  (`!(r:A ring) (G:B group) (e:A->B->B) (II:K->bool) (w:K->B) J (z:K->A).
@@ -1549,7 +1528,7 @@ let ML_IAC_RA87_COORDS = prove
   ASM_REWRITE_TAC[RESTRICTION; o_THM] THEN DISCH_THEN SUBST1_TAC THEN
   ASM_REWRITE_TAC[]);;
 
-(* ra87_de_module: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA87_DE_MODULE = prove
  (`!(r:A ring) rr (S:B ring) h t tb w E a (G:M group) (e:A->M->M)
@@ -1691,7 +1670,7 @@ let ML_IAC_RA87_DE_MODULE = prove
     ASM_SIMP_TAC[];
     ASM_SMT_TAC[IN_RING_IDEAL_0]]);;
 
-(* ra86_df: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA86_DF = prove
  (`!(r:A ring) (s:V->bool) (G:A->bool) z.
@@ -1702,7 +1681,7 @@ let ML_IAC_RA86_DF = prove
   (* FLT/slicedomain.ml *)
   ACCEPT_TAC IDEAL_GENERATED_POWSER_COEFFS);;
 
-(* ra87_jm_stable: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA87_JM_STABLE = prove
  (`!(r:A ring) (S:B ring) (G:M group) (e:A->M->M) (act:B->M->M) H J s y.
@@ -1760,7 +1739,7 @@ let ML_IAC_RA87_JM_STABLE = prove
     ASM_MESON_TAC[RING_IDEAL_IMP_SUBSET; SUBSET];
     REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[]]);;
 
-(* ra88_ideal_jm: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA88_IDEAL_JM = prove
  (`!(r:A ring) rr (S:B ring) h (G:M group) (e:A->M->M) (act:B->M->M)
@@ -1846,7 +1825,7 @@ let ML_IAC_RA88_IDEAL_JM = prove
      [`S:B ring`; `\c. (h:((num->num)->A)->B) (poly_const (r:A ring) c)`] THEN
     ASM_SIMP_TAC[]]);;
 
-(* ra97_coef_mip: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_COEF_MIP = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (G:M group) (e:A->M->M)
@@ -1873,7 +1852,7 @@ let ML_IAC_RA97_COEF_MIP = prove
   ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
   [MATCH_MP_TAC ML_IAC_RA86_DF THEN ASM_REWRITE_TAC[]; ASM_SIMP_TAC[]]);;
 
-(* ra85_da_split: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_DA_SPLIT = prove
  (`!(r:A ring) (s:V->bool) (z:(V->num)->A) (x:V) n.
@@ -1918,7 +1897,7 @@ let ML_IAC_RA85_DA_SPLIT = prove
   AP_TERM_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
   COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC);;
 
-(* ra85_coeff_mul_ideal: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_COEFF_MUL_IDEAL = prove
  (`!(r:A ring) (f:(V->num)->A) g J K.
@@ -1932,7 +1911,7 @@ let ML_IAC_RA85_COEFF_MUL_IDEAL = prove
   MATCH_MP_TAC RING_MUL_IN_IDEAL_PROD THEN
   RULE_ASSUM_TAC(REWRITE_RULE[ring_powerseries]) THEN ASM_REWRITE_TAC[]);;
 
-(* ra85_da_level: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_DA_LEVEL = prove
  (`!(r:A ring) rr (d:num->num) (ff:num->(num->num)->A) J II K.
@@ -2063,7 +2042,7 @@ let ML_IAC_RA85_DA_LEVEL = prove
         (ring_sub R z' (ring_mul R (ring_sub R f q) w)))`) THEN
     ASM_REWRITE_TAC[]]);;
 
-(* ra85_da: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_DA = prove
  (`!(r:A ring) rr (d:num->num) (ff:num->(num->num)->A) J K c k.
@@ -2148,7 +2127,7 @@ let ML_IAC_RA85_DA = prove
       ring_add R (ring_add R a a2) (ring_add R (ring_add R y y2) z2)`) THEN
     ASM_REWRITE_TAC[]]);;
 
-(* ra95_ff_zero: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA95_FF_ZERO = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (t:num->B) (w:num->A)
@@ -2210,7 +2189,7 @@ let ML_IAC_RA95_FF_ZERO = prove
   FIRST_ASSUM(fun th -> ASM_SIMP_TAC[MATCH_MP MODULE_SMUL th; RING_POW;
     GROUP_DIV_REFL]));;
 
-(* ra95_pe_root: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA95_PE_ROOT = prove
  (`!(r:A ring) (mO:A->bool) (p:num) (n:num) (c:A).
@@ -2274,7 +2253,7 @@ let ML_IAC_RA95_PE_ROOT = prove
     ALL_TAC] THEN
   ASM_SIMP_TAC[FIELD_POW_EQ_0; RING_SUB; RING_1; RING_SUB_EQ_0]);;
 
-(* ra95_w_cong: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA95_W_CONG = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (G:M group) (act:B->M->M)
@@ -2386,7 +2365,7 @@ let ML_IAC_RA95_W_CONG = prove
   FIRST_ASSUM(fun th -> ASM_SIMP_TAC[MATCH_MP MODULE_MUL_SMUL th; MATCH_MP
     MODULE_SMUL th]));;
 
-(* ra84_pow_p_sub1: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA84_POW_P_SUB1 = prove
  (`!(R:A ring) m (y:A) p n.
@@ -2440,7 +2419,7 @@ let ML_IAC_RA84_POW_P_SUB1 = prove
       MATCH_MP_TAC IDEAL_POW_ANTIMONO THEN
       ASM_SIMP_TAC[RING_IDEAL_IMP_SUBSET] THEN ARITH_TAC]]);;
 
-(* ra84_pow_pe_sub1: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA84_POW_PE_SUB1 = prove
  (`!(R:A ring) m (y:A) p e.
@@ -2472,7 +2451,7 @@ let ML_IAC_RA84_POW_PE_SUB1 = prove
       ASM_SIMP_TAC[RING_POW; RING_ADD; RING_1];
       MATCH_MP_TAC ML_IAC_RA84_POW_P_SUB1 THEN ASM_REWRITE_TAC[]]]);;
 
-(* ra84_twisted_rel: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA84_TWISTED_REL = prove
  (`!(R:A ring) m (y:A) u p e.
@@ -2517,7 +2496,7 @@ let ML_IAC_RA84_TWISTED_REL = prove
   MATCH_MP_TAC IN_RING_IDEAL_LMUL THEN
   ASM_SIMP_TAC[RING_IDEAL_IDEAL_POW; RING_INV]);;
 
-(* ra85_mp_ideal: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_MP_IDEAL = prove
  (`!(r:A ring) (s:V->bool) J.
@@ -2530,7 +2509,7 @@ let ML_IAC_RA85_MP_IDEAL = prove
     RING_IDEAL_HOMOMORPHIC_PREIMAGE) THEN
   ASM_REWRITE_TAC[RING_HOMOMORPHISM_POWSER_CONSTANT_TERM]);;
 
-(* ra85_db: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_DB = prove
  (`!(r:A ring) rr mr p e i (u:A).
@@ -2578,7 +2557,7 @@ let ML_IAC_RA85_DB = prove
       ASM_SIMP_TAC[IN_ELIM_THM; POWSER_CONST; RING_SUB; RING_1] THEN
       ASM_REWRITE_TAC[poly_const]]]);;
 
-(* ra84_frob_cong: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA84_FROB_CONG = prove
  (`!(R:A ring) J (y:A) p e.
@@ -2615,7 +2594,7 @@ let ML_IAC_RA84_FROB_CONG = prove
   ANTS_TAC THENL [ASM_MESON_TAC[RING_HOMOMORPHISM_IN_CARRIER]; ALL_TAC] THEN
   DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[RING_POW_ONE]);;
 
-(* ra85_coeff_ideal: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_COEFF_IDEAL = prove
  (`!(r:A ring) (s:V->bool) J.
@@ -2632,7 +2611,7 @@ let ML_IAC_RA85_COEFF_IDEAL = prove
   CONV_TAC(DEPTH_CONV GEN_BETA_CONV) THEN MATCH_MP_TAC IN_RING_IDEAL_LMUL THEN
   ASM_REWRITE_TAC[]);;
 
-(* ra85_dc: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA85_DC = prove
  (`!(r:A ring) rr J p e i (u:A).
@@ -2728,7 +2707,7 @@ let ML_IAC_RA85_DC = prove
   REWRITE_TAC[poly_const] THEN COND_CASES_TAC THEN
     ASM_SIMP_TAC[IN_RING_IDEAL_0]);;
 
-(* ra96_ff_dbdc: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA96_FF_DBDC = prove
  (`!(r:A ring) rr (mO:A->bool) p n i (w:num->A).
@@ -2767,7 +2746,7 @@ let ML_IAC_RA96_FF_DBDC = prove
                  `ring_inv r ((w:num->A) i)`] ML_IAC_RA85_DC) THEN
   ASM_SIMP_TAC[MAXIMAL_IMP_RING_IDEAL; RING_UNIT_INV]);;
 
-(* ra97_g4c: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_G4C = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (t:num->B) (w:num->A)
@@ -2840,7 +2819,7 @@ let ML_IAC_RA97_G4C = prove
    ARITH_TAC;
    REWRITE_TAC[SUBSET] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
 
-(* ra97_js_ideal: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_JS_IDEAL = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (G:M group) (act:B->M->M).
@@ -2865,7 +2844,7 @@ let ML_IAC_RA97_JS_IDEAL = prove
   FIRST_ASSUM(MP_TAC o CONJUNCT1 o REWRITE_RULE[ring_homomorphism]) THEN
   REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN ASM_SIMP_TAC[]);;
 
-(* ra97_da_js: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_DA_JS = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (t:num->B) (w:num->A)
@@ -2946,7 +2925,7 @@ let ML_IAC_RA97_DA_JS = prove
   ASM_REWRITE_TAC[monomial; monomial_vars; SUBSET; IN_ELIM_THM] THEN
     MESON_TAC[]);;
 
-(* ra97_coef_mpow: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_COEF_MPOW = prove
  (`!(r:A ring) rr (mO:A->bool) (N:num) (q:(num->num)->A).
@@ -2991,7 +2970,7 @@ let ML_IAC_RA97_COEF_MPOW = prove
   [ASM_SMT_TAC[RING_IDEAL_IMP_SUBSET; SUBSET];
    ASM_REWRITE_TAC[poly_const]]);;
 
-(* ra97_js_sub: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_JS_SUB = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (t:num->B)
@@ -3125,7 +3104,7 @@ let ML_IAC_RA97_JS_SUB = prove
   REWRITE_TAC[ring_ideal] THEN STRIP_TAC THEN
   REPEAT(FIRST_ASSUM MATCH_MP_TAC THEN CONJ_TAC) THEN ASM_REWRITE_TAC[]);;
 
-(* ra98_v_nz: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA98_V_NZ = prove
  (`!(r:A ring) (S:B ring) (tb:(num->num)->B) (E:(num->num)->bool) (G:M group)
@@ -3192,7 +3171,7 @@ let ML_IAC_RA98_V_NZ = prove
      ring)`)) THEN
    REWRITE_TAC[TRIVIAL_RING_10] THEN MESON_TAC[]]);;
 
-(* ra97_fg: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_FG = prove
  (`!(r:A ring) (S:B ring) (tb:(num->num)->B) (E:(num->num)->bool) (G:M group)
@@ -3242,7 +3221,7 @@ let ML_IAC_RA97_FG = prove
    REWRITE_TAC[IN_IMAGE; EXISTS_PAIR_THM; IN_CROSS; IN_ELIM_THM] THEN
    MAP_EVERY EXISTS_TAC [`b:num->num`; `j:num`] THEN ASM_REWRITE_TAC[]]);;
 
-(* ra96_de_module_sum: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA96_DE_MODULE_SUM = prove
  (`!(r:A ring) rr (S:B ring) h t tb w E (a:num->(num->num)->A) (G:M group)
@@ -3387,7 +3366,7 @@ let ML_IAC_RA96_DE_MODULE_SUM = prove
       DISCH_THEN MATCH_MP_TAC THEN FIRST_ASSUM ACCEPT_TAC];
     ASM_SMT_TAC[IN_RING_IDEAL_0]]);;
 
-(* ra98_split: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA98_SPLIT = prove
  (`!(R:C ring) (S:B ring) (h:C->B) (G:M group) (act:B->M->M) a yy z x.
@@ -3412,7 +3391,7 @@ let ML_IAC_RA98_SPLIT = prove
     THENL
   [ASM_SMT_TAC[MODULE_SMUL]; ASM_SIMP_TAC[GROUP_MUL_LID]]);;
 
-(* ra98_rel_k: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA98_REL_K = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (t:num->B)
@@ -3603,7 +3582,7 @@ let ML_IAC_RA98_REL_K = prove
   MATCH_MP_TAC IN_SUBGROUP_MUL THEN ASM_REWRITE_TAC[] THEN
   CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[]);;
 
-(* ra97_rel: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA97_REL = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (t:num->B)
@@ -3692,7 +3671,7 @@ let ML_IAC_RA97_REL = prove
    FIRST_X_ASSUM(MP_TAC o SPEC `j:num`) THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN
    STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[]]);;
 
-(* ra98_g4: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA98_G4 = prove
  (`!(r:A ring) rr (S:B ring) (h:((num->num)->A)->B) (t:num->B)
@@ -3784,7 +3763,7 @@ let ML_IAC_RA98_G4 = prove
         THEN
         ASM_REWRITE_TAC[] THEN ASM_SIMP_TAC[LT_NZ]]);;
 
-(* ra90_unit_view: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA90_UNIT_VIEW = prove
  (`!L. ~(L = 0)
@@ -3807,7 +3786,7 @@ let ML_IAC_RA90_UNIT_VIEW = prove
     STRIP_TAC THEN ASM_REWRITE_TAC[INT_POS; INT_OF_NUM_LT; GSYM
       num_coprime]]);;
 
-(* ra102_diam_crt: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA102_DIAM_CRT = prove
  (`!N (Q:num->bool) (Tp:num->bool).
@@ -3886,7 +3865,7 @@ let ML_IAC_RA102_DIAM_CRT = prove
         SUBST1_TAC THENL
        [ASM_REWRITE_TAC[GSYM CONG]; ASM_SIMP_TAC[MOD_LT]]]]);;
 
-(* ra102_span_stable: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA102_SPAN_STABLE = prove
  (`!(A:A ring) (G:B group) (e:A->B->B) s.
@@ -3896,7 +3875,7 @@ let ML_IAC_RA102_SPAN_STABLE = prove
   (* Library/modules.ml *)
   ACCEPT_TAC MODULE_SPAN_SCALAR_CLOSED_SUBGROUP);;
 
-(* ra103_qtransfer: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA103_QTRANSFER = prove
  (`!(r:R ring) (G:X group) (e:R->X->X) (GN:Y group) (eN:R->Y->Y) (h:X->Y)
@@ -4020,7 +3999,7 @@ let ML_IAC_RA103_QTRANSFER = prove
       GROUP_INV;
                  GROUP_MUL_RINV; GROUP_MUL_LID]]);;
 
-(* ra103_img_diff: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA103_IMG_DIFF = prove
  (`!(G:X group) (H:Y group) (h:X->Y) (a:I->X->X) (b:J->Y->Y) (m:I->J)
@@ -4069,7 +4048,7 @@ let ML_IAC_RA103_IMG_DIFF = prove
      [ASM_SIMP_TAC[GROUP_INV; GROUP_MUL];
       MAP_EVERY EXISTS_TAC [`d0:I`; `x0:X`] THEN ASM_REWRITE_TAC[]]]);;
 
-(* ra104_psiq_fq: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA104_PSIQ_FQ = prove
  (`!(r:R ring) (s:S ring) (j:R->S) (G:X group) (e:S->X->X) (GN:Y group)
@@ -4268,7 +4247,7 @@ let ML_IAC_RA104_PSIQ_FQ = prove
        lhs(concl th) = `nQ:X->bool`)) THEN
      DISCH_THEN ACCEPT_TAC)]);;
 
-(* ra103_hmap: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA103_HMAP = prove
  (`!(s:S ring) (r:R ring) (j:R->S) (G:X group) (e:S->X->X) (GT:T group)
@@ -4444,7 +4423,7 @@ let ML_IAC_RA103_HMAP = prove
       ASM_REWRITE_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[]]);;
 
-(* ra104_psiq_h: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA104_PSIQ_H = prove
  (`!(r:R ring) (s:S ring) (j:R->S) (G:X group) (e:S->X->X) (GT:T group)
@@ -4548,7 +4527,7 @@ let ML_IAC_RA104_PSIQ_H = prove
     `D':I->bool`] ML_IAC_RA103_IMG_DIFF)) THEN ASM_REWRITE_TAC[] THEN
   ASM_SIMP_TAC[]);;
 
-(* ra105_qm: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA105_QM = prove
  (`!(M:B group#(A->B->B)) n.
@@ -4557,7 +4536,7 @@ let ML_IAC_RA105_QM = prove
        a) c))`,
   REWRITE_TAC[FORALL_PAIR_THM; quotient_module; FST; SND]);;
 
-(* ra79_diam_mul: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA79_DIAM_MUL = prove
  (`!r M (H:int->bool) (V:B group) (e:R->B->B) d d' f.
@@ -4625,7 +4604,7 @@ let ML_IAC_RA79_DIAM_MUL = prove
   CONV_TAC SYM_CONV THEN MATCH_MP_TAC COHCARRIER_DIAMOND_RAW_MUL THEN
   ASM_REWRITE_TAC[]);;
 
-(* ra79_loc_act_frac: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA79_LOC_ACT_FRAC = prove
  (`!R s (M:B group#(A->B->B)) P x a.
@@ -4643,7 +4622,7 @@ let ML_IAC_RA79_LOC_ACT_FRAC = prove
    [ASM_SMT_TAC[ring_multsys; SUBSET]; ALL_TAC] THEN
   ASM_SIMP_TAC[ring_fractionate; RING_MUL_LID]);;
 
-(* ra79_ml_diam_mul: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA79_ML_DIAM_MUL = prove
  (`!(r:R ring) M (H:int->bool) S (k:K ring) (alg:R->K) thetabar d d' y.
@@ -4768,7 +4747,7 @@ let ML_IAC_RA79_ML_DIAM_MUL = prove
   REWRITE_TAC[INTEGER_MOD_RING_CLAUSES] THEN
   REWRITE_TAC[INT_MUL_SYM]);;
 
-(* ra79_diam_triv: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA79_DIAM_TRIV = prove
  (`!r M (H:int->bool) (V:B group) (e:R->B->B) d f.
@@ -4779,7 +4758,7 @@ let ML_IAC_RA79_DIAM_TRIV = prove
   (* FLT/twdiamond.ml *)
   ACCEPT_TAC COHCARRIER_DIAMOND_OF_MEM);;
 
-(* ra79_ml_diam_triv: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA79_ML_DIAM_TRIV = prove
  (`!(r:R ring) M (H:int->bool) S (k:K ring) (alg:R->K) thetabar u y.
@@ -4883,7 +4862,7 @@ let ML_IAC_RA79_ML_DIAM_TRIV = prove
   ASM_REWRITE_TAC[PAIR; MODULE_RING_MODULE] THEN DISCH_THEN SUBST1_TAC THEN
   REFL_TAC);;
 
-(* ra80_coef_select: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA80_COEF_SELECT = prove
  (`!(G:B group) (e:S->B->B) (r:R ring) (sc:R->S) (s:K->bool) (w:K->B).
@@ -4917,7 +4896,7 @@ let ML_IAC_RA80_COEF_SELECT = prove
     REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN
     CONV_TAC SYM_CONV THEN FIRST_ASSUM ACCEPT_TAC]);;
 
-(* ra80_sum_smul: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA80_SUM_SMUL = prove
  (`!(A:S ring) (G:B group) (e:S->B->B) (r:R ring) (sc:R->S) (s:K->bool)
@@ -4947,7 +4926,7 @@ let ML_IAC_RA80_SUM_SMUL = prove
   DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[o_DEF] THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN ASM_SIMP_TAC[]);;
 
-(* ra99_rep_perm_g: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA99_REP_PERM_G = prove
  (`!(A:S ring) (G:B group) (e:S->B->B) (r:R ring) (sc:R->S) (D0:I->bool)
@@ -4994,7 +4973,7 @@ let ML_IAC_RA99_REP_PERM_G = prove
   DISCH_THEN SUBST1_TAC THEN MATCH_MP_TAC GROUP_SUM_EQ THEN
   REWRITE_TAC[FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN ASM_SIMP_TAC[]);;
 
-(* ra80_sum_add: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA80_SUM_ADD = prove
  (`!(A:S ring) (G:B group) (e:S->B->B) (r:R ring) (sc:R->S) (s:K->bool)
@@ -5034,7 +5013,7 @@ let ML_IAC_RA80_SUM_ADD = prove
     MATCH_MP_TAC ABELIAN_GROUP_SUM_MUL THEN
     ASM_SIMP_TAC[FINITE_RESTRICT]]);;
 
-(* ra99_aug_fun: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA99_AUG_FUN = prove
  (`!(A:S ring) (G:B group) (e:S->B->B) (r:R ring) (sc:R->S) (dm:K->S)
@@ -5239,7 +5218,7 @@ let ML_IAC_RA99_AUG_FUN = prove
       ASM_REWRITE_TAC[RING_SUM_DELTA_GEN] THEN REPEAT COND_CASES_TAC THEN
       ASM_SMT_TAC[RING_0; RING_1]]]);;
 
-(* ra99_box_sh: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA99_BOX_SH = prove
  (`!(Rinf:C ring) (G:X group) (e':C->X->X) (t:num->C) (tb:(num->num)->C) rr p
@@ -5342,7 +5321,7 @@ let ML_IAC_RA99_BOX_SH = prove
       THEN
   CONJ_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[RING_POW]);;
 
-(* ra99_indep: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA99_INDEP = prove
  (`!(r:R ring) (Rinf:C ring) (G:X group) (e':C->X->X) (iota:R->C) (t:num->C)
@@ -5528,7 +5507,7 @@ let ML_IAC_RA99_INDEP = prove
        THEN
   ASM_REWRITE_TAC[IN_ELIM_THM] THEN MESON_TAC[]);;
 
-(* ra99_gen: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA99_GEN = prove
  (`!(r:R ring) (Rinf:C ring) (G:X group) (e':C->X->X) (iota:R->C) (t:num->C)
@@ -5852,7 +5831,7 @@ let ML_IAC_RA99_GEN = prove
     USE_THEN "hb" MATCH_MP_TAC THEN ASM_SIMP_TAC[IN_CROSS; IN_ELIM_THM];
     EXPAND_TAC "HH" THEN REWRITE_TAC[IN_ELIM_THM] THEN SMT_TAC[]]);;
 
-(* ra99_dim: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA99_DIM = prove
  (`!(r:R ring) (Rinf:C ring) (G:X group) (e':C->X->X) (iota:R->C) (t:num->C)
@@ -6095,7 +6074,7 @@ let ML_IAC_RA99_DIM = prove
     MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `{j:num | j < nn}` THEN
     REWRITE_TAC[FINITE_NUMSEG_LT; SUBSET; IN_ELIM_THM] THEN MESON_TAC[]]);;
 
-(* ra99_tb_kk: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA99_TB_KK = prove
  (`!(Rinf:C ring) (G:X group) (e':C->X->X) (t:num->C) rr.
@@ -6185,7 +6164,7 @@ let ML_IAC_RA99_TB_KK = prove
         ASM_SIMP_TAC[RING_POW]];
     SIMP_TAC[ASSUME `(x:X) IN group_carrier G`]]);;
 
-(* ra99_claimb: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA99_CLAIMB = prove
  (`!(Rinf:C ring) (G:X group) (e':C->X->X) (t:num->C) (tb:(num->num)->C) rr
@@ -6248,7 +6227,7 @@ let ML_IAC_RA99_CLAIMB = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN MATCH_MP_TAC THEN FIRST_ASSUM ACCEPT_TAC);;
 
-(* ra105_dim_gen: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA105_DIM_GEN = prove
  (`!(r:R ring) (Rinf:C ring) (G:X group) (e':C->X->X) (iota:R->C) (t:num->C)
@@ -6371,7 +6350,7 @@ let ML_IAC_RA105_DIM_GEN = prove
       REWRITE_TAC[SUBSET] THEN DISCH_THEN MATCH_MP_TAC] THEN
     FIRST_ASSUM MATCH_MP_TAC THEN FIRST_ASSUM ACCEPT_TAC]);;
 
-(* ra106_onto_triv: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA106_ONTO_TRIV = prove
  (`!(G:X group) (H:Y group) (f:X->Y).
@@ -6381,7 +6360,7 @@ let ML_IAC_RA106_ONTO_TRIV = prove
   REWRITE_TAC[trivial_group; group_homomorphism] THEN REPEAT STRIP_TAC THEN
   MP_TAC(ISPEC `H:Y group` GROUP_ID) THEN ASM SET_TAC[]);;
 
-(* ra106_iso_triv: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA106_ISO_TRIV = prove
  (`!(A:X ring) (M:B group#(X->B->B)) (M':C group#(X->C->C)).
@@ -6391,7 +6370,7 @@ let ML_IAC_RA106_ISO_TRIV = prove
   REPEAT STRIP_TAC THEN MATCH_MP_TAC ISOMORPHIC_GROUP_TRIVIALITY THEN
   REWRITE_TAC[isomorphic_group] THEN ASM_MESON_TAC[]);;
 
-(* ra106_ker_triv: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA106_KER_TRIV = prove
  (`!(G:X group) (H:Y group) (f:X->Y) (s:X->bool).
@@ -6406,7 +6385,7 @@ let ML_IAC_RA106_KER_TRIV = prove
   MP_TAC(ISPEC `G:X group` GROUP_ID) THEN
   REWRITE_TAC[TRIVIAL_SUBGROUP_OF] THEN ASM SET_TAC[]);;
 
-(* ra106_dq0: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA106_DQ0 = prove
  (`!p N (Tp:num->bool) d.
@@ -6421,14 +6400,14 @@ let ML_IAC_RA106_DQ0 = prove
   MATCH_MP_TAC INT_CONG_INT_DIVIDES_MODULUS THEN EXISTS_TAC `&N:int` THEN
   ASM_SIMP_TAC[GSYM num_divides]);;
 
-(* ra106_u0: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA106_U0 = prove
  (`!p M. cohcarrier_tw_units p M ({}:num->bool) =
          group_carrier(unit_group(integer_mod_ring M))`,
   REWRITE_TAC[cohcarrier_tw_units; NOT_IN_EMPTY] THEN SET_TAC[]);;
 
-(* ra106_e_ge: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA106_E_GE = prove
  (`!(p:num) (n:num) (q:num) (e:num) (m:num).
@@ -6444,7 +6423,7 @@ let ML_IAC_RA106_E_GE = prove
     COPRIME_EXP_DIVPROD) THEN
   ASM_SIMP_TAC[DIVIDES_EXP_LE]);;
 
-(* ra83_quotient_cong: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA83_QUOTIENT_CONG = prove
  (`!(r:A ring) (G:B group) (e:A->B->B) n P P' c.
@@ -6472,7 +6451,7 @@ let ML_IAC_RA83_QUOTIENT_CONG = prove
   FIRST_X_ASSUM MATCH_MP_TAC THEN MATCH_MP_TAC GROUP_MUL THEN
   ASM_MESON_TAC[subgroup_of; SUBSET]);;
 
-(* ra83_op_sub_scalar: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA83_OP_SUB_SCALAR = prove
  (`!(r:A ring) (V:B group) (e:A->B->B) (gens:G->bool) op (c:G->A).
@@ -6513,7 +6492,7 @@ let ML_IAC_RA83_OP_SUB_SCALAR = prove
       ASM_REWRITE_TAC[CARRIER_SUBRING_OF]];
     REWRITE_TAC[SUBSET; IN_IMAGE] THEN MESON_TAC[]]);;
 
-(* ra83_op_sub_phi: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA83_OP_SUB_PHI = prove
  (`!(r:A ring) (V:B group) (e:A->B->B) (gens:G->bool) op (c:G->A).
@@ -6559,7 +6538,7 @@ let ML_IAC_RA83_OP_SUB_PHI = prove
       MP_TAC(SPEC_ALL ML_IAC_RA83_OP_SUB_SCALAR) THEN ASM_REWRITE_TAC[] THEN
       REWRITE_TAC[SUBSET; IN_IMAGE] THEN MESON_TAC[]]]);;
 
-(* ra83_module_pullback: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA83_MODULE_PULLBACK = prove
  (`!(A:P ring) (T:U ring) (Ri:C ring) (G:B group) (e:P->B->B) (phi:P->U)
@@ -6602,7 +6581,7 @@ let ML_IAC_RA83_MODULE_PULLBACK = prove
    [USE_THEN "cong" MATCH_MP_TAC THEN ASM_SIMP_TAC[RING_1];
     ASM_SIMP_TAC[]]);;
 
-(* ra94_unit_lift: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA94_UNIT_LIFT = prove
  (`!(r:R ring) (s:V->bool) (Rinf:C ring) (TT:B ring) (cs:((V->num)->R)->C)
@@ -6680,7 +6659,7 @@ let ML_IAC_RA94_UNIT_LIFT = prove
   MATCH_MP_TAC LOCAL_RING_UNIT_ADD_NONUNIT THEN
   ASM_SIMP_TAC[RING_MUL; RING_SUB; RING_1; RING_UNIT_MUL_EQ]);;
 
-(* ra93_hs_lift: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA93_HS_LIFT = prove
  (`!(r:R ring) (s:V->bool) (Ri:C ring) (cs:((V->num)->R)->C) (rr:num)
@@ -6767,7 +6746,7 @@ let ML_IAC_RA93_HS_LIFT = prove
         < rr})` THEN
       SIMP_TAC[POWSER_RING_CLAUSES; IN_ELIM_THM]]]);;
 
-(* ra94_hs_data: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA94_HS_DATA = prove
  (`!(r:R ring) (s:V->bool) (Ri:C ring) (TT:B ring) (cs:((V->num)->R)->C)
@@ -6835,7 +6814,7 @@ let ML_IAC_RA94_HS_DATA = prove
   AP_THM_TAC THEN AP_TERM_TAC THEN MATCH_MP_TAC RING_MUL_SYM THEN
   ASM_SMT_TAC[RING_HOMOMORPHISM_IN_CARRIER; POWSER_CONST]);;
 
-(* ra94_box_facts: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA94_BOX_FACTS = prove
  (`!(E:(num->num)->bool) (rr:num) (p:num) (e:num->num).
@@ -6847,7 +6826,7 @@ let ML_IAC_RA94_BOX_FACTS = prove
   REWRITE_TAC[monomial_divides; monomial_vars; IN_ELIM_THM; SUBSET] THEN
   MESON_TAC[LET_TRANS; ARITH_RULE `(n:num) <= 0 <=> n = 0`]);;
 
-(* ra96_dm_pow: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA96_DM_POW = prove
  (`!(R:A ring) (T:B ring) (dm:A->B) u n.
@@ -6859,7 +6838,7 @@ let ML_IAC_RA96_DM_POW = prove
     INDUCT_TAC THEN
   ASM_SIMP_TAC[ring_pow; RING_UNIT_POW]);;
 
-(* ra96_eprime_triv: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA96_EPRIME_TRIV = prove
  (`!(Rinf:C ring) (TT:B ring) (h:C->B) (G:X group) (e':C->X->X) (A:Y ring)
@@ -6898,7 +6877,7 @@ let ML_IAC_RA96_EPRIME_TRIV = prove
    [CONV_TAC SYM_CONV THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
     ASM_SMT_TAC[MODULE_1_SMUL]]);;
 
-(* ra93_tb: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA93_TB = prove
  (`!(S:B ring) (t:num->B) (rr:num).
@@ -6934,7 +6913,7 @@ let ML_IAC_RA93_TB = prove
   BETA_TAC THEN REWRITE_TAC[GSYM ADD1; ring_pow] THEN
   ASM_SIMP_TAC[RING_MUL_ASSOC; RING_POW; RING_PRODUCT]);;
 
-(* ra80_coset_perm: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA80_COSET_PERM = prove
  (`!(G:A group) (H:A->bool) (D0:A->bool) (d:A).
@@ -6996,7 +6975,7 @@ let ML_IAC_RA80_COSET_PERM = prove
   USE_THEN "u" (MP_TAC o SPEC `a:A`) THEN ASM_REWRITE_TAC[] THEN
   ASM_MESON_TAC[]);;
 
-(* ra80_free_perm: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA80_FREE_PERM = prove
  (`!(r:R ring) M (H:int->bool) S (k:K ring) (alg:R->K)
@@ -7048,7 +7027,7 @@ let ML_IAC_RA80_FREE_PERM = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(fun th -> ASM_SIMP_TAC[GSYM th; ML_IAC_RA79_ML_DIAM_TRIV]));;
 
-(* ra80_rep_perm: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA80_REP_PERM = prove
  (`!(A:S ring) (G:B group) (e:S->B->B) (r:R ring) (sc:R->S) (D0:int->bool)
@@ -7096,7 +7075,7 @@ let ML_IAC_RA80_REP_PERM = prove
   DISCH_THEN SUBST1_TAC THEN MATCH_MP_TAC GROUP_SUM_EQ THEN
   REWRITE_TAC[FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN ASM_SIMP_TAC[]);;
 
-(* ra88_qb_xsum: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA88_QB_XSUM = prove
  (`!(r:R ring) (G:B group) (er:R->B->B) (G0:C group) (e0:R->C->C) (pq:B->C)
@@ -7148,7 +7127,7 @@ let ML_IAC_RA88_QB_XSUM = prove
    [MATCH_MP_TAC RING_SUM_EQ THEN ASM_SIMP_TAC[];
     ASM_SIMP_TAC[RING_SUM_DELTA]]);;
 
-(* ra88_qb_exists: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA88_QB_EXISTS = prove
  (`!(r:R ring) (G0:C group) (e0:R->C->C) (s:K->bool) (E:L->bool)
@@ -7210,7 +7189,7 @@ let ML_IAC_RA88_QB_EXISTS = prove
       MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `k:L` THEN DISCH_TAC THEN
       BETA_TAC THEN COND_CASES_TAC THEN ASM_SIMP_TAC[]]]);;
 
-(* ra92_reindex: iaavoid.ml, class V. *)
+(* Class V. *)
 
 let ML_IAC_RA92_REINDEX = prove
  (`!(r:R ring) (G:M group) (sc:R->M->M) (E:X->bool) (b:Y->bool) (yy:num->Y) nn
@@ -7342,7 +7321,7 @@ let ML_IAC_RA92_REINDEX = prove
     SUBGOAL_THEN `~((e1:X,j1) IN E CROSS {j:num | j < nn})` ASSUME_TAC THENL
      [ASM_REWRITE_TAC[IN_CROSS; IN_ELIM_THM]; ASM_SIMP_TAC[]]]);;
 
-(* ra90_dlog: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA90_DLOG = prove
  (`!p q e m (g:num).
@@ -7427,7 +7406,7 @@ let ML_IAC_RA90_DLOG = prove
     ASM_REWRITE_TAC[] THEN REWRITE_TAC[divides] THEN EXISTS_TAC `t:num` THEN
     REWRITE_TAC[MULT_AC]]);;
 
-(* ra90_crt_family: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA90_CRT_FAMILY = prove
  (`!(s:A->bool) (f:A->num) (a:A->num).
@@ -7456,7 +7435,7 @@ let ML_IAC_RA90_CRT_FAMILY = prove
     ASM_REWRITE_TAC[] THEN
   DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
 
-(* ra91_gb_num: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA91_GB_NUM = prove
  (`!N rr (qq:num->num) (g:num->num).
@@ -7552,7 +7531,7 @@ let ML_IAC_RA91_GB_NUM = prove
     (mod N)`] THEN
   CONV_TAC NUMBER_RULE);;
 
-(* ra90_level_facts: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA90_LEVEL_FACTS = prove
  (`!N (Tp:num->bool) (Q:num->bool).
@@ -7613,7 +7592,7 @@ let ML_IAC_RA90_LEVEL_FACTS = prove
       DIVIDES_LMUL THEN ASM_SIMP_TAC[];
     REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM divides] THEN ASM_SIMP_TAC[]]);;
 
-(* ra90_class_imp: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA90_CLASS_IMP = prove
  (`!p q e m (dl:num->num) a a' h d L.
@@ -7654,7 +7633,7 @@ let ML_IAC_RA90_CLASS_IMP = prove
     `((h:num) EXP m == 1) (mod q)`] THEN
   CONV_TAC NUMBER_RULE);;
 
-(* ra90_class_rev: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA90_CLASS_REV = prove
  (`!p TT K L (Tp:num->bool) (Q:num->bool) a a'.
@@ -7766,7 +7745,7 @@ let ML_IAC_RA90_CLASS_REV = prove
       CONV_TAC NUMBER_RULE;
       ASM_SIMP_TAC[MOD_LT]]]);;
 
-(* ra91_class_iff_num: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA91_CLASS_IFF_NUM = prove
  (`!p N (Tp:num->bool) (Q:num->bool) rr (qq:num->num) (e:num->num)
@@ -7895,7 +7874,7 @@ let ML_IAC_RA91_CLASS_IFF_NUM = prove
       `d:num`; `L:num`] THEN
     REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC]);;
 
-(* ra91_gb_facts: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA91_GB_FACTS = prove
  (`!p N rr (qq:num->num) (e:num->num) (m:num->num) (g:num->num)
@@ -8003,7 +7982,7 @@ let ML_IAC_RA91_GB_FACTS = prove
       REWRITE_TAC[EXP];
       REWRITE_TAC[CONG] THEN ASM_SIMP_TAC[MOD_LT]]]);;
 
-(* ra92_rep0: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA92_REP0 = prove
  (`!(R:A ring) (D0:A->bool) (H:A->bool) (D:A->bool) (cl0:A->B) (u:A).
@@ -8062,7 +8041,7 @@ let ML_IAC_RA92_REP0 = prove
   ASM_SIMP_TAC[RING_MUL_LID; GSYM RING_MUL_ASSOC; RING_INV; RING_MUL_LINV;
     RING_MUL_RID]);;
 
-(* ra96_twu_pow: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA96_TWU_POW = prove
  (`!p L (Tp:num->bool) (Q:num->bool) rr (qq:num->num) (e:num->num)
@@ -8127,7 +8106,7 @@ let ML_IAC_RA96_TWU_POW = prove
     EXISTS_TAC `L:num` THEN ASM_REWRITE_TAC[CONG_LMOD; CONG_REFL];
     ASM_REWRITE_TAC[EXP_EXP]]);;
 
-(* ra96_divides_nprod: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA96_DIVIDES_NPROD = prove
  (`!(s:num->bool) x. FINITE s /\ x IN s ==> x divides nproduct s I`,
@@ -8137,7 +8116,7 @@ let ML_IAC_RA96_DIVIDES_NPROD = prove
   ASM_SIMP_TAC[NPRODUCT_CLAUSES; FINITE_DELETE; IN_DELETE; I_THM] THEN
   REWRITE_TAC[NUMBER_RULE `!x y:num. x divides x * y`]);;
 
-(* ra91_class_iff_int: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA91_CLASS_IFF_INT = prove
  (`!p L (Tp:num->bool) (Q:num->bool) (a:num) (a':num).
@@ -8179,7 +8158,7 @@ let ML_IAC_RA91_CLASS_IFF_INT = prove
     ASM_REWRITE_TAC[INT_OF_NUM_POW; GSYM num_congruent; INT_OF_NUM_EQ;
       UNWIND_THM1]]);;
 
-(* ra99_classes3: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA99_CLASSES3 = prove
  (`!(p:num) N (Tp:num->bool) (Q:num->bool) rr (qq:num->num) (e:num->num)
@@ -8501,7 +8480,7 @@ let ML_IAC_RA99_CLASSES3 = prove
                ML_IAC_RA96_TWU_POW) THEN
   ANTS_TAC THENL [ASM_SIMP_TAC[]; DISCH_THEN ACCEPT_TAC]);;
 
-(* ra99_cl_decomp: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA99_CL_DECOMP = prove
  (`!(R:int ring) (C:int->bool) (U:int->bool) (D:int->bool)
@@ -8521,7 +8500,7 @@ let ML_IAC_RA99_CL_DECOMP = prove
     (u:int))`]) THEN
   ASM_SIMP_TAC[] THEN ASM_MESON_TAC[]);;
 
-(* ra107_qenum: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA107_QENUM = prove
  (`!(Q:num->bool) (rr:num) (p:num).
@@ -8580,7 +8559,7 @@ let ML_IAC_RA107_QENUM = prove
   DISCH_THEN(DISJ_CASES_TAC o CONJUNCT2) THENL
    [MATCH_MP_TAC(TAUT `F ==> q`) THEN ASM_ARITH_TAC; ASM_REWRITE_TAC[]]);;
 
-(* ra107_tp: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA107_TP = prove
  (`!(N:num) (Tp:num->bool).
@@ -8637,7 +8616,7 @@ let ML_IAC_RA107_TP = prove
     MATCH_ACCEPT_TAC MULT_SYM;
     ASM_MESON_TAC[]]);;
 
-(* ra107_qn: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA107_QN = prove
  (`!(qb:A ring) (k:K ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (p:num)
@@ -8656,7 +8635,7 @@ let ML_IAC_RA107_QN = prove
   SUBGOAL_THEN `(q:num) divides N * p` ASSUME_TAC THENL
    [ASM_SIMP_TAC[DIVIDES_RMUL]; ASM_MESON_TAC[]]);;
 
-(* ra82_theta_carrier: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA82_THETA_CARRIER = prove
  (`!(k:K ring) (thetabar:num+int->K) (Q:num->bool) (al:num->K).
@@ -8668,7 +8647,7 @@ let ML_IAC_RA82_THETA_CARRIER = prove
   FIRST_X_ASSUM(X_CHOOSE_THEN `q:num` STRIP_ASSUME_TAC) THEN
   ASM_SIMP_TAC[OUTL]);;
 
-(* ra82_div_lower: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA82_DIV_LOWER = prove
  (`!(N:num) (Tp:num->bool) (v0:num).
@@ -8698,7 +8677,7 @@ let ML_IAC_RA82_DIV_LOWER = prove
     MP_TAC(SPECL [`v:num`; `v0:num`; `m:num`] PRIME_DIVPROD) THEN
     ASM_SIMP_TAC[DIVIDES_PRIME_PRIME]]);;
 
-(* ra80_span_avoid: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA80_SPAN_AVOID = prove
  (`!(A:S ring) (G:B group) (e:S->B->B) (r:R ring) (fl:B->R) (D:int->bool)
@@ -8785,7 +8764,7 @@ let ML_IAC_RA80_SPAN_AVOID = prove
   STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `ring_1(A:S ring)`) THEN
   ASM_SIMP_TAC[RING_1]);;
 
-(* ra80_coef_functional: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA80_COEF_FUNCTIONAL = prove
  (`!(A:S ring) (G:B group) (e:S->B->B) (r:R ring) (sc:R->S) (dm:int->S)
@@ -8938,7 +8917,7 @@ let ML_IAC_RA80_COEF_FUNCTIONAL = prove
        PAIR_EQ];
       ASM_SIMP_TAC[RING_SUM_DELTA_GEN; RING_1]]]);;
 
-(* ra81_tw_free_functional: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_TW_FREE_FUNCTIONAL = prove
  (`!(r:R ring) p N (Tp:num->bool) (Q:num->bool) (S:num->bool) (k:K ring)
@@ -9084,7 +9063,7 @@ let ML_IAC_RA81_TW_FREE_FUNCTIONAL = prove
       REPEAT STRIP_TAC THEN MATCH_MP_TAC ML_IAC_RA80_FREE_PERM THEN
       ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[SUBSET]]]);;
 
-(* ra80_free_coinv_zero: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA80_FREE_COINV_ZERO = prove
  (`!(r:R ring) p N (Tp:num->bool) (Q:num->bool) (S:num->bool) (k:K ring)
@@ -9245,7 +9224,7 @@ let ML_IAC_RA80_FREE_COINV_ZERO = prove
     REWRITE_TAC[GEN_ALL(CONJUNCT1(SPEC_ALL GROUP_SUM_CLAUSES_EXISTS))] THEN
     REWRITE_TAC[EXISTS_UNIQUE_THM] THEN SMT_TAC[]]);;
 
-(* ra81_tw_free_zero: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_TW_FREE_ZERO = prove
  (`!(r:R ring) p N (Tp:num->bool) (Q:num->bool) (S:num->bool) (k:K ring)
@@ -9270,7 +9249,7 @@ let ML_IAC_RA81_TW_FREE_ZERO = prove
   REWRITE_TAC[cohcarrier_tw_diamonds_at; SUBSET; IN_ELIM_THM] THEN
   MESON_TAC[]);;
 
-(* ra81_stepc_f: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_STEPC_F = prove
  (`!(qb:A ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (r:R ring) p N
@@ -9306,7 +9285,7 @@ let ML_IAC_RA81_STEPC_F = prove
   FIRST_X_ASSUM(MP_TAC o MATCH_MP ISOMORPHIC_MODULE_TRIVIALITY) THEN
   ASM_REWRITE_TAC[]);;
 
-(* ra81_tw_empty: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_TW_EMPTY = prove
  (`(!p M. cohcarrier_tw_units p M {} =
@@ -9316,21 +9295,21 @@ let ML_IAC_RA81_TW_EMPTY = prove
               NPRODUCT_CLAUSES; MULT_CLAUSES] THEN
   SET_TAC[]);;
 
-(* ra81_ia_empty: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_IA_EMPTY = prove
  (`!(k:K ring) (thetabar:num+int->K) (al:num->K).
      ia_tw_theta thetabar {} al = thetabar /\ ia_tw_alpha k thetabar {} al`,
   REWRITE_TAC[ia_tw_theta; ia_tw_alpha; NOT_IN_EMPTY; ETA_AX]);;
 
-(* ra81_tw_set_empty: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_TW_SET_EMPTY = prove
  (`!(qb:A ring) (k:K ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) p n.
      tw_set qb k rb Sg p n {}`,
   REWRITE_TAC[tw_set; FINITE_EMPTY; NOT_IN_EMPTY]);;
 
-(* ra81_stepc_f0: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_STEPC_F0 = prove
  (`!(qb:A ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (r:R ring) p N
@@ -9360,7 +9339,7 @@ let ML_IAC_RA81_STEPC_F0 = prove
   FIRST_X_ASSUM(MP_TAC o MATCH_MP ISOMORPHIC_MODULE_TRIVIALITY) THEN
   ASM_REWRITE_TAC[trivial_group]);;
 
-(* ra81_stepc_qold: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_STEPC_QOLD = prove
  (`!(qb:A ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (r:R ring) p N
@@ -9394,7 +9373,7 @@ let ML_IAC_RA81_STEPC_QOLD = prove
                (CONJUNCT1 th)))))) THEN
   ASM_REWRITE_TAC[FST]);;
 
-(* ra81_quotient_trivial: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_QUOTIENT_TRIVIAL = prove
  (`!(A:S ring) (M:B group#(S->B->B)) n.
@@ -9410,7 +9389,7 @@ let ML_IAC_RA81_QUOTIENT_TRIVIAL = prove
   REWRITE_TAC[FORALL_PAIR_THM; submodule; subgroup_of; trivial_group] THEN
   REPEAT STRIP_TAC THEN ASM SET_TAC[]);;
 
-(* ra81_char_quotient_trivial: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA81_CHAR_QUOTIENT_TRIVIAL = prove
  (`!(r:R ring) p N (Tp:num->bool) (Q:num->bool) (S:num->bool) (k:K ring)
@@ -9436,7 +9415,7 @@ let ML_IAC_RA81_CHAR_QUOTIENT_TRIVIAL = prove
     DISCH_TAC THEN MATCH_MP_TAC SUBMODULE_MODULE_SPAN THEN
     ASM_REWRITE_TAC[]]);;
 
-(* ra82_stepc_m1: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA82_STEPC_M1 = prove
  (`!(qb:A ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (r:R ring) p N
@@ -9476,7 +9455,7 @@ let ML_IAC_RA82_STEPC_M1 = prove
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MATCH_MP_TAC ML_IAC_RA81_CHAR_QUOTIENT_TRIVIAL THEN ASM_REWRITE_TAC[]);;
 
-(* ra82_stepc_lowered: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA82_STEPC_LOWERED = prove
  (`!(qb:A ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (r:R ring) p N
@@ -9519,11 +9498,9 @@ let ML_IAC_RA82_STEPC_LOWERED = prove
     `Q:num->bool`; `al:num->K`] ML_IAC_RA82_STEPC_M1) THEN
   ASM_SIMP_TAC[ML_IAC_RA82_THETA_CARRIER]);;
 
-(* ra82_stepd: iaavoid.ml, class K.                                          *)
-(* NOT the statement of iaavoid.ml: ml_ia_steinberg_hyp                      *)
-(* (FLT/ml_q_defs.ml) stands for ia_tw_steinberg_hyp, and the diamond        *)
-(* of the determinant clause is hop (INR (&l rem &L)) where iaavoid.ml has   *)
-(* hop (INR (&l)). The proof unfolds the new constant.                       *)
+(* Class K. The statement has ml_ia_steinberg_hyp (FLT/ml_q_defs.ml), and    *)
+(* the diamond of the determinant clause is hop (INR (&l rem &L)). The proof *)
+(* unfolds the constant.                                                     *)
 
 let ML_IAC_RA82_STEPD = prove
  (`!(qb:A ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (r:R ring) p N
@@ -9588,7 +9565,7 @@ let ML_IAC_RA82_STEPD = prove
   DISCH_THEN(MP_TAC o SPECL [`v:A->bool`; `m:A->bool`; `f:A->A`]) THEN
   ASM_REWRITE_TAC[]);;
 
-(* ra107_cs: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA107_CS = prove
  (`!(r:R ring) (s:V->bool) (ks:X->bool) (xi:X->R) (y:X->num->V).
@@ -9606,7 +9583,7 @@ let ML_IAC_RA107_CS = prove
   MATCH_MP_TAC RING_EPIMORPHISM_RING_COSET THEN
   REWRITE_TAC[RING_IDEAL_IDEAL_GENERATED]);;
 
-(* ra107_din: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA107_DIN = prove
  (`!(r:R ring) (s:V->bool) (ks:X->bool) (xi:X->R) (y:X->num->V) (a0:X).
@@ -9650,10 +9627,10 @@ let ML_IAC_RA107_DIN = prove
 
 (* ========================================================================= *)
 (* PART 2: the rank at the trivial character and the local values (6         *)
-(* theorems, 25 values).                                                     *)
+(* theorems, 23 values).                                                     *)
 (* ========================================================================= *)
 
-(* ra105_frac (a function): iaavoid.ml, class K. *)
+(* A function, class K. *)
 
 let ml_iac_ra105_frac M thb (a,b,c,d) =
   MP_TAC(ISPECL [`r:R ring`; M; `S:num->bool`; `k:K ring`; `alg:R->K`; thb]
@@ -9662,7 +9639,7 @@ let ml_iac_ra105_frac M thb (a,b,c,d) =
     (CONJUNCTS_THEN2 (LABEL_TAC b) (CONJUNCTS_THEN2 (LABEL_TAC c) (LABEL_TAC
       d))))];;
 
-(* ra105_sA .. ra105_sfrN (strings): iaavoid.ml, class K. *)
+(* Strings, class K. *)
 
 let ml_iac_ra105_sA =
   "cohcarrier_ml_at_ring (r:R ring) (cohcarrier_tw_level N Q) S (k:K ring) \
@@ -9686,15 +9663,15 @@ and ml_iac_ra105_sfr =
 and ml_iac_ra105_sfrN =
   "cohcarrier_ml_at_frac (r:R ring) N S (k:K ring) alg (thetabar:num+int->K)";;
 
-(* ra105_t (a function): iaavoid.ml, class K. *)
+(* A function, class K. *)
 
 let ml_iac_ra105_t s = parse_term s;;
 
-(* ra105_X (a value): iaavoid.ml, class K. *)
+(* A value, class K. *)
 
 let ml_iac_ra105_X = "((int^2^2->R)#((num+int->num)->R)->bool)";;
 
-(* ra105_adin (a function): iaavoid.ml, class K. *)
+(* A function, class K. *)
 
 let ml_iac_ra105_adin V lab =
   SUBGOAL_THEN (ml_iac_ra105_t
@@ -9707,7 +9684,7 @@ let ml_iac_ra105_adin V lab =
     STRIP_TAC THEN USE_THEN "fvL" MATCH_MP_TAC THEN FIRST_ASSUM ACCEPT_TAC;
       ALL_TAC];;
 
-(* ra104_diff_span: iaavoid.ml, class A. *)
+(* Class A. *)
 (* The form for the trivial character; the head adapts it. *)
 
 let ML_IAC_RA104_DIFF_SPAN = prove
@@ -9764,7 +9741,7 @@ let ML_IAC_RA104_DIFF_SPAN = prove
     MAP_EVERY EXISTS_TAC [`d:I`; `(e:S->X->X) c x`] THEN
     ASM_SIMP_TAC[GROUP_INV]]);;
 
-(* ra105_cspan (a function): iaavoid.ml, class A. *)
+(* A function, class A. *)
 (* The form for the trivial character; the head adapts it. *)
 
 let ml_iac_ra105_cspan V lab =
@@ -9798,13 +9775,13 @@ let ml_iac_ra105_cspan V lab =
       DISCH_THEN ACCEPT_TAC];
     ALL_TAC];;
 
-(* ra105_eN (a function): iaavoid.ml, class V. *)
+(* A function, class V. *)
 
 let ml_iac_ra105_eN () = ml_iac_ra105_t ("\\c. SND(" ^ ml_iac_ra105_sMN ^
   ") ((" ^ ml_iac_ra105_sfrN ^
   ") (poly_const r c))");;
 
-(* ra105_fqinst (a value): iaavoid.ml, class V. *)
+(* A value, class V. *)
 
 let ml_iac_ra105_fqinst = USE_THEN "csQ" (fun csq -> USE_THEN "csT" (fun cst ->
   USE_THEN "himg" (fun himg ->
@@ -9821,7 +9798,7 @@ let ml_iac_ra105_fqinst = USE_THEN "csQ" (fun csq -> USE_THEN "csT" (fun cst ->
     ml_iac_ra105_t ("h:" ^ ml_iac_ra105_X ^ "->" ^ ml_iac_ra105_X)]
     ML_IAC_RA104_PSIQ_FQ)))));;
 
-(* ra105_hinst (a value): iaavoid.ml, class V. *)
+(* A value, class V. *)
 
 let ml_iac_ra105_hinst = USE_THEN "csQ" (fun csq ->
   MP_TAC(BETA_RULE(ISPECL [`r:R ring`; ml_iac_ra105_t ml_iac_ra105_sA;
@@ -9845,7 +9822,7 @@ let ml_iac_ra105_hinst = USE_THEN "csQ" (fun csq ->
       ml_iac_ra105_X ^ "->" ^ ml_iac_ra105_X)]
     ML_IAC_RA104_PSIQ_H)));;
 
-(* ra105_mlfact (a function): iaavoid.ml, class V. *)
+(* A function, class V. *)
 
 let ml_iac_ra105_mlfact M H thb lab =
   MP_TAC(ISPECL [`r:R ring`; M; H; `S:num->bool`; `k:K ring`; `alg:R->K`; thb]
@@ -9853,7 +9830,7 @@ let ml_iac_ra105_mlfact M H thb lab =
   ANTS_TAC THENL [ASM_REWRITE_TAC[];
     REWRITE_TAC[GSYM cohcarrier_ml_at_ring] THEN DISCH_THEN(LABEL_TAC lab)];;
 
-(* ra105_psiq_inst: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA105_PSIQ_INST = prove
  (`!(r:R ring) p N (Tp:num->bool) (Q:num->bool) (S:num->bool) (k:K ring)
@@ -10061,7 +10038,7 @@ let ML_IAC_RA105_PSIQ_INST = prove
       cohcarrier_tw_char_quotient;
       cohcarrier_tw_ml] THEN BETA_TAC THEN DISCH_THEN ACCEPT_TAC]));;
 
-(* ra99_m0_dm: iaavoid.ml, class A. *)
+(* Class A. *)
 (* The form for the trivial character; the head adapts it. *)
 
 let ML_IAC_RA99_M0_DM = prove
@@ -10277,7 +10254,7 @@ let ML_IAC_RA99_M0_DM = prove
       MAP_EVERY EXISTS_TAC [`d:int`;
         `x:(int^2^2->R)#((num+int->num)->R)->bool`] THEN ASM_REWRITE_TAC[]]]);;
 
-(* ra105_sM0 (a value): iaavoid.ml, class A. *)
+(* A value, class A. *)
 (* The form for the trivial character; the head adapts it. *)
 
 let ml_iac_ra105_sM0 =
@@ -10285,7 +10262,7 @@ let ml_iac_ra105_sM0 =
     (th:num+int->K) (cohcarrier_tw_diamonds_at (cohcarrier_tw_level N Q) Tp)
       (\\d. ring_1 r)";;
 
-(* ra105_dginst (a value): iaavoid.ml, class K. *)
+(* A value, class K. *)
 
 let ml_iac_ra105_dginst = USE_THEN "fqh" (fun fqh -> USE_THEN "fql" (fun fql ->
   let Z = rand(rand(rator(concl fqh))) and G0 = lhand(rand(rator(concl fqh)))
@@ -10312,7 +10289,7 @@ let ml_iac_ra105_dginst = USE_THEN "fqh" (fun fqh -> USE_THEN "fql" (fun fql ->
       ^ ml_iac_ra105_sfr ^
       ") (poly_var r (INR d))) y")] ML_IAC_RA105_DIM_GEN))));;
 
-(* ra105_lin (a value): iaavoid.ml, class K. *)
+(* A value, class K. *)
 
 let ml_iac_ra105_lin =
   MAP_EVERY X_GEN_TAC [`c:R`; ml_iac_ra105_t ("x:" ^ ml_iac_ra105_X ^
@@ -10330,7 +10307,7 @@ let ml_iac_ra105_lin =
     SUBST1_TAC] THEN
   USE_THEN "fql" MATCH_MP_TAC THEN CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;;
 
-(* ra105_zmod (a value): iaavoid.ml, class K. *)
+(* A value, class K. *)
 
 let ml_iac_ra105_zmod =
   SUBGOAL_THEN `cohcarrier_tw_units p N Tp subgroup_of
@@ -10386,7 +10363,7 @@ let ml_iac_ra105_zmod =
     CONJ_TAC THENL [USE_THEN "fhN" ACCEPT_TAC;
       MATCH_MP_TAC SUBMODULE_MODULE_SPAN THEN USE_THEN "mMN" ACCEPT_TAC]];;
 
-(* ra105_n6_dim: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA105_N6_DIM = prove
  (`!(r:R ring) p N (Tp:num->bool) (Q:num->bool) (S:num->bool) (k:K ring)
@@ -10533,13 +10510,13 @@ let ML_IAC_RA105_N6_DIM = prove
       ml_iac_ra105_zmod; ml_iac_ra105_lin];
     REWRITE_TAC[quotient_module] THEN DISCH_THEN ACCEPT_TAC]);;
 
-(* ra106_has (a function): iaavoid.ml, class K. *)
+(* A function, class K. *)
 
 let ml_iac_ra106_has c th = can (find_term (fun t -> is_const t &&
   fst(dest_const t)
   = c)) (concl th);;
 
-(* ra106_q0rw (a value): iaavoid.ml, class K. *)
+(* A value, class K. *)
 
 let ml_iac_ra106_q0rw = [cohcarrier_tw_level; NPRODUCT_CLAUSES; MULT_CLAUSES;
   UNION_EMPTY;
@@ -10548,7 +10525,7 @@ let ml_iac_ra106_q0rw = [cohcarrier_tw_level; NPRODUCT_CLAUSES; MULT_CLAUSES;
     tw_set;
   ia_tw_alpha; FINITE_EMPTY; EMPTY_SUBSET; SUBSET_REFL; LE_REFL];;
 
-(* ra106_z_nz: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA106_Z_NZ = prove
  (`!(qb:A ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (r:R ring) p N
@@ -10617,13 +10594,13 @@ let ML_IAC_RA106_Z_NZ = prove
   [MATCH_MP_TAC ML_IAC_RA106_DQ0 THEN ASM_REWRITE_TAC[];
     ASM_SIMP_TAC[GROUP_MUL_RINV]])]);;
 
-(* ra106_qx (a value): iaavoid.ml, class K. *)
+(* A value, class K. *)
 
 let ml_iac_ra106_qx = FIRST_ASSUM(MP_TAC o check (is_exists o concl)) THEN
   MATCH_MP_TAC MONO_EXISTS THEN
   GEN_TAC THEN STRIP_TAC THEN CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;;
 
-(* ra99_g4e: iaavoid.ml, class K. *)
+(* Class K. *)
 
 let ML_IAC_RA99_G4E = prove
  (`!(qb:A ring) (rb:(A->A)->K^2^2) (Sg:(A->bool)->bool) (r:R ring) p N

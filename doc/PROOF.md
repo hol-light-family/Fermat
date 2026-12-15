@@ -803,7 +803,7 @@ in the part that it belongs to by its subject.
 | The reduction, the Frey curve, the switch, the regular primes (sections 1 to 3) | 31 | 44,768 |
 | Langlands and Tunnell: the six steps (section 4) | 279 | 719,570 |
 | Analysis on the adeles and automorphic forms (under section 4) | 157 | 315,088 |
-| Modularity lifting (section 5) | 257 | 400,114 |
+| Modularity lifting (section 5) | 257 | 400,091 |
 | Galois representations, deformation conditions, Galois cohomology | 95 | 246,668 |
 | Class field theory, local fields, ideles | 113 | 289,317 |
 | Hopf algebras and the flat condition | 31 | 114,638 |
@@ -814,11 +814,11 @@ in the part that it belongs to by its subject.
 | Elliptic curves and the Tate curve | 151 | 314,353 |
 | The irreducibility of the p-torsion (section 7) | 80 | 51,824 |
 | Level lowering (section 8) | 32 | 30,246 |
-| Commutative algebra and general lemmas | 92 | 60,041 |
+| Commutative algebra and general lemmas | 92 | 60,024 |
 | Files that only set the state of the parser | 28 | 5,682 |
 | Library files of this repository (algebra, number theory, analysis, forms) | 120 | 330,968 |
 | HOL Light's library | 180 | 627,277 |
-| all | 3,014 | 4,669,011 |
+| all | 3,014 | 4,668,971 |
 
 **What the top theorem reaches.** `FERMAT_LAST_THEOREM` depends, through the names in the proofs and
 the constants in the statements, on 3.71 million lines of definitions and proofs outside the core of

@@ -189,7 +189,7 @@ FLT/localfield_fundamental.ml	Class field theory, local fields	7884	0	16	0
 FLT/idele_local_maps.ml	Class field theory, local fields	429	0	5	0
 FLT/cohomology_decomposition.ml	Commutative algebra, general lemmas	1124	2	5	0
 FLT/ideleclass_reciprocity.ml	Class field theory, local fields	7617	3	29	0
-FLT/zsigmondy.ml	Commutative algebra, general lemmas	4788	0	224	0
+FLT/zsigmondy.ml	Commutative algebra, general lemmas	4771	0	224	0
 FLT/idelic_compositum.ml	Class field theory, local fields	5838	4	52	0
 FLT/cyclotomic_layers.ml	Class field theory, local fields	1058	0	7	0
 Algebra/tate_nakayama.ml	Library directories other than `Elliptic/`	5430	0	38	0
@@ -1740,7 +1740,7 @@ FLT/cohtransferlocal.ml	Modular forms, Hecke algebras	1071	0	8	0
 FLT/iatwcoinvdirect.ml	Section 5: modularity lifting	497	0	7	0
 FLT/iatwqold.ml	Section 5: modularity lifting	281	0	0	0
 FLT/ml_q_defs.ml	Section 5: modularity lifting	153	0	0	0
-FLT/ml_q_iacore.ml	Section 5: modularity lifting	10779	0	145	0
+FLT/ml_q_iacore.ml	Section 5: modularity lifting	10756	0	145	0
 FLT/ml_aut_repchi_ring.ml	Section 5: modularity lifting	2509	0	26	0
 FLT/ml_aut_repchi_rel.ml	Section 5: modularity lifting	3309	0	58	0
 FLT/mg_es4_unipotent.ml	Section 6: representations of eigenforms	918	5	14	2

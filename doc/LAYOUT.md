@@ -18,15 +18,13 @@
   on theorems that were taken out are gone, and in 161 of the 1,229 files the whole head
   comment is gone and the notice stands first (files that keep less than a quarter of
   their theorems, and files whose head described only theorems that were taken out). No
-  comment names a file that this repository does not hold. Two files are left as they
-  were written, `FLT/zsigmondy.ml` and `FLT/ml_q_iacore.ml`: their comments still speak
-  of theorems that are not kept.
+  comment names a file that this repository does not hold.
 - The library directories `Elliptic/`, `Library/`, `Algebra/`, `Modular/`, `ANT/`,
   `Multivariate/` and `100/`: whole files, and only the files that the top file loads.
 
 | directory | files | lines | reached | what it holds |
 |---|---:|---:|---:|---|
-| `FLT/` | 2,589 | 3,395,657 | 3,016,378 | the proof itself: section 2 |
+| `FLT/` | 2,589 | 3,395,617 | 3,016,378 | the proof itself: section 2 |
 | `Elliptic/` | 125 | 315,109 | 186,817 | elliptic curves, isogenies, reduction, the Tate curve |
 | `Library/` | 35 | 141,531 | 97,498 | modules, representations, group cohomology, `SL2` |
 | `Algebra/` | 23 | 88,191 | 53,057 | commutative algebra, Hopf algebras, Galois cohomology |
@@ -34,7 +32,7 @@
 | `ANT/` | 17 | 20,227 | 15,396 | local fields and local class field theory |
 | `Multivariate/` | 10 | 4,093 | 2,691 | lemmas of analysis, exponential sums |
 | `100/` | 1 | 49 | 41 | lemmas on Dirichlet characters |
-| all | 2,834 | 4,041,734 | 3,410,801 | |
+| all | 2,834 | 4,041,694 | 3,410,801 | |
 
 "Lines" are the lines of the files as they stand here, comments and blank lines included.
 "Reached" are the lines of the definitions and proofs that the top theorem depends on. In
@@ -78,7 +76,7 @@ there).
 | `adel*`, `arch*`, `spectral*`, `cusp*`, `tatelocal_*` | 105 | 204,277 | adelic analysis (4) |
 | `ml_aut_*` | 101 | 169,935 | modularity lifting: the Hecke side (5) |
 | `ml_rt_*`, `tracelifts*`, `rungbound_*` | 59 | 54,249 | rings of traces, the ladder (5) |
-| `ml_p_*`, `ml_q_*`, `ml_frame_*`, other `ml_*` | 54 | 84,964 | at `p`, at `q`, the top (5, 8) |
+| `ml_p_*`, `ml_q_*`, `ml_frame_*`, other `ml_*` | 54 | 84,941 | at `p`, at `q`, the top (5, 8) |
 | `tw*`, `iatw*`, `ihara*`, `patching`, `numcrit` | 30 | 55,847 | Taylor-Wiles, patching (5, 8) |
 | `gs*`, `cont*`, `galrep*`, `def*` | 28 | 176,607 | Galois cohomology, deformations (5) |
 | `localfield_*`, `idel*`, `sunit_*`, `cft_*`, `brauer_*` | 63 | 203,274 | class field theory (5) |
@@ -94,9 +92,9 @@ there).
 | `modcurve_*`, `jzero*`, `jone*`, `level_*` | 274 | 187,834 | modular curves (6) |
 | `mf_*`, `coh*`, `hecke*` | 248 | 184,442 | modular forms, Hecke algebras (5, 6, 9) |
 | `ec*`, `tatelaw`, `tateseries` | 36 | 28,945 | elliptic curves and the Tate curve (2, 6) |
-| every other name | 339 | 407,131 | single names: the table below |
+| every other name | 339 | 407,114 | single names: the table below |
 | `*_state` | 28 | 5,682 | no theorem: they set the state of the parser |
-| all | 2,589 | 3,395,657 | |
+| all | 2,589 | 3,395,617 | |
 
 The names in the first column are the main ones of each group; a group also takes the
 few files with other names that belong to its subject (the regular primes take
@@ -107,7 +105,7 @@ subject:
 |---|---:|---:|---|
 | analysis on the adeles, Haar measures | 57 | 114,343 | `localgl2`, `siegelsets` |
 | Galois representations, local conditions | 61 | 58,800 | `tatereduction`, `ordinary` |
-| commutative algebra and valuations | 90 | 58,791 | `zsigmondy`, `valuation_finite` |
+| commutative algebra and valuations | 90 | 58,774 | `zsigmondy`, `valuation_finite` |
 | class field theory, the two inequalities | 33 | 55,536 | `second_inequality`, `dirichletidele` |
 | Hopf algebras and the flat condition | 9 | 36,546 | `finflat`, `unitkummerflat` |
 | modularity lifting | 9 | 21,528 | `manin_form`, `manin_pairing` |
