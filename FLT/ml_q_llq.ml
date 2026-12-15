@@ -18,7 +18,8 @@
 (*   ML_IA_CURVE    if every prime r other than p that divides M and at      *)
 (*                  which the p-torsion is unramified is a scalar place,     *)
 (*                  then RM(M) implies RM(M DIV q);                          *)
-(*   ML_LL_Q        RM(M) implies RM(M DIV q). Its conclusion, for all M     *)
+(*   LEVEL_LOWERING_UNRAMIFIED_PRIME                                         *)
+(*                  RM(M) implies RM(M DIV q). Its conclusion, for all M     *)
 (*                  and q, is the sixth antecedent of                        *)
 (*                  EC_EXISTS_MINIMAL_LEVEL_OF_STEPS                         *)
 (*                  (FLT/ecminlevel.ml): the step of the descent of          *)
@@ -32,13 +33,13 @@
 (*     holds, the first case applies to M DIV p, and RM passes from          *)
 (*     (M DIV p) DIV q to its multiple M DIV q                               *)
 (*     (EC_RESIDUALLY_MODULAR_OF_LEVEL_DIVIDES, FLT/ecmodlevel.ml).          *)
-(*  2. ML_LL_Q by the descent that strips the places that are not scalar     *)
-(*     (MLC0_STRIP_DESCENT), by induction on the level: if every unramified  *)
-(*     prime of M other than p is a scalar place, ML_IA_CURVE removes q;     *)
-(*     otherwise Mazur's principle removes an unramified prime r that is     *)
-(*     not a scalar place, q is removed from M DIV r, and RM passes from     *)
-(*     (M DIV r) DIV q to M DIV q.                                           *)
-(*  3. ML_LL_Q_CARD is an instance of ML_LL_Q.                               *)
+(*  2. LEVEL_LOWERING_UNRAMIFIED_PRIME by the descent that strips the places *)
+(*     that are not scalar (MLC0_STRIP_DESCENT), by induction on the level:  *)
+(*     if every unramified prime of M other than p is a scalar place,        *)
+(*     ML_IA_CURVE removes q; otherwise Mazur's principle removes an         *)
+(*     unramified prime r that is not a scalar place, q is removed from M    *)
+(*     DIV r, and RM passes from (M DIV r) DIV q to M DIV q.                 *)
+(*  3. ML_LL_Q_CARD is an instance of LEVEL_LOWERING_UNRAMIFIED_PRIME.       *)
 (* The arithmetic of M DIV r is MLC0_DIV_LEMMA.                              *)
 (*                                                                           *)
 (* Mazur's principle is the theorem MG_G8 of FLT/mg_g8_close.ml. The         *)
@@ -422,15 +423,15 @@ let ML_IA_CURVE = mlcj_curve_prove [ML_IA_CURVE_FLAT; ML_IA_CURVE_STRICT] []
       mlcj_b3_tac]);;
 
 (* ------------------------------------------------------------------------- *)
-(* ML_LL_Q: the step of the descent of the level at a prime q other than p   *)
-(* that divides a squarefree level M and at which the p-torsion is           *)
-(* unramified. By the descent that strips the places that are not scalar:    *)
-(* ML_IA_CURVE removes q when every unramified prime of the level other than *)
-(* p is a scalar place, and Mazur's principle (MG_G8) removes                *)
-(* an unramified prime that is not a scalar place.                           *)
+(* LEVEL_LOWERING_UNRAMIFIED_PRIME: the step of the descent of the level at  *)
+(* a prime q other than p that divides a squarefree level M and at which the *)
+(* p-torsion is unramified. By the descent that strips the places that are   *)
+(* not scalar: ML_IA_CURVE removes q when every unramified prime of the      *)
+(* level other than p is a scalar place, and Mazur's principle (MG_G8)       *)
+(* removes an unramified prime that is not a scalar place.                   *)
 (* ------------------------------------------------------------------------- *)
 
-let ML_LL_Q = mlcj_curve_prove [ML_IA_CURVE] []
+let LEVEL_LOWERING_UNRAMIFIED_PRIME = mlcj_curve_prove [ML_IA_CURVE] []
  `!(k:A ring) (h:real->A) (p:num) (a1:int) (a2:int) (a3:int) (a4:int)
    (a6:int).
      qbar_setting k /\ ring_homomorphism (rational_field,k) h /\

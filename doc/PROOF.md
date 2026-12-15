@@ -67,11 +67,11 @@ integers, gives the statement for `n` (`FERMAT_EXPONENT_DIVISOR`); both are in
   `p` is a `p`-th power, `CYCLOTOMIC_FIELD_KUMMER_LEMMA` (`FLT/kummer_lemma.ml`). For
   `p = 3` the class number is one because the Hermite bound for the discriminant -3 leaves
   no prime ideal to examine (`NUMBER_FIELD_PID_HERMITE`, `FLT/hermite_class.ml`).
-- **A prime exponent `p >= 5`:** `FERMAT_PRIME_EXPONENT_SQF` (`FLT/fermat_reduction_sqf.ml`),
+- **A prime exponent `p >= 5`:** `FERMAT_PRIME_EXPONENT` (`FLT/fermat_reduction_sqf.ml`),
   the subject of the sections 2 to 9:
 
 ```hol
-(* FERMAT_PRIME_EXPONENT_SQF *)
+(* FERMAT_PRIME_EXPONENT *)
 `!p. prime p /\ 5 <= p
       ==> !a b c:int. a pow p + b pow p = c pow p
                       ==> a = &0 \/ b = &0 \/ c = &0`
@@ -137,7 +137,7 @@ the Tate curve.
 
 **Size.** `Elliptic/freypkg.ml` (1,146 lines) and `Elliptic/ecmultred.ml` (9,094 lines) on
 top of the elliptic curve library `Elliptic/`; the top files `FLT/fermat_reduction_sqf.ml`
-(496 lines), `FLT/fermat_reduction.ml` and `FLT/frey_notions_bridges.ml`; the two files of
+(499 lines), `FLT/fermat_reduction.ml` and `FLT/frey_notions_bridges.ml`; the two files of
 notions (133 lines).
 
 ## 3. Modularity of the semistable curve, and the switch between 3 and 5
@@ -145,7 +145,7 @@ notions (133 lines).
 **What is proved.**
 
 ```hol
-(* EC_SEMISTABLE_MODULAR_SQF *)
+(* EC_SEMISTABLE_MODULAR_A3_A5 *)
 `!(k:(real#num)ring) w.
        qbar_setting k /\ ~(ec_disc(integer_ring,w) = &0) /\
        ec_semistable_model w /\
@@ -206,7 +206,7 @@ reads two library files on the curves with a rational point of small order,
 **What is proved.**
 
 ```hol
-(* ML_H_LT_SQF_JOIN *)
+(* LANGLANDS_TUNNELL_SEMISTABLE *)
 `!(k:A ring) w.
     qbar_setting k /\ ~(ec_disc(integer_ring,w) = &0) /\ ec_semistable_model w
       /\ ec_mod_rep_irreducible k w 3
@@ -280,7 +280,7 @@ conclusion in weight 2.
      modulo a prime over 3 (`LTWF_G3_RESIDUAL`, `FLT/mg_s_ltjoin.ml`, from the Galois
      representations of the eigenforms of weight 2 of section 6, after multiplication by a
      form of weight one that is 1 modulo 3), and that representation is compared with the
-     one of the curve. The result is `MG_S_LT_WT1` (`FLT/mg_s_ltjoin.ml`).
+     one of the curve. The result is `LANGLANDS_TUNNELL_WEIGHT_ONE_FORM` (`FLT/mg_s_ltjoin.ml`).
 5. *The level of the form.* The newform `f1` of the weight one form has the Euler factors of
    the lifted representation, and at a prime with tame inertia the exponent of its level is
    2 minus the dimension of the inertia invariants (`MG_S_DS_TAME_NEW`,
@@ -358,7 +358,7 @@ million of them are reached by no other block, more than any other block has of 
 **What is proved.** Two theorems of `FLT/ml_frame_top2.ml`:
 
 ```hol
-(* ML_H_ML_SQF *)
+(* MODULARITY_LIFTING_SEMISTABLE_3_5 *)
 `!(k:(real#num)ring) p w M.
        qbar_setting k /\ (p = 3 \/ p = 5) /\
        ~(ec_disc(integer_ring,w) = &0) /\ ec_semistable_model w /\
@@ -373,26 +373,24 @@ million of them are reached by no other block, more than any other block has of 
        ==> ec_modular_exact_conductor w`
 ```
 
-and `ML_H_ML3_SQF` (`FLT/ml_frame_top2.ml`), the same at `p = 3` with 9 allowed to divide
-`M` when no inertia group at 3 fixes a nonzero point of order 3
-(`ec_no_inertia_fixed_torsion`, `FLT/ecnotions.ml`). In words: a semistable curve with
-irreducible `p`-torsion that is residually modular of a level without squares is modular,
-unless it is good at `p` with trace 1 or -1 modulo `p` and `p` divides the level. Both
-theorems are instances of `ML_MAIN_SQF` and `ML_MAIN3_SQF` (`FLT/ml_frame_top2.ml`), which
-hold for every odd prime `p`.
+and `MODULARITY_LIFTING_SEMISTABLE_3` (`FLT/ml_frame_top2.ml`), the same at `p = 3` with 9 allowed
+to divide `M` when no inertia group at 3 fixes a nonzero point of order 3
+(`ec_no_inertia_fixed_torsion`, `FLT/ecnotions.ml`). In words: a semistable curve with irreducible
+`p`-torsion that is residually modular of a level without squares is modular, unless it is good at
+`p` with trace 1 or -1 modulo `p` and `p` divides the level. Both theorems are instances of
+`ML_MAIN_SQF` and `ML_MAIN3_SQF` (`FLT/ml_frame_top2.ml`), which hold for every odd prime `p`.
 
 **The route** is that of Wiles and of Taylor and Wiles: the level is lowered to a minimal
 one, the Hecke ring of the minimal level is shown to be the ring of the deformations by
 patching, and the levels are raised again one prime at a time by the numerical criterion.
 
-1. *The minimal level.* The primes other than `p` at which the `p`-torsion is unramified
-   leave the level (`ML_LL_Q`, `FLT/ml_q_llq.ml`: section 8), and the primes outside the
-   level at which it is ramified do not occur (`ML_LL_UNR`, `FLT/ml_frame_resrep.ml`). At
-   `p`: a curve that is good at `p` is residually modular of a level prime to `p`
-   (`ML_ATP_GOOD_LEVEL`, `FLT/ml_frame_atpgood.ml`; here the hypothesis on the trace at
-   `p` is used),
-   and a level divisible by 9 comes down to one divisible by 3 only, by a devissage of the
-   cohomology at the powers of 3 (`ML_ATP_LEVEL3`, `FLT/ml_p_level3_join.ml`).
+1. *The minimal level.* The primes other than `p` at which the `p`-torsion is unramified leave the
+   level (`LEVEL_LOWERING_UNRAMIFIED_PRIME`, `FLT/ml_q_llq.ml`: section 8), and the primes outside
+   the level at which it is ramified do not occur (`ML_LL_UNR`, `FLT/ml_frame_resrep.ml`). At `p`: a
+   curve that is good at `p` is residually modular of a level prime to `p` (`ML_ATP_GOOD_LEVEL`,
+   `FLT/ml_frame_atpgood.ml`; here the hypothesis on the trace at `p` is used), and a level
+   divisible by 9 comes down to one divisible by 3 only, by a devissage of the cohomology at the
+   powers of 3 (`ML_ATP_LEVEL3`, `FLT/ml_p_level3_join.ml`).
 2. *The three cases at `p`* (`ML_MAIN_SQF`). If the curve is good at `p`, the lifts are flat
    at `p`: `ML_LIFT_GOOD2` (`FLT/ml_frame_lift2.ml`). If it is multiplicative at `p` and
    residually modular of a squarefree level prime to `p`: the flat case first, then one
@@ -402,23 +400,22 @@ patching, and the levels are raised again one prime at a time by the numerical c
    each case the Tate module of the curve is a lift of the residual representation of the
    kind in question, and the theorem of step 4 gives a point of a Hecke ring with its
    traces, hence an eigenform with the coefficients of the curve.
-3. *The minimal level.* `ML_RT_MIN` (`FLT/ml_rt_min.ml`): the Hecke module is free over the
-   Hecke ring, the Hecke ring is a complete intersection, and every lift of the minimal kind
-   over a finite local algebra has the traces of a point of the Hecke ring. The proof is the
-   patching argument of Taylor and Wiles
+3. *The minimal level.* `MODULARITY_LIFTING_MINIMAL_LEVEL` (`FLT/ml_rt_min.ml`): the Hecke module is
+   free over the Hecke ring, the Hecke ring is a complete intersection, and every lift of the
+   minimal kind over a finite local algebra has the traces of a point of the Hecke ring. The proof
+   is the patching argument of Taylor and Wiles
    (`PATCHING_DATUM_BIJECTIVE_AND_FREE_OF_SURJECTIVE_FIN`, `FLT/patching.ml`), run on rings
-   generated by the traces of lifts in the place of universal deformation rings. Its
-   inputs: the number of generators of such a ring at a level with auxiliary primes
-   (`TAYLOR_WILES_BLOC_GENERATORS_GW`, `FLT/twcountgw.ml`), from the formula of Greenberg
-   and Wiles as an inequality (`GALOIS_GROUP_UNRAMIFIED_OUTSIDE_SELMER_BOUND`,
-   `FLT/gsbound.ml`: Tate's global Euler characteristic, local duality, the reciprocity
-   law and the end of the sequence of Poitou and Tate, without the duality between the two
-   groups of classes that are trivial at every place); the bound for the lifts to the dual
-   numbers that are flat at `p` (`FLAT_TANGENT_BOUND_QBAR`, `FLT/unipotentflat.ml`; its
-   unipotent case by Fontaine's bound on the ramification and a count,
+   generated by the traces of lifts in the place of universal deformation rings. Its inputs: the
+   number of generators of such a ring at a level with auxiliary primes
+   (`TAYLOR_WILES_BLOC_GENERATORS_GW`, `FLT/twcountgw.ml`), from the formula of Greenberg and Wiles
+   as an inequality (`GALOIS_GROUP_UNRAMIFIED_OUTSIDE_SELMER_BOUND`, `FLT/gsbound.ml`: Tate's global
+   Euler characteristic, local duality, the reciprocity law and the end of the sequence of Poitou
+   and Tate, without the duality between the two groups of classes that are trivial at every place);
+   the bound for the lifts to the dual numbers that are flat at `p` (`FLAT_TANGENT_BOUND_QBAR`,
+   `FLT/unipotentflat.ml`; its unipotent case by Fontaine's bound on the ramification and a count,
    `PADIC_UNIPOTENT_FLAT_TANGENT_CLASSES_BOUND_DET`, `FLT/flat_unipotent_count.ml`); and the
-   freeness of the Hecke modules over the group rings of the diamond operators at the
-   auxiliary levels (`IA_TW_FREE_HYP_DISCHARGE`, `FLT/iatwfreedirect.ml`).
+   freeness of the Hecke modules over the group rings of the diamond operators at the auxiliary
+   levels (`IA_TW_FREE_HYP_DISCHARGE`, `FLT/iatwfreedirect.ml`).
 4. *The ladder.* `ML_RT2` (`FLT/ml_rt_top.ml`), with its instances `ML_RT2_FLAT`,
    `ML_RT2_STRICT` and `ML_RT2_ORD` (`FLT/ml_rt_top.ml`): the three properties of step 3 at
    the top level. They go from a level to the next by the numerical criterion (`ML_RT_RUNG`,
@@ -686,7 +683,7 @@ most of them the curves, the modular curves and the reductions of section 6.
 **What is proved.**
 
 ```hol
-(* MG_H_RIBET *)
+(* FREY_LEVEL_LOWERING *)
 `!(k:(real#num)ring) a b c p N.
      qbar_setting k /\ frey_package(a,b,c,p) /\
      ec_mod_rep_irreducible k (frey_curve_int(a,b,c,p)) p /\
@@ -705,8 +702,8 @@ congruence of traces; not level lowering for a general representation.
 **The route.** The primes of the level are removed one at a time.
 
 1. *A prime `q` other than 2 and `p`.* The `p`-torsion is unramified at `q` (section 2), and
-   `ML_LL_Q` (`FLT/ml_q_llq.ml`) takes `q` out of a squarefree level, for any semistable
-   curve with irreducible `p`-torsion. It has two cases.
+   `LEVEL_LOWERING_UNRAMIFIED_PRIME` (`FLT/ml_q_llq.ml`) takes `q` out of a squarefree level, for
+   any semistable curve with irreducible `p`-torsion. It has two cases.
    - *Mazur's principle*, `MG_G8` (`FLT/mg_g8_close.ml`): the level `M` goes down to `M / q`
      unless `q = 1` modulo `p` and a Frobenius element at `q` acts on the `p`-torsion as a
      scalar. The proof realizes the `p`-torsion inside the torsion of `J_0(M)` at a maximal
@@ -715,12 +712,12 @@ congruence of traces; not level lowering for a general representation.
      components of section 6): a class fixed by inertia lies in the toric part, where a
      Frobenius element acts by `q T_q`, or comes from the level `N` (and then
      `MG_RB_BACK`, `FLT/mg_rb_back.ml`, returns to the residual modularity of level `N`).
-   - *The remaining case*, `ML_IA_CURVE` (`FLT/ml_q_llq.ml`): when every prime of the level
-     at which the `p`-torsion is unramified is 1 modulo `p` with a scalar Frobenius element,
-     the level goes down by a patching argument of Taylor and Wiles with a local condition
-     at these primes that is not smooth (`ML_IA_CURVE_FLAT` and `ML_IA_CURVE_STRICT`,
-     `FLT/ml_q_iacurve.ml`; the patching argument is `ML_IA_HEAD`, `FLT/ml_q_iahead.ml`).
-     The descent of `ML_LL_Q` first removes by Mazur's principle the primes that are not of
+   - *The remaining case*, `ML_IA_CURVE` (`FLT/ml_q_llq.ml`): when every prime of the level at which
+     the `p`-torsion is unramified is 1 modulo `p` with a scalar Frobenius element, the level goes
+     down by a patching argument of Taylor and Wiles with a local condition at these primes that is
+     not smooth (`ML_IA_CURVE_FLAT` and `ML_IA_CURVE_STRICT`, `FLT/ml_q_iacurve.ml`; the patching
+     argument is `ML_IA_HEAD`, `FLT/ml_q_iahead.ml`). The descent of
+     `LEVEL_LOWERING_UNRAMIFIED_PRIME` first removes by Mazur's principle the primes that are not of
      this kind.
 2. *The prime `p`.* After step 1 the level divides `2 p`. If `p` divides it, then `p`
    divides `a b c`, and the step at `p` applies: `MG_SPF` (`FLT/mg_g8_close.ml`), from
@@ -803,10 +800,10 @@ in the part that it belongs to by its subject.
 
 | part | files | lines |
 |---|---:|---:|
-| The reduction, the Frey curve, the switch, the regular primes (sections 1 to 3) | 31 | 44,802 |
-| Langlands and Tunnell: the six steps (section 4) | 279 | 720,524 |
+| The reduction, the Frey curve, the switch, the regular primes (sections 1 to 3) | 31 | 44,808 |
+| Langlands and Tunnell: the six steps (section 4) | 279 | 720,527 |
 | Analysis on the adeles and automorphic forms (under section 4) | 157 | 316,506 |
-| Modularity lifting (section 5) | 257 | 401,838 |
+| Modularity lifting (section 5) | 257 | 401,846 |
 | Galois representations, deformation conditions, Galois cohomology | 95 | 248,081 |
 | Class field theory, local fields, ideles | 113 | 290,272 |
 | Hopf algebras and the flat condition | 31 | 114,925 |
@@ -816,19 +813,19 @@ in the part that it belongs to by its subject.
 | Modular forms, Hecke algebras, cohomology of the modular groups | 263 | 190,998 |
 | Elliptic curves and the Tate curve | 151 | 314,799 |
 | The irreducibility of the p-torsion (section 7) | 80 | 52,006 |
-| Level lowering (section 8) | 32 | 30,256 |
+| Level lowering (section 8) | 32 | 30,258 |
 | Commutative algebra and general lemmas | 92 | 61,407 |
 | Files that only set the state of the parser | 28 | 5,749 |
 | Library files of this repository (algebra, number theory, analysis, forms) | 120 | 330,976 |
 | HOL Light's library | 180 | 627,277 |
-| all | 3,014 | 4,684,491 |
+| all | 3,014 | 4,684,510 |
 
-**What the top theorem reaches.** `FERMAT_LAST_THEOREM` depends, through the names in the
-proofs and the constants in the statements, on 3.71 million lines of definitions and proofs
-outside the core of HOL Light. The four large theorems under it are `ML_H_LT_SQF_JOIN`
-(`FLT/ml_q_rmtype.ml`, section 4), `ML_H_ML3_SQF` with `ML_H_ML_SQF`
-(`FLT/ml_frame_top2.ml`, section 5), `MAZUR_FREY_OF_STEP_THREE`
-(`FLT/mg_mazur_of_step_three.ml`, section 7) and `MG_H_RIBET` (`FLT/mg_ribet_join.ml`,
+**What the top theorem reaches.** `FERMAT_LAST_THEOREM` depends, through the names in the proofs and
+the constants in the statements, on 3.71 million lines of definitions and proofs outside the core of
+HOL Light. The four large theorems under it are `LANGLANDS_TUNNELL_SEMISTABLE`
+(`FLT/ml_q_rmtype.ml`, section 4), `MODULARITY_LIFTING_SEMISTABLE_3` with
+`MODULARITY_LIFTING_SEMISTABLE_3_5` (`FLT/ml_frame_top2.ml`, section 5), `MAZUR_FREY_OF_STEP_THREE`
+(`FLT/mg_mazur_of_step_three.ml`, section 7) and `FREY_LEVEL_LOWERING` (`FLT/mg_ribet_join.ml`,
 section 8). The lines by the theorems that reach them:
 
 | reached by | lines |
@@ -842,8 +839,8 @@ section 8). The lines by the theorems that reach them:
 | irreducibility only | 78,122 |
 | level lowering only | 37,846 |
 | other combinations of the four | 26,824 |
-| none of the four (sections 1 to 3 and 9, the exponents up to 13) | 43,461 |
-| all | 3,711,575 |
+| none of the four (sections 1 to 3 and 9, the exponents up to 13) | 43,462 |
+| all | 3,711,576 |
 
 So level lowering has little text of its own: it stands on the theorems of modularity
 lifting (the descent at `q`) and on the geometry of section 6. What all four share is that

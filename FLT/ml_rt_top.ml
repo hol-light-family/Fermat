@@ -24,18 +24,19 @@
 (*   ML_RT2_ORD      the same for the ordinary condition at p, one level     *)
 (*       above the chains at the flat condition.                             *)
 (*                                                                           *)
-(* The proof. The state of the minimal level is ML_RT_MIN of                 *)
-(* FLT/ml_rt_min.ml. Downward induction along the insert chain by            *)
-(* ML_RT_RUNG_INSERT (ML_RT2_INSERT_CHAIN). The Hecke datum and the state    *)
-(* pass along the isomorphism of the junction                                *)
-(* (ML_HECKE_DATUM_RING_ISOMORPHISM, ML_RT_STATE_RING_ISOMORPHISM). Downward *)
-(* induction along the line chain by ML_RT_RUNG_LINE (ML_RT2_LINE_CHAIN).    *)
-(* For the ordinary condition ML_RT_RUNG_P. At the top level the state on    *)
-(* the type of l is applied to l as an algebra over itself. The induction    *)
-(* carries the state on the one type (L->bool)#(L->bool), on which a rung    *)
-(* reads the state of its lower level, and on the type wanted at the top. A  *)
-(* rung is applied at a Frobenius element of the place of its prime          *)
-(* (ML_RT2_FROBENIUS_ELEMENT, ML_RT2_INSERT_STEP, ML_RT2_LINE_STEP).         *)
+(* The proof. The state of the minimal level is                              *)
+(* MODULARITY_LIFTING_MINIMAL_LEVEL of FLT/ml_rt_min.ml. Downward            *)
+(* induction along the insert chain by ML_RT_RUNG_INSERT                     *)
+(* (ML_RT2_INSERT_CHAIN). The Hecke datum and the state pass along the       *)
+(* isomorphism of the junction (ML_HECKE_DATUM_RING_ISOMORPHISM,             *)
+(* ML_RT_STATE_RING_ISOMORPHISM). Downward induction along the line chain by *)
+(* ML_RT_RUNG_LINE (ML_RT2_LINE_CHAIN). For the ordinary condition           *)
+(* ML_RT_RUNG_P. At the top level the state on the type of l is applied to l *)
+(* as an algebra over itself. The induction carries the state on the one     *)
+(* type (L->bool)#(L->bool), on which a rung reads the state of its lower    *)
+(* level, and on the type wanted at the top. A rung is applied at a          *)
+(* Frobenius element of the place of its prime (ML_RT2_FROBENIUS_ELEMENT,    *)
+(* ML_RT2_INSERT_STEP, ML_RT2_LINE_STEP).                                    *)
 (*                                                                           *)
 (* The file pins the numeral priorities after its needs lines and restores   *)
 (* the overloading interface at its end.                                     *)
@@ -43,7 +44,8 @@
 
 let ml_rt_top_saved_tie = !type_invention_error;;
 type_invention_error := false;;
-(* ML_RT_MIN; in its closure ml_lift_type, ml_hecke_datum, ml_ci_over,
+(* MODULARITY_LIFTING_MINIMAL_LEVEL; in its closure ml_lift_type,
+   ml_hecke_datum, ml_ci_over,
    ml_rt_universal, ml_tw_datum (FLT/ml_rt_defs.ml), tw_set
    (FLT/twtower.ml), mlxb_label_conjuncts (FLT/tracelifts.ml),
    IS_FROBENIUS_AT_EXISTS, IS_FROBENIUS_AT_RING_OF_INTEGERS,
@@ -1355,8 +1357,8 @@ let ML_RT2_LINE_CHAIN = prove
 (* is 0, 1 or 2; genb the label of the generation clause for bty) to the     *)
 (* Hecke datum "dT", for some set of elements, and the states "tD", "tB" of  *)
 (* the level 0 of the line chain on the types (L->bool)#(L->bool) and bty.   *)
-(* The minimal level by ML_RT_MIN, then the insert chain, the junction and   *)
-(* the line chain.                                                           *)
+(* The minimal level by MODULARITY_LIFTING_MINIMAL_LEVEL, then the insert    *)
+(* chain, the junction and the line chain.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let ml_rt2_chains_tac (cpt:term) (bty:hol_type) (genb:string) : tactic =
@@ -1372,7 +1374,7 @@ let ml_rt2_chains_tac (cpt:term) (bty:hol_type) (genb:string) : tactic =
       "pT",`(pTI:num->T->K) ni`; "pl",`pl:L->K`; "qb",`qb:A ring`;
       "r",`r:(A->A)->K^2^2`; "rhoT",`(rT:num->(A->A)->T^2^2) ni`;
       "rr",`rr:num`; "sp",`sp:num->bool`; "zl",`zl:num->K`]
-     (INST_TYPE [ty,`:B`] ML_RT_MIN)
+     (INST_TYPE [ty,`:B`] MODULARITY_LIFTING_MINIMAL_LEVEL)
   and junc_at (th:thm) =
     ml_rt2_spec
      ["qb",`qb:A ring`; "k",`k:K ring`; "r",`r:(A->A)->K^2^2`; "p",`p:num`;

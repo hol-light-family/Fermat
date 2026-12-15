@@ -22,7 +22,7 @@
 
 | directory | files | lines | reached | what it holds |
 |---|---:|---:|---:|---|
-| `FLT/` | 2,589 | 3,411,130 | 3,016,377 | the proof itself: section 2 |
+| `FLT/` | 2,589 | 3,411,149 | 3,016,378 | the proof itself: section 2 |
 | `Elliptic/` | 125 | 315,108 | 186,817 | elliptic curves, isogenies, reduction, the Tate curve |
 | `Library/` | 35 | 141,533 | 97,498 | modules, representations, group cohomology, `SL2` |
 | `Algebra/` | 23 | 88,189 | 53,057 | commutative algebra, Hopf algebras, Galois cohomology |
@@ -30,7 +30,7 @@
 | `ANT/` | 17 | 20,231 | 15,396 | local fields and local class field theory |
 | `Multivariate/` | 10 | 4,095 | 2,691 | lemmas of analysis, exponential sums |
 | `100/` | 1 | 49 | 41 | lemmas on Dirichlet characters |
-| all | 2,834 | 4,057,214 | 3,410,800 | |
+| all | 2,834 | 4,057,233 | 3,410,801 | |
 
 "Lines" are the lines of the files as they stand here, comments and blank lines included.
 "Reached" are the lines of the definitions and proofs that the top theorem depends on. In
@@ -63,18 +63,18 @@ there).
 
 | group (the main names) | files | lines | what it holds (section) |
 |---|---:|---:|---|
-| `fermat_*`, `frey*`, `ecswitch` | 7 | 1,783 | the top, the Frey curve, the switch (0-3, 7) |
+| `fermat_*`, `frey*`, `ecswitch` | 7 | 1,789 | the top, the Frey curve, the switch (0-3, 7) |
 | `flt_regular*`, `kummer_lemma` | 10 | 10,743 | Kummer's theorem for regular primes (1, 7) |
 | `ecnotions`, `mfnotions`, `qbar*`, `zbar` | 9 | 8,317 | the notions; the algebraic closure (2) |
-| `mg_s_*`, `gl2_torus_*` | 30 | 60,125 | the types of the form of weight one (step 6) (4) |
-| `lt*` | 22 | 27,777 | Galois side, form of weight one (steps 1, 4) (4) |
+| `mg_s_*`, `gl2_torus_*` | 30 | 60,126 | the types of the form of weight one (step 6) (4) |
+| `lt*` | 22 | 27,778 | Galois side, form of weight one (steps 1, 4) (4) |
 | `theta*`, `weil*` | 28 | 68,717 | the theta series (step 2) (4) |
 | `cbd_*` | 179 | 531,912 | the two cyclic descents (step 3) (4) |
 | `ds*`, `artin*`, `tateglobal_*`, `rds_*` | 23 | 47,254 | the level, L-series (steps 4, 5) (4) |
 | `adel*`, `arch*`, `spectral*`, `cusp*`, `tatelocal_*` | 105 | 205,182 | adelic analysis (4) |
-| `ml_aut_*` | 101 | 170,217 | modularity lifting: the Hecke side (5) |
-| `ml_rt_*`, `tracelifts*`, `rungbound_*` | 59 | 54,636 | rings of traces, the ladder (5) |
-| `ml_p_*`, `ml_q_*`, `ml_frame_*`, other `ml_*` | 54 | 85,583 | at `p`, at `q`, the top (5, 8) |
+| `ml_aut_*` | 101 | 170,218 | modularity lifting: the Hecke side (5) |
+| `ml_rt_*`, `tracelifts*`, `rungbound_*` | 59 | 54,638 | rings of traces, the ladder (5) |
+| `ml_p_*`, `ml_q_*`, `ml_frame_*`, other `ml_*` | 54 | 85,589 | at `p`, at `q`, the top (5, 8) |
 | `tw*`, `iatw*`, `ihara*`, `patching`, `numcrit` | 30 | 56,181 | Taylor-Wiles, patching (5, 8) |
 | `gs*`, `cont*`, `galrep*`, `def*` | 28 | 177,328 | Galois cohomology, deformations (5) |
 | `localfield_*`, `idel*`, `sunit_*`, `cft_*`, `brauer_*` | 63 | 203,774 | class field theory (5) |
@@ -84,7 +84,7 @@ there).
 | `mg_g6*`, `mg_ig_*`, `mg_lift_*`, `mg_jone_*` | 137 | 105,104 | the ramified character (6) |
 | `mg_ip_*` | 33 | 13,989 | the residue prime in the level (6, 8) |
 | `mg_eisenstein_*`, `mg_frey_*`, `mg_selmer_*` | 47 | 33,117 | the third step and the bound (7) |
-| `mg_ribet_*`, `mg_rb_*`, `mg_g8_*` | 13 | 5,759 | level lowering (8) |
+| `mg_ribet_*`, `mg_rb_*`, `mg_g8_*` | 13 | 5,761 | level lowering (8) |
 | other `mg_*` | 309 | 251,349 | existence, lattices, eigenplanes, flat models (6) |
 | `curve*` | 126 | 204,274 | curves as function fields, class groups (6) |
 | `modcurve_*`, `jzero*`, `jone*`, `level_*` | 274 | 189,225 | modular curves (6) |
@@ -92,7 +92,7 @@ there).
 | `ec*`, `tatelaw`, `tateseries` | 36 | 29,387 | elliptic curves and the Tate curve (2, 6) |
 | every other name | 339 | 410,811 | single names: the table below |
 | `*_state` | 28 | 5,749 | no theorem: they set the state of the parser |
-| all | 2,589 | 3,411,130 | |
+| all | 2,589 | 3,411,149 | |
 
 The names in the first column are the main ones of each group; a group also takes the
 few files with other names that belong to its subject (the regular primes take

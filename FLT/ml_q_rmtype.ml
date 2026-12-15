@@ -13,7 +13,8 @@
 (*   ML_RM_OF_TYPES     the system occurs in the forms of weight 2 on        *)
 (*                      Gamma_0(N0 m), m the product of the primes:          *)
 (*                      ml_res_modular 3 (N0 * m) sp (ec_ap w)               *)
-(*   ML_H_LT_SQF_JOIN   hence w is residually modular modulo 3 of a level    *)
+(*   LANGLANDS_TUNNELL_SEMISTABLE                                            *)
+(*                      hence w is residually modular modulo 3 of a level    *)
 (*                      that is squarefree away from 3 (ML_RM_EXC removes    *)
 (*                      the exceptional primes)                              *)
 (*                                                                           *)
@@ -493,7 +494,7 @@ let ML_RM_OF_TYPES = prove
 (* removed by ML_RM_EXC.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
-let ML_H_LT_SQF_JOIN = prove
+let LANGLANDS_TUNNELL_SEMISTABLE = prove
  (`!(k:A ring) w.
      qbar_setting k /\ ~(ec_disc(integer_ring,w) = &0) /\ ec_semistable_model w
        /\ ec_mod_rep_irreducible k w 3

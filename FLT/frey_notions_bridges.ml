@@ -18,8 +18,9 @@
 (* w' when good at 3; FREY_SWITCH_TRACE_THREE is the same in the vocabulary  *)
 (* of the Elliptic library. EC_AP_THREE_NOT_PLUS_MINUS_ONE and               *)
 (* EC_AP_FIVE_NOT_PLUS_MINUS_ONE give the narrowing hypothesis of            *)
-(* ML_H_ML3_SQF and ML_H_ML_SQF of FLT/ml_frame_top2.ml for curves with      *)
-(* a_3 = 0 at a good 3 and a_5 = +/-2 at a good 5.                           *)
+(* MODULARITY_LIFTING_SEMISTABLE_3 and MODULARITY_LIFTING_SEMISTABLE_3_5 of  *)
+(* FLT/ml_frame_top2.ml for curves with a_3 = 0 at a good 3 and a_5 =        *)
+(* +/-2 at a good 5.                                                         *)
 (* EC_GOOD_PRIME_FOR_IMP_GOOD_AT: an integral model good at p in the sense   *)
 (* of FLT/ecnotions.ml is good at p in the sense of the Elliptic library     *)
 (* (ec_good_at, Elliptic/minimal.ml), at the model itself.                   *)
@@ -137,7 +138,8 @@ let EC_SWITCH_AP_THREE = prove
   REWRITE_TAC[PRIME_3] THEN INT_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The narrowing hypotheses of ML_H_ML3_SQF and ML_H_ML_SQF.                 *)
+(* The narrowing hypotheses of MODULARITY_LIFTING_SEMISTABLE_3 and           *)
+(* MODULARITY_LIFTING_SEMISTABLE_3_5.                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let EC_AP_THREE_NOT_PLUS_MINUS_ONE = prove

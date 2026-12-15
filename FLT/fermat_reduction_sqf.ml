@@ -5,22 +5,22 @@
 (*                                                                           *)
 (* The theorems, for a field k on the type real#num with qbar_setting k (an  *)
 (* algebraic closure of the rationals):                                      *)
-(*   EC_SEMISTABLE_MODULAR_SQF     a semistable curve with a_3 = 0 at a good *)
+(*   EC_SEMISTABLE_MODULAR_A3_A5   a semistable curve with a_3 = 0 at a good *)
 (*                                 3 and a_5 = 2 or -2 at a good 5 is        *)
 (*                                 modular of its exact conductor;           *)
 (*   FREY_CURVE_MODULAR_REP_SQF    the Frey curve has a modular              *)
 (*                                 representation of its conductor level;    *)
 (*   FREY_PACKAGE_IMPOSSIBLE_SQF   there is no Frey curve;                   *)
-(*   FERMAT_PRIME_EXPONENT_SQF     a^p + b^p = c^p has no solution in        *)
+(*   FERMAT_PRIME_EXPONENT         a^p + b^p = c^p has no solution in        *)
 (*                                 nonzero integers for a prime p >= 5.      *)
 (* They rest on five theorems: the residual modularity at 3, of a level      *)
 (* without squares away from 3, of a semistable curve with irreducible       *)
-(* 3-torsion (ML_H_LT_SQF_JOIN, FLT/ml_q_rmtype.ml); modularity lifting      *)
-(* at 3 and at 3 or 5 (ML_H_ML3_SQF, ML_H_ML_SQF,                            *)
-(* FLT/ml_frame_top2.ml);                                                    *)
-(* the irreducibility of the p-torsion of the Frey curve for 13 < p          *)
+(* 3-torsion (LANGLANDS_TUNNELL_SEMISTABLE, FLT/ml_q_rmtype.ml);             *)
+(* modularity lifting at 3 and at 3 or 5 (MODULARITY_LIFTING_SEMISTABLE_3,   *)
+(* MODULARITY_LIFTING_SEMISTABLE_3_5, FLT/ml_frame_top2.ml); the             *)
+(* irreducibility of the p-torsion of the Frey curve for 13 < p              *)
 (* (MAZUR_FREY_OF_STEP_THREE, FLT/mg_mazur_of_step_three.ml); level          *)
-(* lowering to level 2 (MG_H_RIBET, FLT/mg_ribet_join.ml).                   *)
+(* lowering to level 2 (FREY_LEVEL_LOWERING, FLT/mg_ribet_join.ml).          *)
 (*                                                                           *)
 (* How the proofs go. The lifting theorem at 3 is applied to the level that  *)
 (* the first theorem gives; the lifting theorem at 5 is applied to the level *)
@@ -61,7 +61,8 @@ prioritize_int();;
 prioritize_num();;
 prioritize_real();;
 type_invention_error := false;;
-(* For the order: the file of ML_H_ML3_SQF and ML_H_ML_SQF.                  *)
+(* For the order: the file of MODULARITY_LIFTING_SEMISTABLE_3 and            *)
+(* MODULARITY_LIFTING_SEMISTABLE_3_5.                                        *)
 needs "FLT/ml_frame_top2.ml";;
 type_invention_error := false;;
 (* For the order: the file of MAZUR_FREY_OF_STEP_THREE.                      *)
@@ -90,7 +91,7 @@ type_invention_error := false;;
 (* For the order: the file of MG_ES0_OF_G1_TYPED.                            *)
 needs "FLT/mg_es0_of_g1.ml";;
 type_invention_error := false;;
-(* For the order: the file of ML_H_LT_SQF_JOIN.                              *)
+(* For the order: the file of LANGLANDS_TUNNELL_SEMISTABLE.                  *)
 needs "FLT/ml_q_rmtype.ml";;
 prioritize_int();;
 prioritize_real();;
@@ -221,7 +222,7 @@ type_invention_error := false;;
 (* For the order: the file of MG_G8.                                         *)
 needs "FLT/mg_g8_close.ml";;
 type_invention_error := false;;
-(* For the order: the file of MG_H_RIBET.                                    *)
+(* For the order: the file of FREY_LEVEL_LOWERING.                           *)
 needs "FLT/mg_ribet_join.ml";;
 type_invention_error := false;;
 (* For the order: the file of ML_G6, with the files that                     *)
@@ -262,11 +263,12 @@ type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
 (* A semistable curve with a_3 = 0 at a good 3 and a_5 = 2 or -2 at a good 5 *)
-(* is modular of its exact conductor: at 3 by ML_H_LT_SQF_JOIN and           *)
-(* ML_H_ML3_SQF; otherwise at 5 (ML_H_ML_SQF), through the curve with the    *)
-(* same 5-torsion, whose level is squarefree.                                *)
+(* is modular of its exact conductor: at 3 by LANGLANDS_TUNNELL_SEMISTABLE   *)
+(* and MODULARITY_LIFTING_SEMISTABLE_3; otherwise at 5                       *)
+(* (MODULARITY_LIFTING_SEMISTABLE_3_5), through the curve with the same      *)
+(* 5-torsion, whose level is squarefree.                                     *)
 (* ------------------------------------------------------------------------- *)
-let EC_SEMISTABLE_MODULAR_SQF = prove
+let EC_SEMISTABLE_MODULAR_A3_A5 = prove
  (`!(k:(real#num)ring) w.
         qbar_setting k /\ ~(ec_disc(integer_ring,w) = &0) /\
         ec_semistable_model w /\
@@ -275,8 +277,9 @@ let EC_SEMISTABLE_MODULAR_SQF = prove
         ==> ec_modular_exact_conductor w`,
   MAP_EVERY (fun (l,t) -> LABEL_TAC l t)
    (zip ["lt"; "ml3"; "ml"]
-     [INST_TYPE [`:real#num`,`:A`] ML_H_LT_SQF_JOIN; ML_H_ML3_SQF;
-      ML_H_ML_SQF]) THEN
+     [INST_TYPE [`:real#num`,`:A`] LANGLANDS_TUNNELL_SEMISTABLE;
+      MODULARITY_LIFTING_SEMISTABLE_3;
+      MODULARITY_LIFTING_SEMISTABLE_3_5]) THEN
   LABEL_TAC "irr35"
    (INST_TYPE [`:real#num`,`:A`] EC_MOD_THREE_OR_FIVE_IRREDUCIBLE) THEN
   SUBGOAL_THEN
@@ -378,7 +381,7 @@ let FREY_CURVE_MODULAR_REP_SQF = prove
         qbar_setting k /\ frey_package(a,b,c,p)
         ==> ?N. frey_conductor_level (a,b,c,p) N /\
                 frey_modular_rep_of_level (a,b,c,p) N`,
-  LABEL_TAC "mod" EC_SEMISTABLE_MODULAR_SQF THEN
+  LABEL_TAC "mod" EC_SEMISTABLE_MODULAR_A3_A5 THEN
   LABEL_TAC "disc" FREY_CURVE_INT_DISC THEN
   LABEL_TAC "divs" FREY_CURVE_INT_DISC_DIVIDES THEN
   LABEL_TAC "semi" FREY_CURVE_INT_SEMISTABLE THEN
@@ -448,7 +451,7 @@ let FREY_PACKAGE_IMPOSSIBLE_SQF = prove
  (`!(k:(real#num)ring) a b c p. qbar_setting k ==> ~frey_package(a,b,c,p)`,
   LABEL_TAC "rep" FREY_CURVE_MODULAR_REP_SQF THEN
   LABEL_TAC "mazur" MAZUR_FREY_OF_STEP_THREE THEN
-  LABEL_TAC "ribet" MG_H_RIBET THEN
+  LABEL_TAC "ribet" FREY_LEVEL_LOWERING THEN
   LABEL_TAC "s2" S2_GAMMA0_2 THEN
   REPEAT GEN_TAC THEN DISCH_TAC THEN DISCH_TAC THEN
   USE_THEN "rep" (MP_TAC o SPECL
@@ -472,7 +475,7 @@ let FREY_PACKAGE_IMPOSSIBLE_SQF = prove
 (* ------------------------------------------------------------------------- *)
 (* The prime exponents from 5 on.                                            *)
 (* ------------------------------------------------------------------------- *)
-let FERMAT_PRIME_EXPONENT_SQF = prove
+let FERMAT_PRIME_EXPONENT = prove
  (`!p. prime p /\ 5 <= p
         ==> !a b c:int. a pow p + b pow p = c pow p
                         ==> a = &0 \/ b = &0 \/ c = &0`,

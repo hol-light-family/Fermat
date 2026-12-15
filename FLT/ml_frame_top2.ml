@@ -5,7 +5,8 @@
 (* divides is modular of its exact conductor.                                *)
 (*                                                                           *)
 (* The two top theorems:                                                     *)
-(*   ML_H_ML3_SQF  for k an algebraic closure of the rationals and w a       *)
+(*   MODULARITY_LIFTING_SEMISTABLE_3                                         *)
+(*                 for k an algebraic closure of the rationals and w a       *)
 (*                 semistable integral model with nonzero discriminant and   *)
 (*                 irreducible 3-torsion: if w is residually modular at 3 of *)
 (*                 a level M > 0 in which no square of a prime other than 3  *)
@@ -13,7 +14,8 @@
 (*                 3-torsion point when 9 divides M, and if not (w is good   *)
 (*                 at 3, 3 divides a_3 - 1 or a_3 + 1, and 3 divides M),     *)
 (*                 then ec_modular_exact_conductor w;                        *)
-(*   ML_H_ML_SQF   the same for p = 3 or 5 and a level M that p^2 does not   *)
+(*   MODULARITY_LIFTING_SEMISTABLE_3_5                                       *)
+(*                 the same for p = 3 or 5 and a level M that p^2 does not   *)
 (*                 divide.                                                   *)
 (* The reduction of Fermat's Last Theorem to the Frey curve                  *)
 (* (FLT/fermat_reduction_sqf.ml) rests on them.                              *)
@@ -40,15 +42,17 @@
 (*   ML_MIN_LEVEL_SQF    RM M, p^2 not dividing M, SQF M: then RM N for a    *)
 (*      squarefree divisor N of M whose primes other than p are exactly the  *)
 (*      primes at which the p-torsion is ramified.                           *)
-(*   ML_MAIN_SQF         the text of ML_H_ML_SQF for every odd prime p, the  *)
-(*      model as a tuple and k on any type.                                  *)
-(*   ML_MAIN3_SQF        the text of ML_H_ML3_SQF in the same form.          *)
-(*   ML_H_ML3_SQF, ML_H_ML_SQF   the two tops.                               *)
+(*   ML_MAIN_SQF         the text of MODULARITY_LIFTING_SEMISTABLE_3_5 for   *)
+(*      every odd prime p, the model as a tuple and k on any type.           *)
+(*   ML_MAIN3_SQF        the text of MODULARITY_LIFTING_SEMISTABLE_3 in the  *)
+(*      same form.                                                           *)
+(*   MODULARITY_LIFTING_SEMISTABLE_3, MODULARITY_LIFTING_SEMISTABLE_3_5      *)
+(*      the two tops.                                                        *)
 (*                                                                           *)
 (* How the proofs go.                                                        *)
 (*  - ML_MIN_LEVEL_SQF is MLTOP2_DESCENT_SQF at R = RM and U = "unramified   *)
-(*    at", with the two steps ML_LL_Q (the squarefree step) and ML_LL_UNR    *)
-(*    (unramified outside the level).                                        *)
+(*    at", with the two steps LEVEL_LOWERING_UNRAMIFIED_PRIME (the           *)
+(*    squarefree step) and ML_LL_UNR (unramified outside the level).         *)
 (*  - ML_MAIN_SQF is the case analysis MLTOP_SKELETON_SQF. If the model is   *)
 (*    good at p, ML_ATP_GOOD_LEVEL gives a level prime to p, the descent     *)
 (*    MLTOP2_DESCENT_SQF with the two steps a minimal one, and ML_LIFT_GOOD2 *)
@@ -76,7 +80,7 @@
 (*   FLT/ml_frame_lift2.ml    ML_LIFT_GOOD2, ML_LIFT_MULT_OLD2               *)
 (*   FLT/ml_frame_lift2_new.ml                                               *)
 (*                                 ML_LIFT_MULT_NEW2                         *)
-(*   FLT/ml_q_llq.ml          ML_LL_Q                                        *)
+(*   FLT/ml_q_llq.ml          LEVEL_LOWERING_UNRAMIFIED_PRIME                *)
 (*   FLT/flt_regular.ml       (no name: it is read here, under the           *)
 (*                                 calls prioritize_int, _num, _real,        *)
 (*                                 _complex, as the checked files of the     *)
@@ -492,10 +496,10 @@ let MLTOP2_QBAR_H = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The two steps of the descent at R = "residually modular of level" and     *)
-(* U = "the p-torsion is unramified at": the inputs of ML_LL_Q and           *)
-(* ML_LL_UNR, and the tactics that prove the two step antecedents of         *)
-(* MLTOP2_DESCENT_SQF when the hypotheses of the frame and an h as above are *)
-(* assumed.                                                                  *)
+(* U = "the p-torsion is unramified at": the inputs of                       *)
+(* LEVEL_LOWERING_UNRAMIFIED_PRIME and ML_LL_UNR, and the tactics that prove *)
+(* the two step antecedents of MLTOP2_DESCENT_SQF when the hypotheses of the *)
+(* frame and an h as above are assumed.                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let mltop2_rm_tm = `ec_residually_modular_of_level (A1,A2,A3,A4,A6) p`
@@ -511,7 +515,7 @@ let mltop2_h_tac : tactic =
 
 let mltop2_step_ins,mltop2_llq_tac,mltop2_unr_tac =
   let frh = `k:A ring` :: `h:real->A` :: tl mltop2_frame in
-  let i1,llq = mltop2_open ML_LL_Q frh
+  let i1,llq = mltop2_open LEVEL_LOWERING_UNRAMIFIED_PRIME frh
   and i3,unr = mltop2_open ML_LL_UNR mltop2_frame in
   i1 @ i3,
   (MP_TAC llq THEN ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -620,7 +624,7 @@ let ML_MAIN3_SQF =
 
 let mltop2_ty = [`:real#num`,`:A`];;
 
-let ML_H_ML3_SQF = prove
+let MODULARITY_LIFTING_SEMISTABLE_3 = prove
  (`!(k:(real#num)ring) w M.
         qbar_setting k /\ ~(ec_disc(integer_ring,w) = &0) /\
         ec_semistable_model w /\ ec_mod_rep_irreducible k w 3 /\
@@ -638,7 +642,7 @@ let ML_H_ML3_SQF = prove
   MAP_EVERY EXISTS_TAC [`k:(real#num)ring`; `M:num`] THEN
   ASM_REWRITE_TAC[]);;
 
-let ML_H_ML_SQF = prove
+let MODULARITY_LIFTING_SEMISTABLE_3_5 = prove
  (`!(k:(real#num)ring) p w M.
         qbar_setting k /\ (p = 3 \/ p = 5) /\
         ~(ec_disc(integer_ring,w) = &0) /\ ec_semistable_model w /\

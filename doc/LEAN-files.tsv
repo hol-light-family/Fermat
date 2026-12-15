@@ -2115,7 +2115,7 @@ FLT/ml_frame_resdata.ml	Section 5: modularity lifting	1407	0	18	0
 FLT/tracelifts.ml	Section 5: modularity lifting	3023	0	41	0
 FLT/tracelifts_ord.ml	Section 5: modularity lifting	683	0	6	0
 FLT/ml_rt_defs.ml	Section 5: modularity lifting	565	0	2	0
-FLT/ml_aut_t3h.ml	Section 5: modularity lifting	2762	0	31	0
+FLT/ml_aut_t3h.ml	Section 5: modularity lifting	2763	0	31	0
 FLT/tracelifts_line.ml	Section 5: modularity lifting	1452	0	19	0
 FLT/ml_rt_types.ml	Section 5: modularity lifting	757	0	10	0
 FLT/ml_rt_chain3_fold.ml	Section 5: modularity lifting	793	0	7	0
@@ -2139,7 +2139,7 @@ FLT/rungbound_line.ml	Section 5: modularity lifting	881	0	2	0
 FLT/ml_rt_rung_line.ml	Section 5: modularity lifting	748	0	8	0
 FLT/rungbound_ordline.ml	Section 5: modularity lifting	4513	0	27	0
 FLT/ml_rt_rung_atp.ml	Section 5: modularity lifting	1355	0	13	0
-FLT/ml_rt_top.ml	Section 5: modularity lifting	2051	0	16	0
+FLT/ml_rt_top.ml	Section 5: modularity lifting	2053	0	16	0
 FLT/ml_frame_resdata_h.ml	Section 5: modularity lifting	377	0	7	0
 FLT/ml_frame_lift2.ml	Section 5: modularity lifting	2250	0	10	0
 FLT/ml_frame_lift_new.ml	Section 5: modularity lifting	285	0	2	0
@@ -2237,7 +2237,7 @@ FLT/ml_q_psirep.ml	Section 5: modularity lifting	1875	0	17	0
 FLT/ml_q_steinberg.ml	Section 5: modularity lifting	3609	0	46	0
 FLT/ml_q_iacurve.ml	Section 5: modularity lifting	2501	0	29	0
 FLT/ecmodlevel.ml	Elliptic curves, the Tate curve	39	5	1	1
-FLT/ml_q_llq.ml	Section 5: modularity lifting	467	0	3	0
+FLT/ml_q_llq.ml	Section 5: modularity lifting	468	0	3	0
 FLT/flt_regular_case_i.ml	Sections 1 to 3: reduction, Frey curve, switch	823	0	8	0
 FLT/flt_regular_case_ii.ml	Sections 1 to 3: reduction, Frey curve, switch	2493	0	15	0
 Library/binomial_lemmas.ml	Library directories other than `Elliptic/`	19	0	1	0
@@ -2254,7 +2254,7 @@ Elliptic/rshilbert.ml	Sections 1 to 3: reduction, Frey curve, switch	2527	1	70	0
 Elliptic/rsswitch.ml	Sections 1 to 3: reduction, Frey curve, switch	767	2	13	0
 FLT/ecswitch.ml	Sections 1 to 3: reduction, Frey curve, switch	700	2	8	1
 FLT/zbar.ml	Sections 1 to 3: reduction, Frey curve, switch	41	1	1	0
-FLT/frey_notions_bridges.ml	Sections 1 to 3: reduction, Frey curve, switch	173	0	8	0
+FLT/frey_notions_bridges.ml	Sections 1 to 3: reduction, Frey curve, switch	175	0	8	0
 FLT/flt_regular_three.ml	Sections 1 to 3: reduction, Frey curve, switch	50	0	2	0
 ANT/complex_embeddings_lemmas.ml	Library directories other than `Elliptic/`	16	0	2	0
 FLT/fermat_reduction.ml	Sections 1 to 3: reduction, Frey curve, switch	176	2	4	1
@@ -2262,7 +2262,7 @@ FLT/ml_frame_exact.ml	Section 5: modularity lifting	199	0	3	0
 FLT/ml_frame_atpgood.ml	Section 5: modularity lifting	309	0	1	0
 FLT/ml_p_dev3.ml	Section 5: modularity lifting	3006	0	72	0
 FLT/ml_p_level3_join.ml	Section 5: modularity lifting	711	0	11	0
-FLT/ml_frame_top2.ml	Section 5: modularity lifting	663	0	7	0
+FLT/ml_frame_top2.ml	Section 5: modularity lifting	667	0	7	0
 FLT/mg_bounded_quotients.ml	Section 7: irreducibility	506	0	14	0
 FLT/mg_selmer_pair.ml	Section 7: irreducibility	2155	0	56	0
 FLT/mg_selmer_pair_flat.ml	Section 7: irreducibility	733	0	17	0
@@ -2788,7 +2788,7 @@ FLT/dstamelevel.ml	Galois representations, Galois cohomology	4548	2	68	0
 FLT/dstamefam.ml	Galois representations, Galois cohomology	374	2	4	0
 FLT/ltwt1assembly.ml	Section 4: the six steps	352	0	5	0
 FLT/lthltreduction.ml	Section 4: the six steps	322	0	0	0
-FLT/ltweightoneform.ml	Section 4: the six steps	904	0	14	0
+FLT/ltweightoneform.ml	Section 4: the six steps	905	0	14	0
 FLT/ltheckechar.ml	Section 4: the six steps	1714	2	28	0
 FLT/ltdescentweight.ml	Section 4: the six steps	1900	0	28	0
 FLT/lte3rep.ml	Section 4: the six steps	357	3	4	0
@@ -2807,7 +2807,7 @@ FLT/rds_weightraise.ml	Section 4: the six steps	1912	0	18	0
 FLT/rds_ltresidual.ml	Section 4: the six steps	202	0	1	0
 FLT/ltgaloisrepjoin.ml	Section 4: the six steps	58	0	0	0
 FLT/mg_s_ltdata.ml	Section 4: the six steps	1544	0	12	0
-FLT/mg_s_ltjoin.ml	Section 4: the six steps	1478	1	6	1
+FLT/mg_s_ltjoin.ml	Section 4: the six steps	1479	1	6	1
 FLT/ml_aut_coeffquot.ml	Section 4: the six steps	1984	0	25	0
 FLT/gl2_torus_modules.ml	Section 4: the six steps	6164	0	62	0
 FLT/gl2_torus_rational.ml	Section 4: the six steps	678	0	6	0
@@ -2829,7 +2829,7 @@ FLT/mg_s_tensor.ml	Section 4: the six steps	3950	0	76	0
 FLT/mg_s_tensor_maps.ml	Section 4: the six steps	468	0	4	0
 FLT/mg_s_box.ml	Section 4: the six steps	863	0	17	0
 FLT/mg_s_rmjoin.ml	Section 4: the six steps	169	0	1	0
-FLT/ml_q_rmtype.ml	Section 4: the six steps	556	0	8	0
-FLT/mg_ribet_join.ml	Section 8: level lowering	322	2	3	0
-FLT/fermat_reduction_sqf.ml	Sections 1 to 3: reduction, Frey curve, switch	496	0	4	0
-FLT/fermat_last_theorem.ml	Sections 1 to 3: reduction, Frey curve, switch	84	2	1	1
+FLT/ml_q_rmtype.ml	Section 4: the six steps	557	0	8	0
+FLT/mg_ribet_join.ml	Section 8: level lowering	324	2	3	0
+FLT/fermat_reduction_sqf.ml	Sections 1 to 3: reduction, Frey curve, switch	499	0	4	0
+FLT/fermat_last_theorem.ml	Sections 1 to 3: reduction, Frey curve, switch	85	2	1	1

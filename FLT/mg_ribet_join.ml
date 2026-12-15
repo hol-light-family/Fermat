@@ -1,8 +1,8 @@
 (* ========================================================================= *)
 (* Level lowering for the Frey curve, from the step of the descent of the    *)
-(* level at a prime other than p (ML_LL_Q, FLT/ml_q_llq.ml) and the          *)
-(* step at p for the Frey model at the level 2 p (MG_SPF,                    *)
-(* FLT/mg_g8_close.ml).                                                      *)
+(* level at a prime other than p (LEVEL_LOWERING_UNRAMIFIED_PRIME,           *)
+(* FLT/ml_q_llq.ml) and the step at p for the Frey model at the level 2      *)
+(* p (MG_SPF, FLT/mg_g8_close.ml).                                           *)
 (*                                                                           *)
 (* The text (R): for k with qbar_setting k, a Frey package (a,b,c,p) whose   *)
 (* model frey_curve_int (a,b,c,p) has irreducible p-torsion, and a level N   *)
@@ -19,27 +19,28 @@
 (*      ec_residually_modular_of_level for the model frey_curve_int.         *)
 (*   MG_RIBET_MAIN  the text (R) for k on any type, with prime p and         *)
 (*      ~(p = 2) written out.                                                *)
-(*   MG_H_RIBET  the text (R) for k on the type real#num.                    *)
+(*   FREY_LEVEL_LOWERING  the text (R) for k on the type real#num.           *)
 (*                                                                           *)
 (* How the proof goes. The p-torsion of the Frey curve is unramified at      *)
 (* every prime q other than 2 and p (FREY_GALOIS_UNRAMIFIED,                 *)
 (* Elliptic/ecmultred.ml), the model is semistable with nonzero              *)
-(* discriminant, so ML_LL_Q removes every prime other than 2 and p from the  *)
-(* level: by MG_RIBET_STRIP the model is residually modular of a level N'    *)
-(* that divides N and 2 p. If p divides N', it divides N and so a b c; the   *)
-(* model is residually modular of level 2 p                                  *)
+(* discriminant, so LEVEL_LOWERING_UNRAMIFIED_PRIME removes every prime      *)
+(* other than 2 and p from the level: by MG_RIBET_STRIP the model is         *)
+(* residually modular of a level N' that divides N and 2 p. If p divides N', *)
+(* it divides N and so a b c; the model is residually modular of level 2 p   *)
 (* (EC_RESIDUALLY_MODULAR_OF_LEVEL_DIVIDES, FLT/ecmodlevel.ml) and the       *)
-(* step at p gives the level 2. If not, N' divides 2. An eigenform of        *)
-(* level 2 is a nonzero cusp form (GAMMA0_NORMALIZED_EIGENFORM_NONZERO).     *)
+(* step at p gives the level 2. If not, N' divides 2. An eigenform of level  *)
+(* 2 is a nonzero cusp form (GAMMA0_NORMALIZED_EIGENFORM_NONZERO).           *)
 (*                                                                           *)
-(* ML_LL_Q is taken at the coefficients of the Frey model by the functions   *)
-(* mltop2_open and mltop2_close of FLT/ml_frame_top2.ml, which pass on       *)
-(* what stands between the binders and the hypotheses of a theorem: here     *)
-(* nothing. The step at p is the theorem MG_SPF.                             *)
+(* LEVEL_LOWERING_UNRAMIFIED_PRIME is taken at the coefficients of the Frey  *)
+(* model by the functions mltop2_open and mltop2_close of                    *)
+(* FLT/ml_frame_top2.ml, which pass on what stands between the binders       *)
+(* and the hypotheses of a theorem: here nothing. The step at p is the       *)
+(* theorem MG_SPF.                                                           *)
 (*                                                                           *)
 (* The needs lines, with a name that needs each (the first and the last read *)
 (* files; the others stand for what is cited):                               *)
-(*   FLT/ml_q_llq.ml          ML_LL_Q                                        *)
+(*   FLT/ml_q_llq.ml          LEVEL_LOWERING_UNRAMIFIED_PRIME                *)
 (*   FLT/fermat_reduction.ml  nothing: it stands for the order               *)
 (*                                 in which the files are read               *)
 (*   Elliptic/ecmultred.ml         FREY_GALOIS_UNRAMIFIED                    *)
@@ -198,10 +199,11 @@ let MG_FREY_MODULAR_REP = prove
   REWRITE_TAC[frey_modular_rep_of_level; ec_residually_modular_of_level]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The step at a prime other than p for the Frey model: ML_LL_Q at the       *)
-(* coefficients of frey_curve_int (a,b,c,p) (the right side of its           *)
-(* definition), with its inputs as hypotheses (mltop2_open); and the step at *)
-(* p, the theorem MG_SPF, at the same coefficients.                          *)
+(* The step at a prime other than p for the Frey model:                      *)
+(* LEVEL_LOWERING_UNRAMIFIED_PRIME at the coefficients of frey_curve_int     *)
+(* (a,b,c,p) (the right side of its definition), with its inputs as          *)
+(* hypotheses (mltop2_open); and the step at p, the theorem MG_SPF, at the   *)
+(* same coefficients.                                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let mgr_frey_tm = rand(concl(SPEC_ALL frey_curve_int));;
@@ -209,7 +211,7 @@ let mgr_frey_tm = rand(concl(SPEC_ALL frey_curve_int));;
 let mgr_frey_coeffs = striplist dest_pair mgr_frey_tm;;
 
 let mgr_ins,mgr_llq =
-  mltop2_open ML_LL_Q
+  mltop2_open LEVEL_LOWERING_UNRAMIFIED_PRIME
    ([`k:A ring`; `h:real->A`; `p:num`] @ mgr_frey_coeffs);;
 
 let mgr_spf =
@@ -296,7 +298,7 @@ let MG_RIBET_MAIN =
 (* that type. A Frey package has p prime and 5 <= p.                         *)
 (* ========================================================================= *)
 
-let MG_H_RIBET = prove
+let FREY_LEVEL_LOWERING = prove
  (`!(k:(real#num)ring) a b c p N.
       qbar_setting k /\ frey_package(a,b,c,p) /\
       ec_mod_rep_irreducible k (frey_curve_int(a,b,c,p)) p /\

@@ -13,9 +13,9 @@
 (*       u of R0 to Th that carries the traces of rho0 to those of rhoT is   *)
 (*       an isomorphism; Mo is free over Th; Th is a complete intersection   *)
 (*       over l;                                                             *)
-(*   ML_RT_MIN       Mo is free over Th, Th is a complete intersection, and  *)
-(*       every lift of the minimal type over a finite local l-algebra has    *)
-(*       the traces of a point of Th (ml_rt_universal).                      *)
+(*   MODULARITY_LIFTING_MINIMAL_LEVEL  Mo is free over Th, Th is a complete  *)
+(*       intersection, and every lift of the minimal type over a finite      *)
+(*       local l-algebra has the traces of a point of Th (ml_rt_universal).  *)
 (*                                                                           *)
 (* No universal deformation ring occurs. The ring of the level n is the      *)
 (* trace algebra (FLT/tracelifts.ml) of the lift of the Taylor-Wiles         *)
@@ -2117,7 +2117,7 @@ let ML_RT_MIN_CORE = prove
 (* projection is the point.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let ML_RT_MIN = prove
+let MODULARITY_LIFTING_MINIMAL_LEVEL = prove
  (`!(Fr:(A->A)->bool) (Mo:X group) (Sg:(A->bool)->bool) (Smin:num->bool)
     (Th:T ring) (cp:num) (eT:T->X->X) (hT:L->T) (k:K ring) (l:L ring)
     (p:num) (pT:T->K) (pl:L->K) (qb:A ring) (r:(A->A)->K^2^2)

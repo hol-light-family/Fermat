@@ -8,7 +8,8 @@
 (*   LTWF_G3_RESIDUAL, LT_PINNING_OF_WEIGHT_ONE_FORM, LTWF_FORM_PAIR_PINNED  *)
 (*                     the residual representation of a classical form of    *)
 (*                     weight one and the pinning theorem from it            *)
-(*   MG_S_LT_WT1       the weight one form of Langlands and Tunnell, from    *)
+(*   LANGLANDS_TUNNELL_WEIGHT_ONE_FORM                                       *)
+(*                     the weight one form of Langlands and Tunnell, from    *)
 (*                     the Galois representations of the eigenforms of       *)
 (*                     weight two                                            *)
 (*   MGSL_NEWFORM_DATA the newform of Langlands and Tunnell, with the        *)
@@ -17,8 +18,8 @@
 (*                     representation on the 3-torsion is irreducible        *)
 (*                                                                           *)
 (* The proofs rest on the representation on the 3-torsion points             *)
-(* (LT_E3_REP), the weight one form (MG_S_LT_WT1, with the two lines, the    *)
-(* descent and the residual statement), two recursions of                    *)
+(* (LT_E3_REP), the weight one form (LANGLANDS_TUNNELL_WEIGHT_ONE_FORM, with *)
+(* the two lines, the descent and the residual statement), two recursions of *)
 (* Hecke eigenvalues, the clauses of a normalized newform of weight one and  *)
 (* the Euler factors with the tame level                                     *)
 (* (DS_EULER_FACTOR_TAME_LEVEL_LIFT48).                                      *)
@@ -872,7 +873,7 @@ let LTWF_FORM_PAIR_PINNED =
 (* LTWA_WEIGHT_ONE_FORM_OF_REALIZATION.                                      *)
 (* ------------------------------------------------------------------------- *)
 
-let MG_S_LT_WT1 =
+let LANGLANDS_TUNNELL_WEIGHT_ONE_FORM =
   let th_pp = CONV_RULE(TOP_DEPTH_CONV let_CONV) LTWF_FORM_PAIR_PINNED in
   let pair = prove
    (`!(L:A ring) (e:(A->A)->int^2^2).
@@ -1123,7 +1124,7 @@ let mgsl_newform_data_tm =
                                 (\t. ring_matrix_map iota (psi(rho t))) s))`;;
 let MGSL_NEWFORM_DATA = prove
  (mgsl_newform_data_tm,
-  MP_TAC MG_S_LT_WT1 THEN
+  MP_TAC LANGLANDS_TUNNELL_WEIGHT_ONE_FORM THEN
   DISCH_THEN(fun wt1 ->
     let dst = MG_S_DS_TAME_NEW in
     MAP_EVERY X_GEN_TAC [`k:A ring`; `rho:(A->A)->int^2^2`;
