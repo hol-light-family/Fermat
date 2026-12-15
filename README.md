@@ -34,6 +34,7 @@ the theorem, the number of its hypotheses and the axioms of the session. While t
 runs, HOL Light prints the progress lines of its provers (several hundred thousand of them)
 but not the theorems. It takes about four hours and 7 GB of memory
 (on the machine where the proof was made: OCaml 5.4.0, bytecode, one core).
+The load has also been run on OCaml 4.14 and on OCaml 4.05 with camlp5 7.10.
 At its end it prints
 
 ```

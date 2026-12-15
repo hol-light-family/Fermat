@@ -186,13 +186,13 @@ python3 -I holtrace/seglink.py --top FERMAT_LAST_THEOREM SEGMENT1 SEGMENT2 ...
 
   | step | cpu time | peak memory |
   |---|---|---|
-  | traced load (one session) | 8 h 17 min | 13.4 GiB |
+  | traced load (one session) | 8 h 17 min | 12.9 GiB |
   | replay of the segments (one session) | 4 h 24 min | 10.3 GiB |
-  | C checker, a segment | 1 to 12 s | 0.3 to 5.1 GiB |
+  | C checker, a segment | 1 to 11 s | 0.3 to 5.1 GiB |
   | link check, a segment of 300 MB | 36 s | 0.7 GiB |
 
-  The sum of the three peaks is 28.9 GiB. The traced load took 8 h 17 min from its start to its end,
-  and the replay ended 8 h 22 min after that start. The segments take 6.4 GB of disk; the two copies
+  The sum of the three peaks is 28.4 GiB. The traced load took 8 h 17 min from its start to its end,
+  and the replay ended 8 h 21 min after that start. The segments take 6.4 GB of disk; the two copies
   of HOL Light, HOLTrace and the copy of the files of this repository take 0.5 GB.
 - A trial before the whole run, HOL Light's core and the first 150 files in segments of 150 MB,
   `HT_FILES=150 HT_SEGMENT_MB=150 holtrace/run_holtrace.sh HOL_LIGHT_DIR WORK_DIR`,
@@ -201,9 +201,9 @@ python3 -I holtrace/seglink.py --top FERMAT_LAST_THEOREM SEGMENT1 SEGMENT2 ...
 
 ## Results of our run
 
-HOL Light commit `18bf2086`, OCaml 5.4.0, HOLTrace 20261122, on 2026-12-13 to 2026-12-14; segments
-of 300 MB, a cut inside a phrase at 900 MB. The traced session made 3,016 file loads behind HOL
-Light's core and wrote 20 segments: 6.42 GB, 207,528,356 inferences in the count of the C checker.
+HOL Light commit `18bf2086`, OCaml 5.4.0, HOLTrace 20261122, on 2026-12-15; segments of 300 MB, a
+cut inside a phrase at 900 MB. The traced session made 3,016 file loads behind HOL Light's core and
+wrote 20 segments: 6.42 GB, 207,528,356 inferences in the count of the C checker.
 
 Each line of the C checker reads `verified B bytes, L lines, T types, M terms, I infs, I thms, K
 typedefs`; the first table has its numbers for each segment.
@@ -245,26 +245,26 @@ not; the last column is the cpu time of the restore.
 | segment | alive | named | linked | axioms | constants matched | new | types matched | new | cpu |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 19,073 | 18,413 | 0 | 3 | 263 | 347 | 19 | 6 | 112 s |
-| 2 | 15,862 | 12,283 | 2,973 | 1 | 400 | 159 | 23 | 0 | 281 s |
+| 2 | 15,862 | 12,283 | 2,973 | 1 | 400 | 159 | 23 | 0 | 277 s |
 | 3 | 19,394 | 12,282 | 6,379 | 2 | 454 | 236 | 20 | 1 | 141 s |
 | 4 | 10,946 | 6,356 | 3,793 | 2 | 475 | 280 | 20 | 0 | 164 s |
-| 5 | 14,014 | 6,469 | 6,088 | 2 | 1,129 | 284 | 21 | 0 | 298 s |
+| 5 | 14,014 | 6,469 | 6,088 | 2 | 1,129 | 284 | 21 | 0 | 297 s |
 | 6 | 13,804 | 4,097 | 8,776 | 2 | 932 | 160 | 23 | 2 | 200 s |
-| 7 | 13,212 | 4,457 | 7,673 | 2 | 961 | 75 | 22 | 0 | 372 s |
-| 8 | 14,955 | 6,363 | 7,016 | 2 | 1,198 | 328 | 24 | 0 | 1,766 s |
+| 7 | 13,212 | 4,457 | 7,673 | 2 | 961 | 75 | 22 | 0 | 373 s |
+| 8 | 14,955 | 6,363 | 7,016 | 2 | 1,198 | 328 | 24 | 0 | 1,771 s |
 | 9 | 14,800 | 5,704 | 7,323 | 1 | 1,444 | 276 | 24 | 2 | 270 s |
-| 10 | 10,371 | 3,819 | 5,589 | 1 | 721 | 201 | 19 | 1 | 2,945 s |
-| 11 | 9,440 | 2,915 | 5,548 | 1 | 770 | 156 | 23 | 2 | 3,439 s |
-| 12 | 12,201 | 3,866 | 7,542 | 2 | 914 | 145 | 22 | 0 | 1,964 s |
+| 10 | 10,371 | 3,819 | 5,589 | 1 | 721 | 201 | 19 | 1 | 2,947 s |
+| 11 | 9,440 | 2,915 | 5,548 | 1 | 770 | 156 | 23 | 2 | 3,451 s |
+| 12 | 12,201 | 3,866 | 7,542 | 2 | 914 | 145 | 22 | 0 | 1,968 s |
 | 13 | 12,241 | 3,687 | 7,420 | 1 | 990 | 101 | 21 | 0 | 300 s |
 | 14 | 12,007 | 4,346 | 6,290 | 2 | 1,140 | 187 | 21 | 0 | 263 s |
 | 15 | 16,445 | 6,571 | 8,427 | 2 | 1,306 | 97 | 21 | 0 | 282 s |
-| 16 | 15,102 | 6,154 | 7,398 | 2 | 1,356 | 150 | 21 | 0 | 1,603 s |
+| 16 | 15,102 | 6,154 | 7,398 | 2 | 1,356 | 150 | 21 | 0 | 1,590 s |
 | 17 | 15,272 | 5,669 | 7,849 | 2 | 1,276 | 428 | 24 | 0 | 358 s |
-| 18 | 15,730 | 7,776 | 6,617 | 2 | 1,173 | 116 | 22 | 1 | 548 s |
+| 18 | 15,730 | 7,776 | 6,617 | 2 | 1,173 | 116 | 22 | 1 | 546 s |
 | 19 | 16,702 | 7,824 | 7,393 | 1 | 1,379 | 57 | 24 | 0 | 391 s |
 | 20 | 0 | 0 | 2,106 | 1 | 818 | 32 | 23 | 0 | 28 s |
-| all | 271,571 | 129,051 | 122,200 | 34 | 19,099 | 3,815 | 437 | 15 | 15,728 s |
+| all | 271,571 | 129,051 | 122,200 | 34 | 19,099 | 3,815 | 437 | 15 | 15,730 s |
 
 No axiom was created. Every axiom line was matched with one of the three axioms of HOL Light or
 answered by a theorem restored from an earlier segment: the segments named 129,051 theorems for
@@ -277,7 +277,7 @@ FLTTHM |- forall n x y z. 3 <= n /\ ~(x = 0) /\ ~(y = 0) /\ ~(z = 0)
 AXIOM exists f. ONE_ONE f /\ ~ONTO f
 AXIOM forall P x. P x ==> P ((@) P)
 AXIOM forall t. (\x. t x) = t
-REPLAY-DONE ok=true segments=20 axioms=3 definitions=4078 typedef_thms=68 cpu=15861.8 rss_kb=1862864
+REPLAY-DONE ok=true segments=20 axioms=3 definitions=4078 typedef_thms=68 cpu=15864.2 rss_kb=1866100
 ```
 
 The link check accepted the 20 segments. It found the top theorem without hypotheses, with the
@@ -295,12 +295,13 @@ LINK-OK segments=20 constants=4078 types=34 statements_named=127118
 ```
 
 This run was made with the scripts of this directory as they are, from a fresh clone of the
-repository at commit `8bfa16f`, the commit that added them (the files of the proof have since
-changed in two comment lines of `FLT/fermat_last_theorem.ml`). An earlier run of ours, made with
-an earlier form of the scripts (its two sessions read their scripts from standard input, the
-traced one behind a prelude that kept its memory low), had written the same 20 segments, byte
-for byte. Without a cut the tracer writes for HOL Light's core the bytes that HOLTrace's own
-tracer writes.
+repository at commit `c233d7b` (the files of the proof have since changed in comments only).
+Two earlier runs of ours had written the same 20 segments, byte for byte: one with these
+scripts from a clone at commit `8bfa16f`, the commit that added them, before nine theorems were
+renamed and three files were changed for OCaml 4.05; and one with an earlier form of the scripts
+(its two sessions read their scripts from standard input, the traced one behind a prelude that
+kept its memory low). Without a cut the tracer writes for HOL Light's core the bytes that
+HOLTrace's own tracer writes.
 
 ## The controls that are refused
 
