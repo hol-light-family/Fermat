@@ -1,38 +1,27 @@
 (* ========================================================================= *)
-(* Residue data at the places of a function field, the coefficient predicate *)
-(* for a perfect k, the residue theorem on k(x) at the parameters x - a, and *)
-(* adapted separating elements.                                              *)
+(* Residue data at the places of a function field, the residue theorem on    *)
+(* k(x) at the parameters x - a, and adapted separating elements.            *)
 (*                                                                           *)
 (* The constants:                                                            *)
 (* - curve_local_residue_data (k,l) h w t res: res is k-linear into the      *)
 (*   residue field of w, zero on O_w, and res f = [t f] when t f is in O_w;  *)
 (* - curve_canonical_residue_data: also res t^-(n+1) = 0 for n >= 1;         *)
-(* - curve_coefficient_residue_data: also res(c t^-(n+1)) = 0 for n >= 1 and *)
-(*   every Hensel approximant c of order n + 1 (over a perfect k: unique at  *)
-(*   every place);                                                           *)
 (* - curve_residue_sum (k,l) h R om a: the sum over the places of the        *)
-(*   traces to k of R w (a w times the coefficient of om on d(curve_         *)
-(*   uniformizer l w)).                                                      *)
+(*   traces to k of R w (a w times the coefficient of om on                  *)
+(*   d(curve_uniformizer l w)).                                              *)
 (* The residue field of w is quotient_ring (subring_generated l w) m, m the  *)
 (* maximal ideal, as in curveresidue.ml; the uniformizer t is explicit and   *)
 (* the theorems take t = curve_uniformizer l w.                              *)
 (*                                                                           *)
-(* Canonical data are unique at rational places                              *)
-(* (CURVE_CANONICAL_RESIDUE_DATA_UNIQUE) and exist at every place of any     *)
-(* field extension (CURVE_CANONICAL_RESIDUE_DATA_EXISTS: res x = [t P x],    *)
-(* P the projection onto {x | t x in O_w} along a k-complement containing    *)
-(* every t^-(n+1)). Over a perfect k the coefficient data are unique at      *)
-(* every place, of any degree, by Hensel approximants                        *)
-(* (CURVE_HENSEL_APPROXIMANT_EXISTS, _CONGRUENT,                             *)
-(* CURVE_COEFFICIENT_RESIDUE_DATA_UNIQUE), and at a rational place they are  *)
-(* the canonical data (CURVE_COEFFICIENT_RESIDUE_DATA_RATIONAL).             *)
+(* Canonical data exist at every place of any field extension                *)
+(* (CURVE_CANONICAL_RESIDUE_DATA_EXISTS: res x = [t P x], P the projection   *)
+(* onto {x | t x in O_w} along a k-complement containing every t^-(n+1)).    *)
 (* Uniformizers congruent modulo m_w^(M+2) give the same residue for poles   *)
 (* of order at most M (CURVE_CANONICAL_RESIDUE_CLOSE_UNIFORMIZERS). On k(x), *)
 (* k algebraically closed, the residues at the parameters x - a of G of      *)
 (* degree at most -2 sum to 0, by partial fractions                          *)
 (* (RATFUNC_RESIDUES_SUM_ZERO); and an adapted separating element exists     *)
-(* (CURVE_ADAPTED_ELEMENT_EXISTS). The theorems on residues of differentials *)
-(* with no residue theorem are here too.                                     *)
+(* (CURVE_ADAPTED_ELEMENT_EXISTS).                                           *)
 (*                                                                           *)
 (* A family of residue data is R : (B->bool)->B->B->bool.                    *)
 (* ========================================================================= *)
@@ -41,8 +30,7 @@
 needs "FLT/curvekahler.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* The constants: local, canonical and coefficient residue data, and         *)
-(* the residue sum                                                           *)
+(* The constants: local and canonical residue data, and the residue sum      *)
 (* ------------------------------------------------------------------------- *)
 
 let curve_local_residue_data = new_definition
@@ -225,9 +213,9 @@ let CURVE_ORD_ONE_MUL_IDEAL = prove
 (* Canonical data exist at every place                                       *)
 (* ------------------------------------------------------------------------- *)
 
-(* A proof-local copy of Library/representations.ml MODULE_SPAN_INTER_       *)
-(* DISJOINT_INDEPENDENT (that file is outside the closure): the spans of     *)
-(* disjoint parts of an independent set meet in 0                            *)
+(* A proof-local copy of Library/representations.ml                          *)
+(* MODULE_SPAN_INTER_DISJOINT_INDEPENDENT (that file is outside the          *)
+(* closure): the spans of disjoint parts of an independent set meet in 0     *)
 let SUBMODULE_SPAN_DISJOINT_INTER_ZERO = prove
  (`!r G (e:A->B->B) s t.
         field r /\ module r (G,e) /\ module_independent r (G,e) (s UNION t) /\
@@ -840,11 +828,7 @@ let CURVE_CANONICAL_RESIDUE_DATA_EXISTS = prove
                    RING_POW];
       USE_THEN "cz" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* Residues of differentials                                                 *)
-(* ------------------------------------------------------------------------- *)
-
-(* Conversely, y in w is h(eval y) or close to it                            *)
+(* y in w is h(eval y) or close to it                                        *)
 let CURVE_EVAL_CLOSE = prove
  (`!k l (h:A->B) w y.
         field_extension (k,l) h /\ curve_place (k,l) h w /\

@@ -1,14 +1,13 @@
 (* ========================================================================= *)
 (* Modularity lifting, the R = T instances: THE TYPE                         *)
-(* BRIDGE. The R = T theorems (twtowerh1.ml, ladderrt.ml,                    *)
-(* ladderord.ml) ask of a representation rhoT of G_S over a complete local   *)
-(* ring that at every level n the class of its reduction modulo the          *)
-(* (n+1)-st power of the maximal ideal lies in deformations_cond .. (a       *)
-(* fixed determinant, a family of local conditions restricted along res, an  *)
-(* open kernel): the "type clause". The suppliers of representations         *)
+(* BRIDGE. The R = T theorems ask of a representation rhoT of G_S over a     *)
+(* complete local ring that at every level n the class of its reduction      *)
+(* modulo the (n+1)-st power of the maximal ideal lies in deformations_cond  *)
+(* .. (a fixed determinant, a family of local conditions restricted along    *)
+(* res, an open kernel): the "type clause". The suppliers of representations *)
 (* (the Hecke ring, the Tate module of the curve) conclude predicates on a   *)
-(* representation rho of ALL of GQ: galois_rep_adic, galois_rep_unramified_  *)
-(* at, galois_rep_det_cyclotomic, galois_rep_flat_at,                        *)
+(* representation rho of ALL of GQ: galois_rep_adic,                         *)
+(* galois_rep_unramified_at, galois_rep_det_cyclotomic, galois_rep_flat_at,  *)
 (* galois_rep_strict_ordinary_at, galois_rep_unipotent_on_inertia_at.        *)
 (* This file goes from the second to the first. No new constant.             *)
 (*                                                                           *)
@@ -32,16 +31,13 @@
 (*   ML_TYPE_UNIPOTENT   TB3  unipotent_condition and the kernel condition   *)
 (*                            at q, from galois_rep_unipotent_on_inertia_at  *)
 (*   ML_TYPE_STRICT      TB4  strict_ordinary_condition and the kernel       *)
-(*                            condition at p, from galois_rep_strict_        *)
-(*                            ordinary_at                                    *)
-(*   ML_TYPE_CLAUSE_FLAT, ML_TYPE_CLAUSE_STRICT                              *)
-(*                            the type clause in the text of the R = T       *)
-(*                            theorems                                       *)
+(*                            condition at p, from                           *)
+(*                            galois_rep_strict_ordinary_at                  *)
 (*                                                                           *)
 (* HOW THE PROOFS GO. (1) Factorization: modulo every power of the maximal   *)
 (* ideal the reduction of rho is at finite level and unramified outside Sp,  *)
-(* so it takes one value on elements with the same restriction (twtower.ml:  *)
-(* GALOIS_REP_UNRAMIFIED_OUTSIDE_FACTORS); the ring is separated (Krull).    *)
+(* so it takes one value on elements with the same restriction               *)
+(* (GALOIS_REP_UNRAMIFIED_OUTSIDE_FACTORS); the ring is separated (Krull).   *)
 (* res is an epimorphism of GQ onto G_S, so rhoS is a homomorphism of G_S.   *)
 (* (2) Open kernels: the kernel of the reduction of rhoS is the image under  *)
 (* res of the kernel of the reduction of rho, which is open in GQ; res is an *)
@@ -56,7 +52,7 @@
 (* the conditions of the families are read off the matrices: the             *)
 (* characteristic polynomial for the unipotent one, the line through the     *)
 (* first column of a matrix of unit determinant for the strictly ordinary    *)
-(* one (the twin here of ORDINARY_CONDITION_OF_MATRIX_ORDINARY_LINE).        *)
+(* one.                                                                      *)
 (* For the strict condition p^(n+1) = 0 in the quotient turns the p-adic     *)
 (* congruence between the two scalars into an equality.                      *)
 (*                                                                           *)
@@ -107,8 +103,7 @@ prioritize_num();;
 (* THE ASSEMBLY. A lift that has the determinant, the family and the kernel  *)
 (* condition has its class in deformations_cond of that problem. So a type   *)
 (* clause of the R = T theorems comes down, at every level n, to four        *)
-(* statements about the one lift: mlt0_type_reduce gives them as the exact   *)
-(* antecedents, in the variables of the clause.                              *)
+(* statements about the one lift.                                            *)
 (* ========================================================================= *)
 
 let ML_TYPE_CLASS_GEN = prove
@@ -253,9 +248,7 @@ let RING_HOMOMORPHISM_OF_NUM_CONG_NILPOTENT = prove
 (* over a local ring, in the free module of rank 2 (vectors indexed from 0): *)
 (* the column is unimodular; a matrix that multiplies it by a scalar acts on *)
 (* its image by that scalar; and "m v - z v lies on the line" is the         *)
-(* condition "m acts by z modulo the line" of ordinary.ml. These are the     *)
-(* steps of ladderord.ml's ORDINARY_CONDITION_OF_MATRIX_ORDINARY_LINE, made  *)
-(* lemmas.                                                                   *)
+(* condition "m acts by z modulo the line" of ordinary.ml.                   *)
 (* ------------------------------------------------------------------------- *)
 
 let RING_MATRIX_COLUMN_UNIMODULAR_2 = prove
@@ -457,8 +450,7 @@ let MATRIX_ACTION_LINE_QUOTIENT_1_2 = prove
   MATCH_MP_TAC RING_ADD_SYM THEN ASM_SIMP_TAC[RING_MUL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The strictly ordinary condition of ordinary.ml from the matrix line: the  *)
-(* twin of ladderord.ml's ORDINARY_CONDITION_OF_MATRIX_ORDINARY_LINE.        *)
+(* The strictly ordinary condition of ordinary.ml from the matrix line.      *)
 (* On D each element multiplies the first column of P by hb(psi x) z and     *)
 (* acts by z modulo the line; N acts trivially modulo the line.              *)
 (* ------------------------------------------------------------------------- *)
@@ -528,7 +520,7 @@ let STRICT_ORDINARY_CONDITION_OF_MATRIX_LINE = prove
 (* ========================================================================= *)
 (* THE LEVELS. For a residue map pa : a -> k (a local, k its residue field)  *)
 (* the ring of level n is a/(ker pa)^(n+1), with the structure maps of the   *)
-(* type clauses of the R = T theorems (twtowerh1.ml): the coset map and      *)
+(* type clauses of the R = T theorems: the coset map and                     *)
 (* ring_quotient_lift .. pa. It is local with residue map the lift of pa,    *)
 (* nontrivial, and finite when a is Noetherian and k finite.                 *)
 (* ========================================================================= *)
@@ -636,9 +628,9 @@ let ML_TYPE_LEVEL_FINITE = prove
 (* ========================================================================= *)
 (* THE RESTRICTION res : GQ -> G_S (GQ the Galois group of Q-bar over its    *)
 (* prime field, G_S that of the maximal extension unramified outside the set *)
-(* Sp of primes; the setting of twtowerh1.ml). It is an epimorphism          *)
-(* (maxunramified.ml), continuous (galrep.ml) and, both groups being compact *)
-(* Hausdorff, open (twtower.ml's OPEN_MAP_COMPACT_GROUP_EPIMORPHISM).        *)
+(* Sp of primes). It is an epimorphism (maxunramified.ml), continuous        *)
+(* (galrep.ml) and, both groups being compact Hausdorff, open                *)
+(* (OPEN_MAP_COMPACT_GROUP_EPIMORPHISM).                                     *)
 (* ========================================================================= *)
 
 let ML_TYPE_RES = prove
@@ -709,8 +701,8 @@ let ML_TYPE_RES = prove
 (* THE FACTORIZATION THROUGH G_S. An adic representation rho of GQ over a    *)
 (* Noetherian local ring that is unramified at every prime outside Sp takes  *)
 (* one value on elements with the same restriction: modulo every power of    *)
-(* the maximal ideal this is twtower.ml's GALOIS_REP_UNRAMIFIED_OUTSIDE_     *)
-(* FACTORS (the reduction is at finite level), and the ring is separated     *)
+(* the maximal ideal this is GALOIS_REP_UNRAMIFIED_OUTSIDE_FACTORS           *)
+(* (the reduction is at finite level), and the ring is separated             *)
 (* (Krull: galrepcond.ml's RING_COSET_IDEAL_POW_EQ). So there is rhoS with   *)
 (* rhoS (res f) = rho f on GQ and rhoS f = rhoS (res f) for all f, the       *)
 (* function of the frame of the statements below.                            *)
@@ -1283,8 +1275,7 @@ let ML_TYPE_KERNEL_LOCAL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* TB1. The determinant: obligation (ii). delta' is a character with values  *)
-(* in l that is the p-adic cyclotomic character on GQ through res (the text  *)
-(* of the antecedent of TAYLOR_WILES_R_EQ_T_QBAR_ORDP_CAPPED, ladderord.ml); *)
+(* in l that is the p-adic cyclotomic character on GQ through res;           *)
 (* rho has galois_rep_det_cyclotomic. Then at every level det = (coset o ha) *)
 (* o delta' on G_S: galrepdeform.ml's                                        *)
 (* GALOIS_REP_DET_CYCLOTOMIC_FIXED_DETERMINANT_QUOTIENTS on GQ, carried to   *)
@@ -1490,12 +1481,12 @@ let ML_TYPE_FLAT_ACTION_CONG = prove
   ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* TB2. The flat condition at p: the branch v = p of the flat family         *)
-(* (twtowerh1.ml). galois_rep_flat_at gives, at the finite quotient a/(ker   *)
-(* pa)^(n+1), a flat Galois module over the localization of Z at p for the   *)
-(* action of all of GQ; on GQ this action is the lift restricted along res;  *)
-(* ladderord.ml's FLAT_GALOIS_MODULE_PLACE_OF_RAT_LOCALIZED passes to the    *)
-(* valuation ring of the decomposition field.                                *)
+(* TB2. The flat condition at p: the branch v = p of the flat family.        *)
+(* galois_rep_flat_at gives, at the finite quotient a/(ker pa)^(n+1), a flat *)
+(* Galois module over the localization of Z at p for the action of all of    *)
+(* GQ; on GQ this action is the lift restricted along res;                   *)
+(* FLAT_GALOIS_MODULE_PLACE_OF_RAT_LOCALIZED passes to the valuation ring of *)
+(* the decomposition field.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_TYPE_FLAT = prove
@@ -1622,7 +1613,7 @@ let ML_TYPE_FLAT = prove
 
 (* ------------------------------------------------------------------------- *)
 (* TB3. The unipotent condition at a prime q: the branch v <> p of the       *)
-(* families (twtowerh1.ml). galois_rep_unipotent_on_inertia_at says that     *)
+(* families. galois_rep_unipotent_on_inertia_at says that                    *)
 (* every inertia element at every place over q has the characteristic        *)
 (* polynomial of the identity; this passes to the quotient ring, and at      *)
 (* the chosen place (Vq q,Mq q) it is unipotent_condition for the lift of    *)
@@ -1758,7 +1749,7 @@ let ML_TYPE_UNIPOTENT = prove
 
 (* ------------------------------------------------------------------------- *)
 (* TB4. The strictly ordinary condition at p: the branch v = p of the strict *)
-(* family (twtowerh1.ml). chi is a function with values in l on the          *)
+(* family. chi is a function with values in l on the                         *)
 (* decomposition group at p that is the p-adic cyclotomic character there (a *)
 (* congruence modulo p^e for every e). galois_rep_strict_ordinary_at passes  *)
 (* to the quotient ring a_n; there p^(n+1) = 0, so the congruence            *)
@@ -2014,16 +2005,6 @@ let ML_TYPE_STRICT = prove
     ASM_SIMP_TAC[RING_SUB_EQ_0; RING_MUL; RING_OF_NUM];
     ALL_TAC] THEN
   EXISTS_TAC `z:B->bool` THEN REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC);;
-
-(* ========================================================================= *)
-(* THE TYPE CLAUSES. The two corollaries: the type clause of the R = T       *)
-(* theorems in their own text, for rhoS over (a,ha,pa) in place of rhoT      *)
-(* over (Th,hT,pT), with the family written out (QbT v replaced by the       *)
-(* right side of its defining antecedent). At every level n the four         *)
-(* obligations of ML_TYPE_CLASS_GEN are TB0 (lift and open kernel), TB1      *)
-(* (determinant), and for a place v of the family TB2 / TB4 at v = p and     *)
-(* TB3 at v <> p.                                                            *)
-(* ========================================================================= *)
 
 the_interface := ml_rt_type_saved_interface;;
 type_invention_error := ml_rt_type_saved_tie;;

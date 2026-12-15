@@ -5,9 +5,7 @@
 (* by ring_of_num (laurent_field k) N.                                       *)
 (* Proof: compare coefficients (LAURENT_COEFF_EQ): at an index i divisible by *)
 (* N both sides give i times the coefficient of z at i div N, since           *)
-(* ring_of_int k (N * d) = N * d; elsewhere both are 0. The coefficient of a  *)
-(* ring_of_num multiple is a local copy of LAURENT_COEFF_RING_OF_NUM_MUL      *)
-(* (FLT/ectatemodeval.ml, outside this closure).                              *)
+(* ring_of_int k (N * d) = N * d; elsewhere both are 0.                      *)
 (* ========================================================================== *)
 
 needs "Library/binomial.ml";;
@@ -211,7 +209,6 @@ let LAURENT_THETA_QEXPAND = prove
          ring_mul (laurent_field k) (ring_of_num (laurent_field k) N)
                   (laurent_qexpand k N (laurent_theta k z))`,
   REPEAT STRIP_TAC THEN
-  (* local copy of LAURENT_COEFF_RING_OF_NUM_MUL (FLT/ectatemodeval.ml) *)
   SUBGOAL_THEN
    `!i n w. w IN ring_carrier(laurent_field(k:A ring))
             ==> laurent_coeff k i

@@ -1,13 +1,5 @@
 (* ========================================================================= *)
-(* Hecke eigenforms, integrality of tau, and Ramanujan's congruence mod 691. *)
-(*                                                                           *)
-(* The divisor sums satisfy the Hecke relation                               *)
-(*   sum_{e | (n,N)} e^s sigma_s(nN/e^2) = sigma_s(n) sigma_s(N)             *)
-(* (DSIGMA_HECKE, by an explicit gcd bijection), so E_k is an eigenform of   *)
-(* every T_n with eigenvalue sigma_{k-1}(n) (HECKE_EISNORM). For any         *)
-(* normalized eigenform the eigenvalues are the coefficients, which are      *)
-(* multiplicative and satisfy the recursion at prime powers                  *)
-(* (HECKE_EIGENFORM_QCOEFF, HECKE_EIGENFORM_MULTIPLICATIVE).                 *)
+(* Integrality of tau.                                                       *)
 (*                                                                           *)
 (* zqexp f says that f has a q-expansion with integer coefficients; this is  *)
 (* closed under sums, products and integer multiples. With E4 = 1 + 240 F    *)
@@ -15,11 +7,6 @@
 (*   Delta = (3 E4 - 2 E6 - 1)/1728 + 100 F^2 + 8000 F^3 - 147 G^2,          *)
 (* and 12 divides 5 sigma_3(n) + 7 sigma_5(n), so Delta has integral         *)
 (* coefficients (ZQEXP_DELTA) and tauz n is tau(n) as an integer (TAUZ).     *)
-(*                                                                           *)
-(* The cusp form E12 - E4 E8 equals (eisconst 12 - 720) Delta. With          *)
-(* tau(2) = -24, its coefficient of q^2 gives eisconst 12 = 65520/691        *)
-(* (EISCONST_12) and zeta(12) = 691 pi^12 / 638512875 (ZETA_12), and then    *)
-(* Ramanujan's congruence tau(n) == sigma_11(n) (mod 691) (RAMANUJAN_691).   *)
 (* ========================================================================= *)
 (* Pruned for this repository: 26 of the 43 theorems of this file are kept.  *)
 
@@ -28,10 +15,6 @@ let mf_ramanujan_saved_interface = !the_interface;;
 prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
-
-(* ------------------------------------------------------------------------- *)
-(* The Hecke relation for divisor sums.                                      *)
-(* ------------------------------------------------------------------------- *)
 
 let GCD_COPRIME_FACTORS = prove
  (`!x y. ~(y = 0)
@@ -392,10 +375,6 @@ let TAUZ_2 = prove
   REWRITE_TAC[GSYM CX_NEG; CX_INJ] THEN
   ONCE_REWRITE_TAC[int_eq] THEN REWRITE_TAC[int_neg_th; int_of_num_th] THEN
   REAL_ARITH_TAC);;
-
-(* ------------------------------------------------------------------------- *)
-(* Ramanujan's congruence tau(n) == sigma_11(n) (mod 691).                   *)
-(* ------------------------------------------------------------------------- *)
 
 let ZQEXP_EISNORM_8 = prove
  (`zqexp (eisenstein_e 8)`,

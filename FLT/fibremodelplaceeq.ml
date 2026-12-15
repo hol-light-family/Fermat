@@ -1,10 +1,3 @@
-(* ========================================================================== *)
-(* Places of the function field of X_0(N) in characteristic l agreeing on a  *)
-(* chart of a fibre model: two places containing j (resp. 1/j) whose         *)
-(* nonunits agree on the image of the finite (resp. infinite) chart are      *)
-(* equal, through the integral closure of k[t] (a Dedekind domain) and the   *)
-(* equality of valuation subrings over a Dedekind domain.                    *)
-(* ========================================================================== *)
 (* Pruned for this repository: 2 of the 4 theorems of this file are kept.    *)
 
 let fibremodelplaceeq_saved_interface = !the_interface;;
@@ -389,12 +382,6 @@ let X0_FUNCTION_FIELD_PLACE_EQ_OF_JQ_CLOSURE_NONUNITS = prove
                MODULAR_JQ_IN_X0_FUNCTION_FIELD] THEN
   MATCH_MP_TAC TWO_CHART_INV_TRANSCENDENTAL THEN
   ASM_SMT_TAC[field_extension; ring_monomorphism]);;
-
-(* -------------------------------------------------------------------------- *)
-(* MODULAR_FIBREMODEL_PLACE_EQ_OF_INF_CHART_NONUNITS: the same at the         *)
-(* chart at infinity (1/j in both places, nonunits agreeing on the image     *)
-(* of the infinite chart), with the same separability hypothesis.            *)
-(* -------------------------------------------------------------------------- *)
 
 prioritize_real();;
 the_interface := fibremodelplaceeq_saved_interface;;

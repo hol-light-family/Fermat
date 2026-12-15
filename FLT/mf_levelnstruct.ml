@@ -1,29 +1,17 @@
 (* ========================================================================= *)
 (* The level-N structure: the N-torsion points of the curves C / (Z t + Z),  *)
-(* which wp separates up to sign, and the q^(1/N)-expansions of the Fricke   *)
-(* functions at them.                                                        *)
+(* which wp separates up to sign.                                            *)
 (*                                                                           *)
-(*   TORSION_POINT_COORDS, TORSION_POINT_IN_LATTICE: N z lies in the         *)
-(*   lattice iff z = (r t + s)/N with r, s integers, and (r t + s)/N lies in *)
-(*   it iff N divides r and s.                                               *)
+(*   TORSION_POINT_IN_LATTICE: (r t + s)/N lies in the lattice iff N divides *)
+(*   r and s.                                                                *)
 (*                                                                           *)
 (*   WP_TORSION_EQ: for N-torsion points off the lattice, wp t ((r t + s)/N) *)
 (*   = wp t ((r' t + s')/N) iff (r, s) = +-(r', s') mod N.                   *)
 (*                                                                           *)
 (*   FRICKE_FUNCTION_EISNORM: f_a = -(E4 E6 / (2592 Delta)) wp / (2 pi i)^2. *)
 (*                                                                           *)
-(*   WP_TORSION_QEXPANSION, FRICKE_FUNCTION_TORSION_QEXPANSION: for          *)
-(*   0 <= r, s < N not both 0, with u = zeta_N^s q_N^r and q_N = e^(2 pi i   *)
-(*   t / N), f_(r/N, s/N)(t) = -(E4 E6 / (2592 Delta))(t) (1/12 + u/(1-u)^2  *)
-(*   + sum_n wpqcoeff u n q_N^(N n)).                                        *)
-(*                                                                           *)
-(*   LEVEL_N_STRUCTURE_PACKAGE: the three statements together.               *)
-(*                                                                           *)
 (* Proofs. The separation is WP_TWO_TO_ONE one way and WP_PERIODIC, WP_EVEN  *)
-(* the other, with LATTICE_REAL_COORDS for the lattice conditions. The       *)
-(* expansions are WP_QEXPANSION at z = (r t + s)/N, where |Im z| = (r/N) Im  *)
-(* t < Im t, e^(2 pi i z) = zeta_N^s q_N^r (QNOME_1_TORSION) and q = q_N^N   *)
-(* (QNOME_1_POW).                                                            *)
+(* the other, with LATTICE_REAL_COORDS for the lattice conditions.           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 8 theorems of this file are kept.    *)
 
@@ -35,8 +23,7 @@ prioritize_real();;
 prioritize_complex();;
 
 (* ------------------------------------------------------------------------- *)
-(* The N-torsion points of C / (Z t + Z) are the points (r t + s)/N, and wp  *)
-(* separates those off the lattice up to sign.                               *)
+(* wp separates the points (r t + s)/N off the lattice up to sign.           *)
 (* ------------------------------------------------------------------------- *)
 
 let TORSION_POINT_IN_LATTICE = prove
@@ -128,9 +115,7 @@ let WP_TORSION_EQ = prove
         REWRITE_TAC[WP_EVEN]]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The Fricke functions in terms of E4, E6 and Delta, and their              *)
-(* q^(1/N)-expansions at the N-torsion points: with u = zeta_N^s q_N^r and q *)
-(* = q_N^N, WP_QEXPANSION is a series in q_N = e^(2 pi i t / N).             *)
+(* The Fricke functions in terms of E4, E6 and Delta.                        *)
 (* ------------------------------------------------------------------------- *)
 
 let FRICKE_FUNCTION_EISNORM = prove

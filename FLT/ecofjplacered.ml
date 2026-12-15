@@ -202,8 +202,7 @@ let EC_TORS_SUBFIELD_GENERATED_EQ_OF_CARD = prove
   ASM_SIMP_TAC[EC_TORS_SUBFIELD_GENERATED_SUBSET]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Conjugation of covs along a ring map (M2 promotion of the local let       *)
-(* UCI_COV_INV_MUL_HOM of FLT/ecrathom.ml).                                  *)
+(* Conjugation of covs along a ring map.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let EC_COV_INV_MUL_MAP = prove

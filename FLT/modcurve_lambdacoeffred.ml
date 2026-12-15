@@ -1,14 +1,9 @@
 (* ========================================================================== *)
-(* Reduction of the Legendre-lambda evaluation. For a field l, a subring v   *)
-(* of l and a ring homomorphism red from v to a field k, the q-expansion of  *)
-(* a Laurent series with coefficients in v again has coefficients in v and   *)
-(* commutes with the coefficientwise reduction; lambda(q) has integral       *)
-(* coefficients and reduces to lambda(q) over k; hence the evaluation of a   *)
-(* two-variable polynomial over v at (lambda(q), lambda(q^N)) has            *)
-(* coefficients in v and reduces to the evaluation of the reduced polynomial *)
-(* at the lambda series over k.                                              *)
+(* For a field l, a subring v of l and a ring homomorphism red from v to a   *)
+(* field k, the q-expansion of a Laurent series with coefficients in v again *)
+(* has coefficients in v and commutes with the coefficientwise reduction.    *)
 (* As in FLT/modcurve_charpred.ml (laurent_integral_coeffs,                  *)
-(* laurent_coeffmap) and FLT/modcurve_lambdaeval.ml (lambda_eval).           *)
+(* laurent_coeffmap).                                                        *)
 (* ========================================================================== *)
 
 let modcurve_lambdacoeffred_saved_interface = !the_interface;;
@@ -239,14 +234,5 @@ let LAURENT_COEFFMAP_INTEGRAL_QEXPAND = prove
    [ASM_MESON_TAC[LAURENT_INTEGRAL_COEFFS; IN_ELIM_THM]; ALL_TAC] THEN
   DISCH_THEN(fun th -> REWRITE_TAC[CONJUNCT2 th]) THEN
   COND_CASES_TAC THEN ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The two-variable polynomials over v are poly_ring (subring_generated l v) *)
-(* {0,1}, the evaluation at (lambda(q), lambda(q^N)) is lambda_eval l N v,   *)
-(* the series with coefficients in v are laurent_integral_coeffs l v, the    *)
-(* coefficientwise reduction is laurent_coeffmap (l,k) red, the evaluation   *)
-(* of the reduced polynomial is poly_extend with laurent_const k o red; the  *)
-(* membership is the first conjunct.                                         *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_lambdacoeffred_saved_interface;;

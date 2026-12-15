@@ -1,9 +1,8 @@
 (* ========================================================================= *)
 (* Modularity lifting: THE RUNGS OF A CHAIN OF INSERTED PRIMES on the side   *)
-(* of the Hecke rings (antecedent 62 of ML_RT_TOP_FLAT and antecedent 63 of  *)
-(* ML_RT_TOP_ORD, the R = T theorems on universal deformation rings whose    *)
-(* statements are terms of FLT/ml_rt_chain_texts.ml, at the Hecke data       *)
-(* of the automorphic side).                                                 *)
+(* of the Hecke rings (antecedent 62 and antecedent 63 of the R = T theorems *)
+(* on universal deformation rings whose statements are terms of              *)
+(* FLT/ml_rt_chain_texts.ml, at the Hecke data of the automorphic side).     *)
 (*                                                                           *)
 (* THE CHAIN. Inserted primes qi 0, .., qi (ni - 1); levels NI ix for        *)
 (* ix <= ni with NI ni the minimal level and NI ix = NI (SUC ix) * qi ix     *)
@@ -18,20 +17,22 @@
 (* lambda terms in the index.                                                *)
 (*                                                                           *)
 (* MAIN STATEMENTS. CHAIN_RUNGS_FLAT: under the frame of the lift for a      *)
-(* curve good at p (the antecedents 1 to 42 of ML_RT_TOP_FLAT, the curve,    *)
-(* its minimal level N0, the set Smin, the chain and the coefficient ring)   *)
-(* and the DATA with NI ni = N0, there are imI, jmI, dlI such that for every *)
-(* ix < ni the 56 clauses of the rung ix of ML_RT_TOP_FLAT hold at the       *)
-(* lambda terms. CHAIN_RUNGS_ORD: the same under the frame of the lift for a *)
-(* curve multiplicative at p (the flat chain below the rung at p).           *)
+(* curve good at p (the antecedents 1 to 42 of ml_rt_top_flat_text, the      *)
+(* curve, its minimal level N0, the set Smin, the chain and the coefficient  *)
+(* ring) and the DATA with NI ni = N0, there are imI, jmI, dlI such that for *)
+(* every ix < ni the 56 clauses of the rung ix of ml_rt_top_flat_text hold   *)
+(* at the lambda terms. CHAIN_RUNGS_ORD: the same under the frame of the     *)
+(* lift for a curve multiplicative at p (the flat chain below the rung at    *)
+(* p).                                                                       *)
 (*                                                                           *)
-(* HOW THE PROOFS GO. One rung is ML_RUNG_SQ_TSIDE (FLT/                     *)
-(* ml_aut_rungsq_tside_step.ml) at N := NI (SUC ix), the unprimed letters at *)
-(* SUC ix, the primed ones at ix. Of its hypotheses, those on one level are  *)
-(* conjuncts of the DATA at SUC ix, those on the two levels conjuncts of the *)
-(* link at ix, those on the upper level conjuncts of the DATA at ix with the *)
-(* level written NI (SUC ix) * qi ix EXP 2. Proved here: the head and the    *)
-(* frame of the rung by the arithmetic of the levels (MLJR_LEVELS_FRAME:     *)
+(* HOW THE PROOFS GO. One rung is ML_RUNG_SQ_TSIDE                           *)
+(* (FLT/ml_aut_rungsq_tside_step.ml) at N := NI (SUC ix), the unprimed       *)
+(* letters at SUC ix, the primed ones at ix. Of its hypotheses, those on one *)
+(* level are conjuncts of the DATA at SUC ix, those on the two levels        *)
+(* conjuncts of the link at ix, those on the upper level conjuncts of the    *)
+(* DATA at ix with the level written NI (SUC ix) * qi ix EXP 2. Proved here: *)
+(* the head and the frame of the rung by the arithmetic of the levels        *)
+(* (MLJR_LEVELS_FRAME:                                                       *)
 (* the primes of NI ix are in Smin or are qi j with ix <= j; the primes of   *)
 (* Smin other than p divide NI ix exactly once; squares only at the inserted *)
 (* primes, no cubes); the clause L1 on the squares (MLJR_LEVEL_L1, by        *)
@@ -56,10 +57,9 @@
 (* R = T theorem with                                                        *)
 (* its frame, the facts on the minimal level and the clause L3 at t = p as   *)
 (* arguments, so that the chain of the levels divisible by p exactly once    *)
-(* (ML_RUNG_SQ_TSIDE_STRICT and the R = T statement of that family) can use  *)
-(* them with its own                                                         *)
-(* proof of the clause at p; the two theorems of this file are the instances *)
-(* at the flat family.                                                       *)
+(* (the R = T statement of that family) can use them with its own proof of   *)
+(* the clause at p; the two theorems of this file are the instances at the   *)
+(* flat family.                                                              *)
 (*                                                                           *)
 (* The statements of Section 5 are built by code from the statements of the  *)
 (* theorems they use; the derivation (Section 4) is by rules. No constant    *)
@@ -77,13 +77,14 @@
 
 let ml_rt_chain_rungs_saved_tie = !type_invention_error;;
 type_invention_error := false;;
-(* ML_RUNG_SQ_TSIDE; in its closure MLRSQT_LEVEL_SQ_NONZERO, MLRSQT_PRIME_   *)
-(* DIVIDES_MUL_SQ, MLRSQT_POW_DIVIDES_MUL_SQ, MLRSQT_FRAME_UP_PRIMES,        *)
-(* MLRSQT_FRAME_UP_ONCE, MLRSQT_LEVEL_UP_SQ, the terms of the letters of a   *)
-(* level (mlrsqt_kk, mlrsqt_th_n and the others) and the tools mlrsqt_var,   *)
-(* mlrsqt_from_pool, mlrsqt_mp, mlrsqt_spec, mlrsqt_use, mlrsqt_use_beta,    *)
-(* mlrsqt_first_consequent (FLT/ml_aut_rungsq_tside.ml); ML_T1_RING,         *)
-(* MLT1_TTL, MLT1_TTL_CARRIER (FLT/ml_aut_t1.ml).                            *)
+(* ML_RUNG_SQ_TSIDE; in its closure MLRSQT_LEVEL_SQ_NONZERO,                 *)
+(* MLRSQT_PRIME_DIVIDES_MUL_SQ, MLRSQT_POW_DIVIDES_MUL_SQ,                   *)
+(* MLRSQT_FRAME_UP_PRIMES, MLRSQT_FRAME_UP_ONCE, MLRSQT_LEVEL_UP_SQ, the     *)
+(* terms of the letters of a level (mlrsqt_kk, mlrsqt_th_n and the others)   *)
+(* and the tools mlrsqt_var, mlrsqt_from_pool, mlrsqt_mp, mlrsqt_spec,       *)
+(* mlrsqt_use, mlrsqt_use_beta, mlrsqt_first_consequent                      *)
+(* (FLT/ml_aut_rungsq_tside.ml); ML_T1_RING, MLT1_TTL,                       *)
+(* MLT1_TTL_CARRIER (FLT/ml_aut_t1.ml).                                      *)
 needs "FLT/ml_aut_rungsq_tside_step.ml";;
 (* ML_T1_LEVEL_L3.                                                           *)
 prioritize_int();;
@@ -111,8 +112,8 @@ needs "FLT/tamepowers.ml";;
 needs "FLT/ordline.ml";;
 needs "FLT/valuationtr23.ml";;
 needs "FLT/ml_rt_type.ml";;
-(* ml_rt_top_flat_text, ml_rt_top_ord_text: the statements of ML_RT_TOP_FLAT *)
-(* and ML_RT_TOP_ORD (the antecedents of the frame and the rung as terms).   *)
+(* ml_rt_top_flat_text, ml_rt_top_ord_text: the statements (the antecedents  *)
+(* of the frame and the rung as terms).                                      *)
 prioritize_int();;
 prioritize_num();;
 prioritize_real();;
@@ -1019,9 +1020,9 @@ let mljr_rungs_prove (rung_th:thm) (nrho:int) (n0:term)
 (* ========================================================================= *)
 
 (* The flat chain: the frame of the lift for a curve good at p (the          *)
-(* antecedents 1 to 42 of ML_RT_TOP_FLAT between the hypotheses on the curve *)
-(* and those on Smin, the chain and the coefficient ring); the rung is the   *)
-(* antecedent 62.                                                            *)
+(* antecedents 1 to 42 of ml_rt_top_flat_text between the hypotheses on the  *)
+(* curve and those on Smin, the chain and the coefficient ring); the rung is *)
+(* the antecedent 62.                                                        *)
 
 let mljr_flat_stm =
   mljr_statement ML_RUNG_SQ_TSIDE 8 `N0:num` ml_rt_top_flat_text
@@ -1035,9 +1036,9 @@ let CHAIN_RUNGS_FLAT =
 
 (* The flat chain below the rung at p: the frame of the lift for a curve     *)
 (* multiplicative at p (the antecedents 1 to 29, 31 to 36 and 38 to 43 of    *)
-(* ML_RT_TOP_ORD); the rung is the antecedent 63. The variables of the curve *)
-(* and of its level stand after those of the R = T theorem, in the order of  *)
-(* their first occurrence in the frame.                                      *)
+(* ml_rt_top_ord_text); the rung is the antecedent 63. The variables of the  *)
+(* curve and of its level stand after those of the R = T theorem, in the     *)
+(* order of their first occurrence in the frame.                             *)
 
 let mljr_ord_stm =
   mljr_statement ML_RUNG_SQ_TSIDE 8 `N0:num` ml_rt_top_ord_text

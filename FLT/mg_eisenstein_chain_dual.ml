@@ -19,7 +19,8 @@
 (*  - general lemmas on a pairing e of a subgroup s of a group G with        *)
 (*    values other than 0 in an integral domain, multiplicative in each      *)
 (*    argument: the rules for the neutral element, powers, inverses and      *)
-(*    quotients on both sides (PAIRING_LEFT_ID, .., PAIRING_RIGHT_DIV), the  *)
+(*    quotients on the left and for powers and quotients on the right        *)
+(*    (PAIRING_LEFT_ID, .., PAIRING_RIGHT_DIV), the                          *)
 (*    elements orthogonal to a given one are closed under the group          *)
 (*    operations (PAIRING_LEFT_ORTHOGONAL), and THE QUADRATIC ADJOINT: if    *)
 (*    ph maps s into itself and e (ph x) (ph y) = e x y ^ c, then with       *)
@@ -60,12 +61,12 @@
 (*    sets of the filtration). The statement also has "q divides p - 1",     *)
 (*    which the proof does not use. It rests on two theorems on the          *)
 (*    automorphisms of k: the cyclotomic character is multiplicative         *)
-(*    (QBAR_CYCLOTOMIC_CHARACTER_MULTIPLICATIVE of FLT/                      *)
-(*    mg_eisenstein_chain_setting.ml), and every automorphism has a          *)
+(*    (QBAR_CYCLOTOMIC_CHARACTER_MULTIPLICATIVE of                           *)
+(*    FLT/mg_eisenstein_chain_setting.ml), and every automorphism has a      *)
 (*    conjugate of a Frobenius element at a prime r outside {p,q} that       *)
 (*    generates the same cyclic group on J[q^m] and satisfies the quadratic  *)
-(*    equation there (JZERO_FROBENIUS_GENERATOR of FLT/                      *)
-(*    mg_eisenstein_chain_main.ml).                                          *)
+(*    equation there (JZERO_FROBENIUS_GENERATOR of                           *)
+(*    FLT/mg_eisenstein_chain_main.ml).                                      *)
 (* Numeral priority: num, then int, then real, pinned after the needs lines; *)
 (* the interface and type_invention_error are restored at the end.           *)
 (* ========================================================================= *)
@@ -231,7 +232,8 @@ let PAIRING_LEFT_INV = prove
   ASM_SIMP_TAC[IN_SUBGROUP_INV; GROUP_MUL_LINV] THEN MESON_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The same in the right argument: the rules above for \x y. e y x.          *)
+(* Powers and quotients in the right argument: the rules above for           *)
+(* \x y. e y x.                                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let PAIRING_RIGHT_POW = prove

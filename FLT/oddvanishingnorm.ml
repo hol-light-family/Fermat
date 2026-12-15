@@ -1,15 +1,3 @@
-(* ========================================================================= *)
-(* Odd vanishing of norm parts (V2).                                         *)
-(*                                                                           *)
-(* For number fields k and l along h, sg in the Galois group of order n and  *)
-(* degree n, and a function on GL_2 of the adeles of l that is odd above a   *)
-(* nonzero prime p of the integers of k: the semi-local determinant order    *)
-(* is invariant under the Galois action, h of the norm is the product of     *)
-(* the n Galois conjugates, the kernel term at d vanishes when the p-adic    *)
-(* valuation of the norm of det d is even, a norm class of a matrix with     *)
-(* square determinant has that even valuation, and so the central and        *)
-(* unipotent norm parts of the twisted adelic kernel vanish.                 *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 7 theorems of this file is kept.     *)
 
 needs "Multivariate/measure.ml";;

@@ -217,8 +217,7 @@ let VSUM_NUMSEG_LT_FAMILY_CLOSED = prove
 (* when f1, f2 are continuous and f1 has compact support; the convolution    *)
 (* of a compactly supported function with a locally constant compactly       *)
 (* supported one is locally constant with compact support (any measure on    *)
-(* the group; model: IS_FIN_TEST_FACTOR_INTEGRAL_MUL of                      *)
-(* FLT/fintestconv.ml); bilinearity over finite sums.                        *)
+(* the group); bilinearity over finite sums.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let CONVOLUTION_INTEGRAND_CONTINUOUS_BOREL_INTEGRABLE = prove
@@ -645,9 +644,10 @@ let STFC_PARTS_LAMBDA = prove
 (* The value of a function with a unit factorization over s at a point x of  *)
 (* GL2 of the adeles: the archimedean factor times the product over s of the *)
 (* local components when x is integral at the primes outside s, and 0        *)
-(* otherwise. This is the form of the function in ADELE_GL2_HAAR_INTEGRAL_   *)
-(* LOCAL_PRODUCT. Then: integrality outside s of y^-1 x for an integral y,   *)
-(* and the integrand of the convolution of two such functions.               *)
+(* otherwise. This is the form of the function in                            *)
+(* ADELE_GL2_HAAR_INTEGRAL_LOCAL_PRODUCT. Then: integrality outside s of     *)
+(* y^-1 x for an integral y, and the integrand of the convolution of two     *)
+(* such functions.                                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let STFC_UNIT_FACT_VALUE = prove

@@ -1,7 +1,6 @@
 (* ========================================================================= *)
-(* Fourier inversion for the standard local additive character psi_p of      *)
-(* Q_p and a self-dual Haar measure: if m is a Haar measure on Q_p with      *)
-(* m(Z_p) = 1, then tate_fourier (tate_fourier f) y = f(-y) for every        *)
+(* Fourier inversion for the standard local additive character and a         *)
+(* self-dual Haar measure: tate_fourier (tate_fourier f) y = f(-y) for every *)
 (* Schwartz-Bruhat function f.                                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
@@ -18,8 +17,7 @@ needs "FLT/haarquotient.ml";;
 let SELF_DUAL_HAAR_INTEGERS_MUL_LEVEL_BALL,
     TATE_FOURIER_FOURIER_STANDARD_LOCAL_CHARACTER_SELF_DUAL,
     HAAR_MEASURE_ADIC_VALUATION_BALL_ZPOW =
-  (* shared local helpers (SD2P_CNT block from principalseries_span.ml;
-      SD2_* as for T1) *)
+  (* shared local helpers *)
   let SD2P_A = `adic_completion_ring (r:A ring) p` in
   let SD2P_JP = `ring_fractionate (adic_completion_ring (r:A ring) p)
                   {a | ring_regular (adic_completion_ring r p) a}` in

@@ -4,8 +4,7 @@
 (*                                                                           *)
 (* jzero_reduction_modl k h N l (v,m) red: red is a reduction map of the     *)
 (* Jacobian J_0(N) at the place (v,m) of k over the prime l, a predicate     *)
-(* with its laws (the manner of jzero_good_reduction_specialization,         *)
-(* FLT/mazurdoor.ml). k is an algebraic closure of the rationals             *)
+(* with its laws. k is an algebraic closure of the rationals                 *)
 (* through h, jzero k h N the Jacobian (FLT/jzerohecke.ml), the target       *)
 (* is jzero_c of the residue field of the place (FLT/jzerofrobmodl.ml).      *)
 (* The laws, one conjunct each:                                              *)
@@ -31,8 +30,7 @@
 (* jzerofrobmodl.ml (jzero, hecke_operator_along, jzero_c and the operators  *)
 (* in characteristic l), flatrep.ml (flat_galois_module, galois_rep_flat_at, *)
 (* rat_localized_at), curvetatepair.ml (tate_module), mf_heckealgebra.ml     *)
-(* (gamma0_hecke_algebra), relgrouplaw.ml, schememorphisms.ml and            *)
-(* smoothmorphisms.ml (the notions of the relative Jacobian).                *)
+(* (gamma0_hecke_algebra) and fibreproducts.ml.                              *)
 (* type_invention_error is off for the needs lines and on for the text of    *)
 (* this file, which is read under prioritize_num; the interface and the flag *)
 (* are restored at the end.                                                  *)
@@ -45,8 +43,8 @@ let mg_pa_defs_saved_tie = !type_invention_error;;
 (* that reads it starts it (the complex numbers last where that load has     *)
 (* none yet): FLT/jzerofrobmodl.ml comes first (FLT/jzerohecke.ml            *)
 (* and mf_heckealgebra.ml are among the files that it reads), then           *)
-(* ml_inputs_transport.ml, flatrep.ml, curvetatepair.ml, relgrouplaw.ml      *)
-(* (schememorphisms.ml among its files) and smoothmorphisms.ml.              *)
+(* ml_inputs_transport.ml, flatrep.ml, curvetatepair.ml and                  *)
+(* fibreproducts.ml.                                                         *)
 type_invention_error := false;;
 needs "FLT/jzerofrobmodl.ml";;
 type_invention_error := false;;

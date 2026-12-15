@@ -1,7 +1,6 @@
 (* ========================================================================== *)
-(* Commutation of the Hecke and diamond operators on J_1(M): the generators   *)
-(* T_l (l prime) and <d> commute pairwise, which discharges the named         *)
-(* hypothesis jone_hecke_diamond_commute_hyp of FLT/jonehyp.ml.               *)
+(* Commutation of the Hecke and diamond operators on J_1(M): the generators  *)
+(* T_l (l prime) and <d> commute pairwise.                                   *)
 (*                                                                            *)
 (* Theorem:                                                                  *)
 (*   HECKE_DIAMOND_COMMUTE_BAR                                                *)
@@ -275,12 +274,5 @@ let HECKE_DIAMOND_COMMUTE_BAR = prove
                HECKE_OPERATOR_ONE_BAR_COMM_DIAMOND_ONE_BAR;
                REWRITE_RULE[o_THM]
                 (ONCE_REWRITE_RULE[FUN_EQ_THM] DIAMOND_ONE_BAR_COMM)]);;
-
-(* -------------------------------------------------------------------------- *)
-(* JONE_HECKE_DIAMOND_COMMUTE_HYP_DISCHARGE: The named hypothesis             *)
-(* jone_hecke_diamond_commute_hyp holds for every k and h: it is discharged  *)
-(* by the theorem above (algebraically closed fields are fields and an       *)
-(* algebraic extension map is a ring homomorphism).                          *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := jonehecke_diamondcomm_saved_interface;;

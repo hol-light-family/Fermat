@@ -1,27 +1,3 @@
-(* ========================================================================= *)
-(* Moebius and quadrant substitutions in Lebesgue integrals.                 *)
-(*                                                                           *)
-(* Integrability: the integral of a non-integrable function is unspecified,  *)
-(* so each theorem here assumes the integrand absolutely integrable. The two *)
-(* Moebius theorems also state that absolute integrability                   *)
-(* transfers across the substitution (an iff), so users need not prove it.   *)
-(*                                                                           *)
-(* Contents:                                                                 *)
-(*   - INTEGRAL_MOEBIUS_SUBSTITUTION_REAL: x |-> (b + x d) / (a + x c) on    *)
-(*     the real line, Jacobian |ad - bc| / (a + x c)^2.                      *)
-(*   - INTEGRAL_MOEBIUS_SUBSTITUTION_COMPLEX: z |-> (b + z d) / (a + z c) on *)
-(*     the complex plane, Jacobian |ad - bc|^2 / |a + z c|^4.                *)
-(*   - INTEGRAL_QUADRANT_NEG_DIV_DIV_SUBSTITUTION: the iterated integral     *)
-(*     over y1 < 0, y2 > 0 under y1 = -u/t, y2 = u/v, Jacobian u/(t v^2).    *)
-(*   - ABSOLUTELY_INTEGRABLE_OCTANT_NEG_DIV_DIV_SUBSTITUTION: absolute       *)
-(*     integrability on the octant under (a,b,c) |-> (a, -b/a, b/c),         *)
-(*     Jacobian b/(a c^2).                                                   *)
-(*   - INTEGRAL_QUADRANT_WEDGE_SUBSTITUTION: the iterated integral over the  *)
-(*     quadrant equals one over the wedge 0 < s, v/s < w, Jacobian v^2/w^3.  *)
-(*   - INTEGRAL_INV_SQUARE_QUADFORM_SHELL: for c < 0 the integral of Q^-2    *)
-(*     over the shell 1 <= Q <= e^2 in R^4 is 2 pi^2 / |c|, where            *)
-(*     Q = a1^2 + a2^2 - c(a3^2 + a4^2).                                     *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 6 theorems of this file is kept.     *)
 
 needs "Multivariate/realanalysis.ml";;
@@ -30,10 +6,8 @@ needs "Multivariate/realanalysis.ml";;
 (* The complex Moebius substitution.                                         *)
 (* ------------------------------------------------------------------------- *)
 
-(* INTEGRAL_MOEBIUS_SUBSTITUTION_COMPLEX. The complex analogue of
-   INTEGRAL_MOEBIUS_SUBSTITUTION_REAL: the real Jacobian of
-   z |-> (b + z d) / (a + z c) is |ad - bc|^2 / |a + z c|^4. Same
-   integrability convention. *)
+(* INTEGRAL_MOEBIUS_SUBSTITUTION_COMPLEX. The real Jacobian of
+   z |-> (b + z d) / (a + z c) is |ad - bc|^2 / |a + z c|^4. *)
 
 let INTEGRAL_MOEBIUS_SUBSTITUTION_COMPLEX =
   let mi_det_cmul = prove

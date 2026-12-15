@@ -23,11 +23,6 @@
 (*      if the representation is a discrete module of G_S, then its          *)
 (*      endomorphisms of trace zero are a discrete module of G_S' under      *)
 (*      conjugation                                                          *)
-(*                                                                           *)
-(* The statements and proofs are those of FLT/twtower.ml and                 *)
-(* FLT/twtowerh1.ml, where these lemmas stand among the deformation          *)
-(* rings of a tower of levels; here they need the files on the extensions    *)
-(* unramified outside a set only (through FLT/twprimesq.ml).                 *)
 (* ========================================================================= *)
 
 let qbarunram_saved_tie = !type_invention_error;;

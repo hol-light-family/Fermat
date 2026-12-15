@@ -1,10 +1,6 @@
 (* ========================================================================== *)
-(* The modular polynomial phi_two vanishes at (j, j(q^2)): the evaluation of  *)
-(* phi_two at the q-expansion of j and of j(q^2) in the Laurent field over Q  *)
-(* is zero. A monic polynomial of degree psi(N) killing (j, j(q^N)) exists    *)
-(* for every N > 0 (EXISTS_MONIC_DEG_EVAL_AT_J_JQN_EQ_0, the construction of  *)
-(* EXISTS_MONIC_EVAL_AT_J_JQN_EQ_0 with its degree kept), and for N = 2 it is *)
-(* phi_two by MODULAR_POLYNOMIAL_DATA_PHI_EQ_PHI_TWO. No new constants.       *)
+(* A monic polynomial of degree psi(N) killing (j, j(q^N)) exists for every  *)
+(* N > 0 (EXISTS_MONIC_DEG_EVAL_AT_J_JQN_EQ_0). No new constants.            *)
 (* ========================================================================== *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 
@@ -274,10 +270,5 @@ let EXISTS_MONIC_DEG_EVAL_AT_J_JQN_EQ_0 = prove
     ASSUME_TAC THENL
      [ASM_SMT_TAC[LAURENT_QEXPAND; FIELD_RATIONAL_FIELD]; ALL_TAC] THEN
     ASM_SIMP_TAC[]]);;
-
-(* -------------------------------------------------------------------------- *)
-(* PHI_TWO_EVAL2_EVAL_AT_J_JQN_TWO_EQ_0: phi_two(j, j(q^2)) = 0 in the       *)
-(* Laurent field over Q.                                                     *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := modcurve_phitwoeval_saved_interface;;

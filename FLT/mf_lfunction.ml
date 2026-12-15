@@ -1,30 +1,8 @@
 (* ========================================================================= *)
-(* Hecke's functional equation and the analytic continuation of the          *)
-(* L-function of a cusp form of level one.                                   *)
-(*                                                                           *)
 (* For a cusp form f of weight k the completed L-function is defined for     *)
 (* every s by an integral over [1,inf) (hlambda),                            *)
-(*   Lambda(s) = int_1^inf f(it) (t^(s-1) + i^k t^(k-s-1)) dt,               *)
-(* which converges since f(it) = O(e^(-2 pi t)) (CUSP_FORM_IMAG_DECAY). For  *)
-(* even k it satisfies Lambda(k-s) = i^k Lambda(s)                           *)
-(* (LAMBDA_FUNCTIONAL_EQUATION).                                             *)
-(*                                                                           *)
-(* For Re s > k/2 + 1 it is the Mellin transform (LAMBDA_MELLIN),            *)
-(*   Lambda(s) = (2 pi)^(-s) Gamma(s) L(f,s).                                *)
-(* The q-series is integrated term by term over [0,inf)                      *)
-(* (SERIES_INTEGRAL_NORM), using int_0^inf                                   *)
-(* e^(-ct) t^(s-1) dt = Gamma(s) c^(-s) (MELLIN_EXP), and the part over      *)
-(* (0,1] is mapped to [1,inf) by t |-> 1/t (INVERSION_CHANGE_OF_VARIABLES)   *)
-(* together with f(i/t) = (it)^k f(it) (MODULAR_FORM_IMAG_INVERSION).        *)
-(*                                                                           *)
-(* Expanding t^(s-1) = exp((s-1) log t) as a power series and integrating    *)
-(* under a dominating function (SERIES_INTEGRAL_DOMINATED) gives Lambda(s)   *)
-(* as a power series in s - 1 converging everywhere (LAMBDA_POWER_SERIES),   *)
-(* so Lambda is entire (LAMBDA_HOLOMORPHIC). Hence                           *)
-(* lfunction k f s = (2 pi)^s Lambda(s) / Gamma(s) is entire                 *)
-(* (LFUNCTION_HOLOMORPHIC) and equals L(f,s) for Re s > k/2 + 1              *)
-(* (LFUNCTION_LSERIES). For Delta, L(Delta,s) = sum tau(n) n^(-s) extends to *)
-(* an entire function with Lambda(12 - s) = Lambda(s) (DELTA_LFUNCTION).     *)
+(*   Lambda(s) = int_1^inf f(it) (t^(s-1) + i^k t^(k-s-1)) dt.               *)
+(* lfunction k f s = (2 pi)^s Lambda(s) / Gamma(s).                          *)
 (* ========================================================================= *)
 (* Pruned for this repository: 14 of the 43 theorems of this file are kept.  *)
 
@@ -33,10 +11,6 @@ let mf_lfunction_saved_interface = !the_interface;;
 prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
-
-(* ------------------------------------------------------------------------- *)
-(* Integrability on half-lines.                                              *)
-(* ------------------------------------------------------------------------- *)
 
 let CLOSED_HALFLINE_DROP = prove
  (`!a. closed {t:real^1 | a <= drop t}`,
@@ -299,8 +273,7 @@ let CPOW_INVERSION = prove
   CONV_TAC COMPLEX_RING);;
 
 (* ------------------------------------------------------------------------- *)
-(* Hecke's completed L-function as an integral over [1,inf), and the         *)
-(* functional equation Lambda(k - s) = i^k Lambda(s).                        *)
+(* Hecke's completed L-function as an integral over [1,inf).                 *)
 (* ------------------------------------------------------------------------- *)
 
 let hlambda = new_definition
@@ -311,7 +284,7 @@ let hlambda = new_definition
            ii pow k * Cx(drop t) cpow (Cx(&k) - s - Cx(&1))))`;;
 
 (* ------------------------------------------------------------------------- *)
-(* The q-series on the imaginary axis and the Mellin transform of its terms. *)
+(* The Mellin transform of the terms of the q-series on the imaginary axis.  *)
 (* ------------------------------------------------------------------------- *)
 
 let MELLIN_KERNEL_REAL = prove
@@ -361,10 +334,6 @@ let MELLIN_EXP_TERM = prove
   SUBGOAL_THEN `&0 < drop t` ASSUME_TAC THENL
    [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   ASM_SIMP_TAC[GSYM cpow; NORM_CPOW_REAL; REAL_CX; RE_CX; RE_SUB]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Hecke: Lambda(s) = (2 pi)^(-s) Gamma(s) L(f,s) for Re s > k/2 + 1.        *)
-(* ------------------------------------------------------------------------- *)
 
 let LEBESGUE_MEASURABLE_UNIT_HALFOPEN = prove
  (`lebesgue_measurable {t:real^1 | &0 < drop t /\ drop t <= &1}`,
@@ -437,11 +406,6 @@ let EXP_PARTIAL_SUM_LE = prove
     FIRST_ASSUM(SUBST1_TAC o MATCH_MP REAL_INFSUM_UNIQUE) THEN
     REWRITE_TAC[FROM_0; INTER_UNIV]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* Lambda(s) as a power series in s - 1: the terms, their continuity,        *)
-(* domination and integrability.                                             *)
-(* ------------------------------------------------------------------------- *)
-
 let CONTINUOUS_ON_CLOG_DROP = prove
  (`(\t. clog(Cx(drop t))) continuous_on {t | &1 <= drop t}`,
   SUBGOAL_THEN `(\t. clog(Cx(drop t))) = clog o (\t. Cx(drop t))`
@@ -469,7 +433,7 @@ let CONTINUOUS_ON_IMAG_AXIS = prove
     REAL_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The analytic continuation of L(f,s), and the case of Delta.               *)
+(* The analytic continuation of L(f,s).                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let lfunction = new_definition

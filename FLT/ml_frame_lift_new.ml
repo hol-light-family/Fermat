@@ -17,10 +17,11 @@
 (*   ML_LIFT_CHI           the three clauses on chi.                         *)
 (*                                                                           *)
 (* The strict condition over the residue field: the base change of the       *)
-(* predicate along the residue map (GALOIS_REP_STRICT_ORDINARY_AT_BASE_      *)
-(* CHANGE of FLT/galrepcond.ml), in which p = 0 turns the congruence         *)
-(* between the two characters into an equality, and STRICT_ORDINARY_         *)
-(* CONDITION_OF_MATRIX_LINE of FLT/ml_rt_type.ml.                            *)
+(* predicate along the residue map                                           *)
+(* (GALOIS_REP_STRICT_ORDINARY_AT_BASE_CHANGE of FLT/galrepcond.ml),         *)
+(* in which p = 0 turns the congruence between the two characters into an    *)
+(* equality, and STRICT_ORDINARY_CONDITION_OF_MATRIX_LINE of                 *)
+(* FLT/ml_rt_type.ml.                                                        *)
 (* ========================================================================= *)
 
 let ml_frame_lift_new_saved_tie = !type_invention_error;;

@@ -1,10 +1,6 @@
 (* ========================================================================= *)
-(* Inputs of the Ihara avoidance head IHARA_AVOIDANCE_LEVEL_LOWERING         *)
-(* (FLT/iaavoid.ml): the complete local ring hypothesis ia2_ca_hyp for       *)
-(* the integral closure of a complete DVR (finite residue field, char 0,     *)
-(* 2 a unit) in a finite extension of its fraction field and of Z_p          *)
-(* (p odd) in a finite extension of Q_p; a V-ring valuation (vring.ml)       *)
-(* on a complete DVR whose filtration is the m-adic one.                     *)
+(* A V-ring valuation (vring.ml) on a complete DVR whose filtration is the   *)
+(* m-adic one.                                                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 3 theorems of this file is kept.     *)
 

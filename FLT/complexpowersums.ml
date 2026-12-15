@@ -1,7 +1,5 @@
 (* ========================================================================= *)
-(* Complex power sums and products: equal power sums give equal products,    *)
-(* and equal products of (1 - a_i^N) for all N >= 1 give equal counts of     *)
-(* each nonzero value.                                                       *)
+(* Complex power sums and products: equal power sums give equal products.    *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 3 theorems of this file are kept.    *)
 

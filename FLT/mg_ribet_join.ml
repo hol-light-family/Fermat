@@ -38,8 +38,9 @@
 (* and the hypotheses of a theorem: here nothing. The step at p is the       *)
 (* theorem MG_SPF.                                                           *)
 (*                                                                           *)
-(* The needs lines, with a name that needs each (the first and the last read *)
-(* files; the others stand for what is cited):                               *)
+(* The needs lines. The first twenty-two (FLT/ml_rt_chain_data.ml to         *)
+(* FLT/ml_p_level3_join.ml) are for the order of the load. The last nine     *)
+(* stand for what is cited, with a name that needs each:                     *)
 (*   FLT/ml_q_llq.ml          LEVEL_LOWERING_UNRAMIFIED_PRIME                *)
 (*   FLT/fermat_reduction.ml  nothing: it stands for the order               *)
 (*                                 in which the files are read               *)
@@ -49,8 +50,6 @@
 (*   FLT/mfnotions.ml         frey_modular_rep_of_level                      *)
 (*   FLT/ecmodlevel.ml        EC_RESIDUALLY_MODULAR_OF_LEVEL_DIVIDES         *)
 (*   FLT/mf_heckealgeigen.ml  GAMMA0_NORMALIZED_EIGENFORM_NONZERO            *)
-(*   FLT/mg_ribet_defs.ml     nothing: it stands for the order               *)
-(*                                 in which the files are read               *)
 (*   FLT/ml_frame_top2.ml     mltop2_open, mltop2_close, mltop2_h_tac        *)
 (*   FLT/mg_g8_close.ml       MG_SPF                                         *)
 (* The file pins the numeral priorities after its needs lines (the natural   *)
@@ -72,28 +71,22 @@ needs "FLT/ml_frame_resdata.ml";;
 needs "FLT/ml_rt_chain_flat_top.ml";;
 needs "FLT/ml_frame_lift_good.ml";;
 needs "FLT/ml_q_llq.ml";;
-(* Priorities and flag as the file ml_q_sqstep.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/ml_aut_coeff.ml";;
-(* Priorities and flag as the file ml_q_sqstep.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/ml_aut_coeffquot.ml";;
-(* Priorities and flag as the file ml_q_sqstep.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/ml_aut_shapiro.ml";;
-(* Priorities and flag as ml_q_sqstep.ml and 1 more file set them here. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_real();;
 prioritize_num();;
 needs "FLT/gl2_projective_line.ml";;
-(* Priorities and flag as ml_q_g7descent.ml and 1 more file set them here. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_num();;
 prioritize_complex();;
 needs "FLT/ml_p_ecfrob.ml";;
-(* Priorities and flag as the file ml_q_sqstep.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/flt_regular.ml";;
 needs "FLT/fermat_reduction.ml";;

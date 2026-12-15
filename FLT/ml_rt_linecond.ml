@@ -23,11 +23,6 @@
 (*      determinant over a local ring spans a line stable under D, modulo    *)
 (*      which N acts trivially and f acts by a scalar z with residue z0,     *)
 (*      then the lift has the line condition                                 *)
-(*                                                                           *)
-(* The definition and the theorems are those of FLT/ml_rt_line.ml and        *)
-(* (the second theorem) of FLT/ordline.ml, with the same names,              *)
-(* statements and proofs; here they need the files on residue maps of local  *)
-(* rings and on the action of matrices on free modules only.                 *)
 (* ========================================================================= *)
 
 let ml_rt_linecond_saved_tie = !type_invention_error;;

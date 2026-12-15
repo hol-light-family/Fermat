@@ -488,11 +488,6 @@ let LAURENT_SUBFIELD_SEPARABLE_OVER_JQ = prove
   UNDISCH_TAC `y INSERT t SUBSET ring_carrier(subfield_generated
                  (laurent_field(k:A ring)) (y INSERT t))` THEN SET_TAC[]);;
 
-(* ------------------------------------------------------------------------- *)
-(* X0_FULL_ONE_ADJOIN_JQ: the full modular function field of level 1 is      *)
-(* generated over k by j.                                                    *)
-(* ------------------------------------------------------------------------- *)
-
 prioritize_real();;
 
 the_interface := modcurve_laurentsep_saved_interface;;

@@ -3,15 +3,15 @@
 (*                                                                           *)
 (* For a number field l and a ring automorphism sg of l, sg acts on          *)
 (* GL_2(A_l) entrywise through the adelic transport adele_transport (l,l) sg *)
-(* of FLT/adele_galois.ml; the action on functions on GL_2(A_l), the         *)
-(* twisted pairing against a measure, and the carrier of the twisted         *)
-(* centralizer of an element of a group. Theorems: the identity acts         *)
-(* trivially, composition, continuity for general_linear_topology,           *)
-(* compatibility with the global points GL_2(l), and the two pairing lemmas. *)
+(* of FLT/adele_galois.ml; the action on functions on GL_2(A_l) and the      *)
+(* carrier of the twisted centralizer of an element of a group. Theorems:    *)
+(* the identity acts trivially, composition, continuity for                  *)
+(* general_linear_topology, and compatibility with the global points         *)
+(* GL_2(l).                                                                  *)
 (*                                                                           *)
 (* sg is a ring automorphism of l (the identity is I, the product is sg o    *)
 (* sh); statements hold on the carrier of GL_2(A_l) (complex values are      *)
-(* real^2, cnj is the complex conjugate).                                    *)
+(* real^2).                                                                  *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 7 theorems of this file are kept.    *)
 
@@ -24,8 +24,8 @@ needs "FLT/twistedorbital.ml";;
 needs "FLT/gltopology.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* The sigma action on GL_2(A_l), on functions and the twisted pairing, and  *)
-(* the twisted centralizer.                                                  *)
+(* The sigma action on GL_2(A_l) and on functions, and the twisted           *)
+(* centralizer.                                                              *)
 (* ------------------------------------------------------------------------- *)
 
 (* The entrywise action of sg through the adelic transport of                *)

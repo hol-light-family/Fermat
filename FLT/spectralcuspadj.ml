@@ -1,10 +1,7 @@
 (* ========================================================================= *)
-(* Adjoint of right convolution and right convolution of cuspidal members:   *)
-(* the weighted pairing of right convolution by g with v equals the          *)
-(* pairing with right convolution by the flat adjoint of g, and right        *)
-(* convolution by a factorizable test function preserves the cuspidal        *)
-(* member submodule of a slab fundamental domain; with measure and Haar      *)
-(* measure lemmas on adelic GL2 used by both.                                *)
+(* Adjoint of right convolution: the weighted pairing of right convolution   *)
+(* by g with v equals the pairing with right convolution by the flat adjoint *)
+(* of g; with measure and Haar measure lemmas on adelic GL2.                 *)
 (*                                                                           *)
 (* No new definitions, overloads, infix or priority changes.                 *)
 (* ========================================================================= *)
@@ -396,8 +393,6 @@ let HAAR_GL2_MEASURABLE_RIGHT_TRANSLATE_WEIGHTED =
 (* the translate of u by y is bounded by the ratio of the largest and the    *)
 (* smallest of alpha, beta to the power --sg, times the idele norm of        *)
 (* det y to the power sg, times the integral of the squared norm of u.       *)
-(* The local lemma l202_gdm_measurable_mul_cnj repeats a local lemma of      *)
-(* spectralcuspops.ml.                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let RIGHT_TRANSLATE_NORM_POW_2_INTEGRAL_LE_SLAB =
@@ -1064,8 +1059,6 @@ let SIGMA_FINITE_MEASURE_RESTRICT =
 (* Right convolution by a continuous function g with compact support         *)
 (* maps a continuous Ls-xi function u with modulus sg that is L2 on a        *)
 (* slab fundamental domain s to a function that is L2 on s.                  *)
-(* The local lemmas afp_nrm and mi_norm_le repeat local lemmas of            *)
-(* spectralcuspops.ml.                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let CONV_OP_IN_MEASURE_LP_2_SLAB_FUNDAMENTAL_DOMAIN =

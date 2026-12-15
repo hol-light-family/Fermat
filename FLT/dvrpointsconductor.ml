@@ -16,9 +16,10 @@
 (* points of FREE_REDUCED_COMPLETE_DVR_POINTS with fraction and separator    *)
 (* data (local extended copies of MINIMAL_PRIME_COMPLETE_DVR_POINT and       *)
 (* FREE_REDUCED_COMPLETE_DVR_POINTS of FLT/dvrpoints.ml); one denominator    *)
-(* per point (local copy of FINITELY_GENERATED_TORSION_QUOTIENT_ANNIHILATOR  *)
-(* of FLT/hondamodules.ml); slots from the separators and divisibility in    *)
-(* integral extensions; assembly by induction on the number of points.       *)
+(* per point (local copy of                                                  *)
+(* FINITELY_GENERATED_TORSION_QUOTIENT_ANNIHILATOR); slots from the          *)
+(* separators and divisibility in integral extensions; assembly by induction *)
+(* on the number of points.                                                  *)
 (* All helpers are local lets of the theorem.                                *)
 (* ========================================================================= *)
 

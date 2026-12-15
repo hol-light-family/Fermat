@@ -2,26 +2,20 @@
 (* Split matching at the archimedean places, part 4: the setup, the fibre    *)
 (* integral and the orbital identity.                                        *)
 (*                                                                           *)
-(* Definitions: arch_left_casimir_bar, the left Casimir operator built from  *)
+(* Definition: arch_left_casimir_bar, the left Casimir operator built from   *)
 (* the conjugate complex directions at a complex place (the real-place form  *)
-(* as for casimir_shift), and casimir_bar_shift, its shifted iterate (as     *)
-(* casimir_shift of casimirshift.ml).                                        *)
+(* as for casimir_shift).                                                    *)
 (*                                                                           *)
 (* Top-level theorems: SPM_K3_HAAR, SPM_K3_SETUP, SPM_K3_INCL_ISO,           *)
 (* SPM_K3_PI_MEAS, SPM_K3_PSI_CONT, SPM_K3_TF_CONT, SPM_K3_GL_SC,            *)
-(* SPM_K3_BOREL, SPM_K3_PUSH_SCALE, SPM_K3_TH_TWIST, SPM_K3_PSI_TH,          *)
-(* SPM_K3_BMUL, SPM_K3_R_CONT, SPM_K3_W0_SECTION, SPM_TUBE_UNIFORM,          *)
+(* SPM_K3_PUSH_SCALE, SPM_K3_TH_TWIST, SPM_K3_PSI_TH, SPM_K3_BMUL,           *)
+(* SPM_K3_R_CONT, SPM_K3_W0_SECTION, SPM_TUBE_UNIFORM,                       *)
 (* SPM_INTEGRAL_NORM_BOUND_SUPPORT, SPM_ITLIST_GROUP_MUL_CONTINUOUS, K3X_TG, *)
 (* SPM_SNOC_CONTINUOUS, SPM_SNOC_TOPSPACE, SPM_K_EXISTS, K3X_MEAS,           *)
 (* SPM_INTEGRABLE_CONT_SUPPORT, SPM_K3_FIB_CONT, SPM_K3_BETA, SPM_K3_W1,     *)
 (* SPM_K3_NU2_CARRIER, SPM_K3_W0_HYPS, SPM_K3_W0_MEAS, SPM_K3_ORBITAL,       *)
 (* SPM_LINV_INTEGRAL, SPM_ITL_CARR, SPM_SNOC_SHIFT, SPM_K3_BI,               *)
-(* SPM_K3_BI_SCALE, SPM_K3_TRANS0, SPM_K3_W0_ABOVE,                          *)
-(* SPM_MVT_VECTOR_DERIV_BOUND, SPM_K3_LD_GL, SPM_K3_TRANS0_REAL,             *)
-(* SPM_K3_LD_FIB, SPM_K3_INCL_OPS, SPM_K3_RMAT_OPS, SPM_K3_G_DERIV,          *)
-(* SPM_K3_RMAT_GL, SPM_K3_EF_LIN, SPM_K3_EF_U, SPM_DIAG_VECTOR_DERIVATIVE,   *)
-(* SPM_K3_H_LIN, SPM_K3_H_DERIV, SPM_K3_LIN_ALG, SPM_K3_NEG_LD,              *)
-(* SPM_K3_EF_LD, SPM_K3_MH_CLASS, SPM_CONTINUOUS_MAP_MAT2_IAR_GL, AFF_IN.    *)
+(* SPM_K3_BI_SCALE, SPM_K3_RMAT_GL, SPM_CONTINUOUS_MAP_MAT2_IAR_GL.          *)
 (*                                                                           *)
 (* These are inputs of the split matching at the archimedean places, which   *)
 (* is not done here; its statement and the assembly follow in a later file.  *)
@@ -56,7 +50,6 @@ needs "FLT/archsplitcouple.ml";;
 needs "FLT/archsplitfam.ml";;
 type_invention_error := true;;
 
-(* erratum (13) NEW defs *)
 let arch_left_casimir_bar = new_definition
  `arch_left_casimir_bar (k:A ring) (w:A->real)
      (f:((A->complex)->complex)^2^2->complex) =
@@ -4190,8 +4183,6 @@ let SPM_K3_BI_SCALE = prove
 
 let SPM_K3_RMAT_GL =
 
-(* SPM_IOTA_IN_GL (FLT/archbifinite.ml) with the isometry hyp
-  replaced by real entries, det 1 *)
   let SPM_K3_INCL_RGL = prove
  (`!(k:A ring) (w:A->real) (x:complex^2^2).
      w IN infinite_places k /\ (!i j. real(x$i$j)) /\
@@ -4362,10 +4353,7 @@ let SPM_K3_RMAT_GL =
     REWRITE_TAC[RING_MAT2_COMPONENT; GSYM CX_MUL; GSYM CX_SUB; CX_INJ] THEN
     ASM_REWRITE_TAC[]]);;
 
-(* copy of the local let of ISARCHTESTFACTOR_OF_FORALL_EQ_INTEGRAL_SNOC,
-  FLT/archsplitmatch.ml *)
 let SPM_CONTINUOUS_MAP_MAT2_IAR_GL =
-  (* top-level copies of the local tactics, FLT/archsplitmatch.ml *)
   let cont_tac =
     REPEAT(FIRST
      [FIRST_ASSUM ACCEPT_TAC;

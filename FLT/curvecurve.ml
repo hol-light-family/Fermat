@@ -11,9 +11,7 @@
 (* when k is perfect and l finite over k(x)                                  *)
 (* (CURVE_OVER_TRANSCENDENTAL_PERFECT), and for k(x) itself                  *)
 (* (CURVE_OVER_RATFUNC). With principal divisors and a place of degree 1 the *)
-(* constants of l are k (CURVE_CONSTANTS_BASE: L(0) is the image of k), in   *)
-(* particular over an algebraically closed k                                 *)
-(* (CURVE_CONSTANTS_BASE_ALGCLOSED).                                         *)
+(* constants of l are k (CURVE_CONSTANTS_BASE: L(0) is the image of k).      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 19 of the 20 theorems of this file are kept.  *)
 

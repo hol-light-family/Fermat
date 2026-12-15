@@ -3641,7 +3641,6 @@ let MIXED_SPACE_LATTICE_POISSON =
                    `x:num->real`; `j:num`] AU3C_MIXED_COORD) THEN
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN SUBST1_TAC] THEN
     REAL_ARITH_TAC) in
-  (* copy of the local let MPD_AMGM_STEP of FLT/adelicinversion.ml *)
   let AU3D_AMGM_STEP = prove
    (`!a p h b D:real.
        &0 <= a /\ &0 <= p /\ &0 <= h /\ a pow 2 * h <= b /\ p pow 2 * h <= D
@@ -3653,7 +3652,6 @@ let MIXED_SPACE_LATTICE_POISSON =
     ASM_REWRITE_TAC[] THEN MP_TAC(SPEC `a - p:real` REAL_LE_POW_2) THEN
     MP_TAC(SPECL [`a:real`; `p:real`] REAL_LE_MUL) THEN ASM_REWRITE_TAC[] THEN
     REAL_ARITH_TAC) in
-  (* copy of the local let MPD_PRODUCT_DECAY of FLT/adelicinversion.ml *)
   let AU3D_PRODUCT_DECAY = prove
    (`!(c:B->C->real) (h:C->real) (P:C->bool).
        (!y. P y ==> &0 <= h y) /\ (?b. !y. P y ==> h y <= b)
@@ -3681,7 +3679,6 @@ let MIXED_SPACE_LATTICE_POISSON =
     CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[REAL_POW_2; GSYM PRODUCT_MUL; GSYM REAL_POW_ADD] THEN
     REWRITE_TAC[ARITH_RULE `M + M = 2 * M`] THEN ASM_SMT_TAC[]) in
-  (* copy of the local let MPD_ONE_PLUS_POW of FLT/adelicinversion.ml *)
   let AU3D_ONE_PLUS_POW = prove
    (`!(t:real) M. &0 <= t ==> (&1 + t) pow M <= &2 pow M * (&1 + t pow M)`,
     REPEAT STRIP_TAC THEN DISJ_CASES_TAC(REAL_ARITH `(t:real) <= &1 \/ &1 <= t`)

@@ -1,5 +1,5 @@
 (* ========================================================================= *)
-(* Corner bases at two levels Gamma_H(L,H) <= Gamma_H(L,H').                 *)
+(* Two levels Gamma_H(L,H) <= Gamma_H(L,H').                                 *)
 (* The hypothesis group_transfer_exact is used only as a theorem-level       *)
 (* antecedent.                                                               *)
 (* ========================================================================= *)

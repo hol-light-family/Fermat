@@ -1131,7 +1131,7 @@ let EC_VELU_DESCENT_RATIONAL = prove
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
-(* VLB part 1: polynomial lemmas. A monic polynomial of degree 2m + 1 with   *)
+(* Part 1: polynomial lemmas. A monic polynomial of degree 2m + 1 with       *)
 (* a root e and double roots (root of Q and of Q') at m other points is      *)
 (* (X - e) prod (X - c)^2.                                                   *)
 (* ------------------------------------------------------------------------- *)
@@ -1356,7 +1356,7 @@ let VLB_POLY_ROOTS_SQUARES = prove
       ARITH_TAC]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* VLB part 2: algebra on a Weierstrass curve. The translation by a          *)
+(* Part 2: algebra on a Weierstrass curve. The translation by a              *)
 (* 2-torsion point T = (e,s): (x(P + T) - e)(x(P) - e) = g^x(T). The         *)
 (* discriminant from 2-torsion: Delta = B^2((b2 + 12e)^2 - 64B) for          *)
 (* B = g^x(T); Delta = a1^4 B^2 in characteristic 2; Delta = -16 B1 B2 B3    *)
@@ -1739,7 +1739,7 @@ let VLB_DISC_CHAR2_SS = prove
       ASM_REWRITE_TAC[] THEN VLB_KEEP_EQS_TAC [] THEN RING_TAC]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* VLB part 3: the key factorization. For a finite subgroup g of odd order,  *)
+(* Part 3: the key factorization. For a finite subgroup g of odd order,      *)
 (* a set S of coordinates with one point of each pair {Q, -Q} of g - {O},    *)
 (* and a 2-torsion point T = (e,s), Kohel's numerator N and the kernel       *)
 (* polynomial psi satisfy N(x) - X_g(T) psi(x)^2 =                           *)
@@ -2678,7 +2678,7 @@ let VLB_KEY = prove
   ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* VLB part 4: the core identity. For a 2-torsion point T = (e,s) of E, its  *)
+(* Part 4: the core identity. For a 2-torsion point T = (e,s) of E, its      *)
 (* image T' = phi_g(T) on E/g, B = g^x(T) and B' = g^x of E/g at T',         *)
 (* B' prod_{P in S} (x(P) - e)^4 = B^(2 #S + 1) (VLB_UNI). Proof: evaluate   *)
 (* VLB_KEY at a generic point R and at R + T, use the translation formula   *)
@@ -3249,7 +3249,7 @@ let VLB_UNI = prove
   ASM_SIMP_TAC[RING_POW; POLY_EVAL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* VLB part 5: the formula over an algebraically closed field, by cases.     *)
+(* Part 5: the formula over an algebraically closed field, by cases.         *)
 (* - characteristic 2, a1 = 0 (no 2-torsion): Delta = a3^4 and u_Q = a3^2,   *)
 (*   so both sides are a3^(8n+4) (VLB_CASE_SS, over any field);              *)
 (* - characteristic 2, a1 <> 0: one 2-torsion point T = (e,s), with          *)
@@ -3991,7 +3991,7 @@ let VLB_CASE_ODD = prove
   RING_CARRIER_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* VLB part 6: transfer to any field. A monomorphism h of fields carries the *)
+(* Part 6: transfer to any field. A monomorphism h of fields carries the     *)
 (* summing set of q to that of ec_map h q (VLB_SUMMING_MAP) and commutes     *)
 (* with the discriminant of the quotient and the product of the u_Q          *)
 (* (VLB_QUOTIENT_MAP); with h an algebraic closure the formula over the      *)

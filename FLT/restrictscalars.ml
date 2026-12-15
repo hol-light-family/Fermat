@@ -1,13 +1,3 @@
-(* ========================================================================= *)
-(* Restriction of scalars: the constant of Library/modules.ml.               *)
-(* For a ring homomorphism h from r to s and an s-module                     *)
-(* M, restrict_scalars h M is M viewed as an r-module through h. It is       *)
-(* defined as the spelled form (FST M,\a. SND M (h a)) used by the work      *)
-(* files, so adopting it is one rewrite; the *_ALT theorems fold the other   *)
-(* spellings (G,\a. e (h a)), (FST M,\a x. SND M (h a) x) and                *)
-(* (G,\a x. e (h a) x). The transfer theorems are the library's pair-form    *)
-(* theorems (MODULE_RESTRICT_SCALARS and the like) restated for the constant.*)
-(* ========================================================================= *)
 (* Pruned for this repository: 3 of the 15 theorems of this file are kept.   *)
 
 type_invention_error := false;;
@@ -33,7 +23,7 @@ let RESTRICT_SCALARS_SUBMODULE = prove
   MESON_TAC[SUBMODULE_RESTRICT_SCALARS]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Spans and generated submodules.                                           *)
+(* Spans.                                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let RESTRICT_SCALARS_MODULE_SPAN_SUBSET = prove

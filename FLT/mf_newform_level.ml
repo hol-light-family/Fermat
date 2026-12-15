@@ -42,7 +42,7 @@ let CUSP_FORM_CHAR_EXTEND = prove
   SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Orthogonality of newforms with character across levels, and almo_char.    *)
+(* Orthogonality of newforms with character across levels.                   *)
 (* ------------------------------------------------------------------------- *)
 
 let CUSP_FORM_CHAR_MONO_GEN = prove

@@ -19,8 +19,6 @@
 (*   k DELETE j is a boundary modulo N. KOSZUL_PEEL does the same for the    *)
 (*   indices h(0), ..., h(n-1) when x(h 0), ..., x(h(n-1)) is weakly regular *)
 (*   on M/N.                                                                 *)
-(* - KOSZUL_ACYCLIC_WEAKLY_REGULAR: if x_0, ..., x_(n-1) is weakly regular   *)
-(*   on M/N, every cycle modulo N of positive degree is a boundary modulo N. *)
 (* - KOSZUL_CYCLES_TOP, KOSZUL_BOUNDARIES_TOP: the top degree.               *)
 (* - KOSZUL_MINORS_CYCLE: if the rows t of g are relations among the y_j,    *)
 (*   the minors of g with rows t form a cycle of K(y; r).                    *)

@@ -25,8 +25,7 @@
 (* galois_rep_flat_at_padic is the L2 form of flatrep.ml's                   *)
 (* galois_rep_flat_at, with every finite level module flat over Z_p for the  *)
 (* action through local_galois_to_global; it implies galois_rep_flat_at      *)
-(* (GALOIS_REP_FLAT_AT_OF_PADIC) and, for l algebraically closed, is         *)
-(* equivalent to it (GALOIS_REP_FLAT_AT_PADIC_IFF).                          *)
+(* (GALOIS_REP_FLAT_AT_OF_PADIC).                                            *)
 (* ========================================================================= *)
 (* Pruned for this repository: 6 of the 7 theorems of this file are kept.    *)
 
@@ -538,10 +537,7 @@ let FLAT_GALOIS_MODULE_IMP_PADIC = prove
 (* a/J finite are the p^n Z_p. For (k,h) = (k0,I) and an adic representation *)
 (* over a local Noetherian ring, it gives galois_rep_flat_at                 *)
 (* (GALOIS_REP_FLAT_AT_OF_PADIC, at each level by                            *)
-(* FLAT_GALOIS_MODULE_OF_PADIC, the level being finite as in flatrep.ml's    *)
-(* GALOIS_REP_FLAT_AT_PLACE_IFF), and for l algebraically closed the two are *)
-(* equivalent (GALOIS_REP_FLAT_AT_PADIC_IFF, by FLAT_GALOIS_MODULE_IMP_PADIC *)
-(* in the other direction).                                                  *)
+(* FLAT_GALOIS_MODULE_OF_PADIC, the level being finite).                     *)
 (* ------------------------------------------------------------------------- *)
 
 let galois_rep_flat_at_padic = new_definition

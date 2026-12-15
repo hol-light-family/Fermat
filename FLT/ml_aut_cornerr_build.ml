@@ -2,10 +2,9 @@
 (* The corner of level N r for the rung at p (modularity lifting, the        *)
 (* automorphic side): LEMMAS FOR A NONZERO CLASS OF LEVEL N r FROM LEVEL N.  *)
 (*                                                                           *)
-(* The corner of level N r of the rung at p (COHCARRIER_RUNG_AT_P,           *)
-(* FLT/cohrungp.ml) is built from ONE nonzero class of                       *)
-(* H^1(Gamma_H0(N r),O) on which the operators T_l, U_q and the diamonds are *)
-(* topologically nilpotent after subtraction of lifts of their residues.     *)
+(* The corner of level N r of the rung at p is built from ONE nonzero class  *)
+(* of H^1(Gamma_H0(N r),O) on which the operators T_l, U_q and the diamonds  *)
+(* are topologically nilpotent after subtraction of lifts of their residues. *)
 (* Such a class is the image under the degeneracy map i_1 of a nonzero class *)
 (* of the corner of level N; this file holds lemmas for that. No theorem of  *)
 (* this file has hypotheses.                                                 *)
@@ -13,9 +12,6 @@
 (* Section 1:                                                                *)
 (*   MLCR_CORNER_RING_PROJECTION: x |-> e x is a ring homomorphism onto the  *)
 (*     corner ring of an idempotent e.                                       *)
-(*   MLCR_I_DEG_ONE_INJECTIVE: i_1 from a level (M,H) to a level (M',H')     *)
-(*     above it is injective on H^1 with torsion-free coefficients in        *)
-(*     characteristic 0 (j_1 after i_1 is the index).                        *)
 (* Section 2:                                                                *)
 (*   MLCR_SPLITTING_CHARACTER_NILPOTENT: in an idempotent splitting of the   *)
 (*     operator subalgebra of Hecke data with a character pk of the corner   *)
@@ -79,7 +75,7 @@ prioritize_num();;
 type_invention_error := true;;
 
 (* ========================================================================= *)
-(* Section 1. Two general lemmas.                                            *)
+(* Section 1. A general lemma.                                               *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)

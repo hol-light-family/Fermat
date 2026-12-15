@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* A congruence for the binomial coefficients of p - 1 modulo a prime p that *)
-(* the proofs of this repository use beside Library/binomial.ml.             *)
+(* A congruence for the binomial coefficients of p - 1 modulo a prime p      *)
+(* beside Library/binomial.ml.                                               *)
 (* ========================================================================= *)
 
 needs "Library/binomial.ml";;

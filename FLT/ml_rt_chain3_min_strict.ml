@@ -27,16 +27,14 @@
 (* elements generate the ring; FOR EVERY TAYLOR-WILES SET Q OF A LEVEL       *)
 (* n >= 1 AWAY FROM Smin THERE IS A TAYLOR-WILES DATUM (ml_tw_datum of       *)
 (* FLT/ml_rt_defs.ml, with a lift of the type (Smin,Q,{},zl,1)), for         *)
-(* every family zl of scalars; the type of the rings is infinite. These are  *)
-(* the nineteen clauses of CHAIN2_MIN_STRICT with the Taylor-Wiles datum in  *)
-(* the place of the Taylor-Wiles antecedent of the universal rings. ONE      *)
+(* every family zl of scalars; the type of the rings is infinite. ONE        *)
 (* ANTECEDENT stands in front of the hypotheses: the clause on the newforms  *)
 (* of the Taylor-Wiles levels (every point of the trace ring carries a       *)
-(* newform new at p), kept as an antecedent as in CHAIN2_MIN_STRICT.         *)
+(* newform new at p), kept as an antecedent.                                 *)
 (*                                                                           *)
-(* HOW THE PROOF GOES: as mlc4_min_derive of FLT/                            *)
-(* ml_rt_chain2_strict_min.ml, by rules, from the same pools (the facts of   *)
-(* the level, the forms of the clauses of the representation, the            *)
+(* HOW THE PROOF GOES: as mlc4_min_derive of                                 *)
+(* FLT/ml_rt_chain2_strict_min.ml, by rules, from the same pools (the        *)
+(* facts of the level, the forms of the clauses of the representation, the   *)
 (* isomorphism psi of MLJP_CORNER_SP at the letters of the cut), with        *)
 (* ML_T3H_STRICT at Th := TA, hT := \c. sA (hT c), rhoT := the pushed        *)
 (* representation, Mo := AG, N the level, sp := Smin, sp' := the set of the  *)
@@ -57,8 +55,9 @@ type_invention_error := false;;
 (* minimal level of a chain (FLT/ml_rt_chain_min.ml).                        *)
 needs "FLT/ml_rt_chain2_strict_min.ml";;
 type_invention_error := false;;
-(* mlc7_t3h_at, mlc7_zl; in its closure ML_T3H_STRICT (FLT/                  *)
-(* ml_aut_t3h.ml), mlc7_min_clauses (FLT/ml_rt_chain3_fold.ml).              *)
+(* mlc7_t3h_at, mlc7_zl; in its closure ML_T3H_STRICT                        *)
+(* (FLT/ml_aut_t3h.ml), mlc7_min_clauses                                     *)
+(* (FLT/ml_rt_chain3_fold.ml).                                               *)
 needs "FLT/ml_rt_chain3_min.ml";;
 type_invention_error := true;;
 

@@ -10,10 +10,7 @@
 (* slot substitution at c is the n-th coefficient of the slot substitution *)
 (* at c * z^j). Helpers: MODULAR_TORICPOINT_COEFFMAP,                      *)
 (* MODULAR_TORICPOINT_QTWIST and MODULAR_NONTORICPOINT_QTWIST (the two     *)
-(* kinds of cusp points under the two maps), and                           *)
-(* MODULAR_TATEUNIVX_IN_POWSER_CARRIER and                                 *)
-(* MODULAR_TATEUNIVY_IN_POWSER_CARRIER (top-level copies of local lets of  *)
-(* FLT/ectatemodeval.ml).                                                  *)
+(* kinds of cusp points under the two maps).                               *)
 (* ======================================================================= *)
 (* Pruned for this repository: 7 of the 9 theorems of this file are kept.    *)
 

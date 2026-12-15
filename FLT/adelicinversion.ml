@@ -19,14 +19,6 @@
 (* summable (a common denominator d of the trace dual reduces the sum to one *)
 (* over the integers of k, which MIXED_SCHWARTZ_INTEGER_TRANSLATE_SUMMABLE   *)
 (* bounds); its helpers are local lets.                                      *)
-(* mixed_pair_schwartz, MIXED_SPACE_PAIR_FOURIER_SCHWARTZ and                *)
-(* MIXED_SPACE_PAIR_FOURIER_DUAL_LATTICE_SUMMABLE: the same on the pair      *)
-(* space of a number field (two copies of the mixed space, index sets X      *)
-(* CROSS (:bool)): Schwartz functions on it, their Fourier transforms are    *)
-(* again Schwartz, and for an injective enumeration E of the product of two  *)
-(* copies of the trace dual of a fractional ideal J the norms of the Fourier *)
-(* transform of such a g times a character at the points E n are summable;   *)
-(* the helpers are local lets.                                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 5 of the 7 theorems of this file are kept.    *)
 
@@ -3741,8 +3733,6 @@ let MIXED_SHAPE_FOURIER_SCHWARTZ =
     REWRITE_TAC[APPEND] THEN ANTS_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
     DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[] THEN CONV_TAC COMPLEX_RING) in
 
-  (* Local copies of the local lemmas l112_* of                              *)
-  (* FLT/measureusums.ml, renamed au3_*.                                     *)
   let au3_real_integral_abs_le = prove
      (`!m (f:A->real).
             measure_real_integrable m f
@@ -5471,10 +5461,6 @@ let ADELIC_ADDITIVE_CHARACTER_INFINITE_STANDARD =
     ASM_MESON_TAC[IN_RING_IDEAL_RMUL]) in
 
   let msi_open_mult =
-    (* local copy of ADIC_COMPLETION_RING_MAP_IN_IDEAL_POW, localrings.ml *)
-    (* Local copy of ADIC_COMPLETION_RING_MAP_IN_IDEAL_POW, localrings.ml line
-      6122
-       (localrings.ml is not in the needs chain of this file). *)
     let acm_pow = prove
      (`!(r:A ring) j n a.
             noetherian_ring r /\ ring_ideal r j /\ a IN ring_carrier r

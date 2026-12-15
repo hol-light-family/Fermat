@@ -1,22 +1,8 @@
 (* ========================================================================= *)
-(* Descent of the generic modular polynomial: the coefficient bounds.        *)
-(* For modular_phigen_descends k h l c cf (the coefficients of the product   *)
-(* of X - modular_phiconj k l c i, i = 0..l, are the images of the           *)
-(* q-expansions of the rational Laurent series cf n),                        *)
-(* MODULAR_PHIGEN_DESCENDS_C_TOP (cf (l + 1) = 1),                           *)
-(* MODULAR_PHIGEN_DESCENDS_C_EQ_0 (cf n = 0 for n > l + 1),                  *)
-(* MODULAR_PHIGEN_DESCENDS_POLEORDER_LE (every cf n has a pole of order at   *)
-(* most l + 1) and MODULAR_PHIGEN_DESCENDS_SUM_JQN_POW_EQ_0 (the sum of the  *)
-(* cf n times j(q^l)^n is 0), and MODULAR_POLYNOMIAL_DATA_EVAL_JQN (for      *)
-(* modular polynomial data the polynomial over Q(j) vanishes at j(q^N); its  *)
-(* proof is the root step of MODULAR_POLYNOMIAL_DATA_MINPOLY_JQN in          *)
-(* FLT/modcurve_phi.ml). General lemmas: pole order bounds                   *)
-(* laurent_poleorder_le under 0, constants, monotonicity, sums, negation,    *)
-(* differences, products, coefficient maps, q-expansion and q-twists         *)
-(* (the LAURENT_POLEORDER_LE family), LAURENT_POLEORDER_LE_ORD (by ord),     *)
-(* LAURENT_POLEORDER_LE_COEFF_PHIPROD (the coefficients of laurent_phiprod   *)
-(* have pole order at most the sum of the bounds of the roots),              *)
-(* LAURENT_COEFFMAP_QEXPAND_INJECTIVE and LAURENT_SIMPLEPOLE_MODULAR_JQ.     *)
+(* General lemmas: pole order bounds laurent_poleorder_le under 0,           *)
+(* constants, monotonicity, sums, negation, differences, products and        *)
+(* q-expansion (the LAURENT_POLEORDER_LE family) and                         *)
+(* LAURENT_POLEORDER_LE_ORD (by ord).                                        *)
 (* The file needs FLT/modcurve_phigendesc.ml. No new constants.              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 9 of the 19 theorems of this file are kept.   *)
@@ -333,9 +319,5 @@ let LAURENT_POLEORDER_LE_QEXPAND = prove
     UNDISCH_TAC `&N * d < --(&(N * n):int)` THEN
     REWRITE_TAC[GSYM INT_OF_NUM_MUL; GSYM INT_MUL_RNEG] THEN
     ASM_SIMP_TAC[INT_LT_LMUL_EQ]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Modular polynomial data: j(q^N) is a root.                                *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_phigencoeff_saved_interface;;

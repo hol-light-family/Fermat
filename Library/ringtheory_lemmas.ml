@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* Lemmas on automorphisms, local rings, rings of fractions, power series    *)
-(* and sums over orbits in rings that the proofs of this repository use      *)
-(* beside Library/ringtheory.ml.                                             *)
+(* and sums over orbits in rings beside Library/ringtheory.ml.               *)
 (* ========================================================================= *)
 
 needs "Library/ringtheory.ml";;

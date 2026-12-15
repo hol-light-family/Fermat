@@ -67,10 +67,6 @@
 (*     satisfy the recursion for prime powers.                               *)
 (*   HECKE_MATRICES_NUM_OF_INT: the upper left entry of a matrix of          *)
 (*     hecke_matrices m is a natural number.                                 *)
-(*                                                                           *)
-(* The proofs follow FLT/mf_hecke.ml and FLT/mf_heckealg.ml,                 *)
-(* restated for integer weights and for the matrices of                      *)
-(* Library/matrix_groups.ml.                                                 *)
 (* ========================================================================= *)
 
 needs "Modular/modular_forms.ml";;

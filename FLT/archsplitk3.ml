@@ -1,10 +1,7 @@
 (* ========================================================================= *)
 (* Split matching at the archimedean places, lemmas for the main statement.  *)
 (*                                                                           *)
-(* Local lets promoted to top level: ARCH_INF_GL_INCL_AT_IN_GL,              *)
-(* ARCH_INF_GL_INCL_AT_MUL and ARCH_INF_GL_INCL_AT_ONE are the local lets    *)
-(* SPM_IOTA_IN_GL, SPM_IOTA_MUL and SPM_IOTA_ONE of FLT/archbifinite.ml      *)
-(* (the first also of FLT/archsplitfam.ml);                                  *)
+(* Local lets promoted to top level:                                         *)
 (* COMPLEX_ROW_ISOMETRY_INFINITE_ADELE_GL_ID is the local let SPM_K3_KC_ID   *)
 (* of FLT/archsplitorbit.ml.                                                 *)
 (* ========================================================================= *)
@@ -39,8 +36,7 @@ prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
 (* The inclusion at an infinite place w of a matrix of arch_row_isometry0    *)
-(* lies in GL_2 of the infinite adeles (copy of the local let SPM_IOTA_IN_GL *)
-(* of FLT/archbifinite.ml).                                                  *)
+(* lies in GL_2 of the infinite adeles.                                      *)
 (* ------------------------------------------------------------------------- *)
 let ARCH_INF_GL_INCL_AT_IN_GL = prove
  (`!(k:A ring) (w:A->real) (x:complex^2^2).
@@ -199,8 +195,7 @@ let ARCH_INF_GL_INCL_AT_IN_GL = prove
   SIMP_TAC[arch_inf_gl_incl_at; ring_matrix_map]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The inclusion at w is multiplicative on arch_row_isometry0 (copy of the   *)
-(* local let SPM_IOTA_MUL of FLT/archbifinite.ml).                           *)
+(* The inclusion at w is multiplicative on arch_row_isometry0.               *)
 (* ------------------------------------------------------------------------- *)
 let ARCH_INF_GL_INCL_AT_MUL = prove
  (`!(k:A ring) (w:A->real) (x:complex^2^2) (x':complex^2^2).
@@ -236,8 +231,7 @@ let ARCH_INF_GL_INCL_AT_MUL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The inclusion at w maps the identity to the identity, which lies in       *)
-(* arch_row_isometry0 (copy of the local let SPM_IOTA_ONE of                 *)
-(* FLT/archbifinite.ml).                                                     *)
+(* arch_row_isometry0.                                                       *)
 (* ------------------------------------------------------------------------- *)
 let ARCH_INF_GL_INCL_AT_ONE = prove
  (`!(k:A ring) (w:A->real).

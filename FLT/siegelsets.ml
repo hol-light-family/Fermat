@@ -1,20 +1,15 @@
 (* ========================================================================= *)
-(* Siegel sets for GL_2 of the adeles: windowed and centre-cut Siegel sets   *)
+(* Siegel sets for GL_2 of the adeles: centre-cut Siegel sets                *)
 (* and their compactness.                                                    *)
 (*                                                                           *)
 (* Contents:                                                                 *)
-(* - arch_window_sq, arch_height, integral_windowed_siegel_set,              *)
-(* centre_cut_siegel_set, covers_mod_centre (the local height is             *)
-(* arch_local_height of adelic_height.ml);                                   *)
+(* - arch_window_sq, arch_height, centre_cut_siegel_set, covers_mod_centre   *)
+(* (the local height is arch_local_height of adelic_height.ml);              *)
 (* - NUMBER_FIELD_UNIT_LOG_APPROXIMATION: every trace-zero vector on the     *)
 (* infinite places is within a bounded distance of the weighted log          *)
 (* vector of a unit;                                                         *)
 (* - CENTRE_CUT_SIEGEL_SET_HEIGHT_CAP_COMPACT: a centre-cut Siegel set       *)
 (* cut by a height cap is compact;                                           *)
-(* - INTEGRAL_WINDOWED_SIEGEL_SET_COMPACT_COVER: an integral                 *)
-(* windowed Siegel set cut by an arch height bound is covered, after an      *)
-(* upper triangular q in GL_2(k) and a central unit z, by one compact        *)
-(* set.                                                                      *)
 (* - CENTRE_CUT_SIEGEL_SET_CENTRAL_SLAB_COVER: finitely many                 *)
 (* central slabs (translates of a centre-cut Siegel set by z x, x in t, z in *)
 (* a finite set of ideles) cover, after GL2(k) on the left, the elements of  *)
@@ -82,9 +77,8 @@ let covers_mod_centre = new_definition
                      (ring_matrix_map (adele_map k) q) g)
                    (ring_matrix_scalar (adele_ring k) z) IN d`;;
 
-(* Prerequisite of INTEGRAL_WINDOWED_SIEGEL_SET_COMPACT_COVER: the unit log  *)
-(* lattice is cocompact in the trace-zero hyperplane; multiplicity n_v as in *)
-(* ANT/regulator.ml.                                                         *)
+(* The unit log lattice is cocompact in the trace-zero hyperplane;           *)
+(* multiplicity n_v as in ANT/regulator.ml.                                  *)
 
 let NUMBER_FIELD_UNIT_LOG_APPROXIMATION =
   let lemma = prove
@@ -641,21 +635,7 @@ let CENTRE_CUT_SIEGEL_SET_HEIGHT_CAP_COMPACT =
     MATCH_MP_TAC closed_le THEN
     ASM_REWRITE_TAC[CONTINUOUS_MAP_CONST; TOPSPACE_EUCLIDEANREAL; IN_UNIV]);;
 
-(* ------------------------------------------------------------------------- *)
-(* An integral windowed Siegel set cut by an arch height bound t is covered, *)
-(* after an upper triangular q in GL2(k) on the left and a central unit z on *)
-(* the right, by ONE compact w (a centre-cut Siegel set cut by a height      *)
-(* cap).                                                                     *)
-(* ------------------------------------------------------------------------- *)
-
-(* ------------------------------------------------------------------------- *)
-(* Four locals of INTEGRAL_WINDOWED_SIEGEL_SET_COMPACT_COVER lifted to the   *)
-(* top level; that theorem binds them by the aliases t3_balance, t3_laws and *)
-(* t3_qfin.                                                                  *)
-(* ------------------------------------------------------------------------- *)
-
-(* NUMBER_FIELD_UNIT_LOG_BALANCE: the unit log balance of                    *)
-(* INTEGRAL_WINDOWED_SIEGEL_SET_COMPACT_COVER.                               *)
+(* NUMBER_FIELD_UNIT_LOG_BALANCE: the unit log balance.                      *)
 let NUMBER_FIELD_UNIT_LOG_BALANCE =
   let t3_arith0 = prove
    (`!(n:real) (l:real). ~(n = &0) ==> n * (l / n) - l = &0`,
@@ -1057,8 +1037,6 @@ let ADELE_RING_FST_MUL_EVAL = prove
 (* The scalar matrix of a unit of the integral finite adeles lies in         *)
 (* finite_level_zero r n.                                                    *)
 let RING_MATRIX_SCALAR_IN_FINITE_LEVEL_ZERO =
-  (* Twin of t3_scalar_mat2, a local of *)
-  (* INTEGRAL_WINDOWED_SIEGEL_SET_COMPACT_COVER above. *)
   let t4_scalar_mat2 = prove
    (`!r (c:A). (ring_matrix_scalar r c):A^2^2 =
                ring_mat2 c (ring_0 r) (ring_0 r) c`,
@@ -1106,8 +1084,6 @@ let RING_MATRIX_SCALAR_IN_FINITE_LEVEL_ZERO =
 (* The scalar matrix of an idele whose finite part is an integral unit lies  *)
 (* in adelic_level_zero k n.                                                 *)
 let RING_MATRIX_SCALAR_IN_ADELIC_LEVEL_ZERO =
-  (* Twin of t3_scalar_mat2, a local of *)
-  (* INTEGRAL_WINDOWED_SIEGEL_SET_COMPACT_COVER above. *)
   let t4_scalar_mat2 = prove
    (`!r (c:A). (ring_matrix_scalar r c):A^2^2 =
                ring_mat2 c (ring_0 r) (ring_0 r) c`,
@@ -3444,9 +3420,9 @@ let CENTRE_CUT_SIEGEL_SET_CENTRAL_SLAB_COVER =
     ASM_SIMP_TAC[RING_UNIT_IN_CARRIER; t4_yi]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The Siegel property and its central-scalar form. First the height lemmas  *)
-(* of their proof, with their archimedean and finite local parts, then the   *)
-(* compactness bounds, then the two theorems.                                *)
+(* The Siegel property in its central-scalar form. First the height lemmas   *)
+(* of its proof, with their archimedean and finite local parts, then the     *)
+(* compactness bounds, then the theorem.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 (* The archimedean local height of a triple product of 2 x 2 complex         *)
@@ -8517,8 +8493,7 @@ let INFINITE_ADELE_INTEGER_TRANSLATE_BOUND = prove
 
 (* ARCH_LOCAL_HEIGHT_CNJ_EMBEDDING: the archimedean local height of an       *)
 (* adelic GL2 matrix is the same at a complex embedding s and at its         *)
-(* conjugate (re-proves the locals t3_cnj_height and t3_conj of              *)
-(* INTEGRAL_WINDOWED_SIEGEL_SET_COMPACT_COVER, which keeps its copies).      *)
+(* conjugate.                                                                *)
 let ARCH_LOCAL_HEIGHT_CNJ_EMBEDDING =
   let mat_entries_carrier = prove
    (`!(k:A ring)
@@ -8593,9 +8568,8 @@ let ARCH_LOCAL_HEIGHT_CNJ_EMBEDDING =
 
 (* CENTRE_CUT_SIEGEL_SET_CENTRAL_SCALAR_EXISTS: a level-zero adelic GL2      *)
 (* matrix with archimedean height and window bounds (c, u) is moved into the *)
-(* centre-cut Siegel set with determinant window [d1,d2] by a central scalar *)
-(* (re-proves the local t3_det_eval of                                       *)
-(* INTEGRAL_WINDOWED_SIEGEL_SET_COMPACT_COVER).                              *)
+(* centre-cut Siegel set with determinant window [d1,d2] by a central        *)
+(* scalar.                                                                   *)
 let CENTRE_CUT_SIEGEL_SET_CENTRAL_SCALAR_EXISTS =
   let mat_det_eval = prove
    (`!(k:A ring)

@@ -1,16 +1,12 @@
 (* -------------------------------------------------------------------------- *)
-(* Integrality over C[J] of Laurent series attached to weight 2 cusp forms on *)
-(* Gamma0(n): q-parameter sums of complex Laurent series, the transfer of    *)
-(* monic relations over C[j] to q-expansions, and the main statement below.  *)
-(* Main statement:                                                           *)
-(* ISINTEGRAL_ADJOIN_COEFF_EMB_JQ_OF_MUL_THETAL_EQ_QEXPANSION.               *)
+(* q-parameter sums of complex Laurent series and the transfer of monic      *)
+(* relations over C[j] to q-expansions.                                      *)
 (* General lemmas: HASSUM_QPARAM_POW_LAURENT, HASSUM_QPARAM_SUM_LAURENT,      *)
 (* HASSUM_QPARAM_LCONST_LAURENT, HASSUM_JQ_COMPLEX_QPARAM,                    *)
 (* HASSUM_DELTA_SERIES_COMPLEX_QPARAM (a top-level copy of the local          *)
 (* QP41_DS_USUMS of FLT/modcurve_unitseries.ml),                              *)
 (* HASSUM_QPARAM_INTEGRAL_ADJOIN_JQ_OF_MONIC_JINV,                            *)
-(* LAURENT_THETA_COEFFMAP_COMM, LAURENT_THETA_JQ_POW6_COMPLEX,                *)
-(* CUSP_FORM_GAMMA0_POW_DIV_DELTA_BOUNDED.                                    *)
+(* LAURENT_THETA_COEFFMAP_COMM, LAURENT_THETA_JQ_POW6_COMPLEX.               *)
 (* -------------------------------------------------------------------------- *)
 (* Pruned for this repository: 8 of the 10 theorems of this file are kept.   *)
 
@@ -786,17 +782,5 @@ let LAURENT_THETA_JQ_POW6_COMPLEX =
              RING_HOMOMORPHISM_RATIONAL_COMPLEX_CX] THEN
     SIMP_TAC[MODULAR_JQ_COEFFMAP; FIELD_RATIONAL_FIELD; FIELD_COMPLEX_RING;
              RING_HOMOMORPHISM_RATIONAL_COMPLEX_CX]);;
-
-(* -------------------------------------------------------------------------- *)
-(* For a weight 2 cusp form f on Gamma0(n) and a complex Laurent series Y     *)
-(* with Y * theta(J) equal to the q-expansion of f (J the Laurent series of   *)
-(* the j-invariant, theta = q d/dq), the series Y^6 * J^4 * (J - 1728)^3 is   *)
-(* integral over C[J]. Proof: theta(J)^6 = J^4 (J - 1728)^3 Delta             *)
-(* (LAURENT_THETA_JQ_POW6_COMPLEX), so Y^6 J^4 (J - 1728)^3 = F^6 / Delta     *)
-(* with F the q-expansion of f; f^6 / Delta is a Gamma(n)-invariant function  *)
-(* with a monic relation over C[j] (GAMMAN_MODFUN_INTEGRAL_J,                 *)
-(* CUSP_FORM_GAMMA0_POW_DIV_DELTA_BOUNDED), which transfers to the            *)
-(* q-expansions (HASSUM_QPARAM_INTEGRAL_ADJOIN_JQ_OF_MONIC_JINV).             *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := modcurve_thetajint_saved_interface;;

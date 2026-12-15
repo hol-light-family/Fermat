@@ -13,11 +13,6 @@
 (* SYLOW_CONJUGATE_INTER_DIVIDES: for a Sylow p-subgroup P and a subgroup D  *)
 (* of a finite group, some conjugate of D meets P in a group whose order is  *)
 (* divisible by every power of p that divides the order of D.                *)
-(*                                                                           *)
-(* The five theorems are those of FLT/ideleclass_invariants.ml,              *)
-(* restated with the same names and proofs; that file goes on to the         *)
-(* invariant systems of the idele class group, which a reader of these       *)
-(* lemmas need not load.                                                     *)
 (* ========================================================================= *)
 
 let idele_local_maps_saved_tie = !type_invention_error;;

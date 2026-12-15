@@ -1,11 +1,7 @@
 (* ========================================================================= *)
-(* A monic relation of the modular unit Delta(q) / Delta(q^p) over Z[j]: the *)
-(* rational relation EXISTS_MONIC_RAT_RELATION_INT_COEFF_MODULAR_UNIT        *)
-(* (FLT/modcurve_unitrelation.ml) has coefficient polynomials in j with      *)
-(* integer q-coefficients, so they come from integer polynomials             *)
-(* (MODULAR_JQ_EVAL_INTCOEFFS_INT_POLY, from                                 *)
-(* MODULAR_JQ_EVAL_INTCOEFFS_DESCENT and RATIONAL_POLY_INT_COEFFS_LIFT), and *)
-(* multiplying by the n-th power of Delta(q^p) clears the denominators. No   *)
+(* Coefficient polynomials in j with integer q-coefficients come from        *)
+(* integer polynomials (MODULAR_JQ_EVAL_INTCOEFFS_INT_POLY, from             *)
+(* MODULAR_JQ_EVAL_INTCOEFFS_DESCENT and RATIONAL_POLY_INT_COEFFS_LIFT). No  *)
 (* new definitions, overloads or infix. Numeral priority: real, pinned after *)
 (* the needs; the interface is restored at the end.                          *)
 (* ========================================================================= *)
@@ -289,16 +285,6 @@ let MODULAR_JQ_EVAL_INTCOEFFS_INT_POLY = prove
   MP_TAC(ISPECL [`rational_field`; `laurent_field rational_field`;
     `laurent_const rational_field`] RING_HOMOMORPHISM_RING_OF_INT) THEN
   SIMP_TAC[LAURENT_CONST; FIELD_RATIONAL_FIELD]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The relation is stated in the rational Laurent field: Delta(q) is         *)
-(* delta_series (DELTA_SERIES_OFINT: laurent_ofint of q * modular_etaunit),  *)
-(* j is modular_jq rational_field, evaluation of an integer polynomial at j  *)
-(* is poly_extend over integer_ring with ring_of_int of the Laurent field,   *)
-(* and the substitution q -> q^p is laurent_qexpand rational_field p. Proof: *)
-(* the rational relation for u = delta_series / delta_series_n p times       *)
-(* delta_series_n p ^ n.                                                     *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

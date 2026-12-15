@@ -4,11 +4,12 @@
 (* on its DATA, its minimal level, its rungs and its tie (witnesses for a    *)
 (* list of existential quantifiers; a statement at given variables with its  *)
 (* inputs assumed; the first occurrences of the terms of a list), and the    *)
-(* files of the flat chain in one closure: the DATA (FLT/                    *)
-(* ml_rt_chain_data.ml), the tie (FLT/ml_rt_chain_flat.ml, above the         *)
-(* rungs of FLT/ml_rt_chain_rungs.ml) and the tools of the minimal           *)
-(* level (FLT/ml_rt_chain_min.ml). The assembly, with the minimal level      *)
-(* on rings of traces, is that of FLT/ml_rt_chain3_flat.ml.                  *)
+(* files of the flat chain in one closure: the DATA                          *)
+(* (FLT/ml_rt_chain_data.ml), the tie (FLT/ml_rt_chain_flat.ml,              *)
+(* above the rungs of FLT/ml_rt_chain_rungs.ml) and the tools of the         *)
+(* minimal level (FLT/ml_rt_chain_min.ml). The assembly, with the            *)
+(* minimal level on rings of traces, is that of                              *)
+(* FLT/ml_rt_chain3_flat.ml.                                                 *)
 (*                                                                           *)
 (* No theorem and no constant in this file. It pins the numeral priorities   *)
 (* after its needs lines and restores the interface at its end.              *)
@@ -30,12 +31,12 @@ prioritize_real();;
 prioritize_complex();;
 prioritize_num();;
 type_invention_error := false;;
-(* CHAIN_TIE_FLAT, mljf_flat_parts, mljf_tie_at, mljf_tie_tpl, mljf_chooses; *)
+(* mljf_chooses;                                                             *)
 (* in its closure CHAIN_RUNGS_FLAT, mljr_rung_parts, mljr_data_vars,         *)
 (* mljr_lams, mljr_frame_names (FLT/ml_rt_chain_rungs.ml),                   *)
 (* ML_RUNG_SQ_TSIDE (FLT/ml_aut_rungsq_tside_step.ml), mlrsqt_var,           *)
-(* mlrsqt_from_pool, mlrsqt_ty_th, mlrsqt_ty_x (FLT/                         *)
-(* ml_aut_rungsq_tside.ml).                                                  *)
+(* mlrsqt_from_pool, mlrsqt_ty_th, mlrsqt_ty_x                               *)
+(* (FLT/ml_aut_rungsq_tside.ml).                                             *)
 needs "FLT/ml_rt_chain_flat.ml";;
 (* priorities for the next line: int, complex, real, num *)
 prioritize_num();;

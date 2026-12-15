@@ -1,10 +1,8 @@
 (* ========================================================================= *)
-(* Torsion bound for reduced finite free Z-algebras (stacked on              *)
-(* FLT/reducedtorsionbound.ml): for such a ring B there is c > 0 with        *)
-(* |B/J| <= c |{x in B/nB | J x = 0}| for all ideals J containing an         *)
-(* integer n <> 0. Counting lemmas: kernels and images of group              *)
-(* homomorphisms, Z-basis residues, a Z/n-valued pairing through             *)
-(* characters, and the e-torsion of B/nB.                                    *)
+(* Torsion bound for reduced finite free Z-algebras: for such a ring B there *)
+(* is c > 0 with |B/J| <= c |{x in B/nB | J x = 0}| for all ideals J         *)
+(* containing an integer n <> 0. Counting lemmas: a Z/n-valued pairing       *)
+(* through characters.                                                       *)
 (*                                                                           *)
 (* No new definitions, overloads or infix. Numeral priority: real, pinned    *)
 (* after the needs; the interface is restored at the end.                    *)
@@ -48,7 +46,6 @@ needs "Library/integer.ml";;
 needs "ANT/ideal_norm.ml";;
 needs "FLT/finitefreemodule.ml";;
 needs "FLT/charactermodule.ml";;
-(* Priorities and flag as reducedfunctional.ml set them at this place. *)
 type_invention_error := true;;
 needs "FLT/restrictscalars.ml";;
 needs "FLT/exterior.ml";;
@@ -89,8 +86,8 @@ let FRAC_INT_DIV_EQ_CONG = prove
 
 (* ------------------------------------------------------------------------- *)
 (* A biadditive pairing G x H -> Z/n with H finite abelian gives             *)
-(* |G| <= |H| * |left kernel| (through the characters of H: work/            *)
-(* charactermodule.ml CARD_CHARACTER_GROUP_FINITE).                          *)
+(* |G| <= |H| * |left kernel| (through the characters of H:                  *)
+(* FLT/charactermodule.ml CARD_CHARACTER_GROUP_FINITE).                      *)
 (* ------------------------------------------------------------------------- *)
 
 let CARD_LE_MUL_CARD_INT_PAIRING_KERNEL = prove

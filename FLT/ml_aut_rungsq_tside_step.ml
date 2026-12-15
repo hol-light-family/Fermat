@@ -16,8 +16,6 @@
 (*   L3: at a prime that divides the level exactly once the newform of       *)
 (*       every point is new, with the sign of thetabar (at both levels),     *)
 (* there are im, jm, dl with the 56 clauses of the rung kk.                  *)
-(* ML_RUNG_SQ_TSIDE_STRICT is the same for the                               *)
-(* rung of ML_RT_TOP_STRICT.                                                 *)
 (*                                                                           *)
 (* The proof joins MLRSQT_RUNG_CLAUSES with four theorems: the Hecke element *)
 (* at q (an element tq of the local algebra of the level N that acts as T_q  *)
@@ -46,7 +44,7 @@
 
 let ml_aut_rungsq_tside_step_saved_tie = !type_invention_error;;
 type_invention_error := false;;
-(* MLRSQT_RUNG_CLAUSES, MLRSQT_RUNG_CLAUSES_STRICT, MLRSQT_LEVEL_UP_SQ and   *)
+(* MLRSQT_RUNG_CLAUSES, MLRSQT_LEVEL_UP_SQ and                               *)
 (* the tools of the first file.                                              *)
 needs "FLT/ml_aut_rungsq_tside.ml";;
 (* ML_T1_HECKE_AT_Q; ML_T1_HECKE_AT_Q_NE (FLT/ml_aut_rungrank.ml).           *)
@@ -239,7 +237,7 @@ let mlrsqt_step_prove (strict:bool) (core_th:thm)
   else failwith "mlrsqt_step_prove: the statement";;
 
 (* ========================================================================= *)
-(* Section 3. The two theorems.                                              *)
+(* Section 3. The theorem.                                                   *)
 (* ========================================================================= *)
 
 let ML_RUNG_SQ_TSIDE =

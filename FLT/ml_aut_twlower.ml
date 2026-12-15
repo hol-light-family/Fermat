@@ -25,17 +25,18 @@
 (* (MLSHAP_COEFF_SHAPIRO_BOREL_H_ISO of FLT/ml_aut_shapiro_borel.ml)         *)
 (* turns zeta into a nonzero class x of H^1(Gamma_0(N), ro[X(hm)]) with      *)
 (* T_l x = cl l x; ML_COEFF_REDUCE (FLT/ml_aut_coeff.ml) reduces it:         *)
-(* the system th occurs in H^1(Gamma_0(N), k[X(hm)]) (MLTW_REDUCE; the       *)
+(* the system th occurs in H^1(Gamma_0(N), k[X(hm)]) (the                    *)
 (* lattice ro[X] and its reduction: MLTW_LATTICE).                           *)
 (* (2) One step (MLTW_STEP): for g outside h with g^p in h and h' = the      *)
 (* union of the g^i h, i < p, a system that occurs in k[X(h)] occurs in      *)
 (* k[X(h')]. The quotient of the diagonal entries is a homomorphism of the   *)
 (* upper triangular matrices to the units (MLTW_RATIO_HOMOMORPHISM), B(h)    *)
 (* is the preimage of h, t = diag(g,1) has the ratio g; so                   *)
-(* SUBGROUP_PREIMAGE_PRIME_TOWER and LEFT_COSET_CYCLIC_TOWER (FLT/           *)
-(* mg_coset_tower.ml) give the hypotheses of PERMUTATION_DIFFERENCE_SEQUENCE *)
-(* (FLT/gl2_central_sums.ml) for X(h) -> X(h') and the right                 *)
-(* translation by t: exact sequences 0 -> k[X(h')] -> D^j -> D^(j+1) -> 0,   *)
+(* SUBGROUP_PREIMAGE_PRIME_TOWER and LEFT_COSET_CYCLIC_TOWER                 *)
+(* (FLT/mg_coset_tower.ml) give the hypotheses of                            *)
+(* PERMUTATION_DIFFERENCE_SEQUENCE (FLT/gl2_central_sums.ml) for X(h)        *)
+(* -> X(h') and the right translation by t: exact sequences 0 -> k[X(h')] -> *)
+(* D^j -> D^(j+1) -> 0,                                                      *)
 (* j < p, with D^0 = k[X(h)] and D^p = 0; ML_COEFF_MIDDLE puts the system    *)
 (* into k[X(h')] or into D^(j+1), and no system occurs in a module with one  *)
 (* element (MLTW_ZERO_MODULE).                                               *)
@@ -62,7 +63,6 @@ type_invention_error := false;;
 needs "FLT/ml_aut_shapiro_borel.ml";;
 type_invention_error := false;;
 needs "FLT/mg_coset_tower.ml";;
-(* cohcarriercomp.ml: COHCARRIER_DIAMOND_TOP. *)
 type_invention_error := false;;
 needs "FLT/cohlevelprime.ml";;
 
@@ -711,7 +711,7 @@ let MLTW_LATTICE = prove
 (* ========================================================================= *)
 (* 7. A UNIT CLASS d WITH d d l IN hm, for l prime to m: 1 / l is a square   *)
 (* w w times an element of hm, and w lifts to a unit modulo N m              *)
-(* (COHCARRIER_UNITS_LIFT_COPRIME of FLT/iatwcoinv2.ml).                     *)
+(* (COHCARRIER_UNITS_LIFT_COPRIME).                                          *)
 (* ========================================================================= *)
 
 let MLTW_SQUARE_UNIT = prove

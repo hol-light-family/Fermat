@@ -100,8 +100,7 @@ let DEDEKIND_PSI_MULT = prove
   REWRITE_TAC[dedekind_psi; MULT_CLAUSES; DIV_0]);;
 
 (* ------------------------------------------------------------------------- *)
-(* More on psi: psi(0) = 0, n <= psi(n), psi(m l) for a prime l, and psi as  *)
-(* a product over the prime factors (the squarefree case first).             *)
+(* More on psi: psi(0) = 0, n <= psi(n) and psi(m l) for a prime l.          *)
 (* ------------------------------------------------------------------------- *)
 
 let DEDEKIND_PSI_0 = prove

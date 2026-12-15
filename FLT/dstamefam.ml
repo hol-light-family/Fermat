@@ -1,19 +1,3 @@
-(* ========================================================================= *)
-(* The Deligne-Serre tame conductor for the family of lifts of a residual    *)
-(* GL2(F3) representation (DS_TAME_FAM): a normalized weight-one cusp form   *)
-(* on Gamma_1(N) whose Hecke relations at the primes not dividing N match    *)
-(* the Frobenius traces and determinants of the lift r = iota o psi o rho    *)
-(* (and with U_l-multiplicative coefficients at the primes dividing N) gives *)
-(* a newform of level N' with the same relations and with the tame level     *)
-(* clause of r at every prime l whose inertia image has order prime to l.    *)
-(*                                                                           *)
-(* Proof: the coefficient relations give a nebentypus                        *)
-(* (CUSP_FORM_EXISTS_HAS_NEBENTYPUS_OF_QCOEFF_HECKE_EIGEN), then a newform   *)
-(* (WEIGHT_ONE_NEWFORM_OF_EIGEN), whose clauses (conjugate form, Fricke      *)
-(* involution, |a_l| <= 1 at l dividing the level, by the cases l || M and   *)
-(* l^2 | M) are those of WEIGHT_ONE_NEWFORM_OF_QCOEFF_HECKE_EIGEN_FULL; then *)
-(* DS_EULER_FACTOR_TAME_LEVEL_LIFT48 (FLT/dstamelevel.ml) at N0 = N.         *)
-(* ========================================================================= *)
 (* Pruned for this repository: 4 of the 6 theorems of this file are kept.    *)
 needs "Library/wo.ml";;
 needs "Library/card.ml";;
@@ -366,9 +350,5 @@ let HECKEREL_OF_PRIME_RECURSION = prove
     ALL_TAC] THEN
   REWRITE_TAC[GSYM ADD1; EXP; SUB_REFL; complex_pow; COMPLEX_MUL_LID] THEN
   CONV_TAC COMPLEX_RING);;
-
-(* ------------------------------------------------------------------------- *)
-(* The main statement.                                                       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := dstamefam_saved_interface;;

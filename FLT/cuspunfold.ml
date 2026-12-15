@@ -1,11 +1,8 @@
 (* ========================================================================= *)
 (* Unfolding of the unipotent periodization against a cuspidal function on   *)
-(* adelic GL2: weighted unfolding of group integrals, family_sums over       *)
-(* finite supports, box periodization of adelic Haar integrals, the box      *)
-(* average of a cuspidal function against a translate (zero), the integral   *)
-(* of a cuspidal function times a translate as the integral against a weight *)
-(* times the tsum minus the box average, the counting weight of a compact    *)
-(* set, and the resulting norm bound.                                        *)
+(* adelic GL2: family_sums over finite supports, box periodization of adelic *)
+(* Haar integrals and the box average of a cuspidal function against a       *)
+(* translate (zero).                                                         *)
 (* General lemmas are top-level theorems.                                    *)
 (*                                                                           *)
 (* No new definitions, overloads or infix. Numeral priority: the             *)
@@ -1927,12 +1924,5 @@ let ADELE_GL2_UNIPOTENT_TRANSLATES_COMPACT = prove
     REWRITE_TAC[CONTINUOUS_MAP_CONST] THEN DISJ2_TAC THEN
     FIRST_ASSUM(MP_TAC o MATCH_MP TOPOLOGICAL_GROUP_GL2_ADELE_RING) THEN
     REWRITE_TAC[topological_group] THEN STRIP_TAC THEN ASM_REWRITE_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* If the tsum of the translates of f differs from its box average by        *)
-(* at most eps, the integral of a cuspidal ph times the translate of f       *)
-(* is bounded by eps times the integral of the norm of ph over the           *)
-(* translates of the box closure and the support of f.                       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := cuspunfold_saved_interface;;

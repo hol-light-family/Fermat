@@ -79,7 +79,6 @@ prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
 type_invention_error := false;;
-(* For the order: a file of the next line, read here as in its fresh load.   *)
 prioritize_int();;
 prioritize_real();;
 prioritize_num();;
@@ -88,7 +87,7 @@ type_invention_error := false;;
 (* For the order: lemmas of MG_SPF (FLT/mg_g8_close.ml).                     *)
 needs "FLT/mg_ribet_stepp.ml";;
 type_invention_error := false;;
-(* For the order: the file of MG_ES0_OF_G1_TYPED.                            *)
+(* For the order.                                                            *)
 needs "FLT/mg_es0_of_g1.ml";;
 type_invention_error := false;;
 (* For the order: the file of LANGLANDS_TUNNELL_SEMISTABLE.                  *)
@@ -114,7 +113,7 @@ type_invention_error := false;;
 needs "FLT/mg_jzero_heckefg.ml";;
 needs "FLT/mg_x0inst_ssfrob.ml";;
 type_invention_error := false;;
-(* For the order: the file of MG_ES4_UNIPOTENT_ON_INERTIA_AT_TOP.            *)
+(* For the order.                                                            *)
 needs "FLT/mg_es4_unipotent.ml";;
 prioritize_complex();;
 prioritize_int();;

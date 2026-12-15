@@ -7,15 +7,10 @@
 (* (LAURENT_QEXPAND_TRACE_SUM_QTWIST), and the correspondence of             *)
 (* differentials "trace along q -> q^p of the pullback along the inclusion"  *)
 (* acts on q-expansions by a_i |-> a_(i p)                                   *)
-(* (COEFF_DIFF_QEXP_CORRESPONDENCE_QEXPAND_INCLUSION). The instance: the     *)
-(* Hecke correspondence U_l of X_1(M) at a prime l dividing M                *)
-(* (COEFF_DIFF_QEXP_CORRESPONDENCE_HECKE_ONE_BAR_OF_DVD).                    *)
+(* (COEFF_DIFF_QEXP_CORRESPONDENCE_QEXPAND_INCLUSION).                       *)
 (*                                                                           *)
-(* The proofs follow those of FLT/modcurve_heckediffbar.ml for X_0(n)        *)
-(* over the complex numbers (ALGEBRA_TRACE_HECKE_BETA_BAR_QEXPAND,           *)
-(* COEFF_DIFF_QEXP_BAR_HECKE_DIFF_BAR_OF_DVD), with the two function fields  *)
-(* as parameters. A subfield l of the Laurent series is given by             *)
-(* subfield_generated (laurent_field k) (ring_carrier l) = l.                *)
+(* A subfield l of the Laurent series is given by subfield_generated         *)
+(* (laurent_field k) (ring_carrier l) = l.                                   *)
 (* ========================================================================= *)
 (* Pruned for this repository: 9 of the 11 theorems of this file are kept.   *)
 
@@ -1190,8 +1185,7 @@ let COEFF_DIFF_QEXP_CORRESPONDENCE_QEXPAND_INCLUSION = prove
 (* ------------------------------------------------------------------------- *)
 (* The q-expansion function field of a subgroup of finite index with the     *)
 (* translation, over an algebraically closed field, as a subfield of the     *)
-(* Laurent series; the two fields of the Hecke correspondence of X_1(M) at   *)
-(* a prime l.                                                                *)
+(* Laurent series.                                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let QEXP_FIELD_LAURENT_SUBFIELD = prove

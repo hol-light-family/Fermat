@@ -1,20 +1,3 @@
-(* ========================================================================= *)
-(* Places of the modular function field over an algebraically closed         *)
-(* field: the chart dichotomy for j.                                         *)
-(* VALUATION_SUBRING_INV_SUB_INV_NONUNIT: for a valuation subring b of a     *)
-(* field k with nonunit ideal m = {y in b | y = 0 or 1/y not in b}, a unit c *)
-(* of b and x in k with x - c in m, also 1/x - 1/c is in m (m is a maximal   *)
-(* ideal of b, VALUATION_SUBRING_MAXIMAL_IDEAL; x is a unit of b and         *)
-(* 1/x - 1/c = (1/x)(1/c)(c - x)).                                           *)
-(* MODULAR_JBAR_CHART_DICHOTOMY: for k algebraically closed with h from Q,   *)
-(* a valuation subring A of k, a level N <> 0 and a place W of               *)
-(* modular_function_field_bar k h N, with J the image of j, either J - a or  *)
-(* 1/J - a is a nonunit of W for some a in A. Proof: if J is not in W then   *)
-(* 1/J is a nonunit (a = 0); else J has a residue c in k (degree one,        *)
-(* CURVE_PLACE_RESIDUE_CONSTANT_ALGCLOSED); if c is in A take a = c, else    *)
-(* 1/c is in A and 1/J - 1/c is a nonunit by the lemma above.                *)
-(* The file needs FLT/modcurve_ffbar.ml. No new constants.                   *)
-(* ========================================================================= *)
 (* Pruned for this repository: none of the 2 theorems of this file is kept;  *)
 (* the file stays for what it loads and for the parser state that it sets.   *)
 
@@ -231,9 +214,5 @@ needs "FLT/modcurve_ffbar.ml";;
 type_invention_error := true;;
 
 prioritize_real();;
-
-(* ------------------------------------------------------------------------- *)
-(* The chart dichotomy for j at a place of the modular function field.       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_jbarchart_saved_interface;;

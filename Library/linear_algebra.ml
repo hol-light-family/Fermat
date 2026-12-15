@@ -6202,7 +6202,7 @@ let RING_MATRIX_SIMILAR_JORDAN_BLOCKS = prove
 (* Trace, determinant and characteristic polynomial of an endomorphism of a  *)
 (* free module of finite rank. For a module M over r with a finite basis b   *)
 (* and an endomorphism f, write f y = sum_z a(y,z) z for y in b, the matrix  *)
-(* indexed by the basis set itself (the convention of cayleyhamilton.ml's    *)
+(* indexed by the basis set itself (the convention of                        *)
 (* MODULE_ENDOMORPHISM_MATRIX_EXISTS and of Library/ring_det.ml's            *)
 (* set-indexed ring_det). module_trace r M f is the sum of the a(y,y),       *)
 (* module_det r M f is ring_det r b a and module_charpoly r M f is           *)
@@ -7879,9 +7879,8 @@ let MODULE_DET_ISOMORPHISM = prove
 (* both in Library/ring_det.ml). So module_charpoly is well defined, as the  *)
 (* determinant is. It is monic, of degree the rank over a nontrivial ring,   *)
 (* its constant coefficient is (-1)^n det f, it annihilates f                *)
-(* (Cayley-Hamilton, from cayleyhamilton.ml's                                *)
-(* MODULE_CAYLEY_HAMILTON_CHARPOLY) and it is preserved by an isomorphism M  *)
-(* -> N carrying f to g.                                                     *)
+(* (Cayley-Hamilton, from MODULE_CAYLEY_HAMILTON_CHARPOLY) and it is         *)
+(* preserved by an isomorphism M -> N carrying f to g.                       *)
 (* ------------------------------------------------------------------------- *)
 
 let RING_SUM_SUB_DIAGONAL_SIMILAR = prove

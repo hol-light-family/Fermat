@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* Lemmas on power sums and norms over the subsets of a finite index set in  *)
-(* a ring that the proofs of this repository use beside                      *)
-(* Library/symmetric_sums.ml.                                                *)
+(* a ring beside Library/symmetric_sums.ml.                                  *)
 (* ========================================================================= *)
 
 needs "Library/symmetric_sums.ml";;

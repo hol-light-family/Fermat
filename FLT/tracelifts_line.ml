@@ -2,16 +2,16 @@
 (* THE LINE AT A PRIME PASSES TO THE TRACE ALGEBRA OF TWO LIFTS.             *)
 (*                                                                           *)
 (* A representation r of the Galois group in GL_2 of a ring a has the line   *)
-(* at the prime t with the scalar z (ml_galois_rep_line_at of FLT/           *)
-(* ml_rt_type2.ml) when at every place over t a line of a^2 is stable under  *)
-(* the decomposition group, the inertia group acts trivially modulo the line *)
-(* and every Frobenius element acts by z modulo the line.                    *)
+(* at the prime t with the scalar z (ml_galois_rep_line_at of                *)
+(* FLT/ml_rt_type2.ml) when at every place over t a line of a^2 is           *)
+(* stable under the decomposition group, the inertia group acts trivially    *)
+(* modulo the line and every Frobenius element acts by z modulo the line.    *)
 (*                                                                           *)
 (* Part 1 holds the general lemmas on such lines that this file uses, with   *)
-(* the names, statements and proofs that they have in FLT/                   *)
-(* ml_aut_rungln_lines.ml, ml_aut_rungln_tside.ml, ml_frame_lift2.ml,        *)
-(* ml_aut_cornermult_ln.ml and ml_p_refine_trace.ml (files whose needs lines *)
-(* bring much more than these lemmas want):                                  *)
+(* the names, statements and proofs that they have in                        *)
+(* FLT/ml_aut_rungln_lines.ml, ml_aut_rungln_tside.ml,                       *)
+(* ml_frame_lift2.ml, ml_aut_cornermult_ln.ml and ml_p_refine_trace.ml       *)
+(* (files whose needs lines bring much more than these lemmas want):         *)
 (*   ML_GALOIS_REP_LINE_AT_JOINTLY_INJECTIVE  the line from the lines at     *)
 (*       jointly injective points into rings of one type;                    *)
 (*   ML_GALOIS_REP_LINE_AT_OF_UNRAMIFIED      the line of a representation   *)
@@ -44,9 +44,10 @@
 let tracelifts_line_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 (* trace_pair_algebra, TRACE_PAIR_ALGEBRA_RING, TRACE_PAIR_ALGEBRA_PROJECTIONS,
-   mlxb_label_conjuncts (FLT/tracelifts.ml); RING_ISOMORPHISM_PROD_
-   SINGLETON; RING_VECTOR_LINE_COLUMN_2_TRANSFER, RING_VECTOR_LINE_COLUMN_2_
-   POINTS, RING_VECTOR_2_UNIMODULAR_COLUMN (FLT/ordinarypoints.ml) *)
+   mlxb_label_conjuncts (FLT/tracelifts.ml);
+   RING_ISOMORPHISM_PROD_SINGLETON; RING_VECTOR_LINE_COLUMN_2_TRANSFER,
+   RING_VECTOR_LINE_COLUMN_2_POINTS, RING_VECTOR_2_UNIMODULAR_COLUMN
+   (FLT/ordinarypoints.ml) *)
 needs "FLT/tracelifts_ord.ml";;
 type_invention_error := false;;
 (* ml_galois_rep_line_at, ML_GALOIS_REP_LINE_AT_BASE_CHANGE *)
@@ -969,8 +970,8 @@ let GALOIS_REP_FROBENIUS_PLACES = prove
 (* scalars f1 z and f2 z has the line at t with the scalar z, when every     *)
 (* place over t has a Frobenius element s with tr (r s) - 2 z a unit. The    *)
 (* two rings are seen on one type of pairs (RING_ISOMORPHISM_PROD_SINGLETON  *)
-(* of FLT/tracelifts_ord.ml) and ML_GALOIS_REP_LINE_AT_JOINTLY_              *)
-(* INJECTIVE applies to the two points.                                      *)
+(* of FLT/tracelifts_ord.ml) and                                             *)
+(* ML_GALOIS_REP_LINE_AT_JOINTLY_INJECTIVE applies to the two points.        *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_GALOIS_REP_LINE_AT_JOINT_PAIR = prove
@@ -1102,11 +1103,12 @@ let ML_GALOIS_REP_LINE_AT_JOINT_PAIR = prove
 (* z0 of k. If at every place over t the determinant of rb at a Frobenius    *)
 (* element is not z0^2, then rho has the line at t with a scalar over z0.    *)
 (* At a Frobenius element f the scalars z1, z2 are roots of the              *)
-(* characteristic polynomials of the projections of rho f (MLRLNT_LINE_      *)
-(* FROBENIUS_ROOT), whose reduction has the two roots z0 and tr - z0; the    *)
-(* root al over z0 of the characteristic polynomial of rho f in the trace    *)
-(* algebra (Hensel) projects to z1 and z2, tr (rho f) - 2 al is a unit, and  *)
-(* ML_GALOIS_REP_LINE_AT_JOINT_PAIR applies to the two projections.          *)
+(* characteristic polynomials of the projections of rho f                    *)
+(* (MLRLNT_LINE_FROBENIUS_ROOT), whose reduction has the two roots z0 and tr *)
+(* - z0; the root al over z0 of the characteristic polynomial of rho f in    *)
+(* the trace algebra (Hensel) projects to z1 and z2, tr (rho f) - 2 al is a  *)
+(* unit, and ML_GALOIS_REP_LINE_AT_JOINT_PAIR applies to the two             *)
+(* projections.                                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let TRACE_PAIR_ALGEBRA_LINE = prove

@@ -26,11 +26,7 @@
 (* T_{p^(r-1)} (HECKEW_CHAR_ALGEBRA).                                        *)
 (*                                                                           *)
 (* On M_k(Gamma1(N)), heckeg1 N n k f = sum_chi T_n^chi (charproj N k chi f) *)
-(* preserves the space (HECKEG1_MODULAR_FORM). It restricts to T_n^chi on    *)
-(* M_k(N,chi) (HECKEG1_CHAR) and commutes with the diamond operators         *)
-(* (DIAMOND_HECKEG1). The Hecke algebra is commutative and multiplicative,   *)
-(* with T_p T_{p^r} = T_{p^(r+1)} + p^(k-1) <p> T_{p^(r-1)} for p not        *)
-(* dividing N (HECKEG1_ALGEBRA).                                             *)
+(* restricts to T_n^chi on M_k(N,chi) (HECKEG1_CHAR).                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 39 of the 51 theorems of this file are kept.  *)
 
@@ -952,8 +948,7 @@ let HECKEW_CHAR_ALGEBRA = prove
   EXISTS_TAC `qcoefficient (&1) f` THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* T_n on M_k(Gamma1(N)), defined through the character decomposition, and   *)
-(* its relations with the diamond operators.                                 *)
+(* T_n on M_k(Gamma1(N)), defined through the character decomposition.       *)
 (* ------------------------------------------------------------------------- *)
 
 let SLASH_VSUM = prove

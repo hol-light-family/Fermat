@@ -32,7 +32,6 @@
 (*   FLT/cbd_cmp_family_star.ml).                                            *)
 (* COPIES of lemmas of other files, in a form of their own: CMPR_LINEAR_VSUM *)
 (* (a case of IPS_LINEAR_VSUM of FLT/cbd_hs_compact.ml),                     *)
-(* CMPR_PRIME_FIBRE_DISJOINT (a local lemma of FLT/twistedcutshift.ml),      *)
 (* CMPR_CLASS_MEMBER_CONTINUOUS (a clause of STF_CLASS_SPACE_MEMBER of       *)
 (* FLT/cbd_stf_testfn.ml).                                                   *)
 (* The file uses CR_ARCH_PARTNER (FLT/cbd_real_partner.ml);                  *)
@@ -140,7 +139,7 @@ let CMPR_X_GEN_TAC (name:string) : tactic =
 
 (* ASM_SIMP_TAC with conditions of conditional rewrites solved to depth 12   *)
 (* (SIMP_TAC stops at depth 3: not enough for the membership conditions of   *)
-(* nested operators); membership in a subspace by the closure assumptions.   *)
+(* nested operators).                                                        *)
 
 let CMPR_DEEP_SIMP_TAC (thl:thm list) : tactic =
   ASSUM_LIST(fun asl ->
@@ -516,12 +515,13 @@ let MOD_ADD1_ONTO = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Joint eigenspaces of a family zf i, i < d, of normal operators with an    *)
-(* orthonormal basis b of common eigenvectors (IPS_COMMUTING_NORMAL_         *)
-(* EIGENBASIS). The space {x | x IN v /\ !i. i < d ==> zf i x = z x} of the  *)
-(* eigenvalue z is spanned by the members of b in it; an operator that       *)
-(* carries the family into itself along a map of the indices onto the        *)
-(* indices is linear on each of these spaces; the trace of an operator that  *)
-(* carries zf i to zf ((i + 1) MOD d) is the sum of its traces on them.      *)
+(* orthonormal basis b of common eigenvectors                                *)
+(* (IPS_COMMUTING_NORMAL_EIGENBASIS). The space {x | x IN v /\ !i. i < d     *)
+(* ==> zf i x = z x} of the eigenvalue z is spanned by the members of b in   *)
+(* it; an operator that carries the family into itself along a map of the    *)
+(* indices onto the indices is linear on each of these spaces; the trace of  *)
+(* an operator that carries zf i to zf ((i + 1) MOD d) is the sum of its     *)
+(* traces on them.                                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let IPS_JOINT_EIGENSPACE_BASIS = prove
@@ -1130,8 +1130,8 @@ let IPS_IWAHORI_HECKE_EIGENVECTOR = prove
     CONV_TAC COMPLEX_RING]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The trace identities of the Iwahori Hecke relations (Library/             *)
-(* endomorphism_algebras.ml: MODULE_TRACE_IWAHORI_HECKE_ROTATION,            *)
+(* The trace identities of the Iwahori Hecke relations                       *)
+(* (Library/endomorphism_algebras.ml: MODULE_TRACE_IWAHORI_HECKE_ROTATION,   *)
 (* MODULE_TRACE_TWISTED_IWAHORI_HECKE_RELATIONS, _POWERS, _POWERS_GENERIC)   *)
 (* on a space v of complex functions with a finite basis: d commuting pairs  *)
 (* (sf i, omf i), an operator tw that carries the pair i to the pair         *)
@@ -3692,8 +3692,7 @@ let CMPR_REGULAR_IWAHORI_INVARIANT = prove
 (* test functions, a unit factorization reads its components on the set      *)
 (* only, the fibres of two nonzero primes are disjoint, the designated       *)
 (* partner at infinity lies in the archimedean algebra, the regular Iwahori  *)
-(* functions are bi-invariant. (CMPR_PRIME_FIBRE_DISJOINT is a copy of the   *)
-(* local lemma PRIME_FIBRE_DISJOINT of FLT/twistedcutshift.ml.)              *)
+(* functions are bi-invariant.                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let CMPR_LOCAL_TEST_FN_CMUL = prove

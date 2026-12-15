@@ -1,20 +1,14 @@
 (* ========================================================================= *)
-(* Residual Deligne-Serre lifting of Hecke eigenvalues: a nebentypus cusp    *)
-(* form h of level N whose q-coefficients lie in a subring R of C, with a    *)
-(* residual character ph: R -> kf and residual Hecke eigenvalues alpha p     *)
-(* (the congruence hT), has a nonzero nebentypus Hecke eigenform g of the    *)
-(* same weight whose eigenvalues b p reduce to ph(alpha p) under an          *)
-(* extension ph' of ph to a larger subring R'                                *)
-(* (EXISTS_HECKE_EIGEN_REDUCTION_EQ_OF_QCOEFF_HECKE_CONGR).                  *)
+(* Residual Deligne-Serre lifting of Hecke eigenvalues.                      *)
 (*                                                                           *)
-(* Proof: the abstract lemma DS_RESIDUAL_EIGEN_LIFT (a finitely generated    *)
-(* complex module with commuting operators and jointly faithful linear       *)
-(* coordinates; residual character DS_RESIDUAL_CHARACTER, minimal primes and *)
-(* common eigenvectors) is specialized to submodules of num->complex         *)
-(* (SEQUENCE_SUBMODULE_RESIDUAL_EIGEN_LIFT) and then to the q-expansions of  *)
-(* the nebentypus forms with the Hecke operators heckewcoeff (finite         *)
-(* generation by the Sturm bound, GAMMA1_NEBENTYPUS_QCOEFF_FINITELY_         *)
-(* GENERATED); weight 0 is empty (GAMMA1_NEBENTYPUS_WEIGHT_ZERO_QCOEFF).     *)
+(* The abstract lemma DS_RESIDUAL_EIGEN_LIFT (a finitely generated complex   *)
+(* module with commuting operators and jointly faithful linear coordinates;  *)
+(* residual character DS_RESIDUAL_CHARACTER, minimal primes and common       *)
+(* eigenvectors) is specialized to submodules of num->complex                *)
+(* (SEQUENCE_SUBMODULE_RESIDUAL_EIGEN_LIFT). The q-expansions of the         *)
+(* nebentypus forms with the Hecke operators heckewcoeff (finite generation  *)
+(* by the Sturm bound, GAMMA1_NEBENTYPUS_QCOEFF_FINITELY_GENERATED); weight  *)
+(* 0 is empty (GAMMA1_NEBENTYPUS_WEIGHT_ZERO_QCOEFF).                        *)
 (* Every general step is a top-level theorem.                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 16 of the 17 theorems of this file are kept.  *)
@@ -1611,9 +1605,5 @@ let HECKEWCOEFF_PRIME_FORMULA = prove
   ASM_REWRITE_TAC[EXP_1; LE_REFL; SUB_REFL; EXP] THEN
   ASM_SIMP_TAC[HECKEWCOEFF_ONE_N] THEN DISCH_THEN SUBST1_TAC THEN
   COND_CASES_TAC THEN REWRITE_TAC[COMPLEX_MUL_RZERO]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The main statement (g <> 0 is ?n. qcoefficient g n <> 0).                 *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := dsreseigen_saved_interface;;

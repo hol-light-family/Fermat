@@ -16,8 +16,7 @@
 (*   GENERAL_LINEAR_GROUP_MUL_IN, GENERAL_LINEAR_GROUP_MUL_ASSOC             *)
 (*   HAAR_MEASURE_CONVOLUTION_INTEGRAND                                      *)
 (*   CONTINUOUS_COMPACT_SUPPORT_VSUM, CLOPEN_COMPACT_INDICATOR               *)
-(*   ARCH_TEST_FAMILY_LINEAR_COMBINATION .. IS_ARCH_TEST_FACTOR_VSUM: six    *)
-(*     local lemmas of FLT/spectralconv.ml, copied to the top level          *)
+(*   ARCH_TEST_FAMILY_LINEAR_COMBINATION .. IS_ARCH_TEST_FACTOR_VSUM         *)
 (*   INTEGRAL_FINITE_ADELE_IN_IDEAL_BALL_CARRIER,                            *)
 (*     FINITE_LEVEL_ZERO_SUBSET_LEVEL_ONE_CARRIER                            *)
 (*   FINITE_LEVEL_ZERO_CARRIER_LOCAL                                         *)
@@ -34,10 +33,10 @@
 (*   STF_CLASS_ARCH_FACTOR      conv_op k f v = cht fa * t on a class space, *)
 (*                              for every unit factorization of f (Fubini    *)
 (*                              and the last clause of the class space)      *)
-(*   STF_TEST_FN_CONTINUOUS_COMPACT, STF_TEST_FN_FACTORIZABLE and the        *)
-(*   forms "above"; STF_TEST_FN_BI_INVARIANT                                 *)
+(*   STF_TEST_FN_CONTINUOUS_COMPACT, STF_TEST_FN_ABOVE_CONTINUOUS_COMPACT,   *)
+(*   STF_TEST_FN_FACTORIZABLE; STF_TEST_FN_BI_INVARIANT                      *)
 (*   STF_CONV_OP_INVARIANT, STF_CONV_OP_VSUM, STF_CONV_OP_CONT_MEMBER,       *)
-(*   STF_CONVOLUTION_CONV_OP, STF_CLASS_KILLED                               *)
+(*   STF_CONVOLUTION_CONV_OP                                                 *)
 (*   STF_FLAT_ANNIHILATED       (from GPS_FLAT_FLAT)                         *)
 (*   STF_UNIT_FACT_EXTEND, STF_PURE_TEST_FN_EXTEND                           *)
 (*   STF_LEVEL_UNIT             the level unit acts as c * cbd_arch_conv     *)
@@ -1503,8 +1502,9 @@ let STF_CONV_OP_CONT_MEMBER = prove
 
 (* ------------------------------------------------------------------------- *)
 (* STF_FLAT_ANNIHILATED (from GPS_FLAT_FLAT of gp1) and the extension of a   *)
-(* unit factorization to a larger finite set of primes (STF_UNIT_FACT_       *)
-(* EXTEND): the new components are the indicators of the integral groups.    *)
+(* unit factorization to a larger finite set of primes                       *)
+(* (STF_UNIT_FACT_EXTEND): the new components are the indicators of the      *)
+(* integral groups.                                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let STF_FLAT_ANNIHILATED = stf_testfn_prove
@@ -1664,13 +1664,7 @@ let STF_UNIT_FACT_EXTEND = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Finite linear combinations of archimedean test factors are archimedean    *)
-(* test factors. These six lemmas are the local lemmas ARCHFAM_LINCOMB_457,  *)
-(* LEMMA_AVOID_458, LEMMA_OP_458, LEMMA_ZERO_458, LEMMA_LC_458,              *)
-(* LEMMA_SUM_458 of the proof of                                             *)
-(* IS_FACTORIZABLE_TEST_FN_SUM_MUL_COMP_MUL_MUL of FLT/spectralconv.ml,      *)
-(* copied and bound at top level under new names; the variables g, g0, S, D  *)
-(* of the tree text are renamed em, em0, fam, dn (g and S are constants in   *)
-(* other parts of the tree).                                                 *)
+(* test factors.                                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let ARCH_TEST_FAMILY_LINEAR_COMBINATION = prove

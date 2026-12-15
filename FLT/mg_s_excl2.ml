@@ -59,7 +59,7 @@
 (* The other needs lines below are files of their closures, in the order of  *)
 (* a fresh load; with the calls of prioritize between them every file is     *)
 (* read under the numeral priorities of a fresh load of one of them.         *)
-(* Library/agm.ml is named before FLT/mf_frickespan.ml because               *)
+(* Library/agm.ml is named before FLT/mf_ratslash.ml because                 *)
 (* Elliptic/ecdensity.ml reads it a second time and then forgets it.         *)
 (* type_invention_error is off for the needs lines and on for the text of    *)
 (* this file; the interface and the flag are put back at the end.            *)

@@ -503,10 +503,9 @@ let MODULAR_PRIMCOSETREPS_HNF_PRIM = prove
     REWRITE_TAC[NUM_GCD] THEN CONV_TAC INTEGER_RULE]);;
 
 (* ------------------------------------------------------------------------- *)
-(* MODULAR_POLYNOMIAL_DATA_EVAL_E4_CUBE_DIV_DISCRIMINANT_HNF_EQ_ZERO:        *)
-(* the integer polynomial of modular polynomial data (c,m) vanishes at       *)
-(* (j(s), j(M s)) for every M in hnf_prim N (the diagonal case is            *)
-(* MODULAR_POLYNOMIAL_DATA_EVAL_E4_CUBE_DIV_DISCRIMINANT_SMUL_EQ_ZERO).      *)
+(* MODULAR_POLYNOMIAL_DATA_EVAL_E4_CUBE_DIV_DISCRIMINANT_HNF_EQ_ZERO: the    *)
+(* integer polynomial of modular polynomial data (c,m) vanishes at (j(s),    *)
+(* j(M s)) for every M in hnf_prim N.                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULAR_POLYNOMIAL_DATA_EVAL_E4_CUBE_DIV_DISCRIMINANT_HNF_EQ_ZERO =

@@ -21,8 +21,9 @@
 (* (EC_J0_TORSION_BASIS_ORDER_THREE, EC_J1728_TORSION_BASIS_ORDER_FOUR):     *)
 (* CARD_ZEROS_JQ_QEXP_FIELD_GAMMAH_LE_CARD_DOUBLE_COSET and                  *)
 (* CARD_ZEROS_JQ_SUB_1728_QEXP_FIELD_GAMMAH_LE_CARD_DOUBLE_COSET.            *)
-(* The bound for the poles of j is CARD_POLES_JQ_QEXP_FIELD_GAMMAH_LE_CARD_  *)
-(* DOUBLE_COSET; the three together are the last theorem of the file.        *)
+(* The bound for the poles of j is                                           *)
+(* CARD_POLES_JQ_QEXP_FIELD_GAMMAH_LE_CARD_DOUBLE_COSET; the three together  *)
+(* are the last theorem of the file.                                         *)
 (* ========================================================================= *)
 
 let mg_ram_fibres_saved_tie = !type_invention_error;;

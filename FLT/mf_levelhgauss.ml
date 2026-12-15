@@ -2,9 +2,7 @@
 (* The function field of X_H(M) as a subfield of Laurent series and the      *)
 (* Gauss valuation rings of the level-H field at full level. The file needs  *)
 (* the real Multivariate stack (transcendentals), fieldtheory and the ANT    *)
-(* valuation and prime splitting files first, then FLT/mf_levelaut.ml,       *)
-(* FLT/mf_gammahcusps.ml, FLT/modcurve_gausscoeffmap.ml and                  *)
-(* FLT/twochartaffine.ml.                                                    *)
+(* valuation and prime splitting files first, then FLT/mf_levelaut.ml.       *)
 (* ========================================================================= *)
 
 needs "Multivariate/transcendentals.ml";;

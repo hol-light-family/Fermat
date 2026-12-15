@@ -43,20 +43,6 @@
 (* the component at i does not vanish. MLDP_POINTS_SUPPORT: a functional     *)
 (* that vanishes on all elements supported at one point vanishes on a0 * R.  *)
 (*                                                                           *)
-(* Section C (elements given by approximations). MLDP_POINT_CLOSED: the      *)
-(* image of a Noetherian local ring in a finite algebra is closed for the    *)
-(* topology of the maximal ideal (Krull's intersection theorem for the       *)
-(* cokernel). MLDP_POINTS_ELEMENT_OF_APPROXIMATIONS: let hh j : pa j -> b j  *)
-(* be finite, injective and unit-reflecting into domains, pi0 a nonunit of   *)
-(* O, and y j in b j; if for every N some element of R has the values y j    *)
-(* modulo pi0^N at all points at once, then one element u of R has           *)
-(* hh j (chi j u) = y j for all j (each y j lies in pa j by closedness; the  *)
-(* difference to an approximation of high order is divisible by a0 at every  *)
-(* point, and the conductor gives the correction). MLDP_POINTS_ELEMENT_      *)
-(* EXTEND: the value of such an element at one more homomorphism ph of R     *)
-(* into a Noetherian local domain is given by approximations in the same     *)
-(* way (ph (hR a0) * (ph u - yx) lies in every power of the maximal ideal).  *)
-(*                                                                           *)
 (* The needs lines: Library/ring_det.ml (ring_det, ring_cofactor,            *)
 (* free_basis, basis_coordinates, mul_matrix: RING_DET_ADJUGATE_ROWS,        *)
 (* MUL_MATRIX_EXPAND), Library/pidmodules.ml (PID_TORSION_FREE_FREE),        *)
@@ -1562,22 +1548,9 @@ let MLDP_MODULE_FUNCTIONAL = prove
   ASSUME_TAC THENL [ASM_SMT_TAC[RING_HOMOMORPHISM_IN_CARRIER]; ALL_TAC] THEN
   MLDP_ASM_SIMP_TAC[]);;
 
-(* ========================================================================= *)
-(* Section C. Elements of R given by approximations. Each point ring pa j    *)
-(* has an injective, unit-reflecting homomorphism hh j into a domain b j,    *)
-(* finite over pa j. A tuple y j in b j that the images of elements of R     *)
-(* approximate modulo every power of a non-unit pi0 of O is the tuple of the *)
-(* images of ONE element of R (the image of pa j is closed in b j: Krull;    *)
-(* divisibility descends to pa j; the conductor), and that element has the   *)
-(* approximated value at every further homomorphism of R into a local        *)
-(* Noetherian domain.                                                        *)
-(* ========================================================================= *)
-
 (* ------------------------------------------------------------------------- *)
 (* Division descends along an injective unit-reflecting homomorphism of a    *)
-(* discrete valuation ring into an integral domain (the statement of         *)
-(* DVR_DIVIDES_DESCENT of FLT/ml_p_refine_trace.ml, proved here again        *)
-(* so that this file does not need that one).                                *)
+(* discrete valuation ring into an integral domain.                          *)
 (* ------------------------------------------------------------------------- *)
 
 let MLDP_DVR_DIVIDES_DESCENT = prove
@@ -1629,13 +1602,6 @@ let MLDP_DVR_DIVIDES_DESCENT = prove
   MLDP_ASM_SIMP_TAC[RING_MUL; RING_1; RING_MUL_RID; RING_MUL_ASSOC] THEN
   FIRST_X_ASSUM(fun th -> GEN_REWRITE_TAC RAND_CONV [th]) THEN
   REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The value of that element at a further homomorphism ph of R into a local  *)
-(* Noetherian integral domain bx (with ph pi0 in the maximal ideal and ph a0 *)
-(* not zero): if the approximations of u at the points can be chosen so that *)
-(* their images under ph approximate yx, then ph u = yx.                     *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := ml_p_dvrpoints_saved_interface;;
 type_invention_error := ml_p_dvrpoints_saved_tie;;

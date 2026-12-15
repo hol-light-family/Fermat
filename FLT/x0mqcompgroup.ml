@@ -1,10 +1,8 @@
 (* ========================================================================== *)
 (* Lemmas for the appendix component group of the resolved special fibre of  *)
-(* X_0(Mq), over the plain data of FLT/x0mqtable.ml and FLT/x0mqalpha.ml     *)
-(* and the character lattice of FLT/ribbon.ml.                               *)
+(* X_0(Mq), over the character lattice of FLT/ribbon.ml.                     *)
 (* General lemmas: CHARACTER_LATTICE_DUAL_DOT,                               *)
-(* CHARACTER_LATTICE_DIFFCHAR_RESTRICTION (a top-level copy of the local let *)
-(* dc of FLT/ribbon_gramdet.ml), CHARACTER_LATTICE_DUAL_AS_DOT,              *)
+(* CHARACTER_LATTICE_DIFFCHAR_RESTRICTION, CHARACTER_LATTICE_DUAL_AS_DOT,    *)
 (* CHARACTER_COMPONENT_PROJ_EQ_ID.                                           *)
 (* ========================================================================== *)
 

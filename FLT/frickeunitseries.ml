@@ -1,17 +1,13 @@
 (* ========================================================================== *)
-(* The Fricke involution of the full level-l function field on the modular    *)
-(* unit series, and its restriction along the Hecke maps on places.          *)
+(* The Fricke involution of the full level-l function field on the modular   *)
+(* unit series.                                                              *)
 (* The full level-l function field is x0_function_field_full rational_field  *)
 (* l (Laurent series over Q, rational_field real-typed); the multiple l^12   *)
-(* u^-1 is ring_mul with laurent_const (&l pow 12); places are valuation     *)
-(* subrings W (curve_place), the action of an automorphism on a place is     *)
-(* IMAGE, and the restriction of W along g is the preimage set {x | x IN     *)
-(* ring_carrier F /\ g x IN W} (as in FLT/jzerocuspdiv.ml).                  *)
-(* Two theorems (FRICKE_INVOLUTION_FULL_MODULAR_UNIT_SERIES,                 *)
-(* RESTRICT_ALONG_HECKE_BETA_BAR_FRICKE_INVOLUTION_BAR_SMUL); no general     *)
+(* u^-1 is ring_mul with laurent_const (&l pow 12).                          *)
+(* One theorem (FRICKE_INVOLUTION_FULL_MODULAR_UNIT_SERIES); no general      *)
 (* lemmas; no new definitions; no copies. Numeral priority: real,            *)
-(* pinned after the needs; prioritize_real at the end, then the interface     *)
-(* is restored.                                                               *)
+(* pinned after the needs; prioritize_real at the end, then the interface    *)
+(* is restored.                                                              *)
 (* ========================================================================== *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 
@@ -300,12 +296,6 @@ let FRICKE_INVOLUTION_FULL_MODULAR_UNIT_SERIES = prove
   ASM_SIMP_TAC[RING_MUL; LAURENT_COEFF_CONST_MUL; FIELD_RATIONAL_FIELD;
                IN_RATIONAL_FIELD; RATIONAL_CLOSED; RATIONAL_FIELD_CLAUSES;
                HASSUM_SMUL_MODULAR_UNIT_SERIES_INV_QPARAM]);;
-
-(* -------------------------------------------------------------------------- *)
-(* RESTRICT_ALONG_HECKE_BETA_BAR_FRICKE_INVOLUTION_BAR_SMUL: restricting the *)
-(* Fricke image of a place W along the Hecke map beta gives the restriction  *)
-(* of W along alpha. Stated for any field l with h : Q -> l.                 *)
-(* -------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

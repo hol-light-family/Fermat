@@ -10,7 +10,7 @@
 (* I_V, (f t f^-1) t^-q is a p^i-th power in I_V.                            *)
 (* QBAR_INERTIA_TAME_GENERATOR_POW: for every n some gm in I_V has every t   *)
 (* in I_V of the form gm^j x^(p^n) w^(p^n) with x and w in I_V. Both are     *)
-(* also given with I_V in the subring form used by twtower (the _SUBRING     *)
+(* also given with I_V in the subring form (the _SUBRING                     *)
 (* versions).                                                                *)
 (*                                                                           *)
 (* Compactness in the profinite D_V. At each open normal U of D_V,           *)
@@ -1321,7 +1321,7 @@ let QBAR_INERTIA_TAME_GENERATOR_POW = prove
 
 (* QBAR_INERTIA_POW_EQ_FROBENIUS_CONJ and QBAR_INERTIA_TAME_GENERATOR_POW    *)
 (* with I_V in its subring form inertia_group(Q0,k) I (subring_generated k   *)
-(* v) m, as in twtower; the carriers agree (QBAR_INERTIA_GROUP_SUBRING_EQ).  *)
+(* v) m; the carriers agree (QBAR_INERTIA_GROUP_SUBRING_EQ).                 *)
 
 let QBAR_INERTIA_POW_EQ_FROBENIUS_CONJ_SUBRING = prove
  (`!(k:A ring) q v m f p.

@@ -13,14 +13,12 @@
 (* polynomial of a lift of a primitive element, Galois transitivity, the     *)
 (* residue-field bound and the fundamental identity); hence deg v places     *)
 (* (CURVE_BASE_CHANGE_FIBRE_CARD) and the values of j y over the fibre sum   *)
-(* to the trace of its residue class (CURVE_BASE_CHANGE_FIBRE_TRACE). The    *)
-(* constants hypothesis is needed: for l = Q(sqrt 2)(x) the place x = 0 has  *)
-(* degree 2 and only one place of k'(x) over it.                             *)
+(* to the trace of its residue class. The constants hypothesis is needed:    *)
+(* for l = Q(sqrt 2)(x) the place x = 0 has degree 2 and only one place of   *)
+(* k'(x) over it.                                                            *)
 (*                                                                           *)
 (* The Kahler map Omega(l/k) -> Omega(l'/k') (kahler_lift of z |-> d(j z))   *)
-(* is j-semilinear and sends dz to d(j z) (CURVE_BASE_CHANGE_KAHLER_MAP),    *)
-(* and the coefficient of the image of om on d(j t) is j of the coefficient  *)
-(* of om on dt (CURVE_BASE_CHANGE_KAHLER_COEFF).                             *)
+(* is j-semilinear and sends dz to d(j z).                                   *)
 (*                                                                           *)
 (* The residue field of v is quotient_ring (subring_generated l v) of its    *)
 (* maximal ideal, with k acting through the class map composed with h; the   *)
@@ -2457,7 +2455,7 @@ let CURVE_BASE_CHANGE_FIBRE_CARD_TRACE = prove
     ASM_REWRITE_TAC[] THEN DISCH_THEN(ACCEPT_TAC o SYM)]);;
 
 (* ------------------------------------------------------------------------- *)
-(* s27b: the number of places and the trace at the fibre                     *)
+(* s27b: the number of places at the fibre                                   *)
 (* ------------------------------------------------------------------------- *)
 
 (* The fibre over v has deg v places (k perfect, constants k)                *)

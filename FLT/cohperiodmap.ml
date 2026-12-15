@@ -1,9 +1,7 @@
 (* ======================================================================= *)
 (* Period maps of weight-2 cusp forms for any subgroup G of SL2(Z): the    *)
 (* period hom eperiod f of a cusp form f of weight 2 for G is a parabolic  *)
-(* hom of G (it vanishes on the parabolic elements of G), and the segment  *)
-(* period integral of f from ii to A(ii), A in G, is F(A(ii)) - F(ii) for  *)
-(* any primitive F of f on the upper half plane (also for Gamma0(N)).      *)
+(* hom of G (it vanishes on the parabolic elements of G).                  *)
 (* ======================================================================= *)
 (* Pruned for this repository: 1 of the 3 theorems of this file is kept.     *)
 

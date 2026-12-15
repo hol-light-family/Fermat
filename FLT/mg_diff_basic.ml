@@ -18,7 +18,6 @@
 (*   MODULAR_DIFF_QEXP_INJECTIVE                                             *)
 (*   QEXP_FIELD_DIFF_QEXP_SETTING   the hypotheses hold for                  *)
 (*       qexp_function_field_c k G, k algebraically closed                   *)
-(*   DIFF_QEXP_X1_FUNCTION_FIELD_BAR_INJECTIVE,                              *)
 (*   HAS_CANONICAL_DIVISOR_X1_FUNCTION_FIELD_BAR                             *)
 (* ========================================================================= *)
 (* Pruned for this repository: 12 of the 13 theorems of this file are kept.  *)

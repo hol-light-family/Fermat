@@ -34,7 +34,7 @@
 (* (FLT/mg_ip_defs.ml to FLT/mg_bridge_hecke.ml: the vocabulary of           *)
 (* the covering theory before the files of the lifting theory), then         *)
 (* FLT/valuationtr26.ml, FLT/eiskernelkills.ml (read with num on             *)
-(* top, then complex, real, int), FLT/mf_atkinlehner.ml,                     *)
+(* top, then complex, real, int), FLT/mf_newform_transport.ml,               *)
 (* FLT/ml_p_points.ml, FLT/mg_ip_dual_base.ml and                            *)
 (* FLT/mg_ip_g3line_base.ml. Its text is read with num on top, then          *)
 (* real, then int; the interface and type_invention_error are restored at    *)

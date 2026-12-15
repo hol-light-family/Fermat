@@ -13,7 +13,7 @@
 (* norm, and since holomorphic functions on the connected upper half-plane   *)
 (* have no zero divisors (HOLOMORPHIC_CPRODUCT_EQ_0), f vanishes             *)
 (* (STURM_GAMMA0). In particular there are no nonzero cusp forms of weight 2 *)
-(* on Gamma0(2) or Gamma0(3) (S2_GAMMA0_2, S2_GAMMA0_3).                     *)
+(* on Gamma0(2) (S2_GAMMA0_2).                                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 23 of the 24 theorems of this file are kept.  *)
 
@@ -635,7 +635,7 @@ let STURM_GAMMA0_EQ = prove
   ASM_SIMP_TAC[COMPLEX_SUB_REFL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* No cusp forms of weight 2 on Gamma0(2) or Gamma0(3).                      *)
+(* No cusp forms of weight 2 on Gamma0(2).                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let PRIME_THREE_NUMERAL = prove

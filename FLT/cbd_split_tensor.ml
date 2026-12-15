@@ -39,8 +39,7 @@
 (*     functions only through their values on the groups.                    *)
 (*                                                                           *)
 (* The proofs of the abstract part follow the local lemmas of                *)
-(* FLT/splitmatching.ml (the unit function at a split prime) and of          *)
-(* FLT/archsplitorbit.ml; where the text of a local lemma of these files is  *)
+(* FLT/archsplitorbit.ml; where the text of a local lemma of that file is    *)
 (* used, the comment of the lemma says so.                                   *)
 (*                                                                           *)
 (* The file sets the numeral priorities after its needs lines and restores   *)
@@ -73,8 +72,7 @@ prioritize_real();;
 (* ------------------------------------------------------------------------- *)
 (* A Haar measure on a second countable group is left invariant and          *)
 (* sigma-finite, and multiplication, the map (x,y) |-> x^-1 y and inversion  *)
-(* pull measurable sets back to measurable sets. Text of the local lemma     *)
-(* FLS_LOCAL_GROUP_FACTS of FLT/splitmatching.ml.                            *)
+(* pull measurable sets back to measurable sets.                             *)
 (* ------------------------------------------------------------------------- *)
 
 let HAAR_MEASURE_GROUP_MAPS_MEASURABLE =
@@ -366,8 +364,7 @@ let HAAR_MEASURE_GROUP_MAPS_MEASURABLE =
 (* ------------------------------------------------------------------------- *)
 (* Continuous functions on a finite power of a second countable group are    *)
 (* measurable for pi_measure of a Haar measure; the twisted conjugation map  *)
-(* of the power is continuous. Text of FLS_PI_MEAS and FLS_R_CONT of         *)
-(* FLT/splitmatching.ml.                                                     *)
+(* of the power is continuous.                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let LST_PI_MEAS = prove
@@ -429,8 +426,7 @@ let LST_R_CONT = prove
       CONTINUOUS_MAP_PRODUCT_PROJECTION) THEN ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The measure of a box for pi_measure. Text of FLS_PI_MEASURE_BOX of        *)
-(* FLT/splitmatching.ml.                                                     *)
+(* The measure of a box for pi_measure.                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let PI_MEASURE_BOX_VALUE = prove
@@ -509,8 +505,7 @@ let PI_MEASURE_BOX_VALUE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The twisted centralizer {t | t d s(t)^-1 = d} of a group homomorphism s   *)
-(* is a subgroup; a Haar measure of a subgroup lives on it. Text of          *)
-(* fls_tc_subgroup and fls_haar_sub_carrier of FLT/splitmatching.ml.         *)
+(* is a subgroup; a Haar measure of a subgroup lives on it.                  *)
 (* ------------------------------------------------------------------------- *)
 
 let LST_TC_SUBGROUP = prove
@@ -583,8 +578,7 @@ let LST_HAAR_SUB_CARRIER = prove
 (* ------------------------------------------------------------------------- *)
 (* The stabilizer of a tuple delta in G^(n+2) under twisted conjugation by   *)
 (* the cyclic shift is abelian when the centralizer of the conjugated        *)
-(* product gam of the delta j is. Text of the local lemma fls_stab_abelian   *)
-(* of FLT/splitmatching.ml.                                                  *)
+(* product gam of the delta j is.                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let LST_TWISTED_STAB_ABELIAN =
@@ -849,8 +843,7 @@ ASM_SIMP_TAC[cp]);;
 (* map sm into the cyclic shift: th maps the twisted centralizer of d onto   *)
 (* the twisted stabilizer of th d, and carries a Haar measure of the one to  *)
 (* a Haar measure of the other; a twisted section function w gives the       *)
-(* weight w o gi in coordinates. Text of FLS_TORUS_HAAR_GEN and FLS_W0_GEN   *)
-(* of FLT/splitmatching.ml.                                                  *)
+(* weight w o gi in coordinates.                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let LST_TORUS_HAAR_GEN =
@@ -1164,8 +1157,7 @@ let LST_W0_GEN =
 
 (* ------------------------------------------------------------------------- *)
 (* Products of a list in a group (ITLIST of group_mul over list_of_seq).     *)
-(* Text of local lemmas of FLT/twistedorbital.ml and                         *)
-(* FLT/splitmatching.ml.                                                     *)
+(* Text of local lemmas of FLT/twistedorbital.ml.                            *)
 (* ------------------------------------------------------------------------- *)
 
 let ITLIST_GROUP_MUL_IN_CARRIER = prove
@@ -1222,7 +1214,7 @@ let GROUP_PRODUCT_LIST_OF_SEQ_SUC = prove
 (* A compact set of a finite power lies over a compact box of the first      *)
 (* coordinates (text of the local lemma SPM_K_COMPACT of                     *)
 (* FLT/archsplitorbit.ml); continuous maps are measurable for a Haar         *)
-(* measure (text of the local lemma cmeas of FLT/splitmatching.ml).          *)
+(* measure.                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let COMPACT_IN_PRODUCT_SUPPORT_BOX =
@@ -1716,8 +1708,7 @@ let LST_FIBRE_SUPPORT = prove
 (* TWISTED_CONJ_INTEGRAL_EQ_CONJ_FIBRE_INTEGRAL of FLT/twistedorbital.ml     *)
 (* (two of its hypotheses), for a Haar measure on an abelian subgroup of     *)
 (* the power G^(n+2) and on an abelian centralizer; both are instances of    *)
-(* SPM_SUBGROUP_WEIGHTS_HAAR of FLT/archsplitcouple.ml (the first is the     *)
-(* text of the local lemma fls_weights_pi of FLT/splitmatching.ml).          *)
+(* SPM_SUBGROUP_WEIGHTS_HAAR of FLT/archsplitcouple.ml.                      *)
 (* ------------------------------------------------------------------------- *)
 
 let LST_WEIGHTS_PI = prove
@@ -2312,8 +2303,7 @@ let LST_NORM_COORD = prove
 (* coordinates (LST_COUPLING_COORD: the hypothesis "pushforward" of the      *)
 (* fibre theorem, with y0 = th y 0), from twisted_coupled and a map jm with  *)
 (* th (jm s) 0 = s; a Borel measurable function is measurable for a Haar     *)
-(* measure (HAAR_MEASURE_MEASURABLE_BOREL_MAP, after the local lemma         *)
-(* fls_w0_meas of FLT/splitmatching.ml).                                     *)
+(* measure (HAAR_MEASURE_MEASURABLE_BOREL_MAP).                              *)
 (* ------------------------------------------------------------------------- *)
 
 let HAAR_MEASURE_MEASURABLE_BOREL_MAP = prove
@@ -3104,8 +3094,6 @@ let PI_MEASURE_TENSOR_FIBRE_INTEGRAL = prove
 (* The completion map of an extension of number fields reflects integrality  *)
 (* (LST_ACFH_INTEGRAL), and so does an isomorphism of the completion above   *)
 (* onto the completion below that is left inverse to it (LST_E_INTEGRAL).    *)
-(* Text of the local lemmas FLS_OV_VAL, FLS_ACFH_INTEGRAL, FLS_E_INTEGRAL of *)
-(* FLT/splitmatching.ml.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let LST_OV_VAL = prove
@@ -3988,11 +3976,7 @@ let LS_SPLIT_ISO_GROUP = prove
 (* above v by 0..m and isomorphisms e as in LS_SPLIT_ISO, the map            *)
 (*  g |-> RESTRICTION (0..m) (\j. ring_matrix_map (\x. e (Q j) (x (Q j))) g) *)
 (* is an isomorphism of GL2 of the fibre ring onto the power of GL2 of the   *)
-(* completion at v, and a homeomorphism (LST_TH_GL). Text of the local       *)
-(* lemmas FLS_THETA_RING_HOM, FLS_GL_TUPLE_ISO, FLS_GL_TUPLE_HOMEO,          *)
-(* FLS_RING_HOMEO_MAPS, FLS_TH_RING_ISO, FLS_TH_HOMEO, FLS_TOPSPACES and     *)
-(* FLS_TH_GL of FLT/splitmatching.ml; LST_E_HOMEO replaces its FLS_E_HOMEO   *)
-(* (here from LST_ISO_RING).                                                 *)
+(* completion at v, and a homeomorphism (LST_TH_GL).                         *)
 (* ------------------------------------------------------------------------- *)
 
 let LST_THETA_RING_HOM = prove
@@ -4998,8 +4982,7 @@ let LST_TH_GL = prove
 (* ------------------------------------------------------------------------- *)
 (* The integral points in coordinates: a matrix of GL2 of the fibre ring is  *)
 (* in semilocal_integral_set iff all its coordinates are integral points of  *)
-(* GL2 of the completion at v (LST_TH_SIS). Text of the local lemmas         *)
-(* FLS_TH_IMS and FLS_TH_SIS of FLT/splitmatching.ml.                        *)
+(* GL2 of the completion at v (LST_TH_SIS).                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let LST_TH_IMS = prove
@@ -5782,8 +5765,8 @@ let CPRODUCT_TENSOR_CONTINUOUS_COMPACT_SUPPORT = prove
 (* ------------------------------------------------------------------------- *)
 (* Every element is a norm in the coordinates: the element d with            *)
 (* th d = (c,1,..,1) has the twisted norm jm c, because each cyclic product  *)
-(* of the tuple contains c once and 1 otherwise (LST_NORM_SURJ; in the       *)
-(* model this is FLS_NORM_SURJ). The list lemmas are general.                *)
+(* of the tuple contains c once and 1 otherwise (LST_NORM_SURJ). The list    *)
+(* lemmas are general.                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_PRODUCT_LIST_OF_SEQ_ID = prove

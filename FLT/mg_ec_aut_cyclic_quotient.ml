@@ -39,8 +39,7 @@ prioritize_num();;
 
 (* ------------------------------------------------------------------------- *)
 (* Integers. A positive binary quadratic form of discriminant -3 or -4       *)
-(* represents 1 (reduction of forms: copies of the local lemmas of           *)
-(* EXISTS_SMUL_ONE_ADD_SMUL_EQ_DIAGONAL_MUL_OF_IN_GAMMA0).                   *)
+(* represents 1 (reduction of forms).                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let INT_FORM_DISC_3_4_REPRESENTS_1 = prove

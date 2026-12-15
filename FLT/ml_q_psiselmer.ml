@@ -49,24 +49,24 @@
 (* axioms of the conditions; at Tp by the entries in the image of kap);      *)
 (* equal classes have equal traces (MLXD_POINT_INJ).                         *)
 (*                                                                           *)
-(* NEEDS LINES. FLT/ml_frame_resdata.ml (LADIC_CYCLOTOMIC_CHARACTER_         *)
-(* COMPLETE_RING and the lemmas on representations that agree on GQ),        *)
-(* FLT/iaavoid.ml (the constants ia_theta_frob, ia_modular_level,            *)
-(* ia2_ca_hyp of the frame), FLT/ml_aut_defs.ml (the constant                *)
-(* ml_non_eisenstein of the frame), FLT/ml_q_psiselmer_local.ml (the         *)
-(* local packages; with it the type bridge ml_rt_type.ml), FLT/              *)
-(* ml_rt_ladder.ml (ML_RT_ARTINIAN_QUOTIENT_POW, ML_RT_REDUCTION_LIFT),      *)
+(* NEEDS LINES. FLT/ml_frame_resdata.ml                                      *)
+(* (LADIC_CYCLOTOMIC_CHARACTER_COMPLETE_RING and the lemmas on               *)
+(* representations that agree on GQ), FLT/iaavoid.ml (the constants          *)
+(* ia_theta_frob, ia_modular_level, ia2_ca_hyp of the frame),                *)
+(* FLT/ml_aut_defs.ml (the constant ml_non_eisenstein of the frame),         *)
+(* FLT/ml_q_psiselmer_local.ml (the local packages; with it the type         *)
+(* bridge ml_rt_type.ml), FLT/ml_rt_small.ml                                 *)
+(* (ML_RT_ARTINIAN_QUOTIENT_POW, ML_RT_REDUCTION_LIFT),                      *)
 (* FLT/unipotentflat.ml (FLAT_TANGENT_BOUND_QBAR; with it                    *)
-(* twpresentationflat.ml). The text below reads no name of the last three    *)
-(* lines (FLT/powsertangent.ml, twtangentzero.ml, twbloc.ml: the             *)
-(* counting theorems on the sequence of Poitou and Tate). The files do not   *)
-(* pin their numeral priorities: the lines stand in an order, and with       *)
-(* calls of prioritize_<type> between them, such that a fresh load of this   *)
-(* file reads every file of its closure under the priorities of a fresh      *)
-(* load of the needs line that brings it (where that load has not yet met    *)
-(* the complex numbers: the same order with complex last). The file pins     *)
-(* the numeral priorities after its needs lines and restores the interface   *)
-(* at its end. No new constant.                                              *)
+(* twpresentationflat.ml), FLT/qbarunram_reps.ml                             *)
+(* (GALOIS_REP_UNRAMIFIED_OUTSIDE_FACTORS). The text below reads no name of  *)
+(* FLT/powsertangent.ml. The files do not pin their numeral priorities:      *)
+(* the lines stand in an order, and with calls of prioritize_<type> between  *)
+(* them, such that a fresh load of this file reads every file of its closure *)
+(* under the priorities of a fresh load of the needs line that brings it     *)
+(* (where that load has not yet met the complex numbers: the same order with *)
+(* complex last). The file pins the numeral priorities after its needs lines *)
+(* and restores the interface at its end. No new constant.                   *)
 (* ========================================================================= *)
 
 let ml_q_psiselmer_saved_tie = !type_invention_error;;
@@ -119,7 +119,6 @@ prioritize_int();;
 prioritize_real();;
 prioritize_num();;
 type_invention_error := false;;
-(* order: a file of the closure of FLT/twbloc.ml *)
 needs "FLT/powsertangent.ml";;
 needs "FLT/qbarunram_reps.ml";;
 (* priorities for the next line: real, num, int, complex *)
@@ -128,14 +127,12 @@ prioritize_int();;
 prioritize_num();;
 prioritize_real();;
 type_invention_error := false;;
-(* the counting theorem on the tangent space: not read below *)
 (* priorities for the next line: complex, real, num, int *)
 prioritize_int();;
 prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
 type_invention_error := false;;
-(* the counting theorem on the generators: not read below *)
 type_invention_error := true;;
 
 let ml_q_psiselmer_saved_interface = !the_interface;;
@@ -144,9 +141,10 @@ prioritize_real();;
 prioritize_num();;
 
 (* ========================================================================= *)
-(* THE TEXTS OF THE STATEMENTS. The statements of the count (FLT/            *)
-(* ml_q_psigen.ml) are assembled from these pieces, letter for letter: the   *)
-(* frame (the residual representation rb over the finite field k with its    *)
+(* THE TEXTS OF THE STATEMENTS. The statements of the count                  *)
+(* (FLT/ml_q_psigen.ml) are assembled from these pieces, letter for          *)
+(* letter: the frame (the residual representation rb over the finite field   *)
+(* k with its                                                                *)
 (* Hecke data at the level N, the sets Tp and sp), "rb is unramified         *)
 (* outside N p", the clause on the primes of N (scalar at Tp, ramified       *)
 (* elsewhere), the tame data at Tp, and the clauses of a representation      *)
@@ -330,7 +328,7 @@ let mlxd_twset_parts () =
 (* is g on the maximal extension unramified outside S and the identity       *)
 (* elsewhere. res g is not an automorphism, and a representation is known    *)
 (* on the Galois group only: so r is taken as rb at a chosen automorphism    *)
-(* with the same restriction (the map in the proof of twtower.ml's           *)
+(* with the same restriction (the map in the proof of                        *)
 (* GALOIS_REP_UNRAMIFIED_OUTSIDE_FACTORS_THROUGH).                           *)
 (* ========================================================================= *)
 
@@ -386,8 +384,8 @@ let MLXD_THROUGH_AGREE = prove
 (* restriction, is residual, a homomorphism and a discrete module of the     *)
 (* Galois group of the extension unramified outside S, unramified where rb   *)
 (* is, absolutely irreducible (with scalar endomorphisms) when rb is, also   *)
-(* on the subgroups of index 2. (The lemmas _AGREE and GALOIS_REP_           *)
-(* UNRAMIFIED_OUTSIDE_.. of FLT/ml_frame_resdata.ml.)                        *)
+(* on the subgroups of index 2. (The lemmas _AGREE and                       *)
+(* GALOIS_REP_UNRAMIFIED_OUTSIDE_.. of FLT/ml_frame_resdata.ml.)             *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_THROUGH = prove
@@ -1538,9 +1536,10 @@ let MLXD_FAMILY_POINTS =
 
 (* ------------------------------------------------------------------------- *)
 (* THE INJECTION. A point gp goes to the class of its lift PF. The class     *)
-(* lies in the set of the deformations with the conditions (ML_TYPE_CLASS_   *)
-(* GEN of FLT/ml_rt_type.ml: the determinant and the open kernel pass        *)
-(* from a/m^2 to the pushforward, the local conditions are the hypothesis    *)
+(* lies in the set of the deformations with the conditions                   *)
+(* (ML_TYPE_CLASS_GEN of FLT/ml_rt_type.ml: the determinant and the          *)
+(* open kernel pass from a/m^2 to the pushforward, the local conditions are  *)
+(* the hypothesis                                                            *)
 (* on the family Qv over the set U). Two points with the same class have the *)
 (* same traces, hence are equal by the hypothesis on the traces of rhoA.     *)
 (* ------------------------------------------------------------------------- *)
@@ -1999,9 +1998,10 @@ let MLXD_PLACES = prove
     SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The p-adic cyclotomic character chi with values in lb (LADIC_CYCLOTOMIC_  *)
-(* CHARACTER_COMPLETE_RING of FLT/ml_frame_resdata.ml at the ideal ker       *)
-(* pb): it lifts the determinant of the residual representation on G'.       *)
+(* The p-adic cyclotomic character chi with values in lb                     *)
+(* (LADIC_CYCLOTOMIC_CHARACTER_COMPLETE_RING of                              *)
+(* FLT/ml_frame_resdata.ml at the ideal ker pb): it lifts the                *)
+(* determinant of the residual representation on G'.                         *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_CHI =
@@ -2101,9 +2101,9 @@ let MLXD_CHI =
       FIRST_ASSUM ACCEPT_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The residual representation is a discrete module of G' (GALOIS_REP_       *)
-(* UNRAMIFIED_OUTSIDE_DISCRETE_MATRIX_ACTION of FLT/ml_frame_                *)
-(* resdata.ml in the setting of the type bridge).                            *)
+(* The residual representation is a discrete module of G'                    *)
+(* (GALOIS_REP_UNRAMIFIED_OUTSIDE_DISCRETE_MATRIX_ACTION of                  *)
+(* FLT/ml_frame_resdata.ml in the setting of the type bridge).               *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_DISC = prove

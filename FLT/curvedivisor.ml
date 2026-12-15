@@ -1,21 +1,18 @@
 (* ========================================================================= *)
-(* Divisors of a function field, their degree, principal divisors, Pic and   *)
-(* Pic0 with its torsion, and the evaluation of a function on a divisor.     *)
+(* Divisors of a function field, their degree, principal divisors, Pic0 with *)
+(* its torsion, and the evaluation of a function on a divisor.               *)
 (*                                                                           *)
 (* Divisors are free_abelian_group {w | curve_place (k,l) h w}, frags of     *)
-(* places. The degree is a homomorphism to the integers                      *)
-(* (CURVE_DIVISOR_DEGREE_HOMOMORPHISM). The principal divisors form a        *)
-(* subgroup (CURVE_PRINCIPAL_DIVISORS_SUBGROUP), of degree 0 when every      *)
-(* nonzero function has a divisor of degree 0                                *)
-(* (CURVE_PRINCIPAL_DIVISOR_DEGREE). curve_pic and curve_pic0 are quotient   *)
-(* groups; the class of D is the right coset of D (CURVE_PIC0, _ID, _MUL,    *)
-(* and CURVE_PIC0_EQ_ID: the coset is the identity iff D is principal), and  *)
-(* the n-torsion is the set of x with group_pow x n the identity             *)
-(* (CURVE_PIC0_TORSION_SUBGROUP). curve_divisor_eval (k,l) h x d is the      *)
-(* product of the values of x at the places to the multiplicities, integer   *)
-(* powers as group_zpow in the unit group of k (0 ^ n at a value 0):         *)
-(* CURVE_DIVISOR_EVAL_ADD, _MUL, _CMUL, _ZPOW, _SUB_OF, _NONZERO, and _ZERO  *)
-(* (zero iff some value on the support is 0).                                *)
+(* places. The principal divisors form a subgroup                            *)
+(* (CURVE_PRINCIPAL_DIVISORS_SUBGROUP), of degree 0 when every nonzero       *)
+(* function has a divisor of degree 0 (CURVE_PRINCIPAL_DIVISOR_DEGREE).      *)
+(* curve_pic0 is a quotient group; the class of D is the right coset of D    *)
+(* (CURVE_PIC0, _ID, _MUL, and CURVE_PIC0_EQ_ID: the coset is the identity   *)
+(* iff D is principal), and the n-torsion is the set of x with group_pow x n *)
+(* the identity (CURVE_PIC0_TORSION_SUBGROUP). curve_divisor_eval (k,l) h x  *)
+(* d is the product of the values of x at the places to the multiplicities,  *)
+(* integer powers as group_zpow in the unit group of k (0 ^ n at a value 0): *)
+(* CURVE_DIVISOR_EVAL_ADD, _MUL, _CMUL, _ZPOW, _SUB_OF and _NONZERO.         *)
 (* ========================================================================= *)
 (* Pruned for this repository: 47 of the 51 theorems of this file are kept.  *)
 
@@ -74,7 +71,7 @@ let curve_divisor_eval = new_definition
                           (dest_frag d w))`;;
 
 (* ------------------------------------------------------------------------- *)
-(* Divisors, degree, principal divisors, Pic and Pic0                        *)
+(* Divisors, degree, principal divisors, Pic0                                *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
@@ -285,7 +282,7 @@ let CURVE_PRINCIPAL_DIVISOR_DEGREE = prove
   DISCH_THEN MATCH_MP_TAC THEN ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Pic and Pic0                                                              *)
+(* Pic0                                                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_PIC0_SUBGROUP = prove

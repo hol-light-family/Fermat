@@ -1,8 +1,5 @@
 (* ========================================================================== *)
-(* The q-expansion j(q^d) and the adjoined q-expansions at two primes: for d *)
-(* nonzero and distinct primes l, l', j(q^d) lies in the subfield of Q((q))  *)
-(* generated over the constants by j(q^(d l)), j(q^(d l')) and j(q^(d l      *)
-(* l')); with five general lemmas (roots of unity in an extension field,     *)
+(* Five general lemmas (roots of unity in an extension field,                *)
 (* order of a q-twist, slices of integer bivariate polynomials, products of  *)
 (* linear factors). No new constants.                                        *)
 (* ========================================================================== *)
@@ -452,17 +449,5 @@ let LAURENT_ZPOLY2_SLICE_IN_SUBFIELD = prove
       REWRITE_TAC[SUBFIELD_GENERATED] THEN
       ASM_SIMP_TAC[RING_MUL_LZERO; RING_POW; RING_SUM_0]];
     SIMP_TAC[]]);;
-
-(* -------------------------------------------------------------------------- *)
-(* LAURENT_QEXPAND_JQ_IN_ADJOIN_PRIMES: for d nonzero and distinct primes l,  *)
-(* l', the q-expansion j(q^d) lies in the subfield of Q((q)) generated over   *)
-(* the constants by j(q^(d l)), j(q^(d l')) and j(q^(d l l')). Local steps:   *)
-(* the slot root sets of the two specialized modular polynomials meet only in *)
-(* j(q^d) (QH_SLOT_MEET), the specialized polynomials are separable and split *)
-(* (QH_SLOT_SEP, QH_SLOT_ROOTS, over a field with a primitive l l'-th root of *)
-(* unity), so the unique common root lies over the base field                 *)
-(* (POLY_UNIQUE_COMMON_ROOT_IN_BASE) and descends by injectivity of the       *)
-(* coefficient map (QH_JQ_ADJOIN_CORE).                                       *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := modcurve_jqprimeadjoin_saved_interface;;

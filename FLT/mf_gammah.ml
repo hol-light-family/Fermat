@@ -7,10 +7,7 @@
 (*   and Gamma0(N) (GAMMA1_SUBSET_GAMMAH, GAMMAH_SUBSET_GAMMA0), and         *)
 (*   Gamma_H(N) = Gamma1(N) for H = {1} (GAMMAH_TRIVIAL).                    *)
 (*                                                                           *)
-(*   GAMMAH_SL2Z_ARITHMETIC: it has finite index, so the Sturm bound         *)
-(*   (STURM_GAMMAH, of width 1 since T is in Gamma_H(N)) and finite bases    *)
-(*   for its modular and cusp forms (GAMMAH_MODULAR_FORMS_FINITE_DIM,        *)
-(*   GAMMAH_CUSP_FORMS_FINITE_DIM) follow from mf_arith.ml.                  *)
+(*   GAMMAH_SL2Z_ARITHMETIC: it has finite index.                            *)
 (*                                                                           *)
 (* Proofs. The subgroup conditions on the entry d follow from those of H,    *)
 (* since c is divisible by N and a d = 1 mod N; a subgroup containing one of *)
@@ -113,7 +110,7 @@ let GAMMAH_SUBGROUP = prove
       UNDISCH_TAC `((&h'':int) == &h * &h') (mod &N)` THEN INTEGER_TAC]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Gamma_H(N) is arithmetic: the Sturm bound and finite dimension.           *)
+(* Gamma_H(N) is arithmetic.                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let SL2Z_COSETS_FINITE_SUPERGROUP = prove

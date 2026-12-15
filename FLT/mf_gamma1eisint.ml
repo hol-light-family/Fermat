@@ -13,11 +13,8 @@
 (*     (G is indexed by an integer c, the integral q-expansion is            *)
 (*     is_integral_qexp with an integer coefficient map)                     *)
 (*                                                                           *)
-(* All helpers are local lets of the theorem (prefix QR3_);                  *)
-(* QR3_ESUM_* and QR3_RESPERM, QR3_SLASH, QR3_CX_ISUM are local copies of    *)
-(* the k-general helpers of EISLAT_CONG_SUM_QEXPANSION and of the weight-4   *)
-(* theorem EISLAT_CONG_GAMMA1_WEIGHT4 in FLT/mf_eisgn.ml, and QR3_SUMQ is    *)
-(* the sum q-expansion for every weight k >= 3 (odd k with the sign (-1)^k). *)
+(* All helpers are local lets of the theorem (prefix QR3_); QR3_SUMQ is the  *)
+(* sum q-expansion for every weight k >= 3 (odd k with the sign (-1)^k).     *)
 (* ========================================================================= *)
 
 needs "Multivariate/gamma.ml";;

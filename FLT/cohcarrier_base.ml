@@ -24,11 +24,6 @@
 (*  COHCARRIER_INDEX_RANGE_IOTA_DEG_PRIME_COMAP                              *)
 (*      the four indices q + 1, q + 1, 1 and 1 of the two images, in         *)
 (*      Gamma_H(N) and in the upper and the lower group                      *)
-(*                                                                           *)
-(* The definition and the theorems are those of FLT/cohindex.ml, with        *)
-(* the same names, statements and proofs, where they stand beside the orbits *)
-(* of torsion points; here they need the file of the lower and upper groups  *)
-(* only.                                                                     *)
 (* ========================================================================= *)
 
 let cohcarrier_base_saved_tie = !type_invention_error;;

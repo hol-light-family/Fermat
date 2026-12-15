@@ -304,7 +304,7 @@ let FIXED_UNIT_BALL_DISCRETE = prove
 (* of characteristic 0, Galois over Q_p; g(p) < 1; the elements of           *)
 (* Gal(c/Q_p) preserve g (two absolute values with the same unit ball order  *)
 (* the elements in the same way, and the normalized absolute value is        *)
-(* preserved). The Galois group over Z_p is the Galois group over Q_p.       *)
+(* preserved).                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let PADIC_ALGEBRAIC_CLOSURE_SETTING = prove

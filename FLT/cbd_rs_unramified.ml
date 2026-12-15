@@ -35,10 +35,10 @@
 (* if psi were 1 on FRAC(KPR(P)) / FRAC pu, it would be 1 on q times the     *)
 (* integral finite adeles for an element q of k of valuation -1 at P and     *)
 (* integral at the other primes (NUMBER_FIELD_VALUATION_APPROXIMATION), so   *)
-(* that q would lie in the codifferent (ADELIC_CHARACTER_FINITE_PART_        *)
-(* CODIFFERENT, FLT/adelicdual.ml) and q * d would be integral for an        *)
-(* element d of DIFF outside P. (2) The second statement is                  *)
-(* LOCAL_WHITTAKER_UNRAMIFIED                                                *)
+(* that q would lie in the codifferent                                       *)
+(* (ADELIC_CHARACTER_FINITE_PART_CODIFFERENT, FLT/adelicdual.ml) and q       *)
+(* * d would be integral for an element d of DIFF outside P. (2) The second  *)
+(* statement is LOCAL_WHITTAKER_UNRAMIFIED                                   *)
 (* for the function m |-> W(f, gx * emb_P m) on GL2(FPR(P)): its law under   *)
 (* [1 x; 0 1] is RS_WHITTAKER_UNIPOTENT (gx commutes with emb_P), its right  *)
 (* invariance under GL2(KPR(P)) is RS_WHITTAKER_INVARIANT (the level         *)
@@ -473,9 +473,9 @@ let RSWB_GLOBAL_FACTS = prove
     INTEGRAL_FINITE_ADELES_SUBRING) THEN
   SIMP_TAC[subring_of]);;
 
-(* The finite part of the standard character and the codifferent: ADELIC_    *)
-(* CHARACTER_FINITE_PART_CODIFFERENT (FLT/adelicdual.ml) at the              *)
-(* standard character.                                                       *)
+(* The finite part of the standard character and the codifferent:            *)
+(* ADELIC_CHARACTER_FINITE_PART_CODIFFERENT (FLT/adelicdual.ml) at           *)
+(* the standard character.                                                   *)
 
 let RSWB_STANDARD_CODIFFERENT = prove
  (`!(k:A ring) q.
@@ -1490,8 +1490,8 @@ let RSWB_LOCAL_CHARACTER_ADD = prove
 
 (* ========================================================================= *)
 (* The function m |-> W(f, gx * emb_P m) on GL2 of the fraction field of the *)
-(* completion at P, for gx with component 1 at P: the hypotheses of LOCAL_   *)
-(* WHITTAKER_UNRAMIFIED.                                                     *)
+(* completion at P, for gx with component 1 at P: the hypotheses of          *)
+(* LOCAL_WHITTAKER_UNRAMIFIED.                                               *)
 (* ========================================================================= *)
 
 (* The law under [1 x; 0 1] on the left.                                     *)

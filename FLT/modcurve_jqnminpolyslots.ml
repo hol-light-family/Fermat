@@ -1,9 +1,7 @@
 (* ========================================================================== *)
 (* MODULAR_POLYNOMIAL_DATA_EVAL_SYMM_OF_ONE_LT: for N > 1 every modular      *)
-(* polynomial data c, m of level N (the coefficient-array form of the        *)
-(* sibling MODULAR_POLYNOMIAL_DATA_EVAL_SYMM_OF_PRIME,                       *)
-(* FLT/modcurve_heckeprime.ml) has the swap symmetry Phi(x,y) = Phi(y,x) on  *)
-(* Q((q)): LAURENT_ZPOLY2_SWAP_OF_COEFF_SWAP +                               *)
+(* polynomial data c, m of level N has the swap symmetry Phi(x,y) = Phi(y,x) *)
+(* on Q((q)): LAURENT_ZPOLY2_SWAP_OF_COEFF_SWAP +                            *)
 (* MODULAR_POLYNOMIAL_DATA_COEFF_SWAP (stated for 1 < N).                    *)
 (* No definitions, overloads or infix. Numeral priority: num, pinned         *)
 (* after the needs; prioritize_real at the end, then the interface is         *)
@@ -245,10 +243,8 @@ needs "FLT/modcurve_phi.ml";;
 needs "FLT/modcurve_x0gen.ml";;
 needs "Library/agm.ml";;
 needs "FLT/modcurve_bcfulldeg.ml";;
-(* Priorities and flag as modcurve_minpolyjqn.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curveprolong.ml";;
-(* Priorities and flag as modcurve_minpolyjqn.ml set them at this place. *)
 type_invention_error := true;;
 needs "FLT/modcurve_cosetslice.ml";;
 needs "FLT/modcurve_heckeprime.ml";;

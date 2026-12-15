@@ -12,17 +12,14 @@
 (* wherever an equation of functions would be false in general. Sums over    *)
 (* orthonormal bases are the unordered sums of Multivariate/family_sums.ml.  *)
 (*                                                                           *)
-(* The main theorems. First what integral operators with square-integrable   *)
+(* The main theorems. What integral operators with square-integrable         *)
 (* kernels need:                                                             *)
 (*                                                                           *)
-(*   IPS_SEMI_COMPACT_OP_BOUNDED: a compact operator is bounded              *)
-(*   IPS_COMPACT_OP_ZERO, _ADD, _CMUL, _VSUM: the compact operators form a   *)
+(*   IPS_COMPACT_OP_ZERO, _ADD, _VSUM: the compact operators form a          *)
 (*     linear space                                                          *)
-(*   IPS_COMPACT_OP_RANK_ONE, IPS_COMPACT_OP_FINITE_RANK: the operators      *)
-(*     x |-> vsum (1..n) (\i. ip (u i) x * w i a) are compact                *)
-(*   IPS_COMPACT_OP_COMPOSE: t o u and u o t are compact for t compact and   *)
-(*     u bounded and linear; IPS_COMPACT_OP_COMPOSE_RESTRICT: u o t is       *)
-(*     compact on every subset v of s into which u maps s                    *)
+(*   IPS_COMPACT_OP_RANK_ONE: the operators x |-> ip u x * w a are compact   *)
+(*   IPS_COMPACT_OP_COMPOSE_RESTRICT: for t compact and u bounded and        *)
+(*     linear u o t is compact on every subset v of s into which u maps s    *)
 (*   IPS_COMPACT_OP_LIMIT, IPS_COMPACT_OP_APPROXIMABLE: on a complete space  *)
 (*     a limit in operator norm of compact operators is compact              *)
 (*   IPS_COMPACT_OP_HILBERT_SCHMIDT: on a complete space a bounded linear t  *)
@@ -32,45 +29,22 @@
 (*     compact operator for eigenvalues other than 0 are finite dimensional  *)
 (*     (for an operator that maps the vectors of norm 0 to 0)                *)
 (*                                                                           *)
-(* Then what rounds out the theory:                                          *)
-(*                                                                           *)
-(*   IPS_HILBERT_SCHMIDT_ADJOINT: the sum of ips_norm ip (t e) pow 2 over an *)
-(*     orthonormal basis is the same for an adjoint of t and any other basis *)
-(*   IPS_TRACE_PRODUCT_HILBERT_SCHMIDT: for two such operators the families  *)
-(*     ip e (t1 (t2 e)) and ip e (t2 (t1 e)) are summable over any two       *)
-(*     orthonormal bases, with the same sum                                  *)
-(*   IPS_COMPACT_SYMMETRIC_ORTHOGONAL_EIGENVECTORS: the spectral theorem     *)
-(*     ORTHOGONAL_ISUP_EIGENSPACE_NE_ZERO_EQ_KER of FLT/cfuncompactop        *)
-(*     .ml on a semi-definite space                                          *)
-(*   IPS_COMPACT_SYMMETRIC_EIGENVECTOR_EXISTS,                               *)
-(*   IPS_COMMUTING_COMPACT_NORMAL_EIGENVECTOR: eigenvectors of a compact     *)
-(*     symmetric operator, and joint eigenvectors of a commuting family of   *)
-(*     compact operators closed under adjoints, on a definite space          *)
-(*   IPS_COMPACT_FAMILY_EIGENSPACE_FINITE_DIMENSIONAL,                       *)
-(*   IPS_COMPACT_FAMILY_ORTHOGONAL_EIGENVECTORS: for such a family on a      *)
-(*     semi-definite space the joint eigenspaces for characters other than   *)
-(*     0 are finite dimensional, and a vector orthogonal to the joint        *)
-(*     eigenvectors with such characters is mapped to vectors of norm 0      *)
-(*                                                                           *)
-(* Further general lemmas: IPS_LINEAR_ZERO, IPS_LINEAR_ADD, _CMUL,           *)
-(* _COMPOSITION, _VSUM (linear operators),                                   *)
-(* IPS_ADJOINT_SYM, IPS_SEMI_NORM_VSUM_LE, IPS_SEMI_EIGENSPACE_SUBSPACE,     *)
-(* IPS_HILBERT_SCHMIDT_APPROXIMATION (the estimate by which Hilbert-Schmidt  *)
-(* operators are compact), IPS_COMPACT_OP_NO_ORTHONORMAL_EIGENVECTORS,       *)
+(* Further general lemmas: IPS_LINEAR_ZERO, IPS_LINEAR_ADD, _COMPOSITION,    *)
+(* _VSUM (linear operators), IPS_SEMI_NORM_VSUM_LE,                          *)
+(* IPS_SEMI_EIGENSPACE_SUBSPACE, IPS_HILBERT_SCHMIDT_APPROXIMATION (the      *)
+(* estimate by which Hilbert-Schmidt operators are compact),                 *)
+(* IPS_COMPACT_OP_NO_ORTHONORMAL_EIGENVECTORS and                            *)
 (* IPS_COMPACT_OP_SCALAR_FINITE_DIMENSIONAL (a definite subspace on which a  *)
-(* compact operator is a scalar other than 0 is finite dimensional) and      *)
-(* IPS_COMPACT_OP_RESTRICT (restriction to a closed invariant subspace).     *)
+(* compact operator is a scalar other than 0 is finite dimensional).         *)
 (*                                                                           *)
 (* The proofs are the textbook ones, each sketched in the comment of its     *)
 (* section. From the tree they take the lemmas on definite spaces of         *)
-(* FLT/cfunspectral.ml, cfunspecop.ml and cfuncompactop.ml (the              *)
-(* spectral theorem for compact symmetric operators, IPS_ORTHONORMAL_SEQ),   *)
-(* ips_complete of FLT/cfunhaarint.ml, the unordered sums over products      *)
-(* of index sets, and SUBSEQUENCE_DIAGONALIZATION_LEMMA, DEPENDENT_CHOICE    *)
-(* and the compactness of balls for the choices of subsequences. From        *)
-(* FLT/cbd_hs_inner.ml they take the lemma layer for semi-definite           *)
-(* spaces (Cauchy-Schwarz, triangle inequality), Bessel and Parseval, and    *)
-(* the definite model of a semi-definite space.                              *)
+(* FLT/cfunspectral.ml, cfunspecop.ml and cfuncompactop.ml                   *)
+(* (IPS_ORTHONORMAL_SEQ), ips_complete of FLT/cfunhaarint.ml, and            *)
+(* SUBSEQUENCE_DIAGONALIZATION_LEMMA and the compactness of balls for the    *)
+(* choices of subsequences. From FLT/cbd_hs_inner.ml they take the lemma     *)
+(* layer for semi-definite spaces (Cauchy-Schwarz, triangle inequality),     *)
+(* Bessel and Parseval.                                                      *)
 (*                                                                           *)
 (* Lemmas named CBDHSC_... are local to this file. Explicit constants only:  *)
 (* no definitions, no overloads, no infix or priority changes; the file pins *)
@@ -239,8 +213,7 @@ let CBDHSC_NORM_SUB_CHAIN = prove
   ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* Linear operators: zero, sums, multiples, composites; the adjoint          *)
-(* relation read from the other side.                                        *)
+(* Linear operators: zero, sums, composites.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let IPS_LINEAR_ZERO = prove
@@ -272,8 +245,8 @@ let IPS_LINEAR_COMPOSITION = prove
   ASM_SIMP_TAC[ETA_AX]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The compact operators form a linear space: zero, sums, multiples and      *)
-(* finite sums (subsequences of subsequences).                               *)
+(* The compact operators form a linear space: zero, sums and finite sums     *)
+(* (subsequences of subsequences).                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let IPS_COMPACT_OP_ZERO = prove
@@ -370,8 +343,8 @@ let IPS_COMPACT_OP_VSUM = prove
   USE_THEN "ih" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Operators of finite rank are compact: for rank one the coefficients       *)
-(* ip u (x n) lie in a ball of complex, which is compact.                    *)
+(* For rank one the coefficients ip u (x n) lie in a ball of complex, which  *)
+(* is compact.                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let IPS_COMPACT_OP_RANK_ONE = prove
@@ -435,9 +408,8 @@ let IPS_COMPACT_OP_RANK_ONE = prove
   MATCH_MP_TAC CBDHSC_SCALE_LT THEN ASM_REWRITE_TAC[NORM_POS_LE]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Composition of a compact operator t with a bounded linear one u: t o u    *)
-(* and u o t are compact, and u o t is compact on every subset v into        *)
-(* which u maps (v need not be a subspace).                                  *)
+(* Composition of a compact operator t with a bounded linear one u: u o t is *)
+(* compact on every subset v into which u maps (v need not be a subspace).   *)
 (* ------------------------------------------------------------------------- *)
 
 let IPS_COMPACT_OP_COMPOSE_RESTRICT = prove
@@ -1280,20 +1252,6 @@ let IPS_COMPACT_OP_EIGENSPACE_FINITE_DIMENSIONAL = prove
   X_GEN_TAC `x:A->complex` THEN STRIP_TAC THEN
   REMOVE_THEN "kill" (MP_TAC o SPEC `x:A->complex`) THEN
   ASM_REWRITE_TAC[FUN_EQ_THM; COMPLEX_ENTIRE]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Commuting families of compact operators closed under adjoints, each       *)
-(* mapping the vectors of norm 0 to the zero function: the joint             *)
-(* eigenspaces for characters other than 0 are finite dimensional, and a     *)
-(* vector x orthogonal to the joint eigenvectors with such characters is     *)
-(* mapped to vectors of norm 0. For the latter let m be the space of the     *)
-(* vectors orthogonal to these joint eigenvectors and ta = t0' o t0 for t0   *)
-(* in the family with adjoint t0'; an eigenspace of ta in m for c, not 0,    *)
-(* is definite, has no orthonormal sequence and is invariant, so it would    *)
-(* contain a joint eigenvector with a character other than 0 unless it is    *)
-(* 0; hence ta x has norm 0 by the spectral theorem for ta on m. (The        *)
-(* hypothesis ips_complete s ip of the second theorem is not used.)          *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := cbd_hs_compact_saved_interface;;
 type_invention_error := cbd_hs_compact_saved_tie;;

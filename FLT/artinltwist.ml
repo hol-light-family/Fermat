@@ -4,9 +4,9 @@
 (* quotient of two entire functions with a functional equation and with the  *)
 (* tame conductor relation at every prime l <> q                             *)
 (* (RESIDUAL_GL2_F3_TWISTED_ARTIN_LSERIES_FE), from the data of the image    *)
-(* GL2(F3) (RESIDUAL_GL2_F3_INDUCED_DATA and its abelian form), the induced- *)
-(* character formula for L-series (FLT/artinlinduced.ml), the functional     *)
-(* equation of ramified abelian L-series (FLT/rayproperfe.ml) and the tame   *)
+(* GL2(F3) (RESIDUAL_GL2_F3_INDUCED_DATA_ABELIAN), the induced-character     *)
+(* formula for L-series (FLT/artinlinduced.ml), the functional               *)
+(* equation of ramified abelian L-series and the tame                        *)
 (* relation (RESIDUAL_GL2_F3_TWIST_TAME_RELATION); also the Euler factor at  *)
 (* a prime as a polynomial with unit roots (ARTIN_EULER_FACTOR_UNIT_ROOTS)   *)
 (* and its degree (ARTIN_EULER_FACTOR_DEGREE).                               *)
@@ -21,9 +21,8 @@
 (* FLT/artinlinduced.ml), INERTIA_CONJ_CHAR_INVARIANT and                    *)
 (* SUBFIELD_PRIME_BELOW_EXISTS (local lets of FLT/inducedtame.ml);           *)
 (* INERTIA_GROUP_BASE_SUBSET is adapted from INERTIA_GROUP_SUBFIELD_SUBSET   *)
-(* of FLT/inertiafield.ml; the local th0 of INFSUM_DIRICHLET_SERIES_CNJ is   *)
-(* a copy of CNJ_CPOW_CX_POS of FLT/mf_conjform.ml (outside the closure)     *)
-(* and the local finite_galois_subfields_orbit_compositum of                 *)
+(* of FLT/inertiafield.ml; the local                                         *)
+(* finite_galois_subfields_orbit_compositum of                               *)
 (* QBAR_COMPOSITUM_ROOTS_OF_UNITY is a copy of                               *)
 (* FINITE_GALOIS_SUBFIELDS_ORBIT_COMPOSITUM of Library/galois.ml.            *)
 (*                                                                           *)
@@ -2493,12 +2492,6 @@ let GL2_F3_DET_PLUS_MINUS_ONE = prove
   REWRITE_TAC[INTEGER_MOD_RING] THEN CONV_TAC INT_REDUCE_CONV THEN
   REWRITE_TAC[ring_sub; INTEGER_MOD_RING] THEN CONV_TAC INT_REDUCE_CONV);;
 
-(* ------------------------------------------------------------------------- *)
-(* (A1 data) for the residual GL2(F3) representation: the kernel field F, a  *)
-(* faithful rF on Gal(F/Q), subgroups H 0, H 1 and characters with trace =   *)
-(* Ind chi 0 - Ind chi 1.                                                    *)
-(* ------------------------------------------------------------------------- *)
-
 let DS_INVARIANTS_DIM_CONJUGATE = prove
  (`!(a:R ring) (G:K group) (H:K group) (H':K group) (r:K->R^N^N) (f:K).
      group_homomorphism (G,general_linear_group a) r /\
@@ -3346,7 +3339,9 @@ let GROUP_ISOMORPHISM_PREIMAGE_ABELIAN = prove
   FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[GROUP_MUL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* (A1 data, v2) as RESIDUAL_GL2_F3_INDUCED_DATA with H 0 and H 1 abelian.   *)
+(* (A1 data) for the residual GL2(F3) representation: the kernel field F, a  *)
+(* faithful rF on Gal(F/Q), subgroups H 0, H 1 and characters with trace =   *)
+(* Ind chi 0 - Ind chi 1, with H 0 and H 1 abelian.                          *)
 (* ------------------------------------------------------------------------- *)
 
 let RESIDUAL_GL2_F3_INDUCED_DATA_ABELIAN =

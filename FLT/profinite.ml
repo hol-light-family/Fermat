@@ -3,10 +3,7 @@
 (* Cohomology, I.1.1; Milne, ADT, I.0). G/U is finite for U open normal in a *)
 (* profinite group (PROFINITE_GROUP_FINITE_INDEX), and finite intersections  *)
 (* of open normal subgroups are open normal                                  *)
-(* (OPEN_NORMAL_SUBGROUP_INTERS_NONEMPTY,                                    *)
-(* OPEN_NORMAL_SUBGROUP_INTERS_CARRIER, the latter allowing the empty        *)
-(* family). The p-adic integers Z_p = lim Z/p^n are profinite                *)
-(* (padic_integer_group, PROFINITE_GROUP_PADIC_INTEGER_GROUP). The           *)
+(* (OPEN_NORMAL_SUBGROUP_INTERS_CARRIER, allowing the empty family). The     *)
 (* definitions (topological_group, profinite_group) and the other theorems   *)
 (* are in Multivariate/profinite_groups.ml and Multivariate/metric.ml.       *)
 (* ========================================================================= *)
@@ -63,9 +60,7 @@ let TOPOLOGICAL_GROUP_ISOMORPHISM_I = prove
 (* Cohomology, I.1.1, Proposition 0). The base condition is taken as the     *)
 (* definition: every open set containing 1 contains an open normal subgroup. *)
 (* Compactness bounds the index of an open subgroup, since its cosets form a *)
-(* disjoint open cover: any finite subcover must contain all of them. Closed *)
-(* subgroups, quotients by closed normal subgroups and inverse limits come   *)
-(* later.                                                                    *)
+(* disjoint open cover: any finite subcover must contain all of them.        *)
 (* ------------------------------------------------------------------------- *)
 
 let PROFINITE_GROUP_FINITE_INDEX = prove

@@ -1,25 +1,12 @@
 (* ========================================================================= *)
-(* The generic Phi polynomial descends to Q((q)).                            *)
-(*                                                                           *)
 (* On top of FLT/modcurve_phigenconj.ml and through it                       *)
 (* FLT/modcurve_phigen.ml (the conjugates modular_phiconj k l c i of the     *)
-(* q-expansion modular_jq k, the product polynomial laurent_phiprod and the  *)
-(* descent condition modular_phigen_descends), FLT/modcurve_laurent.ml and   *)
-(* FLT/modcurve_jq.ml.                                                       *)
-(*                                                                           *)
-(* Main statement: MODULAR_PHIGEN_EXISTS_DESCENDS (for c of prime order l in *)
-(* a field k and a ring homomorphism h from Q into k whose image is the      *)
-(* fixed field of the automorphisms of k fixing it, the coefficients of the  *)
-(* product polynomial of the conjugates are images under h of q^l-expansions *)
-(* of rational Laurent series).                                              *)
+(* q-expansion modular_jq k and the product polynomial laurent_phiprod),     *)
+(* FLT/modcurve_laurent.ml and FLT/modcurve_jq.ml.                           *)
 (*                                                                           *)
 (* General lemmas: PERMUTES_NUMSEG_SUC_LIFT, LAURENT_QEXPAND_INJECTIVE,      *)
 (* LAURENT_COEFFMAP_QTWIST, LAURENT_QTWIST_FIXED_QEXPAND and                 *)
-(* LAURENT_PHIPROD_COEFF_PERMUTES. Helpers of the main statement:            *)
-(* MODULAR_PHICONJ_IN_CARRIER, MODULAR_PHIPROD_COEFF_QTWIST (the q-twist by  *)
-(* c fixes the coefficients of the product polynomial) and                   *)
-(* MODULAR_PHIPROD_COEFF_COEFFMAP (so does the coefficient map of any ring   *)
-(* endomorphism of k).                                                       *)
+(* LAURENT_PHIPROD_COEFF_PERMUTES. Helper: MODULAR_PHICONJ_IN_CARRIER.       *)
 (* ========================================================================= *)
 (* Pruned for this repository: 6 of the 9 theorems of this file are kept.    *)
 
@@ -450,10 +437,6 @@ let LAURENT_PHIPROD_COEFF_PERMUTES = prove
   DISCH_THEN(MP_TAC o C AP_THM `\v:1. (n:num)`) THEN
   REWRITE_TAC[coeff; o_THM]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The coefficients of the product polynomial are fixed                      *)
-(* ------------------------------------------------------------------------- *)
-
 (* The conjugates lie in the Laurent field.                                  *)
 let MODULAR_PHICONJ_IN_CARRIER = prove
  (`!(k:A ring) l c i.
@@ -464,9 +447,5 @@ let MODULAR_PHICONJ_IN_CARRIER = prove
   ASM_SIMP_TAC[MODULAR_PHICONJ_0; MODULAR_PHICONJ_SUC; LAURENT_QEXPAND;
                LAURENT_COEFF_QTWIST; MODULAR_JQ; MULT_EQ_0; RING_POW;
                INTEGRAL_DOMAIN_POW_EQ_0; FIELD_IMP_INTEGRAL_DOMAIN]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The coefficients descend to Q((q))                                        *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_phigendesc_saved_interface;;

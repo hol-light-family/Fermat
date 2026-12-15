@@ -1,45 +1,3 @@
-(* ========================================================================= *)
-(* The Eisenstein space, part 4: dimensions. Let N >= 1, chi a Dirichlet     *)
-(* character mod N and k >= 3. The span eisspace k N chi of the admissible   *)
-(* dilates E_i of mf_eisbasis.ml (i in eisadm k N chi) has the basis {E_i},  *)
-(* so its dimension is the number of admissible quintuples (EISSPACE_FBASIS, *)
-(* FDIM_EISSPACE), and                                                       *)
-(*   dim M_k(N,chi) = #eisadm k N chi + dim S_k(N,chi)                       *)
-(* (FDIM_MODULAR_FORM_CHAR). For the trivial character and even k >= 4 the   *)
-(* count is the number of cusps of Gamma0(N),                                *)
-(*   dim M_k(Gamma0(N)) = sum_{d | N} phi(gcd(d,N/d)) + dim S_k(Gamma0(N))   *)
-(* (FDIM_MODULAR_FORM_GAMMA0), and for Gamma1(N)                             *)
-(*   dim M_k(Gamma1(N)) = sum_chi #eisadm k N chi + dim S_k(Gamma1(N))       *)
-(* (FDIM_MODULAR_FORM_GAMMA1).                                               *)
-(*                                                                           *)
-(* Direct sums. Dimensions are those of mf_albasis.ml (findep, fbasis,       *)
-(* fdim). If S1 and S2 are subspaces of S with bases B1 and B2, S = S1 + S2  *)
-(* on the upper half-plane and S1 meets S2 only in 0, then B1 and B2 are     *)
-(* disjoint and their union is a basis of S (FBASIS_DIRECT_SUM,              *)
-(* FDIM_DIRECT_SUM). By induction the same holds for finite families         *)
-(* (fsumspace, fdirect, FBASIS_FSUMSPACE, FDIM_FSUMSPACE). M_k(N,chi) is the *)
-(* direct sum of eisspace k N chi and S_k(N,chi) by EISENSTEIN_DECOMPOSITION *)
-(* and EISENSTEIN_INDEP_MOD_CUSP, and S_k(N,chi) has a basis by              *)
-(* HECKE_EIGENBASIS_CHAR (CUSP_CHAR_FBASIS, MODULAR_FORM_CHAR_FBASIS).       *)
-(*                                                                           *)
-(* Counting. There are phi(d) characters mod d (CARD_DIRICHLET_CHARACTERS),  *)
-(* and each is induced by exactly one primitive character mod a divisor of d *)
-(* (PRIMIND_LIFT), so sum_{u | m} #prim(u) = phi(m), where #prim(u) is the   *)
-(* number of primitive characters mod u (NSUM_PRIMITIVE_CHARACTERS). For the *)
-(* trivial character and even k, psi xi = 1 on the units mod N forces u = v  *)
-(* and xi = cnj psi (PRIMCHAR_UNIQUE). So the admissible quintuples are the  *)
-(* (u,u,t,psi,cnj psi) with u^2 t dividing N and psi primitive mod u         *)
-(* (IN_EISADM_CHI_0, CARD_EISADM_CHI_0). Writing phi(gcd(d,N/d)) as a sum    *)
-(* over the u dividing gcd(d,N/d) and putting d = u t gives the number of    *)
-(* cusps (NSUM_CUSPS_GAMMA0).                                                *)
-(*                                                                           *)
-(* Gamma1(N). The projections charproj split M_k(Gamma1(N)) and              *)
-(* S_k(Gamma1(N)) into the spaces with character (GAMMA1_MODULAR_FSUMSPACE,  *)
-(* GAMMA1_CUSP_FSUMSPACE, with CHARPROJ_CUSP_FORM for cusp forms). These     *)
-(* sums are direct, since charproj for chi fixes M_k(N,chi) and kills        *)
-(* M_k(N,psi) for psi /= chi (FDIRECT_MODULAR_FORM_CHAR,                     *)
-(* FDIRECT_CUSP_FORM_CHAR).                                                  *)
-(* ========================================================================= *)
 (* Pruned for this repository: 4 of the 44 theorems of this file are kept.   *)
 
 needs "FLT/mf_eisbasis.ml";;
@@ -47,10 +5,6 @@ let mf_eisdim_saved_interface = !the_interface;;
 prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
-
-(* ------------------------------------------------------------------------- *)
-(* Finite direct sums, and the dimension formula for Gamma1(N).              *)
-(* ------------------------------------------------------------------------- *)
 
 let FSPACE_MODULAR_FORM = prove
  (`!k G. G SUBSET group_carrier modular_group

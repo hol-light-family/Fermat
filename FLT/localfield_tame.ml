@@ -493,8 +493,6 @@ let QBAR_FROBENIUS_POW_INERTIA_LEVEL = prove
 (* p-group (INERTIA_GROUP_WILD_PGROUP), so every element of W has p-power    *)
 (* order modulo U (QUOTIENT_GROUP_POW_EQ_ID). The remaining two properties   *)
 (* come from the finite level through rho (QBAR_TAME_GENERATOR_LEVEL).       *)
-(* Together, theta with kernel G_1, the cyclic quotient G_0/G_1 and its      *)
-(* order prime to p are INERTIA_GROUP_TAME_STRUCTURE.                        *)
 (* ------------------------------------------------------------------------- *)
 
 let INERTIA_GROUP_TAME_FROBENIUS_CONJUGATE = prove

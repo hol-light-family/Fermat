@@ -540,8 +540,9 @@ let FIBA_TRANSPORT_EQ = prove
 (* ========================================================================= *)
 (* The transports of the adeles and of the infinite adeles by an element of  *)
 (* the Galois group and by its inverse: ring homomorphisms, continuous,      *)
-(* inverse to each other on the carrier, of finite order (ADELE_GALOIS_      *)
-(* ACTION, INFINITE_ADELE_GALOIS_ACTION, GROUP_ACTION_LINV, _RINV, _ITER).   *)
+(* inverse to each other on the carrier, of finite order                     *)
+(* (ADELE_GALOIS_ACTION, INFINITE_ADELE_GALOIS_ACTION, GROUP_ACTION_LINV,    *)
+(* _RINV, _ITER).                                                            *)
 (* (The proofs follow STFTW_TRANSPORT_BASE, _BASE_INF.)                      *)
 (* ========================================================================= *)
 
@@ -1300,8 +1301,9 @@ let FIBA_LEVEL_INTRO = prove
 (* action of an element sg of the Galois group is a level for the set of the *)
 (* primes P with IMAGE sg P in the bad set. The action moves the component   *)
 (* at P to the component at IMAGE sg P (ADELE_GALOIS_COMPONENTS), keeps the  *)
-(* finite adelic group and the integral elements (ADELIC_LEVEL_ZERO_CARRIER_ *)
-(* ENTRIES, FINITE_ADELE_TRANSPORT_INTEGRAL), and is continuous.             *)
+(* finite adelic group and the integral elements                             *)
+(* (ADELIC_LEVEL_ZERO_CARRIER_ENTRIES, FINITE_ADELE_TRANSPORT_INTEGRAL), and *)
+(* is continuous.                                                            *)
 (* ========================================================================= *)
 
 let FIBA_PRIME_IMAGE = prove
@@ -2286,9 +2288,7 @@ let FIBA_CUT_CUSPIDAL = prove
 
 (* ========================================================================= *)
 (* An automorphism f of a group carries a coset system of the double coset   *)
-(* u d u to one of the double coset (f u) (f d) (f u). (The case IMAGE f u = *)
-(* u is HECKE_COSET_SYSTEM_AUTOMORPHISM_IMAGE, whose proof this one          *)
-(* follows.)                                                                 *)
+(* u d u to one of the double coset (f u) (f d) (f u).                       *)
 (* ========================================================================= *)
 
 let HECKE_COSET_SYSTEM_AUTOMORPHISM = prove
@@ -2436,7 +2436,7 @@ let HECKE_COSET_SYSTEM_AUTOMORPHISM = prove
 (* on which the transport of v has the eigenvalue aq: the action of sg maps  *)
 (* gen(P) to gen(Q) times the embedding of an integral invertible matrix at  *)
 (* Q (FLT/twistedcutshift.ml), which lies in U                               *)
-(* (GPSD_EMBED_INTEGRAL_IN_LEVEL). (After STF_SIGMA_HECKE.)                  *)
+(* (GPSD_EMBED_INTEGRAL_IN_LEVEL).                                           *)
 (* ========================================================================= *)
 
 let FIBA_HECKE_CLAUSE = prove
@@ -2678,12 +2678,10 @@ let FIBA_HECKE_CLAUSE = prove
 (* ========================================================================= *)
 (* The central Hecke clause of FIB_CONJUGATE. The determinant of the         *)
 (* embedding of a local matrix m at a prime Q is the idele with component    *)
-(* det m at Q and 1 elsewhere (FIBA_EMBED_DET; the pattern of lemma_hkdet    *)
-(* in HECKE_GENERATOR_INV_SCALAR_LEVEL_ONE_DET of FLT/adelicgl2.ml,          *)
-(* whose local lemmas on splices are copied here), and the scalar matrix of  *)
-(* that idele is the embedding of the scalar matrix of det m (FIBA_EMBED_    *)
-(* SCALAR): for an integral invertible m at a prime outside the bad set it   *)
-(* lies in the level (FIBA_LEVEL_SCALAR_DET).                                *)
+(* det m at Q and 1 elsewhere (FIBA_EMBED_DET), and the scalar matrix of     *)
+(* that idele is the embedding of the scalar matrix of det m                 *)
+(* (FIBA_EMBED_SCALAR): for an integral invertible m at a prime outside the  *)
+(* bad set it lies in the level (FIBA_LEVEL_SCALAR_DET).                     *)
 (* ========================================================================= *)
 
 let FIBA_SPLICE_0 = prove
@@ -4237,11 +4235,11 @@ let FIB_CONJUGATE_CHARACTER = prove
 
 (* ========================================================================= *)
 (* The conjugate of a table: the cuspidal clause (a nonzero member has a     *)
-(* nonzero conjugate, in the class space of the conjugate table by FIB_      *)
-(* CONJUGATE) and the spherical clause (the cut-off transport by sg of an    *)
-(* accepted factor is accepted, LS_TRANSPORT_ACCEPTED, and its transport by  *)
-(* the inverse is the factor itself: an element of the algebra is 0 off GL2  *)
-(* of the infinite adeles).                                                  *)
+(* nonzero conjugate, in the class space of the conjugate table by           *)
+(* FIB_CONJUGATE) and the spherical clause (the cut-off transport by sg of   *)
+(* an accepted factor is accepted, LS_TRANSPORT_ACCEPTED, and its transport  *)
+(* by the inverse is the factor itself: an element of the algebra is 0 off   *)
+(* GL2 of the infinite adeles).                                              *)
 (* ========================================================================= *)
 
 (* The same statement as CBD_ARCH_ALGEBRA_ZERO_OFF of                        *)
@@ -4486,11 +4484,11 @@ let FIBA_TABLE_SPHERICAL = prove
 (* cut-off of fa o (transport by sgi). (It holds: w' is the place of the     *)
 (* embedding of w composed with sgi; at the complex places where the chosen  *)
 (* embedding of w' is the conjugate one the left Casimir operator turns into *)
-(* its conjugate, which agrees with it on the algebra by ARCH_LEFT_CASIMIR_  *)
-(* BAR_EQ_ALGEBRA. Not proved in this file: FIBC_CASIMIR_TRANSPORT of        *)
-(* FLT/cbd_fib_table.ml.) The Casimir clause then is the clause of the       *)
-(* table at (w', the transported factor), which is in the algebra by         *)
-(* FIBA_KTYPES_STABLE.                                                       *)
+(* its conjugate, which agrees with it on the algebra by                     *)
+(* ARCH_LEFT_CASIMIR_BAR_EQ_ALGEBRA. Not proved in this file:                *)
+(* FIBC_CASIMIR_TRANSPORT of FLT/cbd_fib_table.ml.) The Casimir clause       *)
+(* then is the clause of the table at (w', the transported factor), which is *)
+(* in the algebra by FIBA_KTYPES_STABLE.                                     *)
 (* ========================================================================= *)
 
 let FIBA_TABLE_MODULO_TRANSPORT = prove

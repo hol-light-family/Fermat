@@ -1,8 +1,7 @@
 (* ========================================================================= *)
 (* The pullback of differentials along a map of function fields: orders in   *)
 (* the tame case, the Riemann-Hurwitz formula from the degrees of canonical  *)
-(* divisors, linearity, composition, regular differentials, and the regular, *)
-(* simple-pole and residue conditions under pullback.                        *)
+(* divisors, and regular differentials.                                      *)
 (*                                                                           *)
 (* For j : l -> l' and om = g dt (t the uniformizer of the place v below w), *)
 (* the pullback is j(g) d(j t) (KAHLER_PULLBACK_SMUL_D, and                  *)
@@ -19,17 +18,15 @@
 (*                                                                           *)
 (* The divisors c, c' of om0 and of its pullback differ by the ramification  *)
 (* divisor, c' - pullback(c) = sum of (e_w - 1) w                            *)
-(* (CURVE_RAMIFICATION_DIVISOR_TAME): it is finite, so almost every place is *)
-(* unramified, and taking degrees (the pullback multiplies them by n, the    *)
-(* fundamental identity) gives Riemann-Hurwitz. Regular differentials pull   *)
-(* back to regular ones (CURVE_PULLBACK_DIFF_REGULAR_GEN: the coefficient of *)
-(* d(j t) on ds is integral), and so do the simple-pole and residue          *)
-(* conditions, the residue multiplied by e (CURVE_PULLBACK_DIFF_POLAR_GEN,   *)
-(* with the logarithmic derivative).                                         *)
+(* (CURVE_RAMIFICATION_DIVISOR_TAME): it is finite, and taking degrees (the  *)
+(* pullback multiplies them by n, the fundamental identity) gives            *)
+(* Riemann-Hurwitz. Regular differentials pull back to regular ones          *)
+(* (CURVE_PULLBACK_DIFF_REGULAR_GEN: the coefficient of d(j t) on ds is      *)
+(* integral).                                                                *)
 (*                                                                           *)
 (* The places of l' are over k via j o h; the pullback is kahler_lift of z   *)
-(* |-> d(j z) into Omega(l'/k) as an l-module through j (along s into        *)
-(* Omega(l/k)). Some hypotheses are kept where the proofs do not need them.  *)
+(* |-> d(j z) into Omega(l'/k) as an l-module through j. Some hypotheses are *)
+(* kept where the proofs do not need them.                                   *)
 (* ========================================================================= *)
 (* Pruned for this repository: 18 of the 29 theorems of this file are kept.  *)
 
@@ -1077,8 +1074,7 @@ let CURVE_RIEMANN_HURWITZ_TAME = prove
   ASM_REWRITE_TAC[] THEN INT_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* Pullbacks of differentials: linearity, composition, regular               *)
-(* differentials                                                             *)
+(* Pullbacks of differentials: regular differentials                         *)
 (* ------------------------------------------------------------------------- *)
 
 (* Regular differentials pull back to regular differentials along an         *)
@@ -1201,7 +1197,7 @@ let CURVE_PULLBACK_DIFF_REGULAR_GEN = prove
   ASM_SIMP_TAC[CURVE_KAHLER_COEFF_IN_CARRIER; KAHLER_D_IN_CARRIER]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Values at a place, and the pullback of f dz                               *)
+(* The pullback of f dz                                                      *)
 (* ------------------------------------------------------------------------- *)
 
 (* The pullback of f dz along a square j(h c) = h'(c) is j(f) d(j z)         *)

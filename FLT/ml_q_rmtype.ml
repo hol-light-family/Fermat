@@ -48,9 +48,9 @@
 (* mgs_sq_module, mgs_sq_act; FLT/ml_aut_defs.ml: ml_coeff_eigen,            *)
 (* ml_coeff_module, ml_theta_int, ml_aux_prime; FLT/ml_aut_coeff.ml:         *)
 (* ML_COEFF_SUB; FLT/ml_aut_modular_defs.ml: ml_res_modular;                 *)
-(* FLT/gl2_projective_line.ml: CUSPIDAL_PROJLINE_FINITE; Library/            *)
-(* group_cohomology.ml, Library/representations.ml, Library/vectorspaces.ml, *)
-(* Library/modules.ml).                                                      *)
+(* FLT/gl2_projective_line.ml: CUSPIDAL_PROJLINE_FINITE;                     *)
+(* Library/group_cohomology.ml, Library/representations.ml,                  *)
+(* Library/vectorspaces.ml, Library/modules.ml).                             *)
 (* THE ORDER. The files below do not all pin their numeral priorities: each  *)
 (* is read under the priorities that the files loaded before it have left.   *)
 (* The block is arranged so that every file is read under the priorities of  *)
@@ -257,8 +257,7 @@ let MLRMT_SUBQUOTIENT = prove
 (* The auxiliary prime of the right exactness of H^1 (ml_aux_prime of        *)
 (* FLT/ml_aut_defs.ml) for the system of a semistable curve whose            *)
 (* 3-torsion is irreducible, over a field of characteristic 3 and outside a  *)
-(* finite set: a prime r = 2 mod 3 with a_r prime to 3. (The case p = 3 of   *)
-(* ML_SQ_AUX_PRIME of FLT/ml_q_sqstep.ml, with its proof.)                   *)
+(* finite set: a prime r = 2 mod 3 with a_r prime to 3.                      *)
 (* ------------------------------------------------------------------------- *)
 
 let MLRMT_AUX_PRIME = prove

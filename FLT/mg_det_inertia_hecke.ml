@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* The determinant on the inertia group at a prime q that divides the level  *)
-(* once, at a point of the rational Hecke algebra of J_1(M)                  *)
-(* (MG_DET_INERTIA_PT).                                                      *)
+(* once.                                                                     *)
 (*                                                                           *)
 (* Second of three files. The first, FLT/mg_det_inertia.ml,                  *)
 (* has the general statement                                                 *)
@@ -24,12 +23,6 @@
 (* <d^n> for d, d' prime to M (RATIONAL_DIAMOND_ONE_JONE_ONE, _CONG, _MUL,   *)
 (* _POW; from DIAMOND_ONE_BAR_MUL_OF_COPRIME of FLT/jonediamondcomm.ml       *)
 (* and EXISTS_IS_DIAMOND_AUT of FLT/jonediamondaut.ml).                      *)
-(*                                                                           *)
-(* The last section: for a ring homomorphism lam of hk into the fraction     *)
-(* field fK of an integrally closed domain ro, lam<c> is a root of unity, so *)
-(* its inverse lies in ro, and the inverses are multiplicative               *)
-(* (MG_DIAMOND_POINT, MG_DIAMOND_POINT_INVERSE); MG_DET_INERTIA_PT is then   *)
-(* GALOIS_REP_ADIC_DET_OF_FROBENIUS_CLASS with ev(l) the inverse of lam<l>.  *)
 (*                                                                           *)
 (* Loading. FLT/jzeroopenstab.ml and FLT/modcurve_x1bar.ml are               *)
 (* used by the third file only; they are loaded here so that the three files *)
@@ -115,13 +108,13 @@ let MG_MODULE_SUBRING_GENERATED = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The bicommutant of an indexed family op w, w in gens, of pairwise         *)
-(* commuting endomorphisms of a module M (any pair): MODULE_BICOMMUTANT_     *)
-(* FAMILY, _SCALAR and _MODULE of Library/linear_algebra.ml in one           *)
-(* statement, with the hypotheses in the form of FLT/heckedata.ml. Its       *)
-(* elements are the extensional endomorphisms that commute with every        *)
-(* endomorphism commuting with the op w; the operations are pointwise and    *)
-(* composition; the scalars and the op w are in it; M is a module over it by *)
-(* evaluation.                                                               *)
+(* commuting endomorphisms of a module M (any pair):                         *)
+(* MODULE_BICOMMUTANT_FAMILY, _SCALAR and _MODULE of                         *)
+(* Library/linear_algebra.ml in one statement, with the hypotheses in the    *)
+(* form of FLT/heckedata.ml. Its elements are the extensional                *)
+(* endomorphisms that commute with every endomorphism commuting with the op  *)
+(* w; the operations are pointwise and composition; the scalars and the op w *)
+(* are in it; M is a module over it by evaluation.                           *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULE_BICOMMUTANT_FAMILY_INDEXED = prove
@@ -880,15 +873,6 @@ let MG_DIAMOND_POINT = prove
       ASM_SIMP_TAC[GSYM(MATCH_MP RING_HOMOMORPHISM_POW th)]) THEN
     AP_TERM_TAC THEN MATCH_MP_TAC RATIONAL_DIAMOND_ONE_JONE_POW THEN
     ASM_REWRITE_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* In the setting of jone_t3_galois_rep_hyp (FLT/jonehyp.ml) with a          *)
-(* point lam of the rational Hecke algebra, for every adic r over ro with    *)
-(* det r = d l at the Frobenius elements at the primes l outside M p (d the  *)
-(* inverse of lam<l> in ro): an element sg of the inertia group at a place   *)
-(* over q that raises the q-th roots of unity to the power u, u = 1 modulo M *)
-(* DIV q, has det r(sg) = d2, the inverse of lam<u>.                         *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_det_inertia_hecke_saved_interface;;
 type_invention_error := mg_det_inertia_hecke_saved_tie;;

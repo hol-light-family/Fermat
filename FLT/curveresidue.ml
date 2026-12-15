@@ -23,11 +23,6 @@
 (* - evaluation: CURVE_EVAL_UNIQUE, _CONST,                                  *)
 (*   _1, _RESIDUE, _CONGR, _MUL, _ADD, _NONZERO, _INV, _ZPOW (integer        *)
 (*   powers as group_zpow in the unit groups), _EQ_0, _EQ_CONST.             *)
-(* - places through a prime: over the algebraically closed residue field k   *)
-(*   of a local ring A0, for a domain C finite over A0[j] and a prime p of   *)
-(*   C strictly inside a maximal ideal y, a place w of a function field l    *)
-(*   over k with a residue map res on w and rho : C -> w of kernel p with    *)
-(*   res o rho = theta o psi (CURVE_PLACE_EXISTS_RING_HOM_RESIDUE).          *)
 (* ========================================================================= *)
 (* Pruned for this repository: 35 of the 36 theorems of this file are kept.  *)
 

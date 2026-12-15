@@ -32,9 +32,8 @@
 (* the norm of f) as an antecedent.                                          *)
 (*                                                                           *)
 (* New constants: curve_weil_datum and curve_divisorial_weil_pairing. The    *)
-(* file needs FLT/curveweilrec.ml, FLT/curvepic0.ml,                         *)
-(* FLT/curvekummergcd.ml, FLT/curveevalinsep.ml and                          *)
-(* FLT/curvecorrespondence.ml.                                               *)
+(* file needs FLT/curveweilrec.ml, FLT/curvepic0.ml and                      *)
+(* FLT/curvekummergcd.ml.                                                    *)
 (* ========================================================================= *)
 (* Pruned for this repository: 39 of the 41 theorems of this file are kept.  *)
 

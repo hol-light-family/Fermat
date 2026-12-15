@@ -6,9 +6,8 @@
 (*                                                                           *)
 (*   GALOIS_REP_TRACE_ALGEBRA_DESCENT_H2: H2 for odd rbar.                   *)
 (*                                                                           *)
-(*   HECKE_LOCAL_ALGEBRA_GALOIS_REP_DATUM_ODD and                            *)
-(*   HECKE_LOCAL_ALGEBRA_DATUM_UNRAMIFIED_AT_ODD: the datum for T_m and      *)
-(*   its unramified corollary, without H2.                                   *)
+(*   HECKE_LOCAL_ALGEBRA_GALOIS_REP_DATUM_ODD: the datum for T_m, without    *)
+(*   H2.                                                                     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 3 theorems of this file are kept.    *)
 
@@ -124,13 +123,10 @@ let GALOIS_REP_TRACE_ALGEBRA_DESCENT_H2 = prove
     ASM_SIMP_TAC[RING_MATRIX_MUL_ASSOC; RING_MATRIX_INV]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The datum for T_m and its unramified corollary without H2, for odd rbar.  *)
+(* The datum for T_m without H2, for odd rbar.                               *)
 (* HECKE_LOCAL_ALGEBRA_GALOIS_REP_DATUM_ODD (with char kf <> 2 and rbar      *)
-(* odd):                                                                     *)
-(* HECKE_LOCAL_ALGEBRA_GALOIS_REP_DATUM with H2 discharged; ES0 stays a      *)
-(* hypothesis. HECKE_LOCAL_ALGEBRA_DATUM_UNRAMIFIED_AT_ODD:                  *)
-(* HECKE_LOCAL_ALGEBRA_DATUM_UNRAMIFIED_AT with H2 discharged in the same    *)
-(* way.                                                                      *)
+(* odd): HECKE_LOCAL_ALGEBRA_GALOIS_REP_DATUM with H2 discharged; ES0 stays  *)
+(* a hypothesis.                                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let HECKE_LOCAL_ALGEBRA_GALOIS_REP_DATUM_ODD = prove

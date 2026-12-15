@@ -1,8 +1,6 @@
 (* ========================================================================= *)
 (* Tate's local additive characters: the standard local character of a       *)
-(* number field is nontrivial at every nonzero prime, and every nontrivial   *)
-(* additive character of Q_p that is trivial on some ball c * Z_p is the     *)
-(* standard character of Q_p twisted by a unit.                              *)
+(* number field is nontrivial at every nonzero prime.                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 

@@ -414,11 +414,12 @@ let X0N_GAUSS_RING_LEVEL_ONE = prove
 (* ------------------------------------------------------------------------- *)
 (* The Atkin-Lehner involution of the field of level n m over l is a ring    *)
 (* automorphism of that field over the constants (it lies in its Galois      *)
-(* group over l: BASE_CHANGE_AUT_IN_GALOIS_GROUP of FLT/                     *)
-(* modcurve_basechangegal.ml; the statement with the Galois group is         *)
-(* ATKIN_LEHNER_BAR_IN_GALOIS_GROUP of FLT/drlevelgeomautplace.ml, and       *)
-(* ATKIN_LEHNER_BAR_RING_HOMOMORPHISM of FLT/mg_x0model_order_base.ml        *)
-(* is the homomorphism part, proved the same way).                           *)
+(* group over l: BASE_CHANGE_AUT_IN_GALOIS_GROUP of                          *)
+(* FLT/modcurve_basechangegal.ml; the statement with the Galois group        *)
+(* is ATKIN_LEHNER_BAR_IN_GALOIS_GROUP of FLT/drlevelgeomautplace.ml,        *)
+(* and ATKIN_LEHNER_BAR_RING_HOMOMORPHISM of                                 *)
+(* FLT/mg_x0model_order_base.ml is the homomorphism part, proved the         *)
+(* same way).                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let ATKIN_LEHNER_BAR_AUTOMORPHISM = prove

@@ -31,10 +31,7 @@
 (* (QBAR_INERTIA_QUADRATIC_FIXED_VALUATION: if tau in the inertia group      *)
 (* moves s, then c tau(c) is fixed by the whole inertia group and tau keeps  *)
 (* the value). So if N0 = n0 is an integer and index 2 n0 + 1 < n, some      *)
-(* inertia element fixing s moves x(P_n) (EC_HALVING_TOWER_INERTIA), and     *)
-(* for the Frey curve at p dividing a, with P_0 = (0,0) and n0 = p ord_p a   *)
-(* (FREY_HALVING_TOWER_INERTIA; _B and _C for p dividing b and c, where      *)
-(* only the labelling of the three roots 0, a^p/4, -b^p/4 changes).          *)
+(* inertia element fixing s moves x(P_n) (EC_HALVING_TOWER_INERTIA).         *)
 (*                                                                           *)
 (* Numeral priorities: real on top, num below, pinned after the needs line;  *)
 (* the interface and the type invention flag of the caller are restored at   *)
@@ -1301,8 +1298,8 @@ let FREY_CURVE_INT_ROOTS = prove
   ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* Two small facts: if c x = y with w c = 0 and y not 0 then x is not 0 and  *)
-(* w x = w y; and index p |x^n| = n index p |x|.                             *)
+(* A small fact: if c x = y with w c = 0 and y not 0 then x is not 0 and     *)
+(* w x = w y.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let REAL_VALUATION_SCALED = prove
@@ -1457,11 +1454,6 @@ let FREY_HALVING_TOWER_INERTIA_GEN = prove
     `y0:A`; `s:A`; `index p (num_of_int(abs z2))`;
     `pt:num->(A#A)option`; `n:num`] EC_HALVING_TOWER_INERTIA) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[RING_OF_INT]; REWRITE_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The Frey curve at p dividing a: the roots are labelled (0, a^p/4,         *)
-(* -b^p/4), the tower starts at P_0 = (0,0) and N0 = p ord_p a.              *)
-(* ------------------------------------------------------------------------- *)
 
 let FHV_COPRIME_NOT_DIVIDES_POW = prove
  (`!p (x:int) y n.

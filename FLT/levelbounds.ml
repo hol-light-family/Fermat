@@ -142,8 +142,7 @@ let COTANGENT_FUNCTION_VANISHES_KERNEL = prove
 (* Entries of 2x2 and 3x3 matrices over a ring: products, membership, the    *)
 (* symmetry of the matrix sum, products with the zero scalar matrix, a       *)
 (* cocycle identity for 2x2 matrices (RING_MATRIX_COCYCLE_CONJ_2, used for   *)
-(* Lambda on conjugates below), conjugation of powers                        *)
-(* (CONJ_GROUP_POW_GENERAL_LINEAR_2), sums over 1..3 and the 3x3 determinant *)
+(* Lambda on conjugates below), sums over 1..3 and the 3x3 determinant       *)
 (* by the Laplace expansion (RING_DET_PAIR for two indices).                 *)
 
 let RING_MATRIX_MUL_COMPONENT_2 = prove

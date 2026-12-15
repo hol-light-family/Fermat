@@ -143,8 +143,8 @@ let GROUP_SUM_IMAGE_INL_UNION_INR = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Integer independence of two families together gives independence over a   *)
-(* field of characteristic 0 (the form for pairs of INT_INDEPENDENT_IMP_     *)
-(* FIELD_INDEPENDENT).                                                       *)
+(* field of characteristic 0 (the form for pairs of                          *)
+(* INT_INDEPENDENT_IMP_FIELD_INDEPENDENT).                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let EXISTS_INL_CLAUSES = prove

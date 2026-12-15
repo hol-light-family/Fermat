@@ -1,6 +1,5 @@
 (* ========================================================================= *)
-(* The Hecke module of J1 and the commutation of Galois with Hecke on the    *)
-(* Tate module                                                               *)
+(* The Hecke module of J1 and the commutation of Galois with Hecke           *)
 (*                                                                           *)
 (* Conventions as in FLT/jonehecke.ml.                                       *)
 (* ========================================================================= *)

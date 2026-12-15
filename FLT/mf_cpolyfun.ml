@@ -9,10 +9,10 @@
 (* class of functions closed under differences, products and constants       *)
 (* (POLY_MONIC_DIVISION_CLASS).                                              *)
 (*                                                                           *)
-(*   cpolyfun, CPOLYFUN_EQ, CPOLYFUN_MONOMIAL, CPOLYFUN_CONST, CPOLYFUN_POW, *)
+(*   cpolyfun, CPOLYFUN_EQ, CPOLYFUN_MONOMIAL, CPOLYFUN_CONST,               *)
 (*   CPOLYFUN_ADD, CPOLYFUN_NEG, CPOLYFUN_SUB, CPOLYFUN_VSUM,                *)
 (*   CPOLYFUN_MUL_MONOMIAL, CPOLYFUN_MUL, CPOLYFUN_NUMSEG,                   *)
-(*   CPOLYFUN_NUMSEG_FORM, INTPOLYFUN_IMP_CPOLYFUN, CPOLYFUN_JINV_ZERO,      *)
+(*   CPOLYFUN_NUMSEG_FORM, CPOLYFUN_JINV_ZERO,                               *)
 (*   CPOLYFUN_FINITE_ROOTS, CPOLYFUN_NO_ROOTS_CONST and                      *)
 (*   CPOLYFUN_NUMSEG_FORM_FAMILY.                                            *)
 (*                                                                           *)
@@ -36,7 +36,7 @@ prioritize_complex();;
 (* ------------------------------------------------------------------------- *)
 (* Complex polynomial functions: cpolyfun f says that                        *)
 (* f w = sum_(k in s) c_k w^k for a finite set s of exponents (as            *)
-(* intpolyfun, with complex coefficients). Monomials, constants, powers, and *)
+(* intpolyfun, with complex coefficients). Monomials, constants, and         *)
 (* closure under sums, negation, differences, finite sums and products.      *)
 (* ------------------------------------------------------------------------- *)
 
@@ -152,9 +152,9 @@ let CPOLYFUN_MUL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The coefficient form over 0..m (also with a common m for finitely many    *)
-(* functions), integer polynomial functions are complex ones, a polynomial   *)
-(* function vanishing at all j(z) is zero (JINV_POLY_UNIQUE), one with       *)
-(* infinitely many zeros is zero, and one without zeros is constant (FTA).   *)
+(* functions), a polynomial function vanishing at all j(z) is zero           *)
+(* (JINV_POLY_UNIQUE), one with infinitely many zeros is zero, and one       *)
+(* without zeros is constant (FTA).                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let CPOLYFUN_NUMSEG = prove

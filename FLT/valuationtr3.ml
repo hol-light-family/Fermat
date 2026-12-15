@@ -19,14 +19,11 @@ needs "ANT/prime_split.ml";;
 needs "FLT/integralfinite.ml";;
 needs "FLT/dedekindnorm.ml";;
 
-(* The index is a FINITE set k, and the valuation subring at P i             *)
-(* is written inline as the localization W i = {a / b | a, b in R, b not in  *)
-(* P i} inside L, as in valuationtr.ml. Proof: the fundamental identity (sum *)
-(* of e f over                                                               *)
-(* the primes over m is [L:E]) with e >= 1, d i <= f i and [L:E] <= sum d    *)
-(* forces the P i to be all the primes over m with e = 1 and f = d; the      *)
-(* valuation-subring and uniformizer clauses then follow the arguments of    *)
-(* valuationtr.ml (local copies of its lemmas).                              *)
+(* The index is a FINITE set k, and the valuation subring at P i is written  *)
+(* inline as the localization W i = {a / b | a, b in R, b not in P i} inside *)
+(* L. Proof: the fundamental identity (sum of e f over the primes over m is  *)
+(* [L:E]) with e >= 1, d i <= f i and [L:E] <= sum d forces the P i to be    *)
+(* all the primes over m with e = 1 and f = d.                               *)
 let DVR_PRIMES_OVER_EQ_RANGE_OF_FINRANK_LE_SUM_INERTIA_DEG =
     let l_ff = prove
      (`!(E:B ring) (R:B->bool).

@@ -15,7 +15,7 @@
 (* the pairs (&0,&0) and (&1,&0). The hypothesis lt_det_dictionary_row L e   *)
 (* of the pinning theorem is not needed and not assumed in this file.        *)
 (*                                                                           *)
-(* A1 The group. LT_DIHEDRAL_GALOIS_GROUP: H is a normal subgroup of G with  *)
+(* A1 The group. H is a normal subgroup of G with                            *)
 (*    8 elements and e maps it onto the quaternion group of SL2(F3), the set *)
 (*    of the x with x^4 = 1 (Library/linear_groups_mod_3.ml). Exactly one g0 *)
 (*    in H has e g0 = ring_mat2 (&0) (&2) (&1) (&0), the matrix with the     *)
@@ -61,8 +61,6 @@
 (*    nonzero prime w of K6 with two different primes P1, P2 of M over it at *)
 (*    which theta is unramified and its values artin_local_value (M,L) I     *)
 (*    theta are different.                                                   *)
-(* A6 LT_DIHEDRAL_GALOIS_DET: b w = (&1,&0) outside a finite set (no g0, no  *)
-(*    theta).                                                                *)
 (* LT_DIHEDRAL_GALOIS collects A2, A4 and A5 for some M and theta.           *)
 (*                                                                           *)
 (* The route. A1 is computation with the 2 x 2 matrices over F3              *)
@@ -1247,10 +1245,10 @@ let LTDG_LIFT_TRACE = prove
     ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* A4 to A6: Frobenius elements. First the Frobenius element of the seed: at *)
-(* a prime Q of L over an unramified rational prime, with w the prime of K6  *)
-(* under Q, lt_seed_frob L H w is conjugate under H to the Frobenius element *)
-(* of Q over K6.                                                             *)
+(* A4 and A5: Frobenius elements. First the Frobenius element of the seed:   *)
+(* at a prime Q of L over an unramified rational prime, with w the prime of  *)
+(* K6 under Q, lt_seed_frob L H w is conjugate under H to the Frobenius      *)
+(* element of Q over K6.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let LTDG_SEED_FROBENIUS = prove

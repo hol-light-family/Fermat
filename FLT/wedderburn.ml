@@ -1241,13 +1241,6 @@ let WEDDERBURN_LITTLE = prove
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `~(p divides (q EXP d - 1))` (fun th -> REWRITE_TAC[th]) THEN
   FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC);;
-(* ------------------------------------------------------------------------- *)
-(* Examples.  The two-element field is a finite division ring, so the        *)
-(* hypotheses are satisfiable.  The quaternions (library Quaternions/) form  *)
-(* a noncommutative division ring, so divring does not force commutativity  *)
-(* and the finiteness hypothesis cannot be dropped; that they are infinite  *)
-(* is itself derived from WEDDERBURN_LITTLE.                                 *)
-(* ------------------------------------------------------------------------- *)
 
 (* Restore the interface and the type invention flag. *)
 the_interface := wedderburn_saved_interface;;

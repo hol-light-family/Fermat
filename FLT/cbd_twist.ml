@@ -153,12 +153,14 @@ let COMPLEX_FUNCTION_SPAN_MUL_POINTWISE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The determinant is continuous from GL2 of the adeles to the ideles with   *)
-(* the idele topology. These four theorems are CONTINUOUS_MAP_RESTRICTED_    *)
-(* PRODUCT_UNITS, CONTINUOUS_MAP_INTO_FINITE_IDELE_TOPOLOGY,                 *)
-(* CONTINUOUS_MAP_INTO_IDELE_TOPOLOGY and CONTINUOUS_MAP_RING_MATRIX_DET_    *)
-(* IDELE of FLT/thetalift.ml, with their proofs; that file is not in         *)
-(* the closure of FLT/cbd_defs.ml (it loads after it only with the           *)
-(* constant eta hidden). The bound variable g of the original is gx here.    *)
+(* the idele topology. These four theorems are                               *)
+(* CONTINUOUS_MAP_RESTRICTED_PRODUCT_UNITS,                                  *)
+(* CONTINUOUS_MAP_INTO_FINITE_IDELE_TOPOLOGY,                                *)
+(* CONTINUOUS_MAP_INTO_IDELE_TOPOLOGY and                                    *)
+(* CONTINUOUS_MAP_RING_MATRIX_DET_IDELE of FLT/thetalift.ml, with            *)
+(* their proofs; that file is not in the closure of FLT/cbd_defs.ml          *)
+(* (it loads after it only with the constant eta hidden). The bound          *)
+(* variable g of the original is gx here.                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let CBD_TWIST_CONTINUOUS_MAP_RESTRICTED_PRODUCT_UNITS = prove

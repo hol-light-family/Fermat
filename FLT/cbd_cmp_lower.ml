@@ -2,20 +2,17 @@
 (* Langlands-Tunnell at 3, the comparison of the two trace formulas: THE     *)
 (* LOWER COMPANION. For a pure pair (ph over l, f over k) and the element a  *)
 (* of an annihilator pair: the companion of ph and its designated partner    *)
-(* over k (cbd_lower_companion of FLT/cbd_defs.ml). Their terms are          *)
-(* pure test functions, the partner exists and is unique, companion and      *)
-(* partner match, and the product with the companion of the level unit       *)
-(* matches the product of the partners up to a nonzero constant of the       *)
-(* levels.                                                                   *)
+(* over k (cbd_lower_companion of FLT/cbd_defs.ml). Their terms are pure     *)
+(* test functions, the partner exists, and the product with the companion of *)
+(* the level unit matches the product of the partners up to a nonzero        *)
+(* constant of the levels.                                                   *)
 (*                                                                           *)
 (* GENERAL LEMMAS (the first section):                                       *)
 (*   ADELE_GL2_FST_SND, FINITE_ADELE_GL2_COMPONENT                           *)
-(*   UNIT_FACTORIZATION_COMPONENTS_EQ, UNIT_FACTORIZATION_UNIQUE_GEN,        *)
-(*   UNIT_FACTORIZATION_UNIQUE, UNIT_FACTORIZATION_UNIQUE_LOCAL,             *)
+(*   UNIT_FACTORIZATION_UNIQUE_GEN, UNIT_FACTORIZATION_UNIQUE,               *)
 (*   UNIT_FACTORIZATION_SCALED, UNIT_FACTORIZATION_VANISH,                   *)
 (*   UNIT_FACTORIZATION_ZERO, LOCAL_AT_GROUP_HOMOMORPHISM:                   *)
-(*     a unit factorization reads its components                             *)
-(*     on its set only; a function that is 0 off GL2 is determined by its    *)
+(*     a function that is 0 off GL2 is determined by its                     *)
 (*     data, also up to constants; the zero dichotomy                        *)
 (*   HECKE_CONVOLUTION_LZERO, HECKE_CONVOLUTION_INDICATOR_EVAL,              *)
 (*   HECKE_CONVOLUTION_EQ_ON, HECKE_CONVOLUTION_INDICATOR_LID,               *)
@@ -46,11 +43,7 @@
 (*                            functions with the factorizations of the       *)
 (*                            definition (CMPL_UPPER_TERM_PURE,              *)
 (*                            CMPL_LOWER_TERM by STF_PURE_REPLACE)           *)
-(*   CMP_LOWER_UNIQUE         companion and partner are functions of the     *)
-(*                            pair and its data                              *)
 (*   CMP_LOWER_EXISTS         the designated partner exists                  *)
-(*   CMP_LOWER_MATCHING       companion and partner match termwise           *)
-(*                            (CMPL_MATCHING_PURE)                           *)
 (*   CMP_LEVEL_SUPERSET       a level is a level for every larger finite     *)
 (*                            set of nonzero primes                          *)
 (*   CMP_LOWER_PRODUCT        the products with the companions of the level  *)
@@ -209,11 +202,10 @@ let FINITE_ADELE_GL2_COMPONENT = prove
   ASM_REWRITE_TAC[RING_OF_INTEGERS] THEN SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Unit factorizations (FLT/unitfactor.ml). A unit factorization reads       *)
-(* its local components at the primes of its set only; a function that is 0  *)
-(* off GL2 of the adeles is determined by the set, the archimedean factor on *)
-(* GL2 of the infinite adeles and the local components at the components of  *)
-(* the elements of GL2 of the finite adeles.                                 *)
+(* Unit factorizations (FLT/unitfactor.ml). A function that is 0 off GL2 of  *)
+(* the adeles is determined by the set, the archimedean factor on GL2 of the *)
+(* infinite adeles and the local components at the components of the         *)
+(* elements of GL2 of the finite adeles.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let UNIT_FACTORIZATION_UNIQUE_GEN = prove
@@ -2366,10 +2358,6 @@ let CMP_LOWER_EXISTS = prove
     REWRITE_TAC[] THEN GEN_TAC THEN DISCH_TAC THEN
     USE_THEN "tj" (fun th -> FIRST_ASSUM(MP_TAC o MATCH_MP th)) THEN
     SIMP_TAC[]]);;
-
-(* ========================================================================= *)
-(* CMP_LOWER_MATCHING: the companion and its designated partner match.       *)
-(* ========================================================================= *)
 
 (* Two functions with unit factorizations over the primes above s1 and over  *)
 (* s1 whose archimedean factors match and whose components match at every   *)

@@ -1,7 +1,7 @@
 (* ========================================================================= *)
 (* The presentation PSL2(Z) = Z/2 * Z/3 as a universal property: S^2 =     *)
-(* (ST)^3 = -I in SL2(Z), a hom out of SL2(Z) is fixed by its values at S  *)
-(* and ST, and any s, r with s^2 = r^3 = 1 are the values of one such hom. *)
+(* (ST)^3 = -I in SL2(Z), and any s, r with s^2 = r^3 = 1 are the values   *)
+(* at S and ST of a hom out of SL2(Z).                                     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 3 theorems of this file are kept.    *)
 

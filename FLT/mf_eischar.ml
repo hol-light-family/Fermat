@@ -1,49 +1,16 @@
 (* ========================================================================= *)
 (* Eisenstein series with characters. Let psi be a Dirichlet character mod   *)
-(* u, xi a primitive character mod v, u, v >= 1, N = u v, k >= 3 and         *)
-(* psi(-1) xi(-1) = (-1)^k, stated as psi(u - 1) xi(v - 1) = (-1)^k. The     *)
-(* lattice sum                                                               *)
+(* u, xi a primitive character mod v, u, v >= 1 and k >= 3. The lattice sum  *)
 (*   G(z) = sum_{(m,n) in Z^2} psi(m) cnj xi(n) (v m z + n)^-k               *)
 (* is eislat k v (\d. psi (num_of_int (d rem &u)))                           *)
-(*               (\d. cnj (xi (num_of_int (d rem &v)))), and                 *)
-(* eischar k u v psi xi is G divided by 2 C_k v^-k g(cnj xi), where          *)
-(* C_k = (-2 pi i)^k/(k-1)! and g is the Gauss sum. It is a modular form of  *)
-(* weight k for Gamma0(N) with character psi xi (EISCHAR_MODULAR_FORM). Its  *)
-(* q-expansion is e0 + sum_{n>=1} sigma(n) q^n with                          *)
-(* sigma(n) = sum_{d | n} psi(n/d) xi(d) d^(k-1) (dsigmachar;                *)
-(* EISCHAR_QEXPANSION, EISCHAR_QCOEFF), so a(1) = 1 (EISCHARCOEFF_1), and    *)
-(* e0 = 0 unless u = 1. It is an eigenform of heckew (psi xi) p k for every  *)
-(* prime p, with eigenvalue psi(p) + xi(p) p^(k-1) (EISCHAR_HECKE); for p    *)
-(* dividing N this is U_p. This is the series E_k of Diamond-Shurman 4.5 for *)
-(* the pair (psi, xi), built as the lattice sum of Miyake 7.1 instead of     *)
-(* through Gamma(N).                                                         *)
+(*               (\d. cnj (xi (num_of_int (d rem &v)))).                     *)
+(* sigma(n) = sum_{d | n} psi(n/d) xi(d) d^(k-1) (dsigmachar).               *)
 (*                                                                           *)
 (* Bounds. For k >= 3 the finite sums of |p z + q|^-k are bounded uniformly  *)
 (* on Im z >= 1 (EIS_UNIFORM_BOUND): shift z by the nearest integer and use  *)
 (* EIS_TERM_BOUND. For A in SL2(Z), G|A is the same kind of sum over the     *)
 (* image of (m,n) -> (v m a + n c, v m b + n d) (SLASH_EISLAT). This map is  *)
 (* injective, so every G|A is bounded at infinity (EISLAT_SLASH_BOUNDED).    *)
-(*                                                                           *)
-(* The Gamma0(N) law. For A in Gamma0(N) the inverse of                      *)
-(* (m,n) -> (m a + n c/v, v m b + n d) is a bijection of Z^2 that carries    *)
-(* G|A to psi(d) xi(d) G, since u divides c/v and a d == 1 (mod v)           *)
-(* (EISLAT_GAMMA0, ZCHAR_CNJ_INVERSE, ZCHAR_PRODUCT).                        *)
-(*                                                                           *)
-(* Rows. Splitting Z into residues mod v (USUM_INT_RESIDUES), the Lipschitz  *)
-(* formula at m z + r/v and the Gauss sum of the primitive character give,   *)
-(* for m >= 1,                                                               *)
-(*   sum_n cnj xi(n) (v m z + n)^-k                                          *)
-(*       = C_k v^-k g(cnj xi) sum_{l>=1} xi(l) l^(k-1) q^(m l)               *)
-(* (EISLAT_ROW, EISLAT_ROW_GAUSS). The row at -m is cnj xi(-1) (-1)^k times  *)
-(* this one (EISLAT_ROW_NEG). Regrouping by m l with characters              *)
-(* (LAMBERT_SERIES_CHAR) gives the q-expansion of G (EISLAT_QEXPANSION).     *)
-(*                                                                           *)
-(* Hecke operators. For a prime p and n >= 1,                                *)
-(*   sigma(p n) + [p | n] psi(p) xi(p) p^(k-1) sigma(n/p)                    *)
-(*       = (psi(p) + xi(p) p^(k-1)) sigma(n)                                 *)
-(* (DSIGMACHAR_HECKE), by splitting the divisors of p n according to whether *)
-(* p divides them. The constant term is 0 unless psi(0) <> 0, which forces   *)
-(* u = 1 and psi = 1 (DIRICHLET_CHARACTER_0_NONZERO).                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 15 of the 38 theorems of this file are kept.  *)
 
@@ -342,10 +309,6 @@ let EISLAT_SLASH_BOUNDED = prove
   MATCH_MP_TAC USUM_NORM_LE THEN ASM_SIMP_TAC[FAMILY_SUMMABLE_BOUNDED] THEN
   EXISTS_TAC `B:real` THEN ASM_SIMP_TAC[]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The Gamma0(u v) law of the lattice sum with characters.                   *)
-(* ------------------------------------------------------------------------- *)
-
 let ZCHAR_CNJ_INVERSE = prove
  (`!v xi a d.
         ~(v = 0) /\ dirichlet_character v xi /\ (a * d == &1) (mod &v)
@@ -414,7 +377,7 @@ let USUM_BIJECTION_EQ = prove
     ASM_REWRITE_TAC[FUN_EQ_THM; o_THM]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Rows of the lattice sum: residues mod v, Lipschitz and Gauss sums.        *)
+(* Rows of the lattice sum.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let EISLAT_ROW_USUMMABLE = prove
@@ -440,8 +403,7 @@ let USUMMABLE_COMPLEX_LMUL = prove
   ASM_REWRITE_TAC[COMPLEX_NORM_MUL; REAL_LE_REFL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Lambert regrouping with characters, and the q-expansion of the lattice    *)
-(* sum.                                                                      *)
+(* Lambert regrouping with characters.                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let dsigmachar = new_definition
@@ -545,7 +507,4 @@ let LAMBERT_SERIES_CHAR = prove
       AP_TERM_TAC THEN CONV_TAC SYM_CONV THEN MATCH_MP_TAC INFSUM_UNIQUE THEN
       MATCH_MP_TAC USUM_SERIES THEN ASM_REWRITE_TAC[]]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* Hecke eigenvalues.                                                        *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_eischar_saved_interface;;

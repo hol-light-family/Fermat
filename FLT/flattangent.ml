@@ -341,8 +341,7 @@ let FREE_MODULE_2_DET_CHARACTER_GALOIS = prove
   ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Models of V. FLAT_GALOIS_MODULE_PADIC_CASES_2 is flatcases.ml's           *)
-(* FLAT_GALOIS_MODULE_PADIC_CASES for V itself instead of V x V: if no line  *)
+(* Models of V. FLAT_GALOIS_MODULE_PADIC_CASES_2: if no line                 *)
 (* of V is acted on by inertia through the cyclotomic character, V has a     *)
 (* unipotent model (FLAT_GALOIS_MODULE_PADIC_UNIPOTENT); if the inertia      *)
 (* displacements generate V, it has a connected model                        *)

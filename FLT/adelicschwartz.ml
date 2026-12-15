@@ -18,8 +18,7 @@
 (* tensor f is a pure tensor. ADELIC_PURE_TENSOR_MUL_UNIT: for an idele y (a *)
 (* unit of the adele ring), x -> f(y * x) of a pure tensor is a pure tensor  *)
 (* (scale both factors; multiplication by a unit is a homeomorphism).        *)
-(* ADELIC_PURE_TENSOR_MUL_DIAGONAL: the same for the diagonal image of a     *)
-(* nonzero a in k. ADELIC_SCHWARTZ_BRUHAT_MUL_UNIT: the adelic               *)
+(* ADELIC_SCHWARTZ_BRUHAT_MUL_UNIT: the adelic                               *)
 (* Schwartz-Bruhat space is stable under x -> f(y * x) for an idele y.       *)
 (* MIXED_SCHWARTZ_INTEGER_TRANSLATE_SUMMABLE: for a number field k, a        *)
 (* mixed-space Schwartz function g, a point x of the mixed space and an      *)
@@ -789,7 +788,7 @@ let ADELIC_PURE_TENSOR_TRANSLATE =
       ASM_SIMP_TAC[APT_ADELE_PARTS; RING_ADD]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Multiplication by ideles and by principal ideles.                         *)
+(* Multiplication by ideles.                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let ADELIC_PURE_TENSOR_MUL_UNIT =

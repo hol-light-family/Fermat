@@ -52,8 +52,7 @@ type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
 (* A general lemma: a product of distinct primes, each dividing M exactly    *)
-(* once, divides M and is coprime to the cofactor (statement and proof as in *)
-(* FLT/iatwcoinv2.ml).                                                       *)
+(* once, divides M and is coprime to the cofactor.                           *)
 (* ------------------------------------------------------------------------- *)
 
 let NPRODUCT_PRIMES_SQUAREFREE_DIVIDES = prove

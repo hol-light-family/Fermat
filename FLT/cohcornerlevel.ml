@@ -1,13 +1,12 @@
 (* ========================================================================= *)
 (* Idempotent splittings of the Hecke data at a raised level.                *)
 (* From an idempotent splitting of the operator subalgebra at level N with a *)
-(* residue map pik on the corner of es i0, we get a splitting at level N q   *)
-(* (q a prime dividing N) and at level N q^2 (q a prime not dividing N) with *)
-(* a corner residue map pik' whose values on the operators are the           *)
-(* eigenvalues thetabar', provided the level-raising map is injective on the *)
-(* corner. Both main statements go through one abstract helper: an           *)
-(* intertwining module homomorphism w that is injective on the corner        *)
-(* transports the splitting and the corner residue map.                      *)
+(* residue map pik on the corner of es i0, we get a splitting at level N q^2 *)
+(* (q a prime not dividing N) with a corner residue map pik' whose values on *)
+(* the operators are the eigenvalues thetabar', provided the level-raising   *)
+(* map is injective on the corner. The main statement goes through one       *)
+(* abstract helper: an intertwining module homomorphism w that is injective  *)
+(* on the corner transports the splitting and the corner residue map.        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 8 of the 9 theorems of this file are kept.    *)
 
@@ -21,12 +20,9 @@ needs "FLT/cohcarrier_index.ml";;
 
 (* ========================================================================= *)
 (* MODULE_HOMOMORPHISM_PAIR_FACTS:                                           *)
-(* Helper, used by both main statements of this file.                        *)
+(* Helper, used by the main statement of this file.                          *)
 (* A module homomorphism on pairs maps the carrier into the carrier and      *)
 (* commutes with the scalars, the group operations and the inverses.         *)
-(*                                                                           *)
-(* Source: the local let MLR_MHOM of FLT/heckedatalevelraise.ml, up to the   *)
-(* name.                                                                     *)
 (* ========================================================================= *)
 
 let MODULE_HOMOMORPHISM_PAIR_FACTS = prove
@@ -49,11 +45,8 @@ let MODULE_HOMOMORPHISM_PAIR_FACTS = prove
 
 (* ========================================================================= *)
 (* MODULE_HOMOMORPHISM_PAIR_MUL:                                             *)
-(* Helper, used by both main statements of this file.                        *)
+(* Helper, used by the main statement of this file.                          *)
 (* A module homomorphism on pairs commutes with the group operation.         *)
-(*                                                                           *)
-(* Source: the local let MLR_MHOMM of FLT/heckedatalevelraise.ml, up to the  *)
-(* name.                                                                     *)
 (* ========================================================================= *)
 
 let MODULE_HOMOMORPHISM_PAIR_MUL = prove
@@ -68,16 +61,12 @@ let MODULE_HOMOMORPHISM_PAIR_MUL = prove
 (* ========================================================================= *)
 (* COHCARRIER_HECKEDATA_OP_SUBALGEBRA_STRUCTURE:                             *)
 (* Helper, used by the helper                                                *)
-(* COHCARRIER_HECKEDATA_EXISTS_CORNER_OF_INTERTWINING_INJECTIVE and both     *)
-(* main statements of this file.                                             *)
+(* COHCARRIER_HECKEDATA_EXISTS_CORNER_OF_INTERTWINING_INJECTIVE and the      *)
+(* main statement of this file.                                              *)
 (* For commuting module endomorphisms op g (g in gens), the ring operations  *)
 (* of cohcarrier_heckedata_op_subalgebra as RESTRICTIONs to the carrier, its *)
 (* elements as module endomorphisms mapping the carrier into itself, and the *)
 (* scalars and the generators as elements.                                   *)
-(*                                                                           *)
-(* It contains the statement of the local let                                *)
-(* COHCARRIER_HECKEDATA_OP_SUBALGEBRA_OPS of FLT/heckedatagenmap.ml; fold    *)
-(* the two when that file is next updated.                                   *)
 (* ========================================================================= *)
 
 let COHCARRIER_HECKEDATA_OP_SUBALGEBRA_STRUCTURE = prove
@@ -157,14 +146,11 @@ let COHCARRIER_HECKEDATA_OP_SUBALGEBRA_STRUCTURE = prove
 
 (* ========================================================================= *)
 (* COHCARRIER_HECKEDATA_OP_ALG_HOM_FACTS:                                    *)
-(* Helper, used by both main statements of this file.                        *)
+(* Helper, used by the main statement of this file.                          *)
 (* For commuting module endomorphisms op g, the scalar map and               *)
 (* cohcarrier_heckedata_op_alg_hom are ring homomorphisms into the operator  *)
 (* subalgebra, the latter onto it, with the generator values RESTRICTIONs of *)
 (* op g.                                                                     *)
-(*                                                                           *)
-(* Source: the local let MLR_BFACTS of FLT/heckedatalevelraise.ml, up to     *)
-(* the name. Its two local lets are those of that file.                      *)
 (* ========================================================================= *)
 
 let COHCARRIER_HECKEDATA_OP_ALG_HOM_FACTS = prove
@@ -300,12 +286,9 @@ let COHCARRIER_HECKEDATA_OP_ALG_HOM_FACTS = prove
 
 (* ========================================================================= *)
 (* COHCARRIER_OP_FAMILY_MODULE_HOMOMORPHISM:                                 *)
-(* Helper, used by both main statements of this file.                        *)
+(* Helper, used by the main statement of this file.                          *)
 (* For a nonzero level M, every operator cohcarrier_op_family M g of a       *)
 (* generator g is a module endomorphism of cohcarrier_h1.                    *)
-(*                                                                           *)
-(* Source: the local let MLR_OPHOM of FLT/heckedatalevelraise.ml, up to the  *)
-(* name.                                                                     *)
 (* ========================================================================= *)
 
 let COHCARRIER_OP_FAMILY_MODULE_HOMOMORPHISM = prove
@@ -326,13 +309,10 @@ let COHCARRIER_OP_FAMILY_MODULE_HOMOMORPHISM = prove
 
 (* ========================================================================= *)
 (* COHCARRIER_OP_FAMILY_DIAMOND_EQ_RING_1:                                   *)
-(* Helper, used by both main statements of this file.                        *)
+(* Helper, used by the main statement of this file.                          *)
 (* For the full unit group at a nonzero level M and commuting operators, the *)
 (* restricted diamond operator of every generator INR d is the identity      *)
 (* ring_1 of the operator subalgebra.                                        *)
-(*                                                                           *)
-(* Source: the local let MLR_D1 of FLT/heckedatalevelraise.ml, up to the     *)
-(* name.                                                                     *)
 (* ========================================================================= *)
 
 let COHCARRIER_OP_FAMILY_DIAMOND_EQ_RING_1 = prove
@@ -421,7 +401,7 @@ let COHCARRIER_OP_FAMILY_DIAMOND_EQ_RING_1 = prove
 
 (* ========================================================================= *)
 (* COHCARRIER_HECKEDATA_EXISTS_CORNER_OF_INTERTWINING_INJECTIVE:             *)
-(* Helper, used by both main statements of this file.                        *)
+(* Helper, used by the main statement of this file.                          *)
 (* Given an idempotent splitting n es ms of the operator subalgebra T of     *)
 (* (V,e) with a corner residue map pik, a module homomorphism w to (V',e')   *)
 (* that intertwines the operators op' g with elements tw g of T and is       *)
@@ -1034,12 +1014,11 @@ let COHCARRIER_HECKEDATA_EXISTS_CORNER_OF_INTERTWINING_INJECTIVE =
 (* ========================================================================= *)
 (* COHCARRIER_IDEMPOTENT_SPLITTING_CORNER_LEVEL_MUL_SQ_PRIME:                *)
 (*                                                                           *)
-(* Form: as COHCARRIER_IDEMPOTENT_SPLITTING_CORNER_LEVEL_MUL_PRIME_DVD at    *)
-(* the level N q^2 for a prime q not dividing N with q in S, with the three  *)
-(* level relations for d = 1, q and q^2; the injectivity hypothesis is on q  *)
-(* i_deg 1 - i_deg q o T_q + i_deg q^2 (group_div, then group_mul); the      *)
-(* premise l | N q^2 of the U eigenvalue hypothesis follows from l | N and   *)
-(* is dropped.                                                               *)
+(* Form: at the level N q^2 for a prime q not dividing N with q in S, with   *)
+(* the three level relations for d = 1, q and q^2; the injectivity           *)
+(* hypothesis is on q i_deg 1 - i_deg q o T_q + i_deg q^2 (group_div, then   *)
+(* group_mul); the premise l | N q^2 of the U eigenvalue hypothesis follows  *)
+(* from l | N and is dropped.                                                *)
 (*                                                                           *)
 (* Local helpers (proof-internal lemmas): the generators at level N q^2      *)
 (* against level N, the level-raising map as a module homomorphism, T_q at   *)

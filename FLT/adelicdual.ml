@@ -6,11 +6,8 @@
 (* x |-> e(trace over R of the mixed embedding of x), e(t) = cexp(2 pi i t), *)
 (* and q in k, psi is trivial on q times the integral finite adeles iff q    *)
 (* lies in the codifferent of k (the trace dual of its ring of integers).    *)
-(* FINITE_ADELE_CHARACTER_INTEGRAL_DENOMINATOR: a continuous additive        *)
-(* character of the finite adeles is trivial on d times the integral         *)
-(* finite adeles for some nonzero integer d of k.                            *)
 (* Proofs: from local lets of FLT/adelicpoisson.ml and                       *)
-(* FLT/adelicinversion.ml, copied here as local lets (with source lines).    *)
+(* FLT/adelicinversion.ml, copied here as local lets.                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 
@@ -23,8 +20,6 @@ needs "FLT/adelicpoisson.ml";;
 (* ------------------------------------------------------------------------- *)
 
 let ADELIC_CHARACTER_FINITE_PART_CODIFFERENT =
-  (* Local copy of AP_TRACE_INTEGER, a local let of *)
-  (* FINITE_ADELE_CHARACTER_DUAL_MEASURE in FLT/adelicpoisson.ml. *)
   let AP_TRACE_INTEGER = prove
    (`!(k:A ring) x.
        number_field k /\ x IN ring_carrier k /\
@@ -74,8 +69,6 @@ let ADELIC_CHARACTER_FINITE_PART_CODIFFERENT =
         ASM_SMT_TAC[RING_OF_INT]];
       REWRITE_TAC[RING_OF_INT_IN_RING_OF_INTEGERS]]) in
 
-  (* Local copy of AP_DUAL_CODIFF, a local let of *)
-  (* FINITE_ADELE_CHARACTER_DUAL_MEASURE in FLT/adelicpoisson.ml. *)
   let AP_DUAL_CODIFF = prove
    (`!(k:A ring) psi r.
        number_field k /\
@@ -179,8 +172,6 @@ let ADELIC_CHARACTER_FINITE_PART_CODIFFERENT =
     FIRST_X_ASSUM(MP_TAC o check (is_eq o concl)) THEN
     MP_TAC PI_NZ THEN CONV_TAC REAL_RING) in
 
-  (* Local copy of CONTINUOUS_MAP_SECTION, a local let of *)
-  (* FINITE_ADELE_FOURIER_INVERSION in FLT/adelicpoisson.ml. *)
   let CONTINUOUS_MAP_SECTION = prove
    (`!top1 top2 top3 (f:A#B->C) c.
        continuous_map(prod_topology top1 top2,top3) f /\ c IN topspace top1
@@ -188,8 +179,6 @@ let ADELIC_CHARACTER_FINITE_PART_CODIFFERENT =
     (* Multivariate/metric.ml *)
     ACCEPT_TAC CONTINUOUS_MAP_SECTION) in
 
-  (* Local copy of TOPSPACE_IA, a local let of *)
-  (* FINITE_ADELE_FOURIER_INVERSION in FLT/adelicpoisson.ml. *)
   let TOPSPACE_IA = prove
    (`!(l:B ring). topspace(infinite_adele_topology l) =
                   ring_carrier(infinite_adele_ring l)`,
@@ -200,8 +189,6 @@ let ADELIC_CHARACTER_FINITE_PART_CODIFFERENT =
                 INFINITE_ADELE_RING] THEN
     SET_TAC[]) in
 
-  (* Local copy of AP_DUAL_FINITE_PART, a local let of *)
-  (* FINITE_ADELE_FOURIER_INVERSION in FLT/adelicpoisson.ml. *)
   let AP_DUAL_FINITE_PART = prove
    (`!(k:A ring) psi.
      number_field k /\
@@ -233,8 +220,6 @@ let ADELIC_CHARACTER_FINITE_PART_CODIFFERENT =
     EXISTS_TAC `infinite_adele_topology (k:A ring)` THEN
     ASM_REWRITE_TAC[GSYM adele_topology; TOPSPACE_IA; RING_0]]) in
 
-  (* Local copy of AP_FIN_CHAR_TRACE_INTEGER, a local let of *)
-  (* FINITE_ADELE_FOURIER_INVERSION in FLT/adelicpoisson.ml. *)
   let AP_FIN_CHAR_TRACE_INTEGER = prove
    (`!(k:A ring) psi x.
        number_field k /\ adelic_additive_character k psi /\
@@ -304,8 +289,6 @@ let ADELIC_CHARACTER_FINITE_PART_CODIFFERENT =
      [ASM_REWRITE_TAC[adele_ring; PROD_RING; IN_CROSS; RING_0]; ALL_TAC] THEN
     ASM_SIMP_TAC[COMPLEX_MUL_LID]) in
 
-  (* Local copy of AP_CODIFF_TRACE_INTEGER, a local let of *)
-  (* FINITE_ADELE_FOURIER_INVERSION in FLT/adelicpoisson.ml. *)
   let AP_CODIFF_TRACE_INTEGER = prove
    (`!(k:A ring) r b.
        number_field k /\
@@ -344,8 +327,6 @@ let ADELIC_CHARACTER_FINITE_PART_CODIFFERENT =
     ASM_SIMP_TAC[RE_VSUM; FINITE_COMPLEX_EMBEDDINGS; RE_CX] THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN REWRITE_TAC[INTEGER_REAL_OF_INT]) in
 
-  (* Local copy of AP_CODIFF_CHAR_TRIVIAL, a local let of *)
-  (* FINITE_ADELE_FOURIER_INVERSION in FLT/adelicpoisson.ml. *)
   let AP_CODIFF_CHAR_TRIVIAL = prove
    (`!(k:A ring) psi r z.
        number_field k /\ adelic_additive_character k psi /\
@@ -449,9 +430,6 @@ let ADELIC_CHARACTER_FINITE_PART_CODIFFERENT =
       `z:(A->bool)->(num->A->bool)#(num->A->bool)->bool`) THEN
     ASM_REWRITE_TAC[] THEN SIMP_TAC[]) in
 
-  (* Local copy of msi_tr_sum, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let msi_tr_sum = prove
    (`!(k:A ring) z.
        number_field k /\ z IN ring_carrier(infinite_adele_ring k)

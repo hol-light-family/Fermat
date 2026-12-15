@@ -1,19 +1,3 @@
-(* ========================================================================= *)
-(* The converse statement: for E over Z semistable at an odd prime p and not *)
-(* peu ramifiee there, the residual representation is not flat at p after    *)
-(* any base change of its coefficients to a finite field. With               *)
-(* EC_GALOIS_REP_FLAT_AT_SEMISTABLE_BASE_CHANGE this is the iff.             *)
-(*                                                                           *)
-(*   flatness after the base change descends to F_p along the injective      *)
-(*   coefficient map (GALOIS_REP_FLAT_AT_JOINT), so E[p] is a flat Galois    *)
-(*   module over Z_(p) (CVW_FLAT_TORS)                                       *)
-(*   FLAT_GALOIS_MODULE_CYCLOTOMIC_UNIT_KUMMER, with the cyclotomic          *)
-(*   displacement on E[p], gives every point of E[p] a unit Kummer witness   *)
-(*   at every place over p (EC_GALOIS_REP_FLAT_KUMMER_WITNESS)               *)
-(*   TATE_UNIT_KUMMER, at the place of an embedding of k into an algebraic   *)
-(*   closure of Q_p, moves a point with any such witness when p does not     *)
-(*   divide v_p(Delta) (EC_GALOIS_REP_NOT_FLAT_AT_NOT_PEU_RAMIFIEE)          *)
-(* ========================================================================= *)
 (* Pruned for this repository: 2 of the 5 theorems of this file are kept.    *)
 
 (* The common needs lines of the files on elliptic curves, and the priority  *)
@@ -43,7 +27,7 @@ prioritize_real();;
 type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
-(* Flatness after a base change, and the unit Kummer witness.                *)
+(* Flatness after a base change.                                             *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
@@ -122,10 +106,6 @@ let CVW_FLAT_TORS = prove
                  FINITE_INTEGER_MOD_RING; PRIME_IMP_NZ]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The converse statement.                                                   *)
-(* ------------------------------------------------------------------------- *)
-
-(* ------------------------------------------------------------------------- *)
 (* Not peu ramifiee: if no factorization Delta = p^(p e) D with p not        *)
 (* dividing D exists, p does not divide the p-adic valuation of Delta.       *)
 (* ------------------------------------------------------------------------- *)
@@ -163,10 +143,6 @@ let CVN_INDEX_NOT_MULTIPLE = prove
    [EXISTS_TAC `&m:int` THEN ASM_REWRITE_TAC[GSYM num_divides];
     EXISTS_TAC `--(&m:int)` THEN
     ASM_REWRITE_TAC[INT_DIVIDES_RNEG; GSYM num_divides] THEN INT_ARITH_TAC]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The converse statement.                                                   *)
-(* ------------------------------------------------------------------------- *)
 
 (* The caller's interface and type_invention_error again.                    *)
 the_interface := ellport_ecflatconv_iface;;

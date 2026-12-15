@@ -1,7 +1,5 @@
 (* ========================================================================= *)
-(* Modularity lifting, the R = T instances: THE TYPE BRIDGE FOR A LINE AT AN *)
-(* INSERTED PRIME, and the type clause for an arbitrary family of local      *)
-(* conditions.                                                               *)
+(* Modularity lifting, the R = T instances: A LINE AT AN INSERTED PRIME.     *)
 (*                                                                           *)
 (*   ml_galois_rep_line_at (k,l) h a r t z                                   *)
 (*       a representation r of the Galois group of l over k in GL2 of the    *)
@@ -14,23 +12,6 @@
 (*                                                                           *)
 (*   ML_GALOIS_REP_LINE_AT_BASE_CHANGE   along a ring homomorphism f the     *)
 (*       matrix f(P) and the scalar f(z) serve.                              *)
-(*   ML_TYPE_LINE    in the frame of FLT/ml_rt_type.ml (rho over all of GQ,  *)
-(*       adic over a ring a with residue map pa; rhoS a function with rhoS   *)
-(*       (res f) = rho f on GQ): if rho has the line at t with a scalar z    *)
-(*       over z0, then at every level n the lift of r that the reduction of  *)
-(*       rhoS modulo the (n+1)-st power of the maximal ideal defines,        *)
-(*       restricted along res, has ml_line_frob_condition of                 *)
-(*       FLT/ml_rt_linecond.ml at the decomposition group, the inertia       *)
-(*       group and any Frobenius element f of the place (Vq t,Mq t), and the *)
-(*       kernel condition there. The twin of ML_TYPE_ORDINARY.               *)
-(*   ML_TYPE_CLAUSE_FAMILY   the type clause of the R = T theorems for ANY   *)
-(*       family Q on ANY set U of places: at every level the class of the    *)
-(*       reduction of rhoS lies in deformations_cond of "determinant delta', *)
-(*       the family U with Q restricted along res, open kernel", as soon as  *)
-(*       the lifts satisfy Q v at every v of U. (ML_TYPE_CLAUSE_FLAT and its *)
-(*       two companions are the cases of the three families of the minimal   *)
-(*       theorems; here the family is a parameter, as it is in the ladder    *)
-(*       theorems.)                                                          *)
 (*                                                                           *)
 (* The file pins the numeral priorities after its needs lines and restores   *)
 (* the interface at its end.                                                 *)
@@ -125,16 +106,6 @@ let ML_GALOIS_REP_LINE_AT_BASE_CHANGE = prove
              fst(dest_const c) = "is_frobenius_at")) (concl th) &&
       is_forall(concl th))) THEN
     ASM_REWRITE_TAC[]]);;
-
-(* ========================================================================= *)
-(* THE TYPE CLAUSE FOR AN ARBITRARY FAMILY. In the frame of ML_TYPE_CLAUSE_  *)
-(* FLAT: at every level n the class of the reduction of rhoS lies in         *)
-(* deformations_cond of the problem "determinant delta', the family Q on U   *)
-(* restricted along res, open kernel" when the lift of the level satisfies   *)
-(* Q v, restricted along res, at every v of U. Proof: ML_TYPE_FACTOR (the    *)
-(* lift and its open kernel), ML_TYPE_DET (the determinant) and the assembly *)
-(* ML_TYPE_CLASS_GEN.                                                        *)
-(* ========================================================================= *)
 
 the_interface := ml_rt_type2_saved_interface;;
 type_invention_error := ml_rt_type2_saved_tie;;

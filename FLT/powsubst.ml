@@ -9,28 +9,23 @@
 (* the target may have infinitely many.                                      *)
 (*                                                                           *)
 (* Section 1 has products of powers of series without constant term and      *)
-(* their orders (POLY_MUL_ORDER, POWSER_PRODUCT_POW_ORDER), also with        *)
-(* respect to a subset of the variables (POWSER_PARTIAL_ORDER_MUL). Section  *)
-(* 2 has the definition, the carrier (POWSER_SUBST_IN_CARRIER), the          *)
-(* dependence of the coefficients below a degree on the truncation of f      *)
+(* their orders (POLY_MUL_ORDER, POWSER_PRODUCT_POW_ORDER). Section 2 has    *)
+(* the definition, the carrier (POWSER_SUBST_IN_CARRIER), the dependence of  *)
+(* the coefficients below a degree on the truncation of f                    *)
 (* (POWSER_SUBST_TRUNC) and of the family (POWSER_SUBST_AGREE), the          *)
 (* polynomial case, where powser_subst is poly_extend into powser_ring r t   *)
-(* (POWSER_SUBST_POLY), the zero series, congruence in the family and the    *)
-(* constant term. Section 3 is the bridge: for finite s and t, powser_subst  *)
-(* r a is powser_extend into powser_ring r t for its augmentation ideal,     *)
-(* which is complete (POWSER_SUBST_EXTEND, POWSER_AUGMENTATION_IDEAL), so    *)
-(* that substitution is a ring homomorphism (POWSER_SUBST_RING_HOMOMORPHISM) *)
+(* (POWSER_SUBST_POLY), congruence in the family and the constant term.      *)
+(* Section 3 is the bridge: for finite s and t, powser_subst r a is          *)
+(* powser_extend into powser_ring r t for its augmentation ideal, which is   *)
+(* complete (POWSER_SUBST_EXTEND, POWSER_AUGMENTATION_IDEAL), so that        *)
+(* substitution is a ring homomorphism (POWSER_SUBST_RING_HOMOMORPHISM)      *)
 (* fixing constants and sending each variable to its series                  *)
 (* (POWSER_SUBST_VAR, also without finiteness). Section 4 has associativity  *)
 (* (POWSER_SUBST_SUBST) and the evaluation of a substitution in a complete   *)
-(* ring (POWSER_EXTEND_SUBST), both by POWSER_EXTEND_UNIQUE, and evaluation  *)
-(* at points (POWSER_EXTEND_SUBST_POINT, POWSER_EXTEND_IN_IDEAL). Section 5  *)
-(* has coefficient ring maps (POWSER_SUBST_MAP, POWSER_EXTEND_NATURAL) and   *)
-(* Section 6 the linear coefficients of a substitution (POWSER_SUBST_LINEAR) *)
-(* and a two-point delta sum. Section 7 has inverse substitutions            *)
-(* (POWSER_SUBST_INVERSE, POWSER_SUBST_INVERSE_UNIQUE) and Section 8 the     *)
-(* truncated polynomial quotients k[X]/(X_v^(N v)) with their monomial bases *)
-(* (POLY_QUOTIENT_VAR_POW_BASIS).                                            *)
+(* ring (POWSER_EXTEND_SUBST), both by POWSER_EXTEND_UNIQUE. Section 5 has   *)
+(* coefficient ring maps (POWSER_SUBST_MAP) and Section 6 the linear         *)
+(* coefficients of a substitution (POWSER_SUBST_LINEAR). Section 7 has       *)
+(* inverse substitutions (POWSER_SUBST_INVERSE).                             *)
 (*                                                                           *)
 (* The file needs Library/ringtheory.ml, Algebra/completelocal.ml and        *)
 (* Algebra/powseries.ml (SVC_POW_ORDER and the partial derivatives           *)
@@ -189,8 +184,8 @@ let POWSER_RING_CARRIER_POWERSERIES = prove
 
 
 (* ------------------------------------------------------------------------- *)
-(* The substitution (C1): carrier, truncation, the polynomial case, the zero *)
-(* series, congruence in the family and the constant term.                   *)
+(* The substitution (C1): carrier, truncation, the polynomial case,          *)
+(* congruence in the family and the constant term.                           *)
 (* ------------------------------------------------------------------------- *)
 
 (* C1. Substitution f(a): the coefficient at n is the sum, over the monomials
@@ -1232,7 +1227,7 @@ let POWSER_SUBST_MAP = prove
 
 
 (* ------------------------------------------------------------------------- *)
-(* Linear coefficients of a substitution, and a two-point delta sum.         *)
+(* Linear coefficients of a substitution.                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let POWSER_SUBST_LINEAR = prove
@@ -1307,7 +1302,7 @@ let POWSER_SUBST_LINEAR = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Inverse substitutions: a family with invertible linear part has a         *)
-(* two-sided inverse under substitution, unique.                             *)
+(* two-sided inverse under substitution.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let POWSER_FAMILY_FIXPOINT =

@@ -7,7 +7,7 @@
 (* of L acting on the N-th roots of unity as x -> x^c, those of G(S(g z))    *)
 (* Delta(z)^m are iota(sigma(a n)) for every g in SL2(Z) with N dividing     *)
 (* b(g) and d(g) == c (mod N). Route: the transport                          *)
-(* GAMMA_INVARIANT_QCOEFF_GALOIS_TRANSPORT (FLT/mf_qcoeffgalois.ml) with A   *)
+(* GAMMA_INVARIANT_QCOEFF_GALOIS_TRANSPORT with A                            *)
 (* = S, A' = T^(c(g) d(g)) S g and phi = iota o sigma o iota^-1 on           *)
 (* Q(zeta_N), which lies in the image of iota because iota maps the N-th     *)
 (* roots of unity of L onto those of the complex numbers. Qbar is a field L  *)

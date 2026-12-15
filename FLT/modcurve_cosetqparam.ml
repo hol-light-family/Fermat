@@ -1,11 +1,8 @@
 (* ========================================================================= *)
-(* Coset substitution and q-parameters. Part 1: the q-expansion              *)
-(* coefficients of the coset substitution of a Laurent series S, summed      *)
-(* at height N = a d, realize the q-expansion of S at height 1 at the        *)
-(* point (a z + b) / d. Part 2: the q-expansion of z |-> f((a z + b) / d)    *)
-(* at height N is the coset substitution of the q-expansion of f; the        *)
-(* unconditional q-expansion sums and their uniqueness are general           *)
-(* lemmas.                                                                   *)
+(* Coset substitution and q-parameters. Part 1: the q-expansion coefficients *)
+(* of the coset substitution of a Laurent series S, summed at height N = a   *)
+(* d, realize the q-expansion of S at height 1 at the point (a z + b) / d.   *)
+(* Part 2: the unconditional q-expansion sums are general lemmas.            *)
 (*                                                                           *)
 (* No new definitions, overloads or infix. Numeral priority: real, pinned    *)
 (* after the needs; the interface is restored at the end.                    *)
@@ -346,12 +343,5 @@ let QCOEFF_LAURENT_USUMS = prove
    [GEN_TAC THEN REWRITE_TAC[nome; GSYM CEXP_N] THEN AP_TERM_TAC THEN
     CONV_TAC COMPLEX_FIELD;
     MATCH_MP_TAC QCOEFF_USUMS THEN ASM_REWRITE_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* If g z = f((a z + b) / d) with a d = N for f holomorphic of period 1      *)
-(* and bounded at infinity, then g has period N, is holomorphic and          *)
-(* bounded at infinity, and its q-expansion at height N is the coset         *)
-(* substitution of the q-expansion of f by exp(2 pi i / N), a and b.         *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_cosetqparam_saved_interface;;

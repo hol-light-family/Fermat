@@ -170,8 +170,7 @@ let CBDB_COUPLED_INTEGRAL = prove
       ASM_SIMP_TAC[GROUP_INV_ID; GROUP_MUL_LID; GROUP_MUL_RID; GROUP_ID]]]);;
 
 (* Transport of a weight along a homeomorphism: measurability and compact    *)
-(* support (the corresponding step of IS_ORBITAL_INTEGRAL_ON_ISOMORPHISM_    *)
-(* PUSHFORWARD of FLT/twistedorbital.ml, for a given weight).                *)
+(* support.                                                                  *)
 
 let CBDB_WEIGHT_TRANSPORT = prove
  (`!(top:A topology) (top':B topology) (f:A->B) (g:B->A) (w:A->real).

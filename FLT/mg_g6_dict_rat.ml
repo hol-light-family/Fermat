@@ -14,9 +14,7 @@
 (* (CURVE_CONSTANT_EXTENSION_DEGREE_FORMULA).                                *)
 (*                                                                           *)
 (* G6D_X1_RAT: a divisor of l whose lift is principal is principal           *)
-(* (CURVE_CONSTANT_EXTENSION_PRINCIPAL_DESCENT). G6_RAT is the case of the   *)
-(* unramified extension K_r of Q_q inside an algebraically closed algebraic  *)
-(* extension c of Q_q (c is algebraic over K_r).                             *)
+(* (CURVE_CONSTANT_EXTENSION_PRINCIPAL_DESCENT).                             *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 5 theorems of this file are kept.    *)
 
@@ -232,11 +230,6 @@ let G6D_X1_RAT = prove
   X_GEN_TAC `w:g6d_lb->bool` THEN DISCH_TAC THEN
   REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `w:g6d_lb->bool`)) THEN
   ASM_REWRITE_TAC[] THEN SMT_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* (RAT): a divisor of the function field of X_1(M) over K_r whose lift to   *)
-(* the function field over c is principal is principal.                      *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_g6_dict_rat_saved_interface;;
 type_invention_error := mg_g6_dict_rat_saved_tie;;

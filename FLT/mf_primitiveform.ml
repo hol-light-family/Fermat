@@ -16,14 +16,9 @@
 (*     level whose primes divide M, the coefficient relations of b(n) =    *)
 (*     a(n) - beta a(n / p) and the p-stabilization are local lemmas).     *)
 (*   gamma1_eigenpacket_occurs_at, gamma1_primitive_form.                  *)
-(*   GAMMA1_PRIMITIVE_FORM_QCOEFF_ZERO                                     *)
-(*     (prime q and 1 <= k are assumed; the helper is a local lemma).      *)
 (*   GAMMA1_PRIMITIVE_FORM_CONJ                                            *)
 (*     (the inverse character is \n. cnj(chi n); the helper is a local     *)
 (*     lemma).                                                             *)
-(*   GAMMA1_EIGENFORM_WITH_DEGENERACY_INDEPENDENT                          *)
-(*     (indices i < n; Artin independence over the primes not dividing M   *)
-(*     after the diamond step; local lemmas).                              *)
 (*                                                                         *)
 (* Proof: write n = p^r m with p not dividing m; r = 0 is multiplicativity *)
 (* and r >= 1 the p^(r + 1) recursion of heckerel. A prime l dividing N    *)
@@ -547,9 +542,7 @@ let GAMMA1_EIGENFORM_WITH_CHANGE_LEVEL =
       REWRITE_TAC[divides]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Primitive forms: eigen-packets at lower levels, vanishing of the         *)
-(* coefficients at q with q^2 dividing the level, conjugate forms and the   *)
-(* independence of degeneracy translates.                                   *)
+(* Primitive forms: eigen-packets at lower levels and conjugate forms.      *)
 (* ------------------------------------------------------------------------- *)
 
 let gamma1_eigenpacket_occurs_at = new_definition

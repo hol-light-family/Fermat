@@ -1,9 +1,7 @@
 (* ========================================================================= *)
 (* Supersingular j-invariants and places of X_0(1): the supersingular j-set  *)
 (* is stable under field automorphisms, so over a perfect field of           *)
-(* characteristic q it is stable under a -> a^q; and the supersingular       *)
-(* places of the function field k(j) of X_0(1) are exactly the places j = a  *)
-(* with a supersingular.                                                     *)
+(* characteristic q it is stable under a -> a^q.                             *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 7 theorems of this file are kept.    *)
 
@@ -408,11 +406,5 @@ let CHAR_L_GEOM_PLACE_OF_POINT_CURVE_PLACE =
   ASM_SIMP_TAC[IMAGE_I; I_THM] THEN
   MATCH_MP_TAC CURVE_PLACE_RATFUNC_PLACE THEN
   ASM_SIMP_TAC[RATFUNC_X_MINUS_A]);;
-
-(* ------------------------------------------------------------------------- *)
-(* A place of k(j) = x0_function_field k 1 is supersingular in               *)
-(* characteristic q iff it is the place j = a for a supersingular            *)
-(* j-invariant a.                                                            *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := ecssjperfect_saved_interface;;

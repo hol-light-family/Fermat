@@ -1,11 +1,6 @@
 (* ========================================================================= *)
-(* Integrality over C[1/J] of Y^(2n) J^(n+1) (J - 1728)^n for Y with         *)
-(* Y * theta(J) the q-expansion of a weight 2 cusp form on Gamma0(n), with   *)
-(* degree-bounded forms of the                                               *)
-(* C[j] integrality of level n modular functions. No new constants.          *)
-(* Proof twin: the C[J] version                                              *)
-(* ISINTEGRAL_ADJOIN_COEFF_EMB_JQ_OF_MUL_THETAL_EQ_QEXPANSION                *)
-(* (FLT/modcurve_thetajint.ml).                                              *)
+(* Degree-bounded forms of the C[j] integrality of level n modular           *)
+(* functions. No new constants.                                              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 9 of the 11 theorems of this file are kept.   *)
 
@@ -1265,16 +1260,5 @@ THENL
     ALL_TAC] THEN
   ASM_SIMP_TAC[FIELD_MUL_EQ_0; FIELD_POW_EQ_0; RING_POW; RING_ADD; RING_SUM]
       THEN DISCH_THEN ACCEPT_TAC);;
-
-(* ------------------------------------------------------------------------- *)
-(* The main statement: for a weight 2 cusp form f on Gamma0(n), n <> 0, and  *)
-(*Y in C((q)) with                                                           *)
-(* Y * theta(J) = the q-expansion F of f, Y^(2n) J^(n+1) (J - 1728)^n is     *)
-(* integral over C[1/J]. Proof: its sixth power x satisfies                  *)
-(* x J^(2n) = F^(12n) J^6 / Delta^(2n), the q-expansion of the               *)
-(* Gamma(n)-invariant Z = (f^6 / Delta)^(2n) j^6 with Z o A Delta^(2n)       *)
-(* bounded; the degree-bounded relation of Z over C[j] divides by            *)
-(* J^(2nd) into a monic relation of x over C[1/J].                           *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_thetajinvint_saved_interface;;

@@ -1,28 +1,19 @@
 (* ========================================================================= *)
 (* Theorems along finite separable maps (no new constant): the integral      *)
-(* closure of a place, traces and norms at a fibre, and bounds for the order *)
-(* of a trace.                                                               *)
+(* closure of a place, and traces and norms at a fibre.                      *)
 (*                                                                           *)
 (* For l -> l' finite separable and a place v of l, the integral closure     *)
 (* S of the valuation ring of v in l' is a Dedekind domain whose maximal     *)
 (* ideals are the centres of the places w over v; ord_w is the exponent      *)
-(* of the centre (CURVE_ORD_CENTRE_POW, CURVE_CENTRE_VALUATION), S is the    *)
-(* set of elements of nonnegative order at every w over v                    *)
-(* (CURVE_INTEGRAL_CLOSURE_OF_ORD), and in a function field the integral     *)
-(* closure of any k-subring is the intersection of the places containing     *)
-(* it (CURVE_INTEGRAL_CLOSURE_PLACES, from Chevalley's extension theorem     *)
-(* in ANT/valuation_ring.ml). Traces of elements integral over v lie in v    *)
-(* (CURVE_TRACE_INTEGRAL). At a rational place v with rational places        *)
-(* over it, the value of the trace (norm) of a unit at the fibre is the      *)
-(* sum (product) over the fibre of e_w f(w) (f(w)^e_w), through the          *)
-(* Chinese remainder theorem for S/m_v S and nilpotent parts of trace        *)
-(* and determinant (CURVE_EVAL_TRACE_FIBRE, CURVE_EVAL_NORM_FIBRE,           *)
-(* CURVE_EVAL_TRACE_ALONG over an algebraically closed k); the order of      *)
-(* N(x - b) is that of the minimal polynomial at b                           *)
-(* (CURVE_ORD_NORM_SUB_EVAL). Lower bounds for the order of a trace          *)
-(* (CURVE_TRACE_ORD_LOWER, the strict form CURVE_TRACE_ORD_STRICT and the    *)
-(* tame different bound CURVE_TRACE_ORD_LOWER_DIFFERENT) follow by           *)
-(* scaling with a uniformizer.                                               *)
+(* of the centre (CURVE_ORD_CENTRE_POW, CURVE_CENTRE_VALUATION), and S is    *)
+(* the set of elements of nonnegative order at every w over v. Traces of     *)
+(* elements integral over v lie in v (CURVE_TRACE_INTEGRAL). At a rational   *)
+(* place v with rational places over it, the value of the trace (norm) of a  *)
+(* unit at the fibre is the sum (product) over the fibre of e_w f(w)         *)
+(* (f(w)^e_w), through the Chinese remainder theorem for S/m_v S and         *)
+(* nilpotent parts of trace and determinant (CURVE_EVAL_TRACE_FIBRE,         *)
+(* CURVE_EVAL_NORM_FIBRE); the order of N(x - b) is that of the minimal      *)
+(* polynomial at b (CURVE_ORD_NORM_SUB_EVAL).                                *)
 (*                                                                           *)
 (* The map is j : l -> l' with finite_ and separable_extension (l,l') j, the *)
 (* places of l' over k via j o h; w over v is !z. z IN ring_carrier l ==> (j *)
@@ -155,7 +146,6 @@ let CURVE_CENTRE_VALUATION = prove
 (* Elements of nonnegative order over v are integral                         *)
 (* ------------------------------------------------------------------------- *)
 
-(* The general form of CURVE_INTEGRAL_CLOSURE_OF_ORD (no principal divisors) *)
 let CURVE_INTEGRAL_CLOSURE_OF_ORD_GEN = prove
  (`!k l l' (h:A->B) (j:B->C) v f.
         field_extension (k,l) h /\ finite_extension (l,l') j /\
@@ -2415,10 +2405,6 @@ let CURVE_ORD_NORM_SUB_EVAL = prove
                  `ring_pow l (ring_neg l (ring_1 l)) n:B`; `y:B`]
     CURVE_ORD_MUL) THEN
   ASM_SIMP_TAC[INT_ADD_LID]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Bounds for the order of a trace                                           *)
-(* ------------------------------------------------------------------------- *)
 
 (* The order of j c g at a place y over x                                    *)
 let CURVE_ORD_RESTRICT_MUL = prove

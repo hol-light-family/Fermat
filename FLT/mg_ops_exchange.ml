@@ -12,8 +12,7 @@
 (* Gamma_H(M) to x(q^l) and x(q^l) to the diamond translate <l> x. Its base  *)
 (* change to an algebraically closed field k exchanges the two Hecke         *)
 (* embeddings up to the diamond automorphism                                 *)
-(* (EXISTS_ALGEQUIV_ATKIN_LEHNER_HECKE_ALPHA_BETA_H_BAR); the case of the    *)
-(* trivial subgroup is EXISTS_ALGEQUIV_X1X0_FUNCTION_FIELD_C_ATKIN_LEHNER.   *)
+(* (EXISTS_ALGEQUIV_ATKIN_LEHNER_HECKE_ALPHA_BETA_H_BAR).                    *)
 (* ========================================================================= *)
 (* Pruned for this repository: 17 of the 18 theorems of this file are kept.  *)
 

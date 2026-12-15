@@ -109,10 +109,8 @@ let curve_regular_differentials = new_definition
 
 (* ------------------------------------------------------------------------- *)
 (* curve_differential_correspondence: the trace along phi of the pullback    *)
-(* along psi of a differential of l, for phi, psi from l to l' over k (h,    *)
-(* h' the structure maps of l, l'). The term is the one that                 *)
-(* COEFF_DIFF_QEXP_BAR_HECKE_DIFF_BAR_OF_DVD of                              *)
-(* FLT/modcurve_heckediffbar.ml writes in place.                             *)
+(* along psi of a differential of l, for phi, psi from l to l' over k (h, h' *)
+(* the structure maps of l, l').                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let curve_differential_correspondence = new_definition
@@ -287,13 +285,5 @@ let reduction_qexp_mod_l = new_definition
          (qexp_function_field_c rational_field G)
          (qexp_function_field_c
            (quotient_ring (subring_generated k v) m) G)`;;
-
-(* ------------------------------------------------------------------------- *)
-(* jone_eigenform_galois_rep_intrinsic: the statement of                     *)
-(* JONE_EIGENFORM_GALOIS_REP (FLT/mg_top_g1.ml) with the representation      *)
-(* over the given ring o1 itself: no finite extension o2 and no embedding i. *)
-(* It is meant to imply that statement at every ring of which o1 is a copy   *)
-(* on the type num->R.                                                       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_g1_defs_saved_interface;;

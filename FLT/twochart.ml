@@ -1,7 +1,3 @@
-(* ========================================================================= *)
-(* Two-chart models of a curve: the chart algebras two_chart_chart_alg (r,f) *)
-(* h s (the integral closure in f of r[s]) and their finiteness.             *)
-(* ========================================================================= *)
 (* Pruned for this repository: 16 of the 99 theorems of this file are kept.  *)
 
 needs "FLT/integralfinite.ml";;
@@ -945,12 +941,6 @@ let TWO_CHART_CHART_ALG_LOCALIZATION = prove
     MATCH_MP_TAC RING_MUL_IN_SUBRING_GENERATED THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[GSYM two_chart_chart_alg] THEN USE_THEN "hb2" MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The two-chart scheme: Spec of the chart algebras {j} (INL) and {1/j}     *)
-(* (INR), glued along D(1/j) ~ D(j) through Spec of the chart algebra       *)
-(* {j,1/j}, with its morphism to Spec r.                                    *)
-(* ------------------------------------------------------------------------- *)
 
 (* Elements of r[h,j,1/j] times a suitable power of j lie in r[h,j].       *)
 let TWO_CHART_SUBRING_INV_POW_MUL = prove

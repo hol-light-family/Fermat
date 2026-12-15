@@ -1,58 +1,3 @@
-(* ========================================================================= *)
-(* The Eisenstein space, part 3: the basis. Let N >= 1, chi a Dirichlet      *)
-(* character mod N and k >= 3. The admissible quintuples (eisadm) are the    *)
-(* (u,v,t,psi,xi) with u v t dividing N, psi and xi primitive characters mod *)
-(* u and v, psi(-1) xi(-1) = (-1)^k and psi xi = chi on the units mod N.     *)
-(* There are finitely many of them (FINITE_EISADM), and each gives a dilate  *)
-(*   E_i(z) = E_k^{psi,xi}(t z)     (eisdil)                                 *)
-(* in M_k(N,chi) (EISDIL_MODULAR_FORM). Every f in M_k(N,chi) has unique     *)
-(* coefficients c_i on the admissible quintuples such that f - sum_i c_i E_i *)
-(* is a cusp form (EISENSTEIN_SPAN, EISENSTEIN_BASIS), so M_k(N,chi) is the  *)
-(* direct sum of the span of the E_i and S_k(N,chi)                          *)
-(* (EISENSTEIN_DECOMPOSITION). Uniqueness is the independence modulo cusp    *)
-(* forms of mf_eisspace.ml (EISENSTEIN_INDEP_MOD_CUSP). Existence identifies *)
-(* the lattice sums of mf_eisconst.ml with combinations of dilates.          *)
-(*                                                                           *)
-(* Conductors. Every Dirichlet character alpha mod M is induced by a         *)
-(* primitive character psi mod some u dividing M                             *)
-(* (CHARACTER_PRIMITIVE_INDUCED): u is the least divisor d of M such that    *)
-(* alpha is 1 on the units mod M that are 1 mod d, and psi(a) is alpha at a  *)
-(* lift of a that is coprime to M (PRIME_IN_RESIDUE_CLASS). The choice       *)
-(* primind selects such a pair (u,psi).                                      *)
-(*                                                                           *)
-(* The coefficient function. For a weight F that is equivariant under        *)
-(* Gamma0(N), the q_N-coefficients of the lattice sum L_F are                *)
-(*   a(n) = C_k N^-k sum_{d | n} J(n/d,d) d^(k-1)   (n >= 1)                 *)
-(* with J = latj (LATSUMCOEFF_LATJ). J is periodic mod N in both variables,  *)
-(* J(m,l) = 0 unless N divides m l (LATJ_SUPPORT, by the invariance under    *)
-(* T), and J(m d,l d) = chi(d) J(m,l) for d coprime to N (LATJ_DIAG, by a    *)
-(* diagonal element of Gamma0(N)).                                           *)
-(*                                                                           *)
-(* Character expansions. A function h that is periodic mod N is a finite     *)
-(* sum, over g dividing N and characters alpha mod N/g, of the coefficients  *)
-(* tcoeff times [g | m] alpha(m/g) (TYPE_EXPANSION), and similarly in two    *)
-(* variables (TYPE_EXPANSION_2). For J as above the coefficient at           *)
-(* (g1,alpha1),(g2,alpha2) vanishes unless N divides g1 g2 (COEFF_SUPPORT),  *)
-(* and when it is nonzero alpha1 alpha2 = chi on the units mod N             *)
-(* (COEFF_CHAR). Replacing each alpha by the primitive character that        *)
-(* induces it, with a Moebius expansion of the coprimality condition         *)
-(* (LIFT_MOBIUS, TYPE_FUNCTION_PRIMITIVE), J becomes a finite sum over       *)
-(* jindex of multiples of [G1 | m] psi(m/G1) [G2 | l] xi(l/G2)               *)
-(* (J_EXPANSION_FLAT). The divisor sum of such a product is                  *)
-(* G2^(k-1) [G1 G2 | n] sigma_{psi,xi}(n/(G1 G2)) (DSIGGEN_DILATE_PRODUCT,   *)
-(* DSIGGEN_J_EXPANSION). For the terms with nonzero coefficient t = G1 G2/N  *)
-(* is a positive integer and the quintuple (u,v,t,psi,xi) is admissible      *)
-(* (JCOEFF_ADMISSIBLE, LATJ_INDEX_ADMISSIBLE).                               *)
-(*                                                                           *)
-(* The identification. So the coefficients of L_F at q^n for n >= 1 agree    *)
-(* with those of the corresponding combination of dilates, and the two agree *)
-(* on the upper half-plane (LATSUM_EISENSTEIN), since a form in M_k(N,chi)   *)
-(* with k >= 1 whose nonconstant coefficients vanish is 0                    *)
-(* (MODULAR_FORM_CHAR_CONST_ZERO, MODULAR_FORM_CHAR_QCOEFF_EQ). If chi(-1)   *)
-(* is not (-1)^k then M_k(N,chi) = 0 (MODULAR_FORM_CHAR_PARITY). Grouping    *)
-(* the terms by quintuples (EISDIL_REGROUP) and the decomposition            *)
-(* f = L_F + (cusp form) of mf_eisconst.ml give EISENSTEIN_SPAN.             *)
-(* ========================================================================= *)
 (* Pruned for this repository: 6 of the 65 theorems of this file are kept.   *)
 
 needs "FLT/mf_eisconst.ml";;
@@ -264,10 +209,6 @@ let primind = new_definition
     @p. FST p divides M /\ primchar (FST p) (SND p) /\
         !a. alpha a = if coprime(a,M) then SND p a else Cx(&0)`;;
 
-(* ------------------------------------------------------------------------- *)
-(* The coefficient function of a lattice sum: support and equivariance.      *)
-(* ------------------------------------------------------------------------- *)
-
 let ROOTU_POW_EQ_1 = prove
  (`!r j. ~(r = 0) /\ rootu r pow j = Cx(&1) ==> r divides j`,
   REPEAT STRIP_TAC THEN
@@ -291,19 +232,10 @@ let ju = define
  `ju N ((g1:num,a1:num->complex),(g2:num,a2:num->complex),
         (c1:num,c2:num)) = FST(primind (N DIV g1) a1)`;;
 
-(* ------------------------------------------------------------------------- *)
-(* The lattice sums are combinations of the admissible dilates, and the      *)
-(* decomposition M_k(N,chi) = E_k(N,chi) + S_k(N,chi).                       *)
-(* ------------------------------------------------------------------------- *)
-
 let QNOME_1_POW = prove
  (`!N z. ~(N = 0) ==> nome (&1) z = nome (&N) z pow N`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[nome; GSYM CEXP_N] THEN
   AP_TERM_TAC THEN UNDISCH_TAC `~(N = 0)` THEN
   REWRITE_TAC[GSYM REAL_OF_NUM_EQ; GSYM CX_INJ] THEN CONV_TAC COMPLEX_FIELD);;
 
-(* ------------------------------------------------------------------------- *)
-(* The admissible dilates span M_k(N,chi) modulo cusp forms and form a basis *)
-(* of the complement: M_k(N,chi) = E_k(N,chi) + S_k(N,chi) for k >= 3.      *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_eisbasis_saved_interface;;

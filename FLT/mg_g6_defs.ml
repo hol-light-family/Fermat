@@ -82,9 +82,7 @@ let gauss_q_base = new_definition
 (* The Gauss ring of a subfield fn of k((t)) for the valuation ring w of k:  *)
 (* the z in fn with z y = x for power series x, y over w, y with a           *)
 (* coefficient that is a unit of w. This is the W0 of                        *)
-(* GAUSS_VALUATION_SUBRING_LAURENT_BASE_CHANGE_X1 and of                     *)
-(* EXISTS_GAUSS_VALUATION_SUBRING_QEXP_FUNCTION_FIELD_C (their second        *)
-(* clause).                                                                  *)
+(* GAUSS_VALUATION_SUBRING_LAURENT_BASE_CHANGE_X1 (its second clause).       *)
 let laurent_gauss_ring = new_definition
  `laurent_gauss_ring (k:A ring,w:A->bool)
                      (fn:(((1->num)->A)#((1->num)->A)->bool)ring) =
@@ -147,9 +145,8 @@ let is_kummer_generator = new_definition
         0 < n /\ a IN ring_carrier om /\ ~(a = ring_0 om) /\
         ring_pow om a n IN ring_carrier k0`;;
 
-(* The setting at p: lz = Q(zt) for a primitive p-th root of unity zt (as    *)
-(* FLT/modcurve_cycdvr.ml writes it), wa a discrete valuation ring of        *)
-(* lz with p among its nonunits that contains zt.                            *)
+(* The setting at p: lz = Q(zt) for a primitive p-th root of unity zt, wa a  *)
+(* discrete valuation ring of lz with p among its nonunits that contains zt. *)
 let cyclotomic_dvr_setting = new_definition
  `cyclotomic_dvr_setting (p:num) (lz:B ring,h:real->B) (zt:B)
                          (wa:B->bool) <=>
@@ -305,8 +302,7 @@ let jone_level_data = new_definition
 (* valuation rings of fn over the Gauss valuation of k(jf): discrete when fn *)
 (* is finite over k(jf); for the two-chart model at jf these are the         *)
 (* localizations of the chart algebras at the minimal primes of the special  *)
-(* fibre). The Gauss ring is one of them                                     *)
-(* (EXISTS_GAUSS_VALUATION_SUBRING_QEXP_FUNCTION_FIELD_C).                   *)
+(* fibre).                                                                   *)
 let vertical_valuation = new_definition
  `vertical_valuation (k:A ring,w:A->bool)
                      (fn:(((1->num)->A)#((1->num)->A)->bool)ring) jf vw <=>

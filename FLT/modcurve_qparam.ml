@@ -7,8 +7,7 @@
 (* Part 2: the q-coefficients                                                *)
 (* at width N from those at width 1 when sl2_t is in G, and an SL2(Z)        *)
 (* invariant function with a q-expansion at width 1 is constant.             *)
-(* Part 3: the Laurent                                                       *)
-(* q-series of a product, and the level one Sturm bound at width M.          *)
+(* Part 3: the Laurent q-series of a product.                                *)
 (* Part 4: the q-coefficients of a finite product.                           *)
 (* Part 5: a Laurent q-series is fixed by its sums                           *)
 (* on the upper half plane, and a Laurent series with a pole of order        *)
@@ -26,12 +25,9 @@
 (*   HASSUM_QPARAM_MUL_LAURENT                                               *)
 (*   LAURENT_QPARAM_COEFF_UNIQUE                                             *)
 (*   EXISTS_AEVAL_JQ_SUB_HOLOMORPHIC_AT_INFTY (over any field k)             *)
-(*   LEVEL_ONE_STURM_WIDTH (weight k:num; the order bound as the             *)
-(*     vanishing of the width-M q-coefficients n <= M * (k DIV 12))          *)
 (*   QCOEFF_CPRODUCT_LAURENT (a power series is a Laurent series with        *)
 (*     coefficients 0 below 0; the analyticity of the cusp function is a     *)
-(*     q-expansion on the upper half plane), with the rider                  *)
-(*     QCOEFF_CPRODUCT_VANISH                                                *)
+(*     q-expansion on the upper half plane)                                  *)
 (* New constant: hecke_matrix (no p = 0 branch; the statements use p <> 0).  *)
 (* Conventions: the q-parameter at width h is nome h                         *)
 (* (Multivariate/periodic_holomorphic.ml); its power m for m:int is nome h   *)
@@ -866,8 +862,7 @@ let QCOEFF_WIDTH_QEXPAND = prove
   SIMP_TAC[MULT_SYM]);;
 
 (* LIQ_CSUBFIELD: closure facts of a subfield K of the complex field (0, 1,
-   +, --, -, *, inv and vsum over 1..n); a helper of the two linear
-   independence lemmas below. *)
+   +, --, -, *, inv and vsum over 1..n). *)
 let LIQ_CSUBFIELD = prove
  (`!K. K subfield_of complex_ring
        ==> Cx(&0) IN K /\ Cx(&1) IN K /\

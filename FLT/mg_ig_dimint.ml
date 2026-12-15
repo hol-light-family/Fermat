@@ -4,7 +4,7 @@
 (* one for independent integral q-expansions over a field.                   *)
 (*                                                                           *)
 (* The space of modular forms of weight wt on Gamma_1(M) has a basis with    *)
-(* rational q-coefficients (FLT/mf_galoisbasis.ml); integer multiples        *)
+(* rational q-coefficients; integer multiples                                *)
 (* of its members have integral q-expansions (FLT/mf_ratslash.ml). So        *)
 (* there is an independent family of forms with integral q-expansions that   *)
 (* is at least as large as every independent family of forms                 *)

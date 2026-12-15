@@ -1,9 +1,3 @@
-(* ========================================================================= *)
-(* Eisenstein annihilation of Hecke torsion and the main statement: a        *)
-(* hecke_alg-module killed by every T_l - (l + 1), l prime outside S, has    *)
-(* trivial m-torsion for every maximal ideal m that misses one of them. The  *)
-(* file needs Library/modules.ml and FLT/mf_heckeproj.ml (hecke_alg).        *)
-(* ========================================================================= *)
 (* Pruned for this repository: none of the 2 theorems of this file is kept;  *)
 (* the file stays for what it loads and for the parser state that it sets.   *)
 

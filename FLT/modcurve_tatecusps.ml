@@ -31,7 +31,7 @@
 (*                                                                           *)
 (* The first section holds definitions and lemmas on power series and        *)
 (* Laurent series that the files on the cusps read: the power series of the  *)
-(* toric point, the Tate base curve over power series, the cusp points.      *)
+(* toric point.                                                              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 63 of the 65 theorems of this file are kept.  *)
 
@@ -50,10 +50,9 @@ prioritize_complex();;
 type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
-(* The power series of the toric point, integer q-expansions as power        *)
-(* series, the Tate base curve over power series, the cusp points; the       *)
-(* carrier of the power series in one variable, Laurent coefficients of      *)
-(* finite sums and of integer multiples.                                     *)
+(* The power series of the toric point and integer q-expansions as power     *)
+(* series; the carrier of the power series in one variable and Laurent       *)
+(* coefficients of finite sums.                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let modular_toricseries = new_definition

@@ -153,7 +153,7 @@ let PRIMITIVE_IFF_ORDER = prove
 (*   index p (a^n - b^n) = index p (a - b) + index p n.                        *)
 (* This bounds how much a non-primitive prime can contribute.                  *)
 (*                                                                            *)
-(* We build it cheat-free from:                                               *)
+(* We build it from:                                                         *)
 (*   - GEOM_SUM_FACTOR: a^(SUC n) - b^(SUC n) = (a-b) * sum.                    *)
 (*   - CONG_BINOM_REMAINDER: B*A^n == B*B^n + n*B^n*(A-B)  (mod q^2)   when     *)
 (*       A == B (mod q). The `binomial remainder' mod q^2 (multiplied by B     *)
@@ -437,7 +437,7 @@ let LTE_STEP = prove
   ASM_SIMP_TAC[INDEX_MUL]);;
 
 (* Full LTE (odd prime), strict b < a.  NOTE: strengthened hypothesis         *)
-(* `b < a` (was `b <= a` in the scaffold, which is FALSE at a=b: it would give *)
+(* `b < a` (`b <= a` is FALSE at a=b: it would give                          *)
 (* 0 = 0 + index p n).  For Zsigmondy a > b strictly, so this is faithful.     *)
 (* Proof: strong induction on n; if p|n write n=p*m and use LTE_STEP + IH;      *)
 (* else use LTE_COPRIME.                                                        *)
@@ -504,7 +504,7 @@ let LTE_ODD = prove
     ASM_SIMP_TAC[LT_IMP_LE; ARITH_RULE `1 <= n ==> SUC(n - 1) = n`]]);;
 
 (* ========================================================================= *)
-(* SMALL-n CASES (cheat-free).                                                 *)
+(* SMALL-n CASES.                                                            *)
 (* ========================================================================= *)
 
 (* n = 1: a primitive divisor is any prime of a - b (no smaller k). *)
@@ -611,7 +611,7 @@ let ZSIG_N2 = prove
      [ASM_MESON_TAC[COPRIME_GCD]; ARITH_TAC]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* NON-PRIMITIVE VALUATION (cheat-free, via LTE_ODD).                          *)
+(* NON-PRIMITIVE VALUATION (via LTE_ODD).                                    *)
 (* If p >= 3 divides a^d - b^d for a PROPER divisor d | n (d < n), then the    *)
 (* p-adic valuation of a^n - b^n is exactly v_p(a^d - b^d) + v_p(n/d).  This   *)
 (* is the LTE-based control of how much a non-primitive prime p contributes    *)
@@ -745,9 +745,8 @@ let CYCLO_1 = prove
 (*                                                                            *)
 (* We derive CYCLO_PDIV from the stronger CYCLO_FULL_PRODUCT (the full         *)
 (* divisor-product identity), which we prove by strong induction on n using   *)
-(* the p-adic valuation criterion DIVIDES_INDEX.  The reduction to the single *)
-(* per-prime valuation bound CYCLO_PPB (below) is completely cheat-free; the   *)
-(* SOLE remaining CHEAT is CYCLO_PPB, the statement                           *)
+(* the p-adic valuation criterion DIVIDES_INDEX.  The reduction is to the    *)
+(* single per-prime valuation bound CYCLO_PPB (below), the statement         *)
 (*    sum_{d | n, d < n} v_p(Phi_d)  <=  v_p(a^n - b^n)                        *)
 (* for every prime p (given the full-product identity for all proper          *)
 (* divisors).  Mathematically this is the "lifting-the-exponent" fact that    *)
@@ -821,7 +820,7 @@ let CYCLO_SUM_INDEX_OF_PROD = prove
 
 (* ========================================================================= *)
 (* Helper lemmas for CYCLO_PPB (per-prime valuation bound).                   *)
-(* All proved cheat-free from CYCLO_PPB's own hypotheses (no CYCLO_FULL_PRODUCT*)
+(* All proved from CYCLO_PPB's own hypotheses (no CYCLO_FULL_PRODUCT         *)
 (* or later lemmas), so no circularity.                                        *)
 (* ========================================================================= *)
 
@@ -1198,7 +1197,7 @@ let CYCLO_PPB = prove
     ASM_REWRITE_TAC[]]);;
 
 (* Full divisor-product identity, by strong induction, via DIVIDES_INDEX +     *)
-(* CYCLO_PPB.  Cheat-free.  Carries coprime(a,b) (a,b fixed through the num_WF   *)
+(* CYCLO_PPB.  Carries coprime(a,b) (a,b fixed through the num_WF            *)
 (* induction, so coprime is preserved) to supply CYCLO_PPB's vacuity hypothesis. *)
 let CYCLO_FULL_PRODUCT = prove
  (`!a b n. coprime(a,b) /\ b < a /\ 1 <= n
@@ -1249,7 +1248,7 @@ let CYCLO_FULL_PRODUCT = prove
   DISCH_TAC THEN FIRST_X_ASSUM(fun th -> MP_TAC(SPEC `d:num` th)) THEN
   ASM_REWRITE_TAC[]);;
 
-(* THE FOUNDATIONAL IDENTITY (cheat-free; carries coprime(a,b) to CYCLO_PDIV). *)
+(* THE FOUNDATIONAL IDENTITY (carries coprime(a,b) to CYCLO_PDIV).           *)
 let CYCLO_PRODUCT = prove
  (`!a b n. coprime(a,b) /\ b < a /\ 1 <= n
         ==> nproduct {d | d divides n} (\d. cyclo a b d) = a EXP n - b EXP n`,
@@ -1489,7 +1488,7 @@ let CYCLO_ODD_PRIME_PRIMITIVE_OR_BOUND = prove
 
 (* MASTER REDUCTION.  If cyclo a b n does NOT divide n (its "excess" prime is  *)
 (* forced to be odd by the p=2 valuation bound), then a^n - b^n has a          *)
-(* primitive divisor.  This is the cheat-free heart of the general case:       *)
+(* primitive divisor.  This is the heart of the general case:                *)
 (* it converts the two remaining analytic facts (a size bound giving           *)
 (* n < cyclo a b n, and the p=2 valuation bound) into Zsigmondy for n >= 3.    *)
 let CYCLO_PRIMITIVE_FROM_NONDIV = prove
@@ -1531,22 +1530,17 @@ let CYCLO_PRIMITIVE_FROM_NONDIV = prove
 (* ========================================================================= *)
 (* GENERAL CASE n >= 3.                                                        *)
 (*                                                                            *)
-(* Reduced (cheat-free above) to the master reduction CYCLO_PRIMITIVE_FROM_    *)
-(* NONDIV, i.e. to showing that cyclo a b n does not divide n.  Since a        *)
-(* proper divisor is <= n, it suffices that  n < cyclo a b n  (the SIZE        *)
-(* bound), together with the p=2 valuation bound.  These two facts are the     *)
-(* ONLY remaining CHEATs (besides the cyclotomic-product exactness CYCLO_PDIV): *)
+(* Reduced (above) to the master reduction CYCLO_PRIMITIVE_FROM_NONDIV,      *)
+(* i.e. to showing that cyclo a b n does not divide n.  Since a proper       *)
+(* divisor is <= n, it suffices that  n < cyclo a b n  (the SIZE             *)
+(* bound), together with the p=2 valuation bound.  These two facts are:      *)
 (*                                                                            *)
 (*   CYCLO_SIZE_GT  : n < cyclo a b n  for n >= 3 except (a,b,n) = (2,1,6).    *)
 (*       (Classical size bound  Phi_n(a,b) >= (a-b)^phi(n) > n; the exception   *)
 (*        (2,1,6) is exactly cyclo 2 1 6 = 3 <= 6, forcing the sole failure.)   *)
 (*   CYCLO_INDEX2_BOUND : index 2 (cyclo a b n) <= index 2 n  (the p=2 case of  *)
-(*       lifting-the-exponent, which LTE_ODD -- built cheat-free above for      *)
+(*       lifting-the-exponent, which LTE_ODD -- built above for              *)
 (*       odd p -- does not cover).                                             *)
-(*                                                                            *)
-(* Everything else -- the cyclotomic value, the order bridge, the prime        *)
-(* classification (CYCLO_ODD_PRIME_PRIMITIVE_OR_BOUND) and the assembly        *)
-(* CYCLO_PRIMITIVE_FROM_NONDIV -- is proven cheat-free.                        *)
 (* ========================================================================= *)
 
 (* ========================================================================= *)
@@ -1556,7 +1550,7 @@ let CYCLO_PRIMITIVE_FROM_NONDIV = prove
 (* ========================================================================= *)
 
 
-(* K0 (DONE, validated): a product of linear factors prod_{z in s}(w - z) is a *)
+(* K0: a product of linear factors prod_{z in s}(w - z) is a                 *)
 (* monic polynomial of degree CARD s. This is the foundational plumbing.       *)
 let PROD_LINEAR_MONIC = prove
  (`!s:complex->bool. FINITE s
@@ -1615,7 +1609,7 @@ let PROD_LINEAR_MONIC = prove
     REWRITE_TAC[ARITH_RULE `~(k + 1 <= k)`; COMPLEX_MUL_LZERO; COMPLEX_ADD_RID] THEN
     MATCH_MP_TAC VSUM_EQ_NUMSEG THEN REPEAT STRIP_TAC THEN ASM_SIMP_TAC[]]);;
 
-(* -------- helper (DONE, validated): x^n - 1 as an explicit vsum polynomial -- *)
+(* -------- helper: x^n - 1 as an explicit vsum polynomial ----------------- *)
 let POLY_XN_MINUS_1 = prove
  (`!z:complex n. 1 <= n ==>
      vsum(0..n) (\i. (if i = n then Cx(&1) else if i = 0 then --Cx(&1) else Cx(&0)) * z pow i) =
@@ -1643,7 +1637,7 @@ let POLY_XN_MINUS_1 = prove
     COND_CASES_TAC THENL [ASM_ARITH_TAC; REWRITE_TAC[COMPLEX_MUL_LZERO]];
     CONV_TAC COMPLEX_RING]);;
 
-(* -------- K1 helper (DONE, validated): top term of a difference poly ------- *)
+(* -------- K1 helper: top term of a difference poly ----------------------- *)
 (* If c n = e n then the degree-n term of the difference poly vanishes, so the *)
 (* poly-value over 0..n equals that over 0..n-1.                               *)
 let TOPDROP = prove
@@ -1657,7 +1651,7 @@ let TOPDROP = prove
   DISCH_THEN SUBST1_TAC THEN
   ASM_REWRITE_TAC[COMPLEX_SUB_REFL; COMPLEX_MUL_LZERO; COMPLEX_ADD_RID]);;
 
-(* -------- K1 helper (DONE, validated): coefficient uniqueness -------------- *)
+(* -------- K1 helper: coefficient uniqueness ------------------------------ *)
 (* Two coefficient functions c,e on 0..n whose polynomials agree on a set s of *)
 (* cardinality n, and share the top coefficient (c n = e n), must have all     *)
 (* their coefficients equal on 0..n.  Proof: the difference poly has effective  *)
@@ -1706,7 +1700,7 @@ let COEFF_UNIQUE_ROOTS = prove
     FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[IN_NUMSEG; LE_0] THEN
     ASM_ARITH_TAC]);;
 
-(* ===== K1 (DONE, validated): the roots-of-unity product factorization ====== *)
+(* ===== K1: the roots-of-unity product factorization ====================== *)
 (* prod_{z : z^n = 1} (w - z) = w^n - 1.  From PROD_LINEAR_MONIC (LHS is a monic *)
 (* degree-n poly with CARD roots = n), POLY_XN_MINUS_1 (RHS is the explicit     *)
 (* poly), and COEFF_UNIQUE_ROOTS: both polys agree on the n roots (each LHS     *)
@@ -1753,7 +1747,7 @@ let ROOTS_UNITY_PRODUCT = prove
     REWRITE_TAC[COMPLEX_SUB_0]]);;
 
 (* ========================================================================= *)
-(* K2 (DONE, validated): partition the n-th roots of unity by multiplicative  *)
+(* K2: partition the n-th roots of unity by multiplicative                   *)
 (* order, and the complex cyclotomic-value divisor product.                   *)
 (*                                                                            *)
 (*   corder z    = least e>=1 with z^e = 1 (the multiplicative order).         *)
@@ -2101,7 +2095,7 @@ let CYCLO_NAT_EQ_COMPLEX = prove
     DISCH_THEN(fun th -> REWRITE_TAC[th])]);;
 
 (* ========================================================================= *)
-(* K4 (DONE, validated): LEMMA 7, the modulus bound.                          *)
+(* K4: LEMMA 7, the modulus bound.                                           *)
 (*                                                                            *)
 (*   MAIN K4a = CYCLO_LOWER_BOUND:                                            *)
 (*     coprime(a,b) and b<a and 1<=b and 1<=n imply                          *)
@@ -2902,8 +2896,8 @@ let CYCLO_SIZE_CASEA = prove
 (* For a - b = 1 the naive bound (a-b)^phi(n) = 1 is useless; we need the      *)
 (* genuine analytic growth cyclo a b n ~ a^phi(n).  The core analytic input   *)
 (* is  SUM_PRIM_RE_LE_1 :  sum over the primitive n-th roots of Re z  <= 1     *)
-(* (this real-part sum equals the Moebius function mu(n) in {-1,0,1}; mu is    *)
-(* ABSENT from geom, so we do it Moebius-free).                                *)
+(* (this real-part sum equals the Moebius function mu(n) in {-1,0,1};        *)
+(* we do it Moebius-free).                                                   *)
 (*                                                                            *)
 (* Route to SUM_PRIM_RE_LE_1 (all via the complex root-of-unity stack):        *)
 (*   ROOTSUM_ZERO       : sum of ALL n-th roots is 0        (n >= 2)           *)
@@ -2913,7 +2907,7 @@ let CYCLO_SIZE_CASEA = prove
 (*     PRIMSUM_REDUCE   : p || n   ==>  V(n) = --V(n DIV p)  (CRT bijection)    *)
 (*   PRIMSUM_NORM_LE_1  : norm(V(n)) <= 1   by strong induction on n           *)
 (*   then Re z <= norm gives SUM_PRIM_RE_LE_1.                                 *)
-(* Helper real-power lemmas RPOW_EXP / RPOW_SUM feed the salvaged             *)
+(* Helper real-power lemmas RPOW_EXP / RPOW_SUM feed                         *)
 (* CYCLO_21_SQ_LOWER (Chebyshev-style 3^s <= 1 + 4s convexity bound).          *)
 (* ========================================================================= *)
 
@@ -3472,7 +3466,7 @@ let CYCLO_21_EXP_LOWER = prove
 
 
 (* ========================================================================= *)
-(* TASK C: explicit small cyclotomic values cyclo 2 1 n for the n where the   *)
+(* Explicit small cyclotomic values cyclo 2 1 n for the n where the          *)
 (* phi-growth 3^(phi n -1) > n^2 fails, namely n in {3,4,8,10,12,18}.  All are *)
 (* > n (7,5,17,11,13,57), computed from the divisor recurrence                 *)
 (* nproduct over d dividing n of (cyclo 2 1 d) = 2^n - 1 (CYCLO_FULL_PRODUCT). *)
@@ -4468,7 +4462,7 @@ let PHI_CUBE_NOT_EQ = prove
   MAP_EVERY EXISTS_TAC [`phi n`; `i:num`; `3 EXP (i - 1)`] THEN
   ASM_REWRITE_TAC[]);;
 
-(* The strict phi-growth bound, now fully cheat-free.                          *)
+(* The strict phi-growth bound.                                              *)
 let PHI_CUBE_GROWTH = prove
  (`!n:num. 3 <= n /\ ~(n = 3) /\ ~(n = 4) /\ ~(n = 6) /\ ~(n = 8) /\
            ~(n = 10) /\ ~(n = 12) /\ ~(n = 18)
@@ -4545,11 +4539,11 @@ let CYCLO_SIZE_AB1 = prove
 
 
 (* ------------------------------------------------------------------------- *)
-(* CYCLO_SIZE_GT.  Case A (a-b >= 2, n <> 6) is cheat-free via CYCLO_SIZE_CASEA *)
+(* CYCLO_SIZE_GT.  Case A (a-b >= 2, n <> 6) is via CYCLO_SIZE_CASEA         *)
 (* (TWO_POW_PHI + EXP monotonicity + CYCLO_LOWER_STRICT); the n=6 subcase via   *)
 (* CYCLO_6 + CYCLO_SIZE_N6.  The a-b=1 branch is CYCLO_SIZE_AB1, built on the   *)
-(* fully-proven Moebius-free root-sum crux SUM_PRIM_RE_LE_1 and the explicit    *)
-(* small cyclotomic values; its SOLE remaining admitted input is the standard  *)
+(* Moebius-free root-sum crux SUM_PRIM_RE_LE_1 and the explicit              *)
+(* small cyclotomic values; its remaining input is the standard              *)
 (* phi-growth PHI_CUBE_GROWTH (n^2 < 3^(phi n -1) off the finite exceptions).   *)
 (* ------------------------------------------------------------------------- *)
 let CYCLO_SIZE_GT = prove
@@ -4560,7 +4554,7 @@ let CYCLO_SIZE_GT = prove
    [ASM_CASES_TAC `n = 6` THENL
      [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CYCLO_SIZE_N6 THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC CYCLO_SIZE_CASEA THEN ASM_REWRITE_TAC[]];
-    (* a - b = 1 (a = b+1) branch, now cheat-free modulo PHI_CUBE_GROWTH. *)
+    (* a - b = 1 (a = b+1) branch. *)
     SUBGOAL_THEN `a - b = 1` ASSUME_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
     MATCH_MP_TAC CYCLO_SIZE_AB1 THEN ASM_REWRITE_TAC[]]);;
 
@@ -4754,7 +4748,7 @@ let ZSIGMONDY_GE3 = prove
     REWRITE_TAC[]]);;
 
 (* ========================================================================= *)
-(* MAIN THEOREM: assemble n=1, n=2 (cheat-free) and n>=3 (via ZSIGMONDY_GE3). *)
+(* MAIN THEOREM: assemble n=1, n=2 and n>=3 (via ZSIGMONDY_GE3).             *)
 (* ========================================================================= *)
 
 let ZSIGMONDY = prove

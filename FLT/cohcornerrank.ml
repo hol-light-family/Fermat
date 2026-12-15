@@ -1,7 +1,3 @@
-(* ========================================================================= *)
-(* Ranks of corner submodules of H^1 at two levels Gamma_H(L,H) <=           *)
-(* Gamma_H(L, H').                                                           *)
-(* ========================================================================= *)
 (* Pruned for this repository: 48 of the 70 theorems of this file are kept.  *)
 
 needs "FLT/cohparaeis.ml";;
@@ -3279,8 +3275,7 @@ let GROUP_MODULE_DIMENSION_COINVARIANTS_PGROUP =
 (* ------------------------------------------------------------------------- *)
 (* Group-ring bases: a finite p-group G acting on a free module P over a DVR *)
 (* with free coinvariants; lifts of a basis of P/aug(G) give a family whose  *)
-(* G-translates form a basis of P (used by the corner theorem of the last    *)
-(* section).                                                                 *)
+(* G-translates form a basis of P.                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let QH_MODULE_SPAN_MUL_IN = prove
@@ -4238,12 +4233,6 @@ let QH_PGROUP_GROUP_RING_FAMILY_BASIS = prove
       QH_DVR_SPANNING_DOUBLE_FAMILY_INDEPENDENT) THEN
     BETA_TAC THEN REWRITE_TAC[IN_ELIM_THM] THEN
     ASM_REWRITE_TAC[FINITE_NUMSEG_LT] THEN SIMP_TAC[]]);;
-
-
-(* ------------------------------------------------------------------------- *)
-(* Corner ranks at two levels: COHCARRIER_CORNER_H1_RANK_RELINDEX (with a    *)
-(* finite residue field).                                                    *)
-(* ------------------------------------------------------------------------- *)
 
 let QH_COHCARRIER_DELTA_CARD = prove
  (`!L (H:int->bool) (H':int->bool).

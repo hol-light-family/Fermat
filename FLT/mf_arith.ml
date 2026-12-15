@@ -20,7 +20,7 @@
 (*   SL2Z_ARITHMETIC_MODULAR_FORMS_FINITE_DIM and                            *)
 (*   SL2Z_ARITHMETIC_CUSP_FORMS_FINITE_DIM: the spaces have finite bases.    *)
 (*                                                                           *)
-(*   GAMMA1_SL2Z_ARITHMETIC, STURM_GAMMA1 and the finite dimension of the    *)
+(*   GAMMA1_SL2Z_ARITHMETIC and the finite dimension of the                  *)
 (*   spaces for Gamma1(N).                                                   *)
 (*                                                                           *)
 (* Proofs. Pigeonhole on the cosets G T^i gives the width. The right action  *)

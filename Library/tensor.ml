@@ -2995,8 +2995,9 @@ let MODULE_BILINEAR_ALGEBRA_MODULE_MUL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Associativity: (M (x) N) (x) P ~= M (x) (N (x) P), (x (x) y) (x) z |->    *)
-(* x (x) (y (x) z). Each direction comes from MODULE_BILINEAR_TENSOR_LIFT_   *)
-(* PARAM, and the composites are the identity by a nested EQ argument.       *)
+(* x (x) (y (x) z). Each direction comes from                                *)
+(* MODULE_BILINEAR_TENSOR_LIFT_PARAM, and the composites are the identity    *)
+(* by a nested EQ argument.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULE_ISOMORPHISM_TENSOR_ASSOC = prove

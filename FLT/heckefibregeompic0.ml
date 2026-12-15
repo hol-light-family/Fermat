@@ -1,11 +1,8 @@
 (* ========================================================================= *)
-(* The Hecke fibre map on Pic0 of the geometric level-N modular curve in     *)
-(* characteristic q (k algebraically closed of characteristic q prime):      *)
-(* the q-expansion Frobenius on x0_function_field k N, orders of its         *)
-(* images, surjectivity of the Frobenius on places, Frobenius push           *)
-(* forward and pull back of principal divisors, and the induced map          *)
-(* hecke_fibre_geom_level_pic0 on degree-0 classes with its representative   *)
-(* lemma.                                                                    *)
+(* The geometric level-N modular curve in characteristic q (k algebraically  *)
+(* closed of characteristic q prime): the q-expansion Frobenius on           *)
+(* x0_function_field k N, orders of its images and surjectivity of the       *)
+(* Frobenius on places.                                                      *)
 (* Numeral priority: num, pinned after the needs;                            *)
 (* prioritize_real at the end and the interface is restored as the last      *)
 (* line.                                                                     *)
@@ -641,11 +638,6 @@ let FROB_ON_PLACES_GEOM_LEVEL_SURJECTIVE = prove
    [REWRITE_TAC[o_THM] THEN REPEAT STRIP_TAC THEN
     MATCH_MP_TAC LAURENT_QEXPAND_CONST THEN ASM_REWRITE_TAC[];
     DISCH_THEN(fun th -> ASM_SMT_TAC[CONJUNCT1 th])]);;
-
-(* ========================================================================= *)
-(* With a class c of curve_pic0 and any member d of c: the value             *)
-(* at c is the class of hecke_fibre_geom_level k q N d.                      *)
-(* ========================================================================= *)
 
 prioritize_real();;
 

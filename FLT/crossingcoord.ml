@@ -1,15 +1,10 @@
 (* ========================================================================= *)
-(* Surjectivity onto the component group from the crossing coordinates. For  *)
-(* a finite edge set E and widths w, the coordinate functional of s IN E on  *)
-(* the character lattice is RESTRICTION (character_lattice E) (\y. y s);     *)
+(* For a finite edge set E, the coordinate functional of s IN E              *)
+(* on the character lattice is RESTRICTION (character_lattice E) (\y. y s);  *)
 (* every dual functional is an integer combination of them                   *)
-(* (CHARACTER_LATTICE_DUAL_EQ_DOT), so their classes generate                *)
-(* character_component_group E w                                             *)
-(* (CHARACTER_COMPONENT_GROUP_GENERATED_CROSSING), and a group homomorphism  *)
-(* into the component group that hits every such class is onto.              *)
+(* (CHARACTER_LATTICE_DUAL_EQ_DOT).                                          *)
 (*                                                                           *)
-(* General lemmas: CHARACTER_LATTICE_DUAL_EQ_DOT,                            *)
-(* CHARACTER_COMPONENT_GROUP_GENERATED_CROSSING. No new definitions,         *)
+(* General lemma: CHARACTER_LATTICE_DUAL_EQ_DOT. No new definitions,         *)
 (* overloads or infixes; no numeral priority is pinned.                      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 3 theorems of this file is kept.     *)
@@ -22,8 +17,7 @@ needs "FLT/x0mqcompgroup.ml";;
 
 (* Every functional on the character lattice is an integer combination of    *)
 (* the coordinate functionals: ph = RESTRICTION (character_lattice E) (\y.   *)
-(* isum E (\s. c s * y s)) for some c (the dual step of the proof of the     *)
-(* main statement below).                                                    *)
+(* isum E (\s. c s * y s)) for some c.                                       *)
 let CHARACTER_LATTICE_DUAL_EQ_DOT = prove
  (`!(E:K->bool) ph.
         FINITE E /\

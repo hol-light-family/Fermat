@@ -1,18 +1,16 @@
 (* ========================================================================= *)
-(* The notions of classical modular forms of FLT/mf_*.ml that the            *)
-(* library Modular/ has in another phrasing, first part: the theorems        *)
-(* MF_BRIDGE_x for the matrices and the library's modular_group, the         *)
-(* forms as predicates and as elements of the library's sets, without and    *)
-(* with a character, the q-expansions, the Hecke operators and the diamond   *)
-(* operators. FLT/mf_modular_bridge.ml describes the whole and holds         *)
-(* the second part (functions with a q-expansion on the upper half-plane,    *)
-(* the Hecke relations, normalized eigenforms).                              *)
+(* The notions of classical modular forms of FLT/mf_*.ml that the library    *)
+(* Modular/ has in another phrasing, first part: the theorems MF_BRIDGE_x    *)
+(* for the forms as predicates and as elements of the library's sets,        *)
+(* without and with a character, the Hecke operators and the diamond         *)
+(* operators. FLT/mf_modular_bridge.ml holds the second part (the Hecke      *)
+(* relations, normalized eigenforms).                                        *)
 (*                                                                           *)
 (* The matrices, the congruence subgroups, the upper half-plane, the action  *)
 (* and the slash operator of FLT are the library's own, so the theorems      *)
-(* MF_BRIDGE_x on matrices and on sets of matrices are stated with the       *)
-(* identity map I (IMAGE I s for a set s) and hold by rewriting; they keep   *)
-(* their names for the files that use them.                                  *)
+(* MF_BRIDGE_x on sets of matrices are stated with the identity map I (IMAGE *)
+(* I s for a set s) and hold by rewriting; they keep their names for the     *)
+(* files that use them.                                                      *)
 (*                                                                           *)
 (* Of FLT/mf_*.ml this part needs the files up to                            *)
 (* FLT/mf_heckechar.ml only. That heckew (chi_0 N) n is T_n for n            *)
@@ -36,9 +34,7 @@ prioritize_real();;
 prioritize_complex();;
 
 (* ------------------------------------------------------------------------- *)
-(* Modular forms and cusp forms: with a multiplier (the library has no       *)
-(* such notion, so only the pieces are translated), and without, for every   *)
-(* set G of matrices.                                                        *)
+(* Modular forms and cusp forms.                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let MF_BRIDGE_MODULAR_FORM_GAMMA1 = prove
@@ -184,10 +180,9 @@ let MF_BRIDGE_UOP = prove
   MATCH_MP_TAC MF_BRIDGE_HECKEW_CHI_0 THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Diamond operators and the projections on the characters. Both sides take  *)
-(* the slash by a matrix of Gamma_0(N) picked by the choice operator, so     *)
-(* they agree on the functions that are invariant under Gamma_1(N), on the   *)
-(* upper half-plane.                                                         *)
+(* Diamond operators. Both sides take the slash by a matrix of Gamma_0(N)    *)
+(* picked by the choice operator, so they agree on the functions that are    *)
+(* invariant under Gamma_1(N), on the upper half-plane.                      *)
 (* ------------------------------------------------------------------------- *)
 
 let MF_BRIDGE_DIAMOND = prove
@@ -200,13 +195,5 @@ let MF_BRIDGE_DIAMOND = prove
   CONV_TAC SYM_CONV THEN MATCH_MP_TAC DIAMOND_OPERATOR_MODULAR_SLASH THEN
   ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC GAMMA0D THEN ASM_REWRITE_TAC[GSYM num_coprime]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The Hecke operators on the forms for Gamma_1(N): heckeg1 is the sum over  *)
-(* the characters of the operators with character applied to the             *)
-(* projections; the library's operator has the diamond operators inside.     *)
-(* They agree for every n other than 0 (the properties of heckeg1 are proved *)
-(* for n coprime to N).                                                      *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mf_bridge_base_saved_interface;;

@@ -10,7 +10,7 @@
 (*    exponents n a > 0 with Delta^(q-1) H(j) = 1 (for q >= 5 this is        *)
 (*    MODULAR_DELTA_JQ_PRODUCT; for q = 2, 3 it is j Delta = 1 and the one   *)
 (*    supersingular value 0);                                                *)
-(*  - MODULAR_DELTA_JQ_PRODUCT_QEXPAND, MODULAR_HASSE_PRODUCT_QEXPAND: the   *)
+(*  - MODULAR_DELTA_JQ_PRODUCT_QEXPAND: the                                  *)
 (*    substitution q -> q^l is a ring homomorphism that fixes the constants, *)
 (*    so H(j(q^l)) = H(j) (Delta / Delta(q^l))^(q-1);                        *)
 (*  - CURVE_PLACE_SUPERSINGULAR_VALUE_QEXPAND_IFF and, for the function      *)

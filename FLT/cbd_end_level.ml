@@ -801,8 +801,7 @@ let MEASURE_LP_2_RESTRICT_BOUNDED = prove
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* The splice of 0 with 0 and of 1 with 1 (the local lemmas lemma_splice0,   *)
-(* lemma_splice1 of FLT/adelicgl2.ml, with their proofs).                    *)
+(* The splice of 0 with 0 and of 1 with 1.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let E2_SPLICE_0 = prove

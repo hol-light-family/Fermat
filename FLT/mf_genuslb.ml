@@ -6,11 +6,8 @@
 (* (X0_REGDIFF_CUSP_FORM), and a basis of the regular differentials gives    *)
 (* genus-many independent cusp forms (GAMMA0_GENUS_FORMULA_LE_DIM_S2).       *)
 (*                                                                           *)
-(* imfg_lcm (a local let of GAMMA0_GENUS_FORMULA_LE_DIM_S2) is a local       *)
-(* copy of the local let LAURENT_COEFF_CONST_MUL of                          *)
-(* FLT/modcurve_dlogseries.ml; imfo_jnz (a local let of                      *)
-(* X0_FULL_INTEGRAL_CUSP_FORM) is a local copy of the local let imfo_jnz     *)
-(* of FLT/modcurve_regdiffint.ml.                                            *)
+(* imfo_jnz (a local let of X0_FULL_INTEGRAL_CUSP_FORM) is a local copy of   *)
+(* the local let imfo_jnz of FLT/modcurve_regdiffint.ml.                     *)
 (* ========================================================================= *)
 
 needs "Multivariate/paths.ml";;

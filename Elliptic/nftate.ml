@@ -257,11 +257,12 @@ let nf_ec_conductor_exponent = new_definition
              kodaira_components (nf_ec_tate_kodaira k P a)`;;
 
 (* ------------------------------------------------------------------------- *)
-(* nf_cubic_disc k b c d is the discriminant poly_discriminant (Library/     *)
-(* ring_det.ml) of the cubic T^3 + b T^2 + c T + d, over any ring            *)
-(* (NF_CUBIC_DISC_POLY_DISCRIMINANT). The 5 x 5 Sylvester determinant is     *)
-(* expanded by Laplace along its rows (NTD_DET_STEP, NTD_SUM_STEP) for an    *)
-(* abstract matrix m; the swaps of columns are evaluated only at the end.    *)
+(* nf_cubic_disc k b c d is the discriminant poly_discriminant               *)
+(* (Library/ring_det.ml) of the cubic T^3 + b T^2 + c T + d, over any        *)
+(* ring (NF_CUBIC_DISC_POLY_DISCRIMINANT). The 5 x 5 Sylvester               *)
+(* determinant is expanded by Laplace along its rows (NTD_DET_STEP,          *)
+(* NTD_SUM_STEP) for an abstract matrix m; the swaps of columns are          *)
+(* evaluated only at the end.                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let NTD_DET_STEP = prove

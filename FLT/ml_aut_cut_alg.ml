@@ -29,7 +29,6 @@
 (*    with every r-linear endomorphism that commutes with f); f is bijective *)
 (*    on the stable image, with an inverse t in the bicommutant; on the      *)
 (*    topologically nilpotent part the iterates of f tend to 0 uniformly.    *)
-(*  MLCUT_COMMUTES: an endomorphism that commutes with f commutes with c.    *)
 (*  MLCUT_INTERTWINE: a homomorphism h : G -> G' with f' o h = u (h o f) for *)
 (*    a unit u of r carries the decomposition of G into that of G':          *)
 (*    c' o h = h o c.                                                        *)
@@ -832,9 +831,8 @@ let MLCUT_FITTING = prove
 
 
 (* ========================================================================= *)
-(* Section 4. Endomorphisms that commute with f, homomorphisms that          *)
-(* intertwine two endomorphisms up to a unit, and eigenvectors with a unit   *)
-(* eigenvalue.                                                               *)
+(* Section 4. Homomorphisms that intertwine two endomorphisms up to a unit,  *)
+(* and eigenvectors with a unit eigenvalue.                                  *)
 (* ========================================================================= *)
 
 let MLCUT_GROUP_DIV_MUL = prove

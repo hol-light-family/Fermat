@@ -28,10 +28,9 @@
 (*                                                                           *)
 (* Section 3. J_1(M) over an algebraically closed field of characteristic    *)
 (* 0: the torsion of prime power order is finite (JONE_TORSION_FINITE); the  *)
-(* norm-free endomorphism is an endomorphism that commutes with the Hecke    *)
-(* operators and with the Galois action (NORM_FREE_END_HOMOMORPHISM,         *)
-(* NORM_FREE_END_HECKE, NORM_FREE_END_GALOIS); the Hecke module at the       *)
-(* generator of a prime l is the Hecke operator at l                         *)
+(* norm-free endomorphism is an endomorphism that commutes with the Galois   *)
+(* action (NORM_FREE_END_HOMOMORPHISM, NORM_FREE_END_GALOIS); the Hecke      *)
+(* module at the generator of a prime l is the Hecke operator at l           *)
 (* (HECKE_MODULE_ONE_BAR_HECKE_GEN).                                         *)
 (*                                                                           *)
 (* Loading. The prioritize calls between the needs lines are such that in a  *)
@@ -1172,8 +1171,7 @@ let G6E_JONE_GALOIS_DIAMOND_COMM = prove
 (* The norm-free endomorphism x -> (CARD s) x - sum over s of <d> x of       *)
 (* J_1(M), for a finite set s: it is a group endomorphism, and it commutes   *)
 (* with every endomorphism that commutes with the diamond operators of s:    *)
-(* with the Hecke operators at primes and with the action of the             *)
-(* automorphisms of k over Q.                                                *)
+(* with the action of the automorphisms of k over Q.                         *)
 (* ------------------------------------------------------------------------- *)
 
 let G6E_DIAMOND_ONE_BAR_ENDOMORPHISM = prove

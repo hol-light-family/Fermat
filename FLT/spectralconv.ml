@@ -1,23 +1,3 @@
-(* ========================================================================= *)
-(* Spectral leaf lemmas for the cusp spectrum of GL2 over the adeles of a    *)
-(* number field: right convolution against conjugated right translates,      *)
-(* factorizable test functions under left translation by an inverse and      *)
-(* their finite sums of two-sided translates by archimedean elements, the    *)
-(* extension of right-equivariant linear maps from an invariant submodule,   *)
-(* invariant pairings into an irreducible representation, and the type       *)
-(* submodules of non-isomorphic irreducible representations.                 *)
-(*                                                                           *)
-(* Definitions and theorems:                                                 *)
-(*   RIGHT_CONV_RIGHT_TRANSLATE_CONJ                                         *)
-(*   RIGHT_CONV_RIGHT_CONV_COMP_INV                                          *)
-(*   IS_FACTORIZABLE_TEST_FN_COMP_INV_MUL                                    *)
-(*   IS_FACTORIZABLE_TEST_FN_SUM_MUL_COMP_MUL_MUL                            *)
-(*   is_right_equivariant                                                    *)
-(*   RIGHT_EQUIVARIANT_EXTENSION                                             *)
-(*   GROUP_MODULE_PAIRING_EQ_ZERO                                            *)
-(*   type_submodule                                                          *)
-(*   TYPE_SUBMODULE_INTER_EQ_ZERO                                            *)
-(* ========================================================================= *)
 (* Pruned for this repository: 2 of the 10 theorems of this file are kept.   *)
 
 needs "Multivariate/measure.ml";;
@@ -478,9 +458,7 @@ let RIGHT_CONV_RIGHT_CONV_COMP_INV =
 
 (* ------------------------------------------------------------------------- *)
 (* Helpers for translates of factorizable test functions: the explicit       *)
-(* matrix product over the infinite adeles, archimedean test families under  *)
-(* homeomorphic maps, and archimedean test factors under left                *)
-(* multiplication.                                                           *)
+(* matrix product over the infinite adeles.                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let INFINITE_ADELE_RING_MATRIX_MUL_EXPLICIT = prove

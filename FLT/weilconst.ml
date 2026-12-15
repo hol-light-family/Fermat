@@ -22,8 +22,6 @@
 (*   WEIL_SPLIT_CONSTANTS       split and self-dual: gamma = 1, eta = 1 on   *)
 (*     k^x, the dual of O_l is the ball -n.                                  *)
 (*   WEIL_GAUSS_ETA             G(b) = gamma eta(b) / nv b.                  *)
-(*   WEIL_GAUSS_STABLE          the same for the integral of psi(b N) over   *)
-(*     every lattice that contains a large ball.                             *)
 (*   WEIL_GAMMA_ETA             |gamma| = 1, gamma^2 = eta(-1), eta is       *)
 (*     multiplicative on k^x, 1 on norms, 1 near 1, with values 1, -1.       *)
 (*   WEIL_UNRAMIFIED_CONSTANTS  level 0 and the dual of O_l equal to O_l:    *)

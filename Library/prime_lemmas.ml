@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* Lemmas on the prime factors of a number and on coprimality that the       *)
-(* proofs of this repository use beside Library/prime.ml.                    *)
+(* Lemmas on the prime factors of a number and on coprimality beside         *)
+(* Library/prime.ml.                                                         *)
 (* ========================================================================= *)
 
 needs "Library/prime.ml";;

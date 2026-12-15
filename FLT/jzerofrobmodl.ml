@@ -15,8 +15,8 @@
 (* frobenius_inputs_modl, frobenius_pushforward_modl,                        *)
 (* frobenius_pullback_modl, hecke_operator_modl, X0_FULL_CURVE_OVER_PERFECT, *)
 (* FROBENIUS_INPUTS_MODL, FROBENIUS_PULLBACK_PUSHFORWARD_MODL,               *)
-(* FROBENIUS_PUSHFORWARD_PULLBACK_MODL, FROBENIUS_PUSHFORWARD_MODL_BIJECTIVE *)
-(* and FROBENIUS_FROBENIUS_SUB_HECKE_OPERATOR_MODL.                          *)
+(* FROBENIUS_PUSHFORWARD_MODL_BIJECTIVE and                                  *)
+(* FROBENIUS_FROBENIUS_SUB_HECKE_OPERATOR_MODL.                              *)
 (* ========================================================================== *)
 (* Pruned for this repository: 20 of the 21 theorems of this file are kept.  *)
 

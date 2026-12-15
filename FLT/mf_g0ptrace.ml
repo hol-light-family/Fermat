@@ -221,8 +221,7 @@ let MODULAR_FORM_LEVEL_ONE_VSUM_SLASH = prove
 (* ------------------------------------------------------------------------- *)
 (* Norm from G to H (G <= H subgroups of SL(2,Z), s a finite set of          *)
 (* representatives of the right cosets of G in H): the product of f|x over   *)
-(* s; if f|h * g = f * g|h for all h in H, then some form Phi of weight      *)
-(* CARD s * k for H has Phi * g = f * mf_norm k s g.                         *)
+(* s.                                                                        *)
 (* ------------------------------------------------------------------------- *)
 
 (* mf_norm: the product of the slashes f|[k] x over a finite set s of        *)

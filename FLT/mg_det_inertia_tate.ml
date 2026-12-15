@@ -2,10 +2,10 @@
 (* The determinant on the inertia group at a prime q that divides the level  *)
 (* once, in the rational Hecke algebra of J_1(M) itself (MG_DET_INERTIA_H).  *)
 (*                                                                           *)
-(* Third of three files. The first is FLT/mg_det_inertia.ml (the             *)
-(* general statement and the form for an eigenform), the second              *)
-(* FLT/mg_det_inertia_hecke.ml (the structure of the rational Hecke          *)
-(* algebra hk, the diamond operators and the form at a point of hk).         *)
+(* Third of three files. The first is FLT/mg_det_inertia.ml (the general     *)
+(* statement and the form for an eigenform), the second                      *)
+(* FLT/mg_det_inertia_hecke.ml (the structure of the rational Hecke algebra  *)
+(* hk and the diamond operators).                                            *)
 (*                                                                           *)
 (* The statement. Let b0, b1 be a basis of the rational Tate module V of     *)
 (* J_1(M) over hk such that every matrix a b / c d of a Frobenius element at *)
@@ -66,8 +66,7 @@ type_invention_error := true;;
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* A group sum over a set of two elements (the proof of the local lemma      *)
-(* sum_pair of FLT/detses.ml, for any index type).                           *)
+(* A group sum over a set of two elements (for any index type).              *)
 (* ------------------------------------------------------------------------- *)
 
 let ABELIAN_GROUP_SUM_TWO = prove

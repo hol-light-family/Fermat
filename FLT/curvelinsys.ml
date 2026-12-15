@@ -1,27 +1,14 @@
 (* ========================================================================= *)
 (* Linear systems, with no new constant. Points chosen under a Riemann-Roch  *)
-(* hypothesis, values at places, principal divisors and pencils.             *)
+(* hypothesis, values at places and principal divisors.                      *)
 (*                                                                           *)
 (* A degree-1 place lowers ell by at most 1, and by exactly 1 unless it is a *)
 (* base point; distinct degree-1 base points of L(d) number at most deg d    *)
 (* (CURVE_LSPACE_BASE_POINTS_CARD). Under the Riemann-Roch hypothesis, deg   *)
 (* kc = 2g - 2 and ell(d) = deg d + 1 - g in degree > 2g - 2                 *)
-(* (CURVE_RR_HYPOTHESIS_DEGREE, _ELL); hence the choices of points           *)
-(* (CURVE_RR_POINTS_ELL_ONE, CURVE_RR_BLOCKS_ELL_ONE,                        *)
-(* CURVE_RR_INFINITE_POINTS_ELL_ZERO, CURVE_RR_DEGREE_PRED_GENUS_ELL_ZERO;   *)
-(* with no RR hypothesis CURVE_LSPACE_BLOCKS_DROP and                        *)
-(* CURVE_LSPACE_POINTS_ELL_ZERO), a degree-0 divisor as points minus a       *)
-(* multiple of one place (CURVE_DEGREE_ZERO_POINTS_REPRESENTATIVE),          *)
-(* effective representatives (CURVE_RR_EFFECTIVE_REPRESENTATIVE), a          *)
-(* criterion for principal divisors (CURVE_RR_PRINCIPAL_CRITERION) and       *)
-(* prescribed values (CURVE_RR_PRESCRIBED_VALUES, _LEADING, by               *)
-(* interpolation at degree-1 places). Values: in the order                   *)
-(* form (CURVE_HAS_VALUE_ORD), under automorphisms                           *)
-(* (CURVE_HAS_VALUE_AUTOMORPHISM), prescribed at finitely many places        *)
-(* (CURVE_PRESCRIBED_VALUES_EXIST). Pencils: over an infinite k a            *)
-(* base-point-free finite-dimensional v inside L(d) contains a               *)
-(* base-point-free pencil (CURVE_LSPACE_PENCIL_EXISTS), and the              *)
-(* base-point-free pencil trick (CURVE_LSPACE_PENCIL_DIMENSION).             *)
+(* (CURVE_RR_HYPOTHESIS_DEGREE, _ELL); hence the choice of points            *)
+(* (CURVE_RR_INFINITE_POINTS_ELL_ZERO). Values: in the order form            *)
+(* (CURVE_HAS_VALUE_ORD).                                                    *)
 (*                                                                           *)
 (* ell d is the module_dimension of the span of curve_lspace; where a        *)
 (* theorem does not make the L-spaces finite dimensional, L(0) finite is     *)
@@ -463,7 +450,7 @@ let CURVE_LSPACE_POINTS_DROP = prove
     ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The Riemann-Roch hypothesis, one point at a time                          *)
+(* The Riemann-Roch hypothesis                                               *)
 (* ------------------------------------------------------------------------- *)
 
 (* the RR hypothesis gives deg kc = 2g - 2                                   *)
@@ -524,7 +511,7 @@ let CURVE_RR_HYPOTHESIS_ELL = prove
   ASM_REWRITE_TAC[] THEN INT_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* Points making ell vanish; degree-0 divisors                               *)
+(* Points making ell vanish                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_RR_INFINITE_POINTS_ELL_ZERO = prove
@@ -809,7 +796,7 @@ let CURVE_PLACE_RESIDUE_CONSTANT_ALGCLOSED = prove
   DISCH_THEN MATCH_MP_TAC THEN ASM SET_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Effective divisors, L-spaces and the set of places                        *)
+(* Effective divisors and L-spaces                                           *)
 (* ------------------------------------------------------------------------- *)
 
 (* An effective divisor of degree 0 is 0 when place degrees are nonzero      *)

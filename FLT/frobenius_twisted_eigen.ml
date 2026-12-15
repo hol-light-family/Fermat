@@ -11,20 +11,16 @@
 (* over F_p of the space of these maps is independent over w, so are the     *)
 (* p-th powers of its elements, and the two families together are            *)
 (* independent because u multiplies the first by lam and the second by       *)
-(* lam^p. For W of order at most the square of the order of a finite field k *)
-(* of characteristic p there are at most as many maps as elements of k       *)
-(* (FROBENIUS_TWISTED_EIGEN_ADDITIVE_CARD_LE).                               *)
+(* lam^p.                                                                    *)
 (*                                                                           *)
-(* Around it: if l and m are commuting roots of X^2 - t X + d, their product *)
-(* is a root of (X - d)(X^2 - (t^2 - 2 d) X + d^2)                           *)
-(* (RING_QUADRATIC_PRODUCT_CUBIC); over a field, a submodule above a         *)
-(* finitely generated submodule W in which any two elements have a           *)
-(* nontrivial combination in W has dimension at most dim W + 1               *)
-(* (MODULE_DIMENSION_LE_SUC_OF_DEPENDENT_PAIRS); two families of functions   *)
-(* that are independent together on a finite set N have at most CARD N / 2   *)
-(* members each (FUNCTIONS_INDEPENDENT_PAIR_CARD_LE); families with          *)
-(* different eigenvalues under one map of the points are independent         *)
-(* together when each is (FUNCTIONS_INDEPENDENT_EIGEN_PAIR).                 *)
+(* Around it: over a field, a submodule above a finitely generated submodule *)
+(* W in which any two elements have a nontrivial combination in W has        *)
+(* dimension at most dim W + 1 (MODULE_DIMENSION_LE_SUC_OF_DEPENDENT_PAIRS); *)
+(* two families of functions that are independent together on a finite set N *)
+(* have at most CARD N / 2 members each                                      *)
+(* (FUNCTIONS_INDEPENDENT_PAIR_CARD_LE); families with different eigenvalues *)
+(* under one map of the points are independent together when each is         *)
+(* (FUNCTIONS_INDEPENDENT_EIGEN_PAIR).                                       *)
 (* ========================================================================= *)
 (* Pruned for this repository: 6 of the 8 theorems of this file are kept.    *)
 
@@ -955,11 +951,6 @@ let FROBENIUS_TWISTED_EIGEN_ADDITIVE_CARD_SQUARE_LE = prove
   REWRITE_TAC[module_basis] THEN DISCH_THEN(SUBST1_TAC o CONJUNCT2) THEN
   REWRITE_TAC[SUBSET; group_kernel; IN_ELIM_THM; RING_ADDITIVE_GROUP] THEN
   EXPAND_TAC "L" THEN REWRITE_TAC[] THEN MESON_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The count against a finite field k of characteristic p, for a group of    *)
-(* order at most the square of the order of k.                               *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := frobenius_twisted_eigen_saved_interface;;
 type_invention_error := frobenius_twisted_eigen_saved_tie;;

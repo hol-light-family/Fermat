@@ -50,8 +50,8 @@
 (* modular level of a line rung (MLRLN_MODULAR_LEVEL_LN) applies. Downwards  *)
 (* from the index nl every level is modular; at every level the corner       *)
 (* realization (ML_T1_CORNER), the representation (MLJD_RHO_PRIME_TO_LAM),   *)
-(* the image ring (MLC2_IMAGE_RING_EXISTS) and its residue map (MLC2_IMAGE_  *)
-(* RESIDUE) exist, and choice makes them functions of the index.             *)
+(* the image ring (MLC2_IMAGE_RING_EXISTS) and its residue map               *)
+(* (MLC2_IMAGE_RESIDUE) exist, and choice makes them functions of the index. *)
 (*                                                                           *)
 (* The statements are computed from the statements of the theorems they are  *)
 (* made of. No constant is defined. The file pins the numeral priorities     *)
@@ -65,8 +65,7 @@ type_invention_error := false;;
 (* MLJD_SKOLEM_TAC, the terms of the frames.                                 *)
 needs "FLT/ml_rt_chain_data.ml";;
 type_invention_error := false;;
-(* MLJR_LEVELS_FRAME, MLJR_RESIDUAL_TRACES, MLJR_RESIDUE_TTL, MLJR_SIDE_     *)
-(* DELETE.                                                                   *)
+(* MLJR_LEVELS_FRAME, MLJR_RESIDUAL_TRACES, MLJR_RESIDUE_TTL.                *)
 needs "FLT/ml_rt_chain_rungs.ml";;
 type_invention_error := false;;
 (* mljf_setify; in its closure the files of the chain of inserted primes     *)
@@ -74,10 +73,11 @@ type_invention_error := false;;
 needs "FLT/ml_rt_chain_flat_top.ml";;
 type_invention_error := false;;
 (* MLRLN_MODULAR_LEVEL_LN; in its closure the blocks of the rung of line     *)
-(* type mlrlnt_parts, mlrlnt_step_build, MLRLNT_RESIDUAL_ROOT, MLRLNT_HECKE_ *)
-(* ROOT, MLRLNT_ROOTS_OF_UNITY, MLRLNT_PRIME_DIVIDES_MUL (FLT/               *)
-(* ml_aut_rungln_tside.ml), ML_T1_HECKE_AT_Q (FLT/                           *)
-(* ml_aut_rungrank_q.ml), MLRCOMB_GENS_CASES (FLT/ml_aut_raisecomb.ml).      *)
+(* type mlrlnt_parts, mlrlnt_step_build, MLRLNT_RESIDUAL_ROOT,               *)
+(* MLRLNT_HECKE_ROOT, MLRLNT_ROOTS_OF_UNITY, MLRLNT_PRIME_DIVIDES_MUL        *)
+(* (FLT/ml_aut_rungln_tside.ml), ML_T1_HECKE_AT_Q                            *)
+(* (FLT/ml_aut_rungrank_q.ml), MLRCOMB_GENS_CASES                            *)
+(* (FLT/ml_aut_raisecomb.ml).                                                *)
 needs "FLT/ml_aut_rungln_level.ml";;
 type_invention_error := false;;
 (* For the order of loading only (the text cites no name of this file): the  *)
@@ -85,9 +85,8 @@ type_invention_error := false;;
 needs "FLT/ml_rt_line_bound.ml";;
 needs "FLT/ml_rt_numcrit_le.ml";;
 type_invention_error := false;;
-(* ml_rt_top2_flat_text: the statement of ML_RT_TOP2_FLAT, the R = T theorem *)
-(* on universal deformation rings for two chains (the antecedents of the     *)
-(* frame as terms).                                                          *)
+(* ml_rt_top2_flat_text: the statement of the R = T theorem on universal     *)
+(* deformation rings for two chains (the antecedents of the frame as terms). *)
 needs "FLT/ml_rt_chain2_texts.ml";;
 
 let ml_rt_chain2_data_saved_interface = !the_interface;;
@@ -782,8 +781,7 @@ let mlc2_line_data_tm =
 (* Tools. A theorem |- !ix. c ix ==> b ix of a pool at an index: the         *)
 (* conjuncts of b under a theorem for c at that index (other theorems stay   *)
 (* as they are); a goal !ix. c ix ==> b1 ix /\ .. /\ bn ix from assumptions  *)
-(* of that form and assumptions that do not depend on the index; a goal that *)
-(* is a conjunction of assumptions.                                          *)
+(* of that form and assumptions that do not depend on the index.             *)
 (* ------------------------------------------------------------------------- *)
 
 let mlc2_inst_at (ix:term) (hys:thm list) (th:thm) =
@@ -1356,9 +1354,9 @@ let mlc2_ld_tac_6 : tactic =
 (* ML_T1_CORNER and MLJD_RHO_PRIME_TO_LAM, the level being modular. At every *)
 (* index the image ring with its coset map and its action exists             *)
 (* (MLC2_IMAGE_RING_EXISTS at the module of the corner), and the residue map *)
-(* of the local Hecke algebra factors through the coset map (MLC2_IMAGE_     *)
-(* RESIDUE: the module is not zero, ML_T1_RING). Choice makes the thirteen   *)
-(* objects functions of the index.                                           *)
+(* of the local Hecke algebra factors through the coset map                  *)
+(* (MLC2_IMAGE_RESIDUE: the module is not zero, ML_T1_RING). Choice makes    *)
+(* the thirteen objects functions of the index.                              *)
 
 let mlc2_obj_names =
   ["eT"; "bT"; "n"; "es"; "ms"; "i0"; "pik"; "e"; "rT"; "Ti"; "sT"; "eI";

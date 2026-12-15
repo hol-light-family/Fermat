@@ -1,12 +1,3 @@
-(* ========================================================================= *)
-(* Characteristic polynomials over a complete DVR have a single slope: for a *)
-(* domain s free of rank n over a complete DVR w of characteristic 0, the    *)
-(* characteristic polynomial chi of multiplication by a is monic of degree   *)
-(* n, the n-th power of each coefficient is divisible by the matching power  *)
-(* of the norm, and coeff 0 chi = (-1)^n times the norm (with general lemmas *)
-(* on valuation subrings over a complete DVR and splitting fields; no new    *)
-(* definitions).                                                             *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 
 type_invention_error := false;;

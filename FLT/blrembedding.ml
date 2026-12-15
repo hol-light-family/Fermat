@@ -30,8 +30,7 @@ prioritize_num();;
 (* An involution c of determinant -1 in GL_2(f) (2 <> 0) together with a     *)
 (* group with no common eigenvector: some p in GL_2 makes p^-1 rho(c) p =    *)
 (* diag(1,-1) while p^-1 rho(s1) p and p^-1 rho(s2) p have nonzero           *)
-(* (2,1) and (1,2) entries. Copy of the local gl2os_basis of                 *)
-(* FLT/gl2oddspan.ml with its helper lemmas.                                 *)
+(* (2,1) and (1,2) entries.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let GL2_INVOLUTION_ADAPTED_BASIS_OF_NO_EIGENVECTOR =

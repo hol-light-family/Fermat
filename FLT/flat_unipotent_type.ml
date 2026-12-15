@@ -1819,10 +1819,11 @@ let HOPF_MODEL_LOCAL_DUAL_NO_CYCLOTOMIC_ELEMENT = prove
 (* pairing makes the Cartier dual of s a model of V again                    *)
 (* (FLAT_GALOIS_MODULE_CARTIER_DUAL_PAIRING, as in flattangent.ml's          *)
 (* FLAT_GALOIS_MODULE_PADIC_CONNECTED_DUAL_2); this dual is local, so all    *)
-(* its points reduce to the counit (LOCAL_INTEGRAL_EXTENSION_POINTS_         *)
-(* CONGRUENT), and a point fixed by the inertia group is trivial             *)
-(* (HOPF_POINTS_PADIC_INERTIA_FIXED_TRIVIAL). So no x <> 0 of V is fixed by  *)
-(* the inertia group (FLAT_PLANE_LOCAL_DUAL_NO_INERTIA_FIXED_VECTOR).        *)
+(* its points reduce to the counit                                           *)
+(* (LOCAL_INTEGRAL_EXTENSION_POINTS_CONGRUENT), and a point fixed by the     *)
+(* inertia group is trivial (HOPF_POINTS_PADIC_INERTIA_FIXED_TRIVIAL). So    *)
+(* no x <> 0 of V is fixed by the inertia group                              *)
+(* (FLAT_PLANE_LOCAL_DUAL_NO_INERTIA_FIXED_VECTOR).                          *)
 (* ------------------------------------------------------------------------- *)
 
 let FLAT_PLANE_LOCAL_DUAL_NO_INERTIA_FIXED_VECTOR = prove

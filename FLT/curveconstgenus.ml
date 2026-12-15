@@ -25,8 +25,7 @@
 (*                                                                           *)
 (* Some hypotheses are kept where the proofs do not need them                *)
 (* (CURVE_CONSTANT_EXTENSION_FIBRE_DEGREE_SUM does not use finite            *)
-(* generation; the genus theorem needs neither finite_extension (k,k') i nor *)
-(* algebraic_extension (l,l') j beyond separability and generation).         *)
+(* generation).                                                              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 22 of the 23 theorems of this file are kept.  *)
 
@@ -2075,8 +2074,6 @@ let CURVE_GENUS_COMPARE_ARITH = prove
 (* ------------------------------------------------------------------------- *)
 
 (* The genus is preserved for k'/k algebraic and separable, of any degree    *)
-(* (CURVE_CONSTANT_EXTENSION_GENUS without its finiteness and l'/l           *)
-(* algebraicity hypotheses)                                                  *)
 let CURVE_CONSTANT_EXTENSION_GENUS_SEPARABLE = prove
  (`!k l k' l' (h:A->B) (h':C->D) (i:A->C) (j:B->D).
         field_extension (k,l) h /\ field_extension (k',l') h' /\

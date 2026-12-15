@@ -304,7 +304,6 @@ let ARITHMETIC_RING_AUT_GEOM_AUT = prove
    [REPEAT STRIP_TAC THEN EXPAND_TAC "t" THEN
     MATCH_MP_TAC LAURENT_COEFFMAP_CONST THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
-  (* Local copy of chartringspan.ml LAURENT_COEFFMAP_FIXED_COMPOSE. *)
   SUBGOAL_THEN
    `!y. y IN ring_carrier f0
         ==> (t:(((1->num)->B)#((1->num)->B)->bool)->

@@ -1,6 +1,5 @@
 (* ========================================================================= *)
-(* Taylor-Wiles primes for the dual Selmer group: towards the input of       *)
-(* TAYLOR_WILES_TANGENT_BOUND_Q (twtangent.ml). For a residual               *)
+(* Taylor-Wiles primes for the dual Selmer group. For a residual             *)
 (* representation r of G_{Q,S} over a finite field k of odd characteristic   *)
 (* p, V = free_module k {i | i < 2} with rb = matrix_action k r, ad^0 =      *)
 (* trace_zero_module k V and the mod-p cyclotomic character chi, the module  *)

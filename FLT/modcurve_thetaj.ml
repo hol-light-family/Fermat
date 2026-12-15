@@ -2,9 +2,7 @@
 (* Theta of the q-expansions of E4, E6, the discriminant and jq over the     *)
 (* Laurent field: the q-expansion identity E4 theta(Delta) - 3 theta(E4)     *)
 (* Delta = E6 Delta, its Laurent form over any field and over Q:             *)
-(* LAURENT_THETA_JQ_DELTA, LAURENT_THETA_JQ_E4, LAURENT_THETA_JQ_POW6 and,   *)
-(* by the Ramanujan system of E4 and E6, the identity for the second theta   *)
-(* of jq over Q, LAURENT_THETA_THETA_JQ.                                     *)
+(* LAURENT_THETA_JQ_DELTA and LAURENT_THETA_JQ_POW6.                         *)
 (* ========================================================================= *)
 (* Pruned for this repository: 11 of the 13 theorems of this file are kept.  *)
 

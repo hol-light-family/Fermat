@@ -1,16 +1,3 @@
-(* ========================================================================= *)
-(* Bounded operators on the Lebesgue L2 space of an abstract measure space   *)
-(* with complex values: the complex pairing via real dot products, closures  *)
-(* of subspaces, orthogonal projection onto a closed complex subspace,       *)
-(* extension of bounded a.e.-linear maps from a dense subspace to its        *)
-(* closure and then to all of L2 (through the projection), and the transfer  *)
-(* of an adjoint relation from the dense subspace.                           *)
-(* All lemmas are general top-level theorems.                                *)
-(*                                                                           *)
-(* No new definitions, overloads or infix. Numeral priority: the             *)
-(* interface is saved right after the needs block, the real priority is      *)
-(* pinned, and the saved interface is restored at the end.                   *)
-(* ========================================================================= *)
 (* Pruned for this repository: 5 of the 31 theorems of this file are kept.   *)
 
 needs "FLT/measurel2hilbert.ml";;
@@ -20,8 +7,7 @@ prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
 (* Complex functions as real^2 functions: the complex pairing, scalar        *)
-(* multiples, limits, closures, the orthogonal projection onto a closed      *)
-(* complex subspace.                                                         *)
+(* multiples.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let COMPLEX_CNJ_MUL_DOT = prove
@@ -123,11 +109,5 @@ let MEASURE_LNORM_2_POS_LE = prove
  (`!(m:A measure_space) (f:A->real^N).
      f IN measure_lp m (&2) ==> &0 <= measure_lnorm m (&2) f`,
   SIMP_TAC[MEASURE_LNORM_2_SQRT; SQRT_POS_LE]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Bounded a.e.-linear maps: extension from a dense subspace to its          *)
-(* closure, linearity of the extension, continuity of the real pairing,      *)
-(* extension of an adjoint relation, composition with the projection.        *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := measurel2operator_saved_interface;;

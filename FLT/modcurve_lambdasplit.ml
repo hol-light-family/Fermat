@@ -1,10 +1,5 @@
 (* ========================================================================== *)
-(* The splitting of a polynomial with roots lambda(q^q) and, after            *)
-(* q-expansion, lambda over the Laurent series of a field with an embedding  *)
-(* of Q: the mapped polynomial is the product polynomial of lambda(q^(q q))  *)
-(* and the q twists of lambda by the q-th roots of unity; with general       *)
-(* lemmas: the coefficient of q^1 of lambda is 1 (over the integers and over *)
-(* any field) and q-twists by n-th roots of unity fix q-expansions by n. No  *)
+(* General lemma: q-twists by n-th roots of unity fix q-expansions by n. No  *)
 (* new constants.                                                            *)
 (* ========================================================================== *)
 
@@ -219,22 +214,5 @@ let LAURENT_QTWIST_QEXPAND_ROOT_OF_UNITY = prove
     RULE_ASSUM_TAC(REWRITE_RULE[RING_POW_ZERO]) THEN
     ASM_MESON_TAC[FIELD_NONTRIVIAL];
     ASM_SIMP_TAC[LAURENT_QTWIST_QEXPAND; LAURENT_QTWIST_1]]);;
-
-(* -------------------------------------------------------------------------- *)
-(* MAP_EQ_PHIPROD_LAMBDA_OF_EVAL_QEXPAND_EQ_ZERO: let l be a field with a     *)
-(* ring homomorphism h from rational_field (the coefficient embedding is      *)
-(* laurent_coeffmap (rational_field,l) h), q a prime and z an element of      *)
-(* order q of l. If P is a monic polynomial of degree q + 1 over the Laurent  *)
-(* series over Q with P(lambda(q^q)) = 0 (lambda_n_mod_c rational_field q)    *)
-(* and whose q-expanded coefficients give a polynomial vanishing at lambda,   *)
-(* then mapping the coefficients of P by the q-expansion by q and h gives     *)
-(* laurent_phiprod l q f, the product of X - f i for i = 0..q, with f 0 =     *)
-(* lambda(q^(q q)) and f i the q-twist of lambda by z^(i - 1) for i >= 1.     *)
-(* Proof: the f i are roots of the mapped polynomial                          *)
-(* (POLY_EVAL_HOMOMORPHIC_IMAGE; the q-twists fix the mapped coefficients by  *)
-(* LAURENT_QTWIST_QEXPAND_ROOT_OF_UNITY) and are distinct, since their        *)
-(* coefficients of q^1 are 0 and the powers z^(i - 1) (LAMBDA_MOD_C_COEFF_1), *)
-(* so MONIC_POLY_EQ_ROOTS_PRODUCT applies.                                    *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := modcurve_lambdasplit_saved_interface;;

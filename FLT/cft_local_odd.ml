@@ -12,8 +12,6 @@
 (* DECOMPOSITION_GROUP_IDELIC_ARTIN_MAP_LOCAL_IMAGE (FLT/localunitnorm.ml),  *)
 (* for cyclic extensions of any degree, gives IMAGE (art' o                  *)
 (* jp) up = the inertia group at each prime W' of l' above P.                *)
-(* INERTIA_GROUP_SUBSET_IDELIC_ARTIN_MAP_LOCAL_UNITS_ODD, the odd-degree     *)
-(* case, is kept under its name as a corollary.                              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 21 of the 22 theorems of this file are kept.  *)
 

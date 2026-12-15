@@ -1,29 +1,14 @@
 (* ========================================================================= *)
-(* Hecke's estimate, the L-series of a cusp form of level one, and the Euler *)
-(* product of a normalized eigenform.                                        *)
+(* The L-series of a cusp form of level one and the Euler product.           *)
 (*                                                                           *)
-(* For f in M_k(SL2(Z)) the function |f(z)|^2 Im(z)^k is SL2(Z)-invariant    *)
-(* (PETERSSON_INVARIANT). For a cusp form it is bounded on the upper         *)
-(* half-plane (CUSP_FORM_PETERSSON_BOUNDED), by the fundamental domain, the  *)
-(* decay |f| <= B |q| near infinity and y^k e^(-4 pi y) <= (k/(4 pi))^k. The *)
-(* coefficients of a q-series are integrals over a horizontal segment        *)
+(* The coefficients of a q-series are integrals over a horizontal segment    *)
 (* (QCOEFF_PATH_INTEGRAL),                                                   *)
-(*   a_n = integral over [iy,1+iy] of f(z) e^(-2 pi i n z) dz,               *)
-(* and y = 1/n gives Hecke's estimate |a_n|^2 <= C n^k (HECKE_BOUND). Hence  *)
-(* |tau(n)|^2 <= C n^12 (RTAU_BOUND), and the L-series                       *)
-(* L(f,s) = sum_n a_n n^(-s) converges absolutely for Re s > k/2 + 1         *)
-(* (LSERIES_ABSCONV, LSERIES_SUMS).                                          *)
+(*   a_n = integral over [iy,1+iy] of f(z) e^(-2 pi i n z) dz.               *)
 (*                                                                           *)
 (* For a multiplicative u with absolutely convergent sum, sieving out the    *)
 (* primes p <= x one at a time (EULER_SIEVE, with sieveset P the integers    *)
 (* prime to P) shows that the products over p <= x of sum_r u(p^r) tend to   *)
-(* sum_n u(n) (EULER_PRODUCT_GEN). For a normalized eigenform the Hecke      *)
-(* recursion makes each local factor 1/(1 - a_p X + p^(k-1) X^2) with X =    *)
-(* p^(-s) (HECKE_LOCAL_FACTOR), so                                           *)
-(*   L(f,s) = prod_p (1 - a_p p^(-s) + p^(k-1-2s))^(-1)                      *)
-(* for Re s > k/2 + 1 (HECKE_EIGENFORM_EULER_PRODUCT). For Delta this is     *)
-(* Ramanujan's product for sum tau(n) n^(-s), Re s > 7                       *)
-(* (LSERIES_DELTA_EULER).                                                    *)
+(* sum_n u(n) (EULER_PRODUCT_GEN).                                           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 21 of the 30 theorems of this file are kept.  *)
 
@@ -32,10 +17,6 @@ let mf_lseries_saved_interface = !the_interface;;
 prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
-
-(* ------------------------------------------------------------------------- *)
-(* The invariant |f(z)|^2 Im(z)^k is bounded for cusp forms of level one.    *)
-(* ------------------------------------------------------------------------- *)
 
 let REAL_POW_LE_EXP = prove
  (`!x k. &0 <= x ==> x pow k <= &k pow k * exp x`,
@@ -311,7 +292,7 @@ let QCOEFF_PATH_INTEGRAL = prove
   DISCH_THEN SUBST_ALL_TAC THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The L-series of a cusp form converges absolutely for Re s > k/2 + 1.      *)
+(* The L-series of a cusp form.                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let SQRT_POW_RPOW = prove
@@ -628,10 +609,6 @@ let EULER_PRODUCT_GEN = prove
     REWRITE_TAC[LIM_CONST; COMPLEX_DIV_1; CX_INJ; REAL_OF_NUM_EQ;
                 ARITH_EQ] THEN
     DISCH_THEN MATCH_MP_TAC THEN FIRST_ASSUM ACCEPT_TAC]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The Euler product of a normalized Hecke eigenform of level one.           *)
-(* ------------------------------------------------------------------------- *)
 
 let CPOW_NUM_MUL = prove
  (`!m n s. Cx(&(m * n)) cpow s = Cx(&m) cpow s * Cx(&n) cpow s`,

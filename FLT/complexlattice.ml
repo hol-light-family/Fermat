@@ -12,12 +12,9 @@
 (*     the quotients u i / m are below e for all large m.                    *)
 (*   COMPLEX_PRODUCT_GROUP_DIVISION: every u is the m-th multiple, for some  *)
 (*     nonzero m, of an element v with norm(v i) < e for all i in k.         *)
-(*   COMPLEX_PRODUCT_SUBGROUP_CONTAINS_BALL: a subgroup that holds the       *)
-(*     elements with norm(u i) < e for all i in k is the whole group.        *)
-(*   COMPLEX_PRODUCT_ADDITIVE_SET_CONTAINS_BALL: so is a set that holds      *)
-(*     these elements and is closed under addition.                          *)
-(*   COMPLEX_PRODUCT_HOMOMORPHISMS_EQ_NEAR_ZERO: two homomorphisms into a    *)
-(*     group that agree on these elements agree on the whole group.          *)
+(*   COMPLEX_PRODUCT_ADDITIVE_SET_CONTAINS_BALL: a set that holds the        *)
+(*     elements with norm(u i) < e for all i in k and is closed under        *)
+(*     addition holds the whole group.                                       *)
 (*   COMPLEX_PRODUCT_LOCAL_HOMOMORPHISM_EXTENSION: a map f into an Abelian   *)
 (*     group that is defined for the u with norm(u i) < e for all i in k and *)
 (*     additive there (f (u + v) = f u * f v whenever u, v and u + v are     *)
@@ -108,7 +105,7 @@ let COMPLEX_FINITE_FAMILY_DIV_SMALL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Every element is a multiple of an element near 0. So a neighbourhood of 0 *)
-(* generates the group, and it determines the homomorphisms of the group.    *)
+(* generates the group.                                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let COMPLEX_PRODUCT_GROUP_DIVISION = prove

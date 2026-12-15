@@ -23,7 +23,6 @@
 
 let mg_x0model_heightone_gauss_saved_tie = !type_invention_error;;
 type_invention_error := false;;
-(* Priorities and flag as mg_x0model_heightone_unit.ml set them here. *)
 let mg_x0model_heightone_gauss_saved_tie_1 = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/riemannsurface.ml";;
@@ -32,13 +31,10 @@ needs "FLT/integralfinite.ml";;
 needs "FLT/modcurve_nodeordgen.ml";;
 needs "Library/agm.ml";;
 needs "FLT/modcurve_heckeprime.ml";;
-(* Priorities and flag as mg_x0model_heightone_unit.ml set them here. *)
 type_invention_error := false;;
 needs "FLT/ratfuncreduction.ml";;
-(* Priorities and flag as mg_x0model_heightone_unit.ml set them here. *)
 type_invention_error := false;;
 needs "Elliptic/ecgalq.ml";;
-(* Priorities and flag as mg_x0model_heightone_unit.ml set them here. *)
 type_invention_error := mg_x0model_heightone_gauss_saved_tie_1;;
 type_invention_error := false;;
 needs "FLT/mg_x0node_gauss_base.ml";;

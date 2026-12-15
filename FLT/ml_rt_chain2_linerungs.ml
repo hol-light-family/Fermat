@@ -35,8 +35,8 @@ let ml_rt_chain2_linerungs_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 (* mlc3_points_derive, mlc3_level, mlc3_names, the terms and rules of the    *)
 (* line chain (FLT/ml_rt_chain2_data.ml, ml_rt_chain2_rungs.ml in its        *)
-(* closure), MLJR_LEVELS_FRAME, MLJR_MIN_LEVEL (FLT/                         *)
-(* ml_rt_chain_rungs.ml).                                                    *)
+(* closure), MLJR_LEVELS_FRAME, MLJR_MIN_LEVEL                               *)
+(* (FLT/ml_rt_chain_rungs.ml).                                               *)
 needs "FLT/ml_rt_chain2_point.ml";;
 type_invention_error := false;;
 (* ML_RUNG_LN_TSIDE_LINES.                                                   *)

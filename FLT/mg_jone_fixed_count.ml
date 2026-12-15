@@ -261,11 +261,11 @@ let MODULE_BASIS_PAIR_KERNEL_SUBSET_DET = prove
     DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[IN_INTER; IN_ELIM_THM]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* THE CASE OF EQUALITY. In the setting of MODULE_BASIS_PAIR_KERNEL_         *)
-(* DIMENSION_LE let the kernel of f on j V have at least (so exactly) half   *)
-(* the dimension of j V. First: j b0 has at most the dimension of j' b0,     *)
-(* for j' the elements of j killed by the determinant (the kernel lies in    *)
-(* j' V, and the count applies to j').                                       *)
+(* THE CASE OF EQUALITY. In the setting of                                   *)
+(* MODULE_BASIS_PAIR_KERNEL_DIMENSION_LE let the kernel of f on j V have     *)
+(* at least (so exactly) half the dimension of j V. First: j b0 has at       *)
+(* most the dimension of j' b0, for j' the elements of j killed by the       *)
+(* determinant (the kernel lies in j' V, and the count applies to j').       *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULE_BASIS_PAIR_KERNEL_EQUALITY_AXIS = prove
@@ -741,11 +741,12 @@ let MODULE_BASIS_PAIR_FIXED_SETTING = prove
     JFH_ASM_SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* THE COUNT IN GENERAL FORM, the vector. In the setting of MODULE_BASIS_    *)
-(* PAIR_FIXED_DIMENSION_LE_ALT let the elements killed by nd and fixed by gf *)
-(* have at least (so exactly) half the dimension of the elements killed by   *)
-(* nd. Then for every ideal P and every eps outside P with nd eps = 0 some   *)
-(* element killed by nd and fixed by gf lies outside P V.                    *)
+(* THE COUNT IN GENERAL FORM, the vector. In the setting of                  *)
+(* MODULE_BASIS_PAIR_FIXED_DIMENSION_LE_ALT let the elements killed by nd    *)
+(* and fixed by gf have at least (so exactly) half the dimension of the      *)
+(* elements killed by nd. Then for every ideal P and every eps outside P     *)
+(* with nd eps = 0 some element killed by nd and fixed by gf lies outside P  *)
+(* V.                                                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULE_BASIS_PAIR_FIXED_VECTOR = prove

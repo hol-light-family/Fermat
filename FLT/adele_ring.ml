@@ -33,8 +33,7 @@
 (* contains only finitely many elements of k (ADELE_MAP_FINITE_IN_COMPACT),  *)
 (* using common denominators for compact sets of finite adeles               *)
 (* (FINITE_ADELE_COMPACT_DENOMINATOR).                                       *)
-(* Section 5 shows that the quotient of the adeles by k is compact           *)
-(* (COMPACT_SPACE_ADELE_QUOTIENT): the ring of integers is a lattice in K_R  *)
+(* Section 5 shows that the ring of integers is a lattice in K_R             *)
 (* (INFINITE_ADELE_LATTICE), so every adele differs from an element of k by  *)
 (* an element of a fixed compact set (ADELE_RING_COMPACT_COVER).             *)
 (* ========================================================================= *)
@@ -615,7 +614,7 @@ let ADELE_MAP_CLOSED_DISCRETE = prove
     REWRITE_TAC[SUBSET; IN_INTER; IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Compactness of A_K / k. Let w be an integral basis of O_k and e_0, ...,   *)
+(* Let w be an integral basis of O_k and e_0, ...,                           *)
 (* e_(n-1) the embeddings. The matrix M = (e_i(w_j)) has det M^2 = d_K,      *)
 (* which is nonzero (NUMBER_FIELD_DISCRIMINANT_EMBEDDINGS,                   *)
 (* NUMBER_FIELD_DISCRIMINANT_NONZERO), so for z IN K_R the system M t =      *)
@@ -631,9 +630,7 @@ let ADELE_MAP_CLOSED_DISCRETE = prove
 (* within that distance of some y IN O_k, and y is integral at every finite  *)
 (* place, so (a_inf, a_f) - (x0 + y) lies in the compact set of the pairs    *)
 (* of a z with |z g| <= R for all g and an integral adele                    *)
-(* (ADELE_RING_COMPACT_COVER). The quotient topology on the cosets of k in   *)
-(* the additive group of the adeles is then the continuous image of this     *)
-(* compact set.                                                              *)
+(* (ADELE_RING_COMPACT_COVER).                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let INFINITE_ADELE_LATTICE = prove

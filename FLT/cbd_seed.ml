@@ -16,17 +16,15 @@
 (*   HAS_DIRICHLET_DENSITY_INVERSE_NORM_UNBOUNDED:                           *)
 (*     over a set of nonzero primes of positive Dirichlet density the sums   *)
 (*     of 1 / N(p) over finite subsets are unbounded                         *)
-(*   NUMBER_FIELD_FROBENIUS_INVERSE_NORM_UNBOUNDED,                          *)
 (*   NUMBER_FIELD_TOTALLY_SPLIT_INVERSE_NORM_UNBOUNDED: the same for the     *)
-(*     primes of a Frobenius class of a Galois extension of number fields,   *)
-(*     and for the primes that split completely                              *)
+(*     primes that split completely                                          *)
 (*   NUMBER_FIELD_FINITE_PRIME_IDEALS_ABOVE_FINITE_Q:                        *)
 (*     finitely many primes lie above a finite set of rational primes        *)
 (*   NUMBER_FIELD_TOTALLY_SPLIT_TOWER: a prime that                          *)
 (*     splits completely in m splits completely in an intermediate field l,  *)
 (*     and the primes of l above it split completely in m                    *)
 (*                                                                           *)
-(* PART 2, A GENERAL STATEMENT OF FLT.                                       *)
+(* PART 2, A GENERAL STATEMENT.                                              *)
 (*   FORMAL_BASE_CHANGE_AGREES_PRIME_ABOVE: if the formal                    *)
 (*     base change of (N,a,b) from k to l agrees with (N',a',b') away from a *)
 (*     finite set, then above every nonzero prime P of k outside a finite    *)
@@ -46,14 +44,14 @@
 (*                          below Q: lt_seed_frob lies in lt_quat_h L e,     *)
 (*                          f(w|Q0) is 1, 2 or 3, and lt_seed_frob = I if    *)
 (*                          f(Q|w) = 1                                       *)
-(*   LTSD_SEED_COFINITE, LT_SEED_VALUES, LT_SEED_SPLIT  outside a finite set *)
+(*   LTSD_SEED_COFINITE  outside a finite set                                *)
 (*                          the seed is (2,1), (-2,1) or (0,1), and (2,1)    *)
 (*                          at the primes that split completely in L         *)
 (*   LTSD_SPLIT_DIVERGENCE  if a P = 2 at the primes of k that split         *)
 (*                          completely in a Galois extension l, outside a    *)
 (*                          finite set, the sums of norm(a P)^2 / N(P) are   *)
 (*                          unbounded                                        *)
-(*   LTSD_BASE_CHANGE_COFINITE, LT_SEED_BASE_CHANGE_SPLIT  a system (N,a,b)  *)
+(*   LTSD_BASE_CHANGE_COFINITE  a system (N,a,b)                             *)
 (*                          over K with base change the seed has a P = u + v *)
 (*                          and b P = u v with u^24 = v^24 = 1 outside a     *)
 (*                          finite set, and (a P,b P) = (2,1) at the primes  *)
@@ -279,9 +277,7 @@ let HAS_DIRICHLET_DENSITY_INVERSE_NORM_UNBOUNDED = prove
   UNDISCH_TAC `&0 < x0` THEN REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The sums of 1 / N(p) over the primes of a Frobenius class of a Galois     *)
-(* extension of number fields are unbounded, and so are those over the       *)
-(* primes that split completely.                                             *)
+(* The sums of 1 / N(p) over the primes that split completely are unbounded. *)
 (* ------------------------------------------------------------------------- *)
 
 let NUMBER_FIELD_TOTALLY_SPLIT_INVERSE_NORM_UNBOUNDED = prove
@@ -440,7 +436,7 @@ let NUMBER_FIELD_TOTALLY_SPLIT_TOWER = prove
     ASM_REWRITE_TAC[] THEN SIMP_TAC[]]);;
 
 (* ========================================================================= *)
-(* PART 2. A GENERAL STATEMENT OF FLT.                                       *)
+(* PART 2. A GENERAL STATEMENT.                                              *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)

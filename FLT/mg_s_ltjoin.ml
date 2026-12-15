@@ -474,20 +474,7 @@ let MG_S_DS_TAME_NEW = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The residual representation and the pinning theorem from a classical      *)
-(* form. LTWF_G3_RESIDUAL is LT_G3_RESIDUAL of FLT/ltresidual.ml with the    *)
-(* holomorphic realization replaced by a nonzero form f of weight one and    *)
-(* level M with character chi_-3 whose q-coefficients satisfy the Hecke      *)
-(* relations with the eigenvalues al(lt_rat_prime L p) at the primes p       *)
-(* outside a finite set B that do not divide M (the hypotheses of            *)
-(* W1_ENGINE). The proof is that of LT_G3_RESIDUAL with W1_ENGINE (for the   *)
-(* finite set t0) in place of WEIGHT_ONE_EIGENFORM_OF_REALIZATION; the       *)
-(* finite set s0 of that proof does not occur. LT_PINNING_OF_WEIGHT_ONE_FORM *)
-(* is the pinning theorem LT_PINNING_OF_RESIDUAL_DS with the same change in  *)
-(* its hypothesis 2 (so the binding of Qr is gone); its proof is the main    *)
-(* proof of that theorem with LTWF_G3_RESIDUAL for LT_G3_RESIDUAL. Neither   *)
-(* has the antecedent lt_residual_ds_hyp of the originals: it is the theorem *)
-(* LT_RESIDUAL_DS_OF_EIGENFORM_GALOIS_REP of                                 *)
-(* FLT/rds_ltresidual.ml.                                                    *)
+(* form.                                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let LTWF_G3_RESIDUAL = prove
@@ -764,8 +751,7 @@ let LT_PINNING_OF_WEIGHT_ONE_FORM = prove
   ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The classical pair, pinned. LTWF_FORM_PAIR_PINNED is the counterpart of   *)
-(* LTWA_DESCENT_PAIR_PINNED (FLT/ltwt1assembly.ml): the member c = 1 is      *)
+(* The classical pair, pinned. LTWF_FORM_PAIR_PINNED: the member c = 1 is    *)
 (* hypothesis 2 of LT_PINNING_OF_WEIGHT_ONE_FORM, and the member with the    *)
 (* twist that the pinning theorem names has eigenvalues al l = lt_iota(tr M) *)
 (* at almost all primes l, M the element of lt_lift_closure over e(Frobenius *)
@@ -867,10 +853,7 @@ let LTWF_FORM_PAIR_PINNED =
 (* ------------------------------------------------------------------------- *)
 (* The weight one form of Langlands and Tunnell. The classical pair          *)
 (* lt_weight_one_form_pair L e holds for all L, e (the local lemma pair,     *)
-(* from the descent); with it the proof is that of LT_WT1_OF_DESCENT_PAIR,   *)
-(* with LTWF_FORM_PAIR_PINNED and LTWF_ZSQRTD_FORM_OF_WEIGHT_ONE_FORM in     *)
-(* place of LTWA_DESCENT_PAIR_PINNED and                                     *)
-(* LTWA_WEIGHT_ONE_FORM_OF_REALIZATION.                                      *)
+(* from the descent).                                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let LANGLANDS_TUNNELL_WEIGHT_ONE_FORM =

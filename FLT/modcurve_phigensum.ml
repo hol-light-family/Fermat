@@ -1,14 +1,9 @@
 (* ========================================================================= *)
-(* The coefficients of the coset polynomial of j as q-series.                *)
-(*                                                                           *)
-(* On top of FLT/modcurve_phigen.ml (modular_phigen_descends,                *)
-(* laurent_phiprod, modular_phiconj) and, through it,                        *)
-(* FLT/modcurve_qparam.ml and FLT/modcurve_jqsum.ml (the q-parameter sums    *)
-(* HASSUM_QPARAM_MUL_LAURENT, HASSUM_QPARAM_HECKE_DIAG_MATRIX_SMUL,          *)
-(* HASSUM_QPARAM_HECKE_MATRIX_SMUL and HASSUM_JQ_QPARAM).                    *)
-(*                                                                           *)
-(* Main statement:                                                           *)
-(* MODULAR_PHIGEN_DESCENDS_HASSUM_COSETPOLY_COEFF.                           *)
+(* On top of FLT/modcurve_phigen.ml (laurent_phiprod, modular_phiconj) and,  *)
+(* through it, FLT/modcurve_qparam.ml and FLT/modcurve_jqsum.ml              *)
+(* (the q-parameter sums HASSUM_QPARAM_MUL_LAURENT,                          *)
+(* HASSUM_QPARAM_HECKE_DIAG_MATRIX_SMUL, HASSUM_QPARAM_HECKE_MATRIX_SMUL and *)
+(* HASSUM_JQ_QPARAM).                                                        *)
 (*                                                                           *)
 (* General lemmas: HASSUM_QPARAM_ADD_LAURENT, HASSUM_QPARAM_SUB_LAURENT,     *)
 (* HASSUM_QPARAM_CONST_LAURENT (siblings of HASSUM_QPARAM_MUL_LAURENT),      *)
@@ -438,11 +433,6 @@ let HASSUM_QPARAM_POLY_COEFF_PRODUCT = prove
     COND_CASES_TAC THEN ASM_SIMP_TAC[HASSUM_QPARAM_CONST_LAURENT];
     MATCH_MP_TAC HASSUM_QPARAM_MUL_LAURENT THEN ASM_SIMP_TAC[] THEN
     SMT_TAC[lemp; RING_POLYNOMIAL_COEFF]]);;
-
-
-(* ------------------------------------------------------------------------- *)
-(* The coset polynomial of j as q-series                                     *)
-(* ------------------------------------------------------------------------- *)
 
 (* Integer powers of a complex exponential in the unit group of C.           *)
 let CEXP_UNIT_GROUP_ZPOW = prove

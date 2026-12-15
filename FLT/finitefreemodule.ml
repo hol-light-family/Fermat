@@ -1,11 +1,3 @@
-(* ========================================================================= *)
-(* Finite free modules as a constant. finite_free_module r M says that the   *)
-(* r-module M has a finite basis; it is defined in Library/modules.ml as the *)
-(* spelled form ?b. FINITE b /\ module_basis r M b used by the work files,   *)
-(* so adopting it is one rewrite. Over a nontrivial ring every basis of such *)
-(* a module has module_dimension r M elements, and M is isomorphic to the    *)
-(* standard free module free_module r {i | i < module_dimension r M}.        *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 5 theorems of this file is kept.     *)
 
 type_invention_error := false;;
@@ -13,7 +5,7 @@ needs "Library/pidmodules.ml";;
 type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
-(* The rank and the standard coordinates.                                    *)
+(* The rank.                                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let FINITE_FREE_MODULE_BASIS_CARD = prove

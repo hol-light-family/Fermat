@@ -1,58 +1,3 @@
-(* ========================================================================= *)
-(* Modular forms for Gamma0(2), the level 2 analogue of M = C[E4, E6]. The   *)
-(* generators are                                                            *)
-(*   F = 2 E_2(2z) - E_2(z) = 1 + 24 q + 24 q^2 + ...   (weight 2)           *)
-(*   G = (E_4(z) - E_4(2z))/240 = q + 8 q^2 + ...       (weight 4)           *)
-(* (lev2f, lev2g). For even k the products F^((k-4j)/2) G^j,                 *)
-(* j = 0, ..., k DIV 4, form a basis of M_k(Gamma0(2)) (LEVEL_TWO_FBASIS),   *)
-(* every form has unique coefficients in it (LEVEL_TWO_EXPANSION), and       *)
-(* dim M_k(Gamma0(2)) is k DIV 4 + 1 for even k and 0 for odd k              *)
-(* (FDIM_LEVEL_TWO). The cusp form H = G (F^2 - 64 G) = q - 8 q^2 + ... of   *)
-(* weight 8 (lev2h) gives S_k(Gamma0(2)) = H M_(k-8)(Gamma0(2))              *)
-(* (CUSP_FORM_LEVEL_TWO_DIV) and dim S_k(Gamma0(2)) = k DIV 4 - 1 for even k *)
-(* (FDIM_CUSP_LEVEL_TWO), and H is a normalized newform of level 2 and       *)
-(* weight 8 (NORMNEW_LEV2H).                                                 *)
-(*                                                                           *)
-(* The basis. Products of q-expansions on Gamma0(N) are Cauchy products, so  *)
-(* orders at infinity add (QCOEFF_GAMMA0_MUL_LOW, QCOEFF_GAMMA0_POW_LOW),    *)
-(* and F^((k-4j)/2) G^j starts with q^j (QCOEFF_LEV2BASIS). Forms whose      *)
-(* expansions start at distinct powers of q are independent                  *)
-(* (FINDEP_TRIANGULAR). Since [SL2(Z) : Gamma0(2)] = 3, the coefficients at  *)
-(* q^0, ..., q^(k DIV 4) determine a form (LEVEL_TWO_STURM), and an          *)
-(* independent set of that size is a basis (FBASIS_FINDEP_FDIMLE). Unlike    *)
-(* the level one proof, there is no division by Delta.                       *)
-(*                                                                           *)
-(* Identities and the Fricke involution. The Sturm bound with two            *)
-(* coefficients gives E_4 = F^2 + 192 G and E_6 = F (F^2 - 576 G), and also  *)
-(* E_4(2z) = F^2 - 48 G and E_6(2z) = F (F^2 - 72 G) (EISNORM4_LEV2,         *)
-(* EISNORM6_LEV2). From 1728 Delta = E_4^3 - E_6^2,                          *)
-(*   Delta = G (F^2 - 64 G)^2                                                *)
-(* (DELTA_LEV2), so G and F^2 - 64 G have no zeros in the upper half plane   *)
-(* (LEV2G_NZ). With E_2(-1/z) = z^2 E_2(z) - 6 i z/pi and                    *)
-(* E_4(-1/z) = z^4 E_4(z),                                                   *)
-(*   F(-1/(2z)) = -2 z^2 F(z),   G(-1/(2z)) = z^4 (F(z)^2 - 64 G(z))/16      *)
-(* (LEV2F_FRICKE, LEV2G_FRICKE).                                             *)
-(*                                                                           *)
-(* Cusp forms. For p prime, f in M_k(Gamma0(p)) is a cusp form iff the       *)
-(* constant terms of f and of f|W_p vanish (CUSP_FORM_GAMMA0_PRIME). An      *)
-(* element of SL2(Z) whose lower left entry is prime to p is                 *)
-(* gamma (0 -1; 1 j) with gamma in Gamma0(p), and f|(0 -1; 1 j) at z is      *)
-(* f|W_p at (z + j)/p (SLASH_FRICKE_TRANSLATE). Since                        *)
-(* H(-1/(2z)) = 16 z^8 H(z), that is H|W_2 = H/16 (LEV2H_FRICKE), H is a     *)
-(* cusp form (LEV2H_CUSP_FORM). The dimension of S_k(Gamma0(2)) is that of   *)
-(* M_k(Gamma0(2)) minus the two cusps (FDIM_MODULAR_FORM_GAMMA0), and the    *)
-(* products H F^((k-8-4j)/2) G^j are an independent family of that size      *)
-(* (CUSP_LEVEL_TWO_FBASIS).                                                  *)
-(*                                                                           *)
-(* The newform. The old space of level 2 and weight 8 is 0, since            *)
-(* S_8(SL2(Z)) = 0 (OLDSPACE_2_8_ZERO), and S_8(Gamma0(2)) is spanned by H   *)
-(* (CUSP_FORM_LEVEL_TWO_8). So H is a Hecke eigenform and a normalized       *)
-(* newform (NORMNEW_LEV2H). Hence its coefficients a(n) are multiplicative   *)
-(* (LEV2H_MULTIPLICATIVE), a(2^e n) = (-8)^e a(n) (LEV2H_COEFF_POW2),        *)
-(* a(p^(r+1)) = a(p) a(p^r) - p^7 a(p^(r-1)) for odd primes p                *)
-(* (LEV2H_PRIME_POWER), and Lambda(H, 8 - s) = Lambda(H, s)                  *)
-(* (LEV2H_FUNCTIONAL_EQUATION).                                              *)
-(* ========================================================================= *)
 (* Pruned for this repository: 10 of the 77 theorems of this file are kept.  *)
 
 needs "FLT/mf_gamma0idx.ml";;
@@ -60,11 +5,6 @@ let mf_gamma02_saved_interface = !the_interface;;
 prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
-
-(* ------------------------------------------------------------------------- *)
-(* Products of q-expansions on Gamma0(N): Cauchy products, orders at         *)
-(* infinity and leading coefficients.                                        *)
-(* ------------------------------------------------------------------------- *)
 
 let QEXP1_GAMMA0 = prove
  (`!k N f. modular_form k (congruence_subgroup_0 N) f ==> qexp1 f`,
@@ -166,7 +106,4 @@ let QEXP1_LEV2 = prove
   MESON_TAC[QEXP1_GAMMA0; LEV2F_MODULAR_FORM; LEV2G_MODULAR_FORM;
             EISNORM_GAMMA0_2]);;
 
-(* ------------------------------------------------------------------------- *)
-(* Consequences for the coefficients and the L-function of H.                *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_gamma02_saved_interface;;

@@ -1,11 +1,8 @@
 (* ========================================================================= *)
-(* The function field of X_0(N) for squarefree N: x0_function_field_full     *)
-(* over Q at N is the subfield of Q((q)) generated over the constants by j   *)
-(* and the j(q^p) for the primes p dividing N. Core: for f nonzero and       *)
-(* distinct primes p, q, j(q^(pqf)) lies in any subfield containing the      *)
-(* constants, j(q^(qf)) and j(q^(pf)). No new definitions, overloads or      *)
-(* infix. Numeral priority: num, pinned after the needs; prioritize_real at  *)
-(* the end, then the interface is restored.                                  *)
+(* For f nonzero and distinct primes p, q, j(q^(pqf)) lies in any subfield   *)
+(* containing the constants, j(q^(qf)) and j(q^(pf)). No new definitions,    *)
+(* overloads or infix. Numeral priority: num, pinned after the needs;        *)
+(* prioritize_real at the end, then the interface is restored.               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 3 theorems of this file is kept.     *)
 
@@ -227,9 +224,7 @@ prioritize_num();;
 (* two separable polynomials with coefficients in that subfield to           *)
 (* polynomials whose only common root is the image of j(q^(pqf))             *)
 (* (POLY_UNIQUE_COMMON_ROOT_IN_BASE). Local lets: FA_SLOT_SEP and            *)
-(* FA_SLOT_ROOTS are copies of the local lets QH_SLOT_SEP and QH_SLOT_ROOTS  *)
-(* of FLT/modcurve_jqprimeadjoin.ml; FA_SLOT_MEET compares the two root      *)
-(* lists by order.                                                           *)
+(* FA_SLOT_ROOTS; FA_SLOT_MEET compares the two root lists by order.         *)
 (* ------------------------------------------------------------------------- *)
 
 let LAURENT_QEXPAND_JQ_IN_SUBFIELD_OF_DIV_PRIMES =
@@ -829,11 +824,6 @@ let LAURENT_QEXPAND_JQ_IN_SUBFIELD_OF_DIV_PRIMES =
   ASM_SIMP_TAC[MULT_EQ_0] THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[ARITH_RULE `((p:num) * q) * p * q * f = p * p * q * q * f`] THEN
   ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* FULL_EQ_ADJOIN_PRIMES: for N squarefree, the function field of X_0(N)     *)
-(* is generated over the constants by j and the j(q^p), p prime dividing N.  *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

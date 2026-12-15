@@ -1,26 +1,17 @@
 (* ========================================================================= *)
-(* Lemmas on algebras, fields of fractions and valuation rings: algebras of  *)
-(* finite type up to the values of the structure map, the universal          *)
-(* property of a field of fractions, and the valuation subrings of the       *)
-(* field of fractions of a Dedekind domain.                                  *)
+(* Lemmas on algebras and fields of fractions: algebras of finite type up to *)
+(* the values of the structure map and the universal property of a field of  *)
+(* fractions.                                                                *)
 (*                                                                           *)
 (*   FINITE_TYPE_ALGEBRA_EQ                                                  *)
 (*     an algebra of finite type stays one when its structure map is         *)
 (*     replaced by a map with the same values on the carrier;                *)
 (*   FIELD_OF_FRACTIONS_UNIVERSAL                                            *)
 (*     a ring homomorphism from a domain r that sends every nonzero          *)
-(*     element to a unit extends to a field of fractions of r;               *)
-(*   DEDEKIND_VALUATION_SUBRINGS_EQ                                          *)
-(*     two proper valuation subrings of a field K that contain a             *)
-(*     Dedekind subring a with field of fractions K, and whose maximal       *)
-(*     ideals have comparable contractions to a, are equal.                  *)
+(*     element to a unit extends to a field of fractions of r.               *)
 (*                                                                           *)
-(* The same lemmas stand under the same names in the files on schemes where  *)
-(* they were first proved (FLT/schememorphisms.ml,                           *)
-(* FLT/genericfibredense.ml and FLT/smoothcurves.ml); this file gives        *)
-(* them to users that need no schemes. It needs Library/ringtheory.ml,       *)
-(* Algebra/algebras.ml and the files on Dedekind domains and valuation       *)
-(* rings of ANT.                                                             *)
+(* The file needs Library/ringtheory.ml, Algebra/algebras.ml and the files   *)
+(* on Dedekind domains and valuation rings of ANT.                           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 3 theorems of this file are kept.    *)
 
@@ -38,8 +29,7 @@ prioritize_real();;
 prioritize_num();;
 type_invention_error := false;;
 
-(* Generic lemmas on finite type algebras; finite type cancels an          *)
-(* isomorphism on the left (FINITE_TYPE_ALGEBRA_ISOMORPHISM_CANCEL).       *)
+(* Generic lemmas on finite type algebras.                                 *)
 
 let FINITE_TYPE_ALGEBRA_EQ = prove
  (`!r s (h:A->B) h'.

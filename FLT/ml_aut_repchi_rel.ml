@@ -46,12 +46,13 @@
 (* a class d with d d [n] in H is ph (chi n)^ex (MLRPC_DIAMOND_ROOT), so rho *)
 (* has the traces ph (chi l)^ex ph (a_l(f)). THE CORES are stated for such   *)
 (* f, chi, ph, rho without any Hecke ring. At a prime q that divides L once: *)
-(*  - chi ramified at q (MLRPC_CORE_RAMIFIED of FLT/                         *)
-(*    ml_aut_repchi_pw.ml): the theorem ML_G6 of FLT/mg_g6.ml at the         *)
-(*    level L ra, ra an auxiliary prime, gives a representation r over a     *)
-(*    discrete valuation ring o2 over a with the two relations; i o rho is   *)
-(*    conjugate to the twist of r by the character sg |-> ph (chi n)^ex, n   *)
-(*    the exponent of sg on the L-th roots of unity (MLRPC_TWIST_COMPARE,    *)
+(*  - chi ramified at q (MLRPC_CORE_RAMIFIED of                              *)
+(*    FLT/ml_aut_repchi_pw.ml): the theorem ML_G6 of FLT/mg_g6.ml            *)
+(*    at the level L ra, ra an auxiliary prime, gives a representation r     *)
+(*    over a discrete valuation ring o2 over a with the two relations; i o   *)
+(*    rho is conjugate to the twist of r by the character sg |-> ph (chi     *)
+(*    n)^ex, n the exponent of sg on the L-th roots of unity                 *)
+(*    (MLRPC_TWIST_COMPARE,                                                  *)
 (*    by GALOIS_REP_ADIC_EQUIV_OF_CHARPOLY_FROBENIUS_UNCOND), and the        *)
 (*    relations pass to rho (MLRPC_REL_TRANSFER);                            *)
 (*  - chi trivial at q and ph (a_q(f))^2 not a value of the character        *)
@@ -152,7 +153,7 @@ prioritize_real();;
 type_invention_error := false;;
 (* MLCHI_COMMON_EIGENFORM, MLCHI_NORMALIZED_EIGENFORM, MLCHI_IN_UNITS;
    GALOIS_REP_ADIC_EQUIV_OF_CHARPOLY_FROBENIUS_UNCOND (galrepfrob.ml),
-   ia_theta_frob, ia_tw_alpha (iaavoid.ml), tw_set (twtower.ml), the
+   ia_theta_frob, ia_tw_alpha (iaavoid.ml), tw_set, the
    bridge to the forms of Modular/ (mf_modular_bridge.ml) *)
 needs "FLT/ml_aut_chi.ml";;
 prioritize_int();;

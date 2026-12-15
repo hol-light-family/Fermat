@@ -1,34 +1,11 @@
 (* ========================================================================= *)
-(* Galois descent for the base change of a subfield of Laurent series        *)
-(* over Q.  Let F0 be a subfield of Q((q)), G a finite group acting on F0    *)
-(* by Q-automorphisms d g, F1 the subfield of F0 fixed by G, and dl a lift   *)
-(* of the action to the base change laurent_base_change (rational_field,l)   *)
-(* h F0 over a field l of characteristic zero, compatible with the           *)
-(* coefficient map.  Then an element of the base change of F0 is fixed by    *)
-(* every dl g iff it lies in the base change of F1.                          *)
+(* The base change of a subfield of Laurent series over Q.                   *)
 (*                                                                           *)
-(* The main statement:                                                       *)
-(*   FORALL_ALG_EQUIV_LAURENT_BASE_CHANGE_APPLY_EQ_IFF_MEM_OF_FIXED_FIELD.   *)
-(*                                                                           *)
-(* The action d and its lift dl are group_homomorphisms into                 *)
-(* galois_group(rational_field, subring_generated (laurent_field             *)
-(* rational_field) (ring_carrier f0)) (laurent_const rational_field) and     *)
-(* galois_group(l, laurent_base_change (rational_field,l) h f0)              *)
-(* (laurent_const l); the coefficient map is laurent_coeffmap                *)
-(* (rational_field,l) h; the fields F0, F1 are f0 (ring_carrier f0           *)
-(* subfield_of laurent_field rational_field) and f1 (ring_carrier f1 SUBSET  *)
-(* ring_carrier f0).                                                         *)
-(* Proof: <= lifts fixedness through the span of the coefficient image;      *)
-(* for => write x * b = a with a, b in that span, take the norm N of b       *)
-(* over G, so that N and x * N are fixed span elements, and descend them     *)
-(* through a Q-independent family of l.                                      *)
-(* The other theorems are general lemmas; copies of lemmas of other files:   *)
-(*   LAURENT_COEFF_SUM_FINITE (LAURENT_COEFF_RING_SUM of                     *)
-(*   FLT/ectatemodeval.ml), LAURENT_COEFF_CONST_MUL_BOUNDED (a local         *)
-(*   lemma of FLT/modcurve_jq.ml), RING_SUM_MUL_REGROUP_IMAGE,               *)
-(*   LAURENT_BASE_CHANGE_SPAN_REP, LAURENT_CONST_RATIONAL_FIXED,             *)
-(*   RING_SUM_MUL_SCALAR_CROSS, LAURENT_COEFFMAP_SPAN_RING_SUM_IN and        *)
-(*   LAURENT_BASE_CHANGE_SPAN_MUL (local lemmas of                           *)
+(* The theorems are general lemmas; copies of lemmas of other files:         *)
+(*   LAURENT_COEFF_SUM_FINITE (LAURENT_COEFF_RING_SUM),                      *)
+(*   LAURENT_COEFF_CONST_MUL_BOUNDED (a local lemma of FLT/modcurve_jq.ml),  *)
+(*   RING_SUM_MUL_REGROUP_IMAGE, LAURENT_BASE_CHANGE_SPAN_REP and            *)
+(*   LAURENT_CONST_RATIONAL_FIXED (local lemmas of                           *)
 (*   FLT/modcurve_basechangeauto.ml).                                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 10 of the 21 theorems of this file are kept.  *)
@@ -194,8 +171,8 @@ let modcurve_basechangefix_saved_interface = !the_interface;;
 prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
-(* LAURENT_COEFF_SUM_FINITE: coefficients of a finite sum of Laurent         *)
-(* series (copy of LAURENT_COEFF_RING_SUM of FLT/ectatemodeval.ml).          *)
+(* LAURENT_COEFF_SUM_FINITE: coefficients of a finite sum of Laurent series  *)
+(* (copy of LAURENT_COEFF_RING_SUM).                                         *)
 (* ------------------------------------------------------------------------- *)
 
 let LAURENT_COEFF_SUM_FINITE = prove
@@ -927,11 +904,5 @@ let RING_PRODUCT_SUBFIELD_GENERATED_EQ = prove
    [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
   SIMP_TAC[RING_PRODUCT_SUBRING_GENERATED; SUBRING_SUBFIELD_GENERATED] THEN
   AP_THM_TAC THEN AP_TERM_TAC THEN ASM SET_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* LAURENT_BASE_CHANGE_GROUP_FIXED_MEM: an element of the base change        *)
-(* of f0 fixed by every dl g lies in the base change of f1 (the norm         *)
-(* argument).                                                                *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_basechangefix_saved_interface;;

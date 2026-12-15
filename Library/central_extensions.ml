@@ -44,14 +44,14 @@
 (* SL_2 over finite fields and over Z/n.                                     *)
 (*   SPECIAL_LINEAR_GROUP_2_INTEGER_MOD_PERFECT: SL_2(Z/q) is perfect for a  *)
 (*     prime q >= 5;                                                         *)
-(*   SL2_INTEGER_HOMOMORPHISM_TRIVIAL, SPECIAL_LINEAR_GROUP_2_INTEGER_MOD_   *)
-(*     POW_IN_DERIVED_SUBGROUP: a homomorphism on SL_2(Z) that kills         *)
-(*     [1,1;0,1] is trivial, so x^n lies in the derived subgroup of          *)
-(*     SL_2(Z/n) for every x;                                                *)
-(*   QUADRATIC_EXTENSION_RING_EXISTS, .._FIELD_EXISTS, .._MATRIX_            *)
-(*     REPRESENTATION: the ring r[X]/(X^2 - b X - c) on the pairs, a field   *)
-(*     when r is a field and the polynomial has no root in r, with its norm  *)
-(*     and its regular representation by 2 x 2 matrices;                     *)
+(*   SL2_INTEGER_HOMOMORPHISM_TRIVIAL,                                       *)
+(*     SPECIAL_LINEAR_GROUP_2_INTEGER_MOD_POW_IN_DERIVED_SUBGROUP: a         *)
+(*     homomorphism on SL_2(Z) that kills [1,1;0,1] is trivial, so x^n lies  *)
+(*     in the derived subgroup of SL_2(Z/n) for every x;                     *)
+(*   QUADRATIC_EXTENSION_RING_EXISTS, .._FIELD_EXISTS,                       *)
+(*     .._MATRIX_REPRESENTATION: the ring r[X]/(X^2 - b X - c) on the pairs, *)
+(*     a field when r is a field and the polynomial has no root in r, with   *)
+(*     its norm and its regular representation by 2 x 2 matrices;            *)
 (*   SPECIAL_LINEAR_GROUP_2_ELEMENT_ORDER_CARD_SUB_1, .._CARD_ADD_1: for a   *)
 (*     finite field k with q elements SL_2(k) has elements of order q - 1    *)
 (*     and q + 1;                                                            *)
@@ -138,7 +138,7 @@ let QUOTIENT_GROUP_ISOMORPHIC_SAME_TYPE = prove
 (* coset and every transfer element of c is c.                               *)
 (* ------------------------------------------------------------------------- *)
 
-(* Library form of GROUP_TRANSFER_HOMOMORPHISM (FLT/grouptransfer.ml).       *)
+(* Library form of GROUP_TRANSFER_HOMOMORPHISM.                              *)
 let GROUP_HOMOMORPHISM_TRANSFER = prove
  (`!(G:A group) h (H:B group) (f:A->B).
         abelian_group H /\ h subgroup_of G /\

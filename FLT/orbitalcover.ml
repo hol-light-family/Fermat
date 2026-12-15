@@ -3,12 +3,7 @@
 (* R with finite residue field, 4 <> 0 and fraction field K, a regular       *)
 (* semisimple c in GL_2(K) and d <> 0, the x with d (x^-1 c x) integral lie  *)
 (* in finitely many double cosets Z(c) y GL_2(R) (split case by              *)
-(* diagonalisation, elliptic case by the entry bounds of a nonsquare         *)
-(* discriminant); with bounded denominators of finitely many translates this *)
-(* gives double coset representatives for an orbital integral over K_v.      *)
-(* Copies: LOCAL_SQUARE_ONE_PLUS_FOUR and LOCAL_APPROX_TIMES_SQUARE are      *)
-(* local lets of FLT/localbasechange.ml, promoted here as                    *)
-(* theorems.                                                                 *)
+(* diagonalisation).                                                         *)
 (* ------------------------------------------------------------------------- *)
 (* Pruned for this repository: 15 of the 27 theorems of this file are kept.  *)
 
@@ -438,8 +433,7 @@ let INTEGRAL_UNITS_SET_MUL = prove
   MATCH_MP_TAC INTEGRAL_MATRIX_SET_RING_MATRIX_MUL THEN
   ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[GENERAL_LINEAR_GROUP]);;
 
-(* The split and diagonal cases; local square lemmas; the entry bounds of    *)
-(* the elliptic case.                                                        *)
+(* The split and diagonal cases.                                             *)
 
 let RING_MAT2_UPPER_CONJ_DIAGONAL = prove
  (`!(K:A ring) p q s l1 l2.

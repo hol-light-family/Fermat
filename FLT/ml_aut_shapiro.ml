@@ -1,25 +1,20 @@
 (* ========================================================================= *)
 (* Modularity lifting, the automorphic side: SHAPIRO'S LEMMA WITH THE HECKE  *)
-(* OPERATORS for the functions on the projective line over F_q and on the    *)
-(* ordered pairs of distinct lines of F_q^2, at a level group Gamma_H(N),    *)
-(* any subgroup H of the units modulo N (q a prime not dividing N).          *)
+(* OPERATORS for the functions on the projective line over F_q, at a level   *)
+(* group Gamma_H(N), any subgroup H of the units modulo N (q a prime not     *)
+(* dividing N).                                                              *)
 (*                                                                           *)
 (*   ML_COEFF_SHAPIRO_P1     a system of eigenvalues occurs in               *)
 (*                           H^1(Gamma_H(N), k[P^1(F_q)]) iff it occurs in   *)
 (*                           Hom(Gamma_H'(N q), k), H' the preimage of H     *)
 (*                           modulo N q                                      *)
-(*   ML_COEFF_SHAPIRO_TORUS  it occurs in H^1(Gamma_H(N), k[X]), X the       *)
-(*                           ordered pairs of distinct lines, iff it occurs  *)
-(*                           in Hom(Gamma_H''(N q^2), k), H'' the preimage   *)
-(*                           of H modulo N q^2                               *)
 (*                                                                           *)
 (* The systems and their occurrence are ml_coeff_eigen and ml_h1_eigen of    *)
 (* the file ml_aut_defs.ml; on the left the Hecke operator T_l is twisted by *)
-(* diag(l,1). Both statements come with the isomorphisms behind them         *)
-(* (MLSHAP_P1_SHAPIRO, MLSHAP_TORUS_SHAPIRO: they carry the Hecke operator   *)
-(* of every l prime to q to T_l, over every ring k) and with their forms at  *)
-(* the full unit group, the level groups Gamma_0                             *)
-(* (MLSHAP_COEFF_SHAPIRO_P1_TOP, MLSHAP_COEFF_SHAPIRO_TORUS_TOP).            *)
+(* diag(l,1). The statement comes with the isomorphism behind it             *)
+(* (MLSHAP_P1_SHAPIRO: it carries the Hecke operator of every l prime to q   *)
+(* to T_l, over every ring k) and with its form at the full unit group, the  *)
+(* level groups Gamma_0 (MLSHAP_COEFF_SHAPIRO_P1_TOP).                       *)
 (*                                                                           *)
 (* HOW THE PROOFS GO. Sections 1 and 2 are general. For a group G that acts  *)
 (* transitively on a set xs with a point x0, the class of a crossed          *)
@@ -29,10 +24,7 @@
 (* a pair (s2,c), s2 transitive on xs and the twist not changing the value   *)
 (* at x0, becomes the transfer from the stabilizer in s2 to the stabilizer,  *)
 (* composed with c (MLSHAP_PERM_HECKE, MLSHAP_PERM_SHAPIRO_HECKE: a section  *)
-(* of the right cosets of s2 is taken inside the stabilizer). Many lemmas of *)
-(* sections 1 to 3 are local lemmas of the proofs of the files               *)
-(* cohshapiroind.ml, cohshapirohecke.ml, cohfricke.ml and cohheckeeig.ml     *)
-(* (the case H = 1 of the projective line), stated here as theorems. Section *)
+(* of the right cosets of s2 is taken inside the stabilizer). Section        *)
 (* 3: the projective line; the stabilizer of the first line in Gamma_H(N) is *)
 (* Gamma_H'(N q); Gamma_H(N) INTER Gamma^0(l) is transitive; the twist by    *)
 (* diag(l,1) holds for every module of GL2(Z/m) (MLSHAP_RED_TWIST). Section  *)
@@ -41,8 +33,8 @@
 (* identifies with Gamma_H''(N q^2); the transfer sums correspond under a    *)
 (* group isomorphism (MLSHAP_TRANSFER_SUM_ISOMORPHISM) and the composition   *)
 (* with it is an isomorphism of the modules of homomorphisms                 *)
-(* (MLSHAP_HOM_PRECOMPOSE_ISOMORPHISM). Sections 4 and 6: the two            *)
-(* statements, by MLSHAP_EIGEN_TRANSPORT.                                    *)
+(* (MLSHAP_HOM_PRECOMPOSE_ISOMORPHISM). Section 4: the statement, by         *)
+(* MLSHAP_EIGEN_TRANSPORT.                                                   *)
 (*                                                                           *)
 (* New constants: ml_line_pairs, ml_line_pairs_ind, ml_line_pairs_base.      *)
 (*                                                                           *)
@@ -52,8 +44,9 @@
 (* HCOH_H1_SPACE_REPRESENTATIVE,                                             *)
 (* COHCARRIER_GAMMA_H_UPPER_RIGHT_COSETS_FINITE, and through it the files of *)
 (* hcoh_h1 and of the level groups (cohtransferhecke.ml, cohheckeh1.ml,      *)
-(* cohheckedclass.ml, cohindex.ml, cohlevelmaps.ml, cohcarrier.ml,           *)
-(* cohlevel.ml). cohlowersym.ml: GROUP_TRANSFER_SUM_SECTION.                 *)
+(* cohheckedclass.ml, cohlevelmaps.ml, cohcarrier.ml, cohlevel.ml).          *)
+(* cohcarrier_base.ml: cohcarrier_pre_h. cohcarrier_calculus.ml:             *)
+(* GROUP_TRANSFER_SUM_SECTION.                                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 88 of the 99 theorems of this file are kept.  *)
 
@@ -1718,8 +1711,7 @@ let MLSHAP_H1PI_IN = prove
   EXISTS_TAC `f:K->B` THEN
   ASM_SIMP_TAC[CARRIER_SUBGROUP_GENERATED_SUBGROUP]);;
 
-(* The first cohomology module of a G-module is a module (a local lemma of   *)
-(* cohheckeeig.ml).                                                          *)
+(* The first cohomology module of a G-module is a module.                    *)
 let MLSHAP_MODULE_H1_SPACE = prove
  (`!(r:A ring) (G:K group) (M:B group#(A->B->B)) (act:K->B->B).
         group_module r G M act ==> module r (hcoh_h1_space G M act)`,
@@ -2022,10 +2014,8 @@ let MLSHAP_PERM_HECKE = prove
   ASM_SIMP_TAC[RESTRICTION; GROUP_INV_INV]);;
 
 (* The transfer element does not change when the group is replaced by the   *)
-(* group of a subgroup (the tree has this as                                 *)
-(* GROUP_TRANSFER_ELEMENT_SUBGROUP_GENERATED in a file that is not loaded    *)
-(* here), and it lies in the subgroup h for the left cosets of h in a        *)
-(* subgroup st.                                                              *)
+(* group of a subgroup, and it lies in the subgroup h for the left cosets of *)
+(* h in a subgroup st.                                                       *)
 let MLSHAP_TRANSFER_ELEMENT_SUBGROUP = prove
  (`!(G:K group) s gg xc.
         group_transfer_element (subgroup_generated G s) gg xc =
@@ -2233,10 +2223,7 @@ let MLSHAP_EIGEN_TRANSPORT = prove
 (* 3. The projective line over the integers modulo a prime q (the lines of   *)
 (* (Z/q)^2, cuspidal_projline q) under the level groups acting through the   *)
 (* reduction modulo q. The base point is the line of the first basis vector, *)
-(* the set of the vectors v with v$2 = 0. The lemmas MLSHAP_PROJLINE_*,      *)
-(* MLSHAP_RED_*, MLSHAP_LINE1_*, MLSHAP_LINE_UNIT, MLSHAP_INV_21 and         *)
-(* MLSHAP_DIAG_* are the local lemmas of the two files cohshapiroind.ml and  *)
-(* cohshapirohecke.ml, made top-level theorems.                              *)
+(* the set of the vectors v with v$2 = 0.                                    *)
 (* ========================================================================= *)
 
 (* The projective line in terms of ring_vector.                              *)
@@ -3358,12 +3345,10 @@ let MLSHAP_P1_HECKE_FACTS = prove
     CONV_TAC INTEGER_RULE]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Shapiro's lemma for the projective line at the level group Gamma_H(N):    *)
-(* an isomorphism from H^1(Gamma_H(N), k[P^1(F_q)]) onto the homomorphisms   *)
-(* from Gamma_H'(N q) to k that carries the Hecke operator of every l prime  *)
-(* to q (twisted by diag(l,1)) to the Hecke operator T_l. For H = 1 and l    *)
-(* prime this is HCOH_SHAPIRO_IND_KER_UNITS_LINEAR, without its hypothesis   *)
-(* on the twist.                                                             *)
+(* Shapiro's lemma for the projective line at the level group Gamma_H(N): an *)
+(* isomorphism from H^1(Gamma_H(N), k[P^1(F_q)]) onto the homomorphisms from *)
+(* Gamma_H'(N q) to k that carries the Hecke operator of every l prime to q  *)
+(* (twisted by diag(l,1)) to the Hecke operator T_l.                         *)
 (* ------------------------------------------------------------------------- *)
 
 let MLSHAP_P1_SHAPIRO = prove
@@ -4115,9 +4100,7 @@ let MLSHAP_GAMMA_UPPER_PAIRS_TRANSITIVE = prove
   ASM_SIMP_TAC[MLSHAP_LINE1_IN; MLSHAP_LINE2]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The matrix diag(u,1), u a unit, fixes the first and the second line, so   *)
-(* its action on the functions on the pairs does not change the value at the *)
-(* base point.                                                               *)
+(* The matrix diag(u,1), u a unit, fixes the first and the second line.      *)
 (* ------------------------------------------------------------------------- *)
 
 let MLSHAP_DIAG_LINES = prove
@@ -4433,9 +4416,8 @@ let MLSHAP_HOM_PRECOMPOSE_ISOMORPHISM = prove
     COND_CASES_TAC THEN ASM_SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The preimage of a preimage is the preimage, and cohcarrier_conj_upper l   *)
-(* is a homomorphism on the part of Gamma_H(M) INTER Gamma^0(q) cut out by   *)
-(* Gamma^0(l), l prime to q.                                                 *)
+(* cohcarrier_conj_upper l is a homomorphism on the part of Gamma_H(M) INTER *)
+(* Gamma^0(q) cut out by Gamma^0(l), l prime to q.                           *)
 (* ------------------------------------------------------------------------- *)
 
 let MLSHAP_CONJ_UPPER_HOMOMORPHISM = prove
@@ -4503,12 +4485,6 @@ let MLSHAP_CONJ_UPPER_HOMOMORPHISM = prove
    [REWRITE_TAC[GSYM num_coprime] THEN ONCE_REWRITE_TAC[COPRIME_SYM] THEN
     ASM_REWRITE_TAC[];
     CONV_TAC INTEGER_RULE]);;
-
-(* ========================================================================= *)
-(* 6. The statement for the pairs of lines: a system of eigenvalues occurs   *)
-(* in H^1(Gamma_H(N), k[pairs of lines modulo q]) iff it occurs in           *)
-(* Hom(Gamma_H''(N q^2), k), H'' the preimage of H modulo N q^2.             *)
-(* ========================================================================= *)
 
 the_interface := ml_aut_shapiro_saved_interface;;
 type_invention_error := ml_aut_shapiro_saved_tie;;

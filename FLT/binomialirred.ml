@@ -1,8 +1,3 @@
-(* ========================================================================= *)
-(* Irreducible binomials: X^n - a is irreducible over a field k when an      *)
-(* additive valuation-like map v has v(a) coprime to n, and it is then the   *)
-(* minimal polynomial of an n-th root of a in a field extension.             *)
-(* ========================================================================= *)
 (* Pruned for this repository: 2 of the 4 theorems of this file are kept.    *)
 
 needs "Library/fieldtheory.ml";;

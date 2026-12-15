@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* Lemmas on real series, on reflected intervals and derivatives, and on     *)
-(* periodic functions of the argument that the proofs of this repository use *)
-(* beside Multivariate/realanalysis.ml.                                      *)
+(* periodic functions of the argument beside Multivariate/realanalysis.ml.   *)
 (* ========================================================================= *)
 
 needs "Multivariate/realanalysis.ml";;

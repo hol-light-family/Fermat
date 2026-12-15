@@ -1,12 +1,6 @@
 (* ========================================================================= *)
-(* Place specializations and Frobenius elements of a power of q. A Frobenius *)
-(* element at a place of Qbar lying over q exists over (rational_field,k) h; *)
-(* a Frobenius element for q EXP n is ITER n of a q-Frobenius composed with  *)
-(* an inertia element; so for a place specialization sp                      *)
-(* (FLT/modcurve_placespecdef.ml) the moved place of s has image the n-th    *)
-(* iterate of the geometric Frobenius on places, and both reductions of a    *)
-(* moved place of level N * q are moved by the n-th power of arith_frob_c.   *)
-(* No new definitions.                                                       *)
+(* A Frobenius element at a place of Qbar lying over q exists over           *)
+(* (rational_field,k) h. No new definitions.                                 *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 4 theorems of this file is kept.     *)
 
@@ -102,9 +96,5 @@ let QBAR_IS_FROBENIUS_AT_RATIONAL_EXISTS = prove
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN
   REWRITE_TAC[is_frobenius_at; decomposition_group] THEN
   ASM_SIMP_TAC[GALOIS_GROUP_RATIONAL]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Place specializations and Frobenius powers                                 *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := placespecfrobpow_saved_interface;;

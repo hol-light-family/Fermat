@@ -6,15 +6,12 @@
 (* r, not 0, with m x = x; put d = det m. Then                               *)
 (*                                                                           *)
 (*   RING_MATRIX_FIXED_VECTOR_REL1   (m - 1) (m - d) = 0;                    *)
-(*   RING_MATRIX_FIXED_VECTOR_REL2   (c n - e) (m - d) = 0 for every matrix  *)
-(*                                   n over r and scalars c, e of r with     *)
-(*                                   c (n x) = e x;                          *)
 (*   RING_MATRIX_FIXED_VECTOR_REL3   (n - e) (m - d) = 0 for every matrix n  *)
 (*                                   over r with n x = e x.                  *)
 (*                                                                           *)
 (* The first is the theorem of Cayley and Hamilton for m, whose trace is     *)
-(* 1 + d because det (m - 1) = 0. For the others: (m - 1) (m - d) = 0 puts   *)
-(* the image of m - d into the kernel of m - 1, on which c n acts as e (the  *)
+(* 1 + d because det (m - 1) = 0. For the other: (m - 1) (m - d) = 0 puts    *)
+(* the image of m - d into the kernel of m - 1, on which n acts as e (the    *)
 (* kernel is the line of x, unless m = 1, and then d = 1 and m - d = 0).     *)
 (* The proofs are computations with the eight entries and the two            *)
 (* coordinates of x in the integral domain. The relations are those that the *)
@@ -39,7 +36,7 @@ prioritize_num();;
 type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
-(* The end of the three proofs: the assumptions without matrix entries       *)
+(* The end of the two proofs: the assumptions without matrix entries         *)
 (* imply the goal in every integral domain.                                  *)
 (* ------------------------------------------------------------------------- *)
 

@@ -1,13 +1,5 @@
 (* -------------------------------------------------------------------------- *)
-(* The full-level function fields of levels p * p and p * p * l (p, l         *)
-(* distinct primes) are generated over the constants by finitely many         *)
-(* q-expansions of j.                                                        *)
-(* Main statements: X0_FUNCTION_FIELD_FULL_SQ,                               *)
-(* X0_FUNCTION_FIELD_FULL_SQ_MUL_PRIME.                                      *)
-(* General lemmas: DIVIDES_PRIME_SQ, DIVIDES_PRIME_SQ_MUL_PRIME; helpers      *)
-(* MODULAR_PHIGEN_SLOT_SEPARABLE, MODULAR_PHIGEN_SLOT_ROOTS (promoted copies  *)
-(* of local lets of FLT/modcurve_jqprimeadjoin.ml) and                        *)
-(* LAURENT_QEXPAND_JQ_MUL_PRIMES_IN_SUBFIELD.                                 *)
+(* Helpers MODULAR_PHIGEN_SLOT_SEPARABLE and MODULAR_PHIGEN_SLOT_ROOTS.      *)
 (* -------------------------------------------------------------------------- *)
 (* Pruned for this repository: 2 of the 7 theorems of this file are kept.    *)
 
@@ -212,9 +204,7 @@ prioritize_num();;
 
 (* The X-slice at j(q^(p d)) of a monic modular polynomial datum for p,
    mapped to a field L with an element z of order p q: a separable
-   polynomial over the Laurent series of L. A promoted copy of the local
-   let QH_SLOT_SEP of LAURENT_QEXPAND_JQ_IN_ADJOIN_PRIMES in
-   FLT/modcurve_jqprimeadjoin.ml. *)
+   polynomial over the Laurent series of L. *)
 let MODULAR_PHIGEN_SLOT_SEPARABLE = prove
  (`!(L:B ring) (h:real->B) z p q (c:num->num->int) m d P.
         field L /\ ring_homomorphism(rational_field,L) h /\
@@ -332,8 +322,7 @@ let MODULAR_PHIGEN_SLOT_SEPARABLE = prove
   ONCE_REWRITE_TAC[MULT_SYM] THEN ASM_SIMP_TAC[DIV_MULT]);;
 
 (* The same slice splits, with roots j(q^(p p d)) and j(z^(b q) q^d) for
-   b < p. A promoted copy of the local let QH_SLOT_ROOTS of
-   LAURENT_QEXPAND_JQ_IN_ADJOIN_PRIMES in FLT/modcurve_jqprimeadjoin.ml. *)
+   b < p. *)
 let MODULAR_PHIGEN_SLOT_ROOTS = prove
  (`!(L:B ring) (h:real->B) z p q (c:num->num->int) m d P.
         field L /\ ring_homomorphism(rational_field,L) h /\

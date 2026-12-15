@@ -1,7 +1,5 @@
 (* ========================================================================= *)
-(* Valuation subrings, continued: the residue field at a place of an         *)
-(* algebraic closure of Q over q as an algebraic closure of GF(q^2), tame    *)
-(* characters of powers, and residues fixed by inertia.                      *)
+(* Valuation subrings, continued: tame characters of powers.                 *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 4 theorems of this file is kept.     *)
 

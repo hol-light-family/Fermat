@@ -16,9 +16,8 @@
 (*   INT_ABS_EQ_UP_TO_PRIME_POWERS    two nonzero integers with the same     *)
 (*        index at every prime other than p have the same absolute value up  *)
 (*        to powers of p (EQ_INDEX).                                         *)
-(*   ISOGENY_TRIPLE_ORDERS_MULT, _GOOD    two statements on natural numbers  *)
+(*   ISOGENY_TRIPLE_ORDERS_MULT    a statement on natural numbers            *)
 (*        used for the orders of a triple at one prime.                      *)
-(* Also the variant of prove for theorems that rest on premises.             *)
 (*                                                                           *)
 (* No new constant.                                                          *)
 (* ========================================================================= *)
@@ -238,8 +237,7 @@ let INT_ABS_EQ_UP_TO_PRIME_POWERS = prove
     REWRITE_TAC[MULT_CLAUSES; ADD_CLAUSES] THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[]]);;
 
-(* The orders at one prime, in numbers: the multiplicative case and the     *)
-(* good case.                                                                *)
+(* The orders at one prime, in numbers: the multiplicative case. *)
 let ISOGENY_TRIPLE_ORDERS_MULT = prove
  (`!p t k iA iB iC ia ib ic iV iW.
         2 <= p /\

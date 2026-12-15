@@ -1,13 +1,3 @@
-(* ========================================================================= *)
-(* Abelian Artin characters as narrow ray class characters: for an abelian   *)
-(* Galois extension l/k of number fields, k without real places, and a       *)
-(* character psi of Gal(l/k), a narrow ray class character chi of a modulus  *)
-(* f exactly divisible by the primes where psi is ramified, with chi equal   *)
-(* to the local values of psi off f, chi trivial iff psi is, chi trivial on  *)
-(* the principal ideals (a) with a = 1 mod f, primitive, and tame (P^2 does  *)
-(* not divide f when the inertia order at P is prime to the residue          *)
-(* characteristic). Proved from the idelic Artin map and its conductor.      *)
-(* ========================================================================= *)
 (* Pruned for this repository: the one theorem of this file is not kept;     *)
 (* the file stays for what it loads and for the parser state that it sets.   *)
 
@@ -26,8 +16,7 @@ type_invention_error := true;;
 (* ------------------------------------------------------------------------- *)
 (* Data: artin_unramified_at, artin_local_value, artin_ideal_value,          *)
 (* artin_abelian_coeff and artin_abelian_lseries; the inertia group and      *)
-(* Frobenius at P are taken at the chosen prime above P, as in               *)
-(* DIVISOR_SYMBOL_ARTIN_RECIPROCITY.                                         *)
+(* Frobenius at P are taken at the chosen prime above P.                     *)
 (* ------------------------------------------------------------------------- *)
 
 let artin_unramified_at = new_definition

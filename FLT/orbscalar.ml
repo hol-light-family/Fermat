@@ -1,11 +1,7 @@
 (* ========================================================================= *)
 (* Orbital integrals and central scalars (local GL_2 statements): twisted    *)
-(* conjugation by a central element (the twisted centralizer of c d and the  *)
-(* twisted orbital integrals of psi composed with left multiplication by c   *)
-(* and psi), Haar normalization and transfer of section functions between    *)
-(* Haar measures normalized on the same set, uniqueness of local orbital     *)
-(* integrals at regular semisimple elements on GL_2(K_p), and the semi-local *)
-(* twisted orbital integral of a central scalar multiple.                    *)
+(* conjugation by a central element (the twisted orbital integrals of psi    *)
+(* composed with left multiplication by c and psi) and Haar normalization.   *)
 (* Hypothesis: the statements on GL_2(K_p) and on GL_2 of the semi-local     *)
 (* fibre ring take the existence of a Haar measure there as an antecedent,   *)
 (* since local_haar and semilocal_haar are choices.                          *)
@@ -195,7 +191,7 @@ let IS_TWISTED_ORBITAL_INTEGRAL_ON_CENTRAL_MUL = prove
   USE_THEN "key" (fun th -> SIMP_TAC[th; IMP_CONJ]));;
 
 (* ------------------------------------------------------------------------- *)
-(* Haar measures normalized on a set and section functions.                  *)
+(* Haar measures normalized on a set.                                        *)
 (* ------------------------------------------------------------------------- *)
 
 (* A locally constant function with compact support on a Hausdorff space is  *)
@@ -317,12 +313,7 @@ let HAAR_MEASURE_NORMALIZE_EXISTS =
   ASM_SIMP_TAC[HAAR_MEASURE_SCALE; MEASURE_SCALE_COMPONENTS] THEN
   MATCH_MP_TAC REAL_MUL_LINV THEN ASM_REAL_ARITH_TAC);;
 
-(* ------------------------------------------------------------------------- *)
-(* Local orbital integrals on GL_2(K_p).                                     *)
-(* ------------------------------------------------------------------------- *)
-
-(* The integral units of GL_2 over the image of a monomorphism (promoted     *)
-(* from a local let of FLT/splitmatching.ml).                                *)
+(* The integral units of GL_2 over the image of a monomorphism.              *)
 
 let INTEGRAL_UNITS_SET_IMAGE_EQ = prove
  (`!(R:A ring) (K:B ring) (h:A->B).
@@ -349,8 +340,7 @@ let INTEGRAL_UNITS_SET_IMAGE_EQ = prove
     REWRITE_TAC[IN_IMAGE] THEN
     ASM_MESON_TAC[RING_MATRIX_MAP_IN_GENERAL_LINEAR_GROUP]]);;
 
-(* The local integral set is the image of GL_2 of the completed integers     *)
-(* (promoted from a local let of FLT/splitmatching.ml).                      *)
+(* The local integral set is the image of GL_2 of the completed integers.    *)
 
 let LOCAL_INTEGRAL_SET_EQ_IMAGE = prove
  (`!(k:A ring) (p:A->bool).
@@ -365,8 +355,7 @@ let LOCAL_INTEGRAL_SET_EQ_IMAGE = prove
   MATCH_MP_TAC INTEGRAL_UNITS_SET_IMAGE_EQ THEN
   REWRITE_TAC[RING_MONOMORPHISM_FRACTIONATE]);;
 
-(* The local integral set is compact and open (promoted from a local let of  *)
-(* FLT/splitmatching.ml).                                                    *)
+(* The local integral set is compact and open.                               *)
 
 let COMPACT_OPEN_LOCAL_INTEGRAL_SET = prove
  (`!(k:A ring) (p:A->bool).
@@ -405,8 +394,7 @@ let COMPACT_OPEN_LOCAL_INTEGRAL_SET = prove
   REWRITE_TAC[RING_OF_INTEGERS] THEN ASM SET_TAC[]);;
 
 (* If GL_2(K_p) has a Haar measure, local_haar is a Haar measure giving the  *)
-(* local integral set the measure 1 (promoted from the local let             *)
-(* FLS_LOCAL_HAAR of FLT/splitmatching.ml).                                  *)
+(* local integral set the measure 1.                                         *)
 
 let LOCAL_HAAR_OF_EXISTENCE = prove
  (`!(k:A ring) (p:A->bool).
@@ -470,12 +458,10 @@ let LOCAL_HAAR_OF_EXISTENCE = prove
   REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The semi-local fibre ring and twisted orbital integrals of scalar         *)
-(* multiples.                                                                *)
+(* The semi-local fibre ring.                                                *)
 (* ------------------------------------------------------------------------- *)
 
-(* Primes in the fibre are nonzero primes (promoted from a local let of      *)
-(* FLT/twistedcutshift.ml).                                                  *)
+(* Primes in the fibre are nonzero primes.                                   *)
 
 let PRIME_FIBRE_NONZERO = prove
  (`!(k:A ring) (l:B ring) h v P.
@@ -508,7 +494,7 @@ let PRIME_FIBRE_NONZERO = prove
   ASM SET_TAC[]);;
 
 (* The semi-local topology: topological ring, Hausdorff, semi-local integers *)
-(* compact and open (promoted from a local let of FLT/twistedcutshift.ml).   *)
+(* compact and open.                                                         *)
 
 let SEMILOCAL_TOPOLOGY = prove
  (`!(k:A ring) (l:B ring) h v.
@@ -604,8 +590,7 @@ let SEMILOCAL_TOPOLOGY = prove
     ASM_SIMP_TAC[FINITE_PRIME_FIBRE] THEN SET_TAC[]]);;
 
 (* GL_2 of the fibre ring is a Hausdorff topological group and the           *)
-(* semi-local integral set is compact and open (promoted from a local let of *)
-(* FLT/twistedcutshift.ml).                                                  *)
+(* semi-local integral set is compact and open.                              *)
 
 let COMPACT_OPEN_SEMILOCAL_INTEGRAL_SET = prove
  (`!(k:A ring) (l:B ring) h v.
@@ -776,9 +761,7 @@ let SECOND_COUNTABLE_SEMILOCAL_TOPOLOGY = prove
   ASM_SIMP_TAC[DEDEKIND_RING_OF_INTEGERS; COUNTABLE_RING_OF_INTEGERS;
                RING_OF_INTEGERS]);;
 
-(* A Galois automorphism maps the primes above v to primes above v (promoted *)
-(* from the local lets of FLT/splitmatching.ml and                           *)
-(* FLT/twistedcutshift.ml).                                                  *)
+(* A Galois automorphism maps the primes above v to primes above v.          *)
 
 let GALOIS_PRIME_FIBRE_IMAGE = prove
  (`!(k:A ring) (l:B ring) (h:A->B) (sg:B->B) v w.
@@ -807,8 +790,7 @@ let GALOIS_PRIME_FIBRE_IMAGE = prove
       MP_TAC(ISPEC `k:A ring` RING_OF_INTEGERS_SUBSET) THEN ASM SET_TAC[];
       ASM SET_TAC[]]]);;
 
-(* sigma_tensor is a ring endomorphism of the fibre ring (promoted from the  *)
-(* local let FLS_SIGMA_TENSOR_HOM of FLT/splitmatching.ml).                  *)
+(* sigma_tensor is a ring endomorphism of the fibre ring.                    *)
 
 let SIGMA_TENSOR_RING_HOMOMORPHISM = prove
  (`!(k:A ring) (l:B ring) (h:A->B) (sg:B->B) (v:A->bool).

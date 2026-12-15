@@ -111,11 +111,9 @@ prioritize_int();;
 prioritize_complex();;
 prioritize_real();;
 prioritize_num();;
-(* Priorities and flag as mg_fibremodel_pifin_coeffred.ml set them here. *)
 let mg_x0model_sumlaw_saved_tie_1 = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/fibremodelpifin_state.ml";;
-(* Priorities and flag as mg_fibremodel_pifin_coeffred.ml set them here. *)
 type_invention_error := mg_x0model_sumlaw_saved_tie_1;;
 needs "FLT/modcurve_cosetslice.ml";;
 needs "FLT/modcurve_gaussvaluation.ml";;

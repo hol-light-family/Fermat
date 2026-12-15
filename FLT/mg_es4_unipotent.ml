@@ -4,10 +4,6 @@
 (* N exactly once (q different from the residue characteristic).             *)
 (*                                                                           *)
 (* The theorems:                                                             *)
-(*   GALOIS_REP_CHARPOLY_BASE_CHANGE_ALONG:                                  *)
-(*     the characteristic                                                    *)
-(*     polynomial of a base change is the image of the characteristic        *)
-(*     polynomial;                                                           *)
 (*   GALOIS_REP_UNIPOTENT_ON_INERTIA_AT_OF_TATE_MODULE_QUOTIENT:             *)
 (*     for                                                                   *)
 (*     ANY abelian group jg with an action of the Galois group by            *)
@@ -23,10 +19,7 @@
 (*     schema in the types of the field k and of the ring a;                 *)
 (*   MG_ES4_UNIPOTENT_ON_INERTIA_AT_ALL_PRIMES: the same in the form of the  *)
 (*     tops (closed over k and p, then over N and sp), for every prime p     *)
-(*     with p = 2 included and the ring on a type variable; its instances    *)
-(*     MG_ES4_UNIPOTENT_ON_INERTIA_AT_TOP (the antecedents (24), (25) of     *)
-(*     ML_H_ML, with ~(p = 2)) and MG_ES4_UNIPOTENT_ON_INERTIA_AT_TOP3       *)
-(*     ((25), (26) of ML_H_ML3, p = 3).                                      *)
+(*     with p = 2 included and the ring on a type variable.                  *)
 (*                                                                           *)
 (* The theorems MG_ES4_.. on J_0 use two theorems of other files:            *)
 (*   (E) EXISTS_GALOIS_REP_OF_POINT_TATE_MODULE_JZERO_QUOTIENT               *)
@@ -227,11 +220,9 @@ let INTEGRAL_DOMAIN_UNIPOTENT_TRACE_DET_2 = prove
 (* ------------------------------------------------------------------------- *)
 (* A 2 x 2 matrix mt over an integral domain with mt (mt v - v) = mt v - v   *)
 (* for two vectors v, w of nonzero determinant has the characteristic        *)
-(* polynomial of the identity (the lemma on a linear map f with              *)
-(* (f - 1)(f - 1) = 0, for matrices, with the two vectors in the place of    *)
-(* all; the module form is MODULE_CHARPOLY_UNIPOTENT_DIM_2 of                *)
-(* FLT/moduletracedet.ml). The local lemma is the statement in the           *)
-(* entries.                                                                  *)
+(* polynomial of the identity (the lemma on a linear map f with (f - 1)(f -  *)
+(* 1) = 0, for matrices, with the two vectors in the place of all). The      *)
+(* local lemma is the statement in the entries.                              *)
 (* ------------------------------------------------------------------------- *)
 
 let RING_MATRIX_CHARPOLY_UNIPOTENT_2 =
@@ -922,12 +913,6 @@ let MG_ES4_UNIPOTENT_ON_INERTIA_AT_ALL_PRIMES = prove
   MATCH_MP_TAC(ISPECL [`k:B ring`; `p:num`; `N:num`; `sp:num->bool`]
     MG_ES4_UNIPOTENT_ON_INERTIA_AT) THEN
   ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The two instances that the tops take: the antecedents (24), (25) of       *)
-(* ML_H_ML (closed over k and p under qbar_setting k, prime p, ~(p = 2)) and *)
-(* (25), (26) of ML_H_ML3 (p = 3).                                           *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_es4_saved_interface;;
 type_invention_error := mg_es4_saved_tie;;

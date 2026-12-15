@@ -13,7 +13,7 @@
 (* are pairwise coprime with sum 0 and, up to powers of p,                   *)
 (* abs Ya = abs sa^p, 2^(4p-4) abs Yb = abs sb^p, abs Yc = abs sc^p.         *)
 (* Proof: the orders at each prime l not p (INT_INDEX_MUL, INT_INDEX_POW,    *)
-(* INT_INDEX_EQ_0, ISOGENY_TRIPLE_ORDERS_MULT, _GOOD; the half sum of        *)
+(* INT_INDEX_EQ_0, ISOGENY_TRIPLE_ORDERS_MULT; the half sum of               *)
 (* squares is coprime to Ya Yb Yc: INT_ZEROSUM_HALF_SQUARES_COPRIME), then   *)
 (* INT_ABS_EQ_UP_TO_PRIME_POWERS.                                            *)
 (*                                                                           *)

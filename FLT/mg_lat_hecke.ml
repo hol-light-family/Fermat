@@ -9,10 +9,10 @@
 (* field of X_1(M) to the one of the upper curve satisfy over the complex    *)
 (* numbers the hypotheses of the theorems on correspondences                 *)
 (* (X1_COMPLEX_HECKE_FIELDS). So the correspondence has a matrix sm on a     *)
-(* basis b of the regular differentials (X1_COMPLEX_HECKE_DIFFERENTIAL_      *)
-(* MATRIX), and the Hecke map on the classes acts on the torus by an integer *)
-(* matrix N with lb x * sm = sum_y N x y * lb y                              *)
-(* (X1_COMPLEX_HECKE_INTEGER_MATRIX).                                        *)
+(* basis b of the regular differentials                                      *)
+(* (X1_COMPLEX_HECKE_DIFFERENTIAL_MATRIX), and the Hecke map on the classes  *)
+(* acts on the torus by an integer matrix N with lb x * sm = sum_y N x y *   *)
+(* lb y (X1_COMPLEX_HECKE_INTEGER_MATRIX).                                   *)
 (* ========================================================================= *)
 
 let mg_lat_hecke_saved_tie = !type_invention_error;;

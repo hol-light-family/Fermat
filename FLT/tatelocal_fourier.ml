@@ -1,10 +1,8 @@
 (* ========================================================================= *)
 (* Tate's local Fourier transform: the modulus |a| of a nonzero a in a       *)
 (* topological field F (the Haar modulus of x |-> a * x on the additive      *)
-(* group), the Fourier transform of f against a character psi for a Haar     *)
-(* measure m, and its behaviour under x |-> a * x.                           *)
-(* The hypothesis second_countable top is added (haar_modulus needs it); the *)
-(* local fields that the proof uses are second countable.                    *)
+(* group) and the Fourier transform of f against a character psi for a Haar  *)
+(* measure m.                                                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 6 theorems of this file are kept.    *)
 
@@ -305,7 +303,7 @@ let schwartz_bruhat = new_definition
      (top closure_of {x | x IN topspace top /\ ~(f x = Cx(&0))})`;;
 
 (* C4: Fourier inversion for a Schwartz-Bruhat function, in the generic      *)
-(* (k,nv,p0) form of C3.                                                     *)
+(* (k,nv,p0) form of C2.                                                     *)
 
 let TATE_FOURIER_FOURIER_SCHWARTZ_BRUHAT =
   (* local helpers: carrier, bounds, uniform local constancy, balls, finite

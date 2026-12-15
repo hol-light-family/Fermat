@@ -22,7 +22,6 @@
 (*   SERIES_HECKE_RECURRENCE_PRODUCT   if the series of u r * v r * x^r has  *)
 (*       the sum s, then Q(x) s = 1 - d e x^2 with the polynomial Q of       *)
 (*       degree 4 that is the denominator of the Rankin-Selberg factor       *)
-(*       (from copies of four lemmas of FLT/mf_rslocal.ml)                   *)
 (*   EULER_FACTOR_4_SERIES   for a = al1 + be1, d = al1 be1, b = al2 + be2,  *)
 (*       e = al2 be2 with parameters of norm <= 1 and norm x < 1 the series  *)
 (*       converges, with sum (1 - al1 be1 al2 be2 x^2) over the product of   *)
@@ -32,11 +31,12 @@
 (*                                                                           *)
 (* PART 3, the Euler factorization:                                          *)
 (*   UNIT_IDELES_OUTSIDE_INTEGRAL_MUL_CPRODUCT_VALUATION   the complex form  *)
-(*       of UNIT_IDELES_OUTSIDE_INTEGRAL_MUL_PRODUCT_VALUATION (FLT/         *)
-(*       idelespart3.ml): for a complex function h on the ideles that is     *)
-(*       invariant under the uniformizer ideles of a finite set t of primes  *)
-(*       outside b and finitely supported complex phv q, the integral over   *)
-(*       the units outside b UNION t of h x times the product over t of      *)
+(*       of UNIT_IDELES_OUTSIDE_INTEGRAL_MUL_PRODUCT_VALUATION               *)
+(*       (FLT/idelespart3.ml): for a complex function h on the ideles        *)
+(*       that is invariant under the uniformizer ideles of a finite set t    *)
+(*       of primes outside b and finitely supported complex phv q, the       *)
+(*       integral over the units outside b UNION t of h x times the product  *)
+(*       over t of                                                           *)
 (*       phv q (v_q x) is the integral of h over the units outside b times   *)
 (*       the product of the sums of the phv q. Proof: one prime at a time,   *)
 (*       from the real theorem for real and imaginary parts.                 *)
@@ -228,9 +228,7 @@ let PRODUCT_ADD_1_GE_SUM = prove
 (* ------------------------------------------------------------------------- *)
 (* PART 2, the algebra. The product of two sequences with second-order       *)
 (* recurrences satisfies a fourth-order recurrence, and its generating       *)
-(* function is rational. The first four lemmas are copies of PRODREC_STEP,   *)
-(* SUMS_SHIFT1, GENFUN_REC4 and GENFUN_PRODREC of FLT/mf_rslocal.ml          *)
-(* (which is outside the closure of this file), with other variable names.   *)
+(* function is rational.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDRSP_PRODREC_STEP = prove
@@ -844,9 +842,10 @@ let UNIT_IDELES_OUTSIDE_INTEGRAL_MUL_CPRODUCT_VALUATION = prove
   REWRITE_TAC[COMPLEX_RING `(a * c) * v:complex = a * v * c`]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The complex form of S_PART_MEASURE_REAL_INTEGRAL_PART (FLT/               *)
-(* idelespart3.ml): the integral of f for the S-part measure is the          *)
-(* integral over the units outside s of f composed with the S-part map.      *)
+(* The complex form of S_PART_MEASURE_REAL_INTEGRAL_PART                     *)
+(* (FLT/idelespart3.ml): the integral of f for the S-part measure            *)
+(* is the integral over the units outside s of f composed with the           *)
+(* S-part map.                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDRSP_S_PART_MEASURE_INTEGRAL_PART = prove
@@ -902,8 +901,9 @@ let CBDRSP_S_PART_MEASURE_INTEGRAL_PART = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Two-sided series: a function ps on the integers whose norms are summable  *)
-(* over n >= 0 and over -n, n >= 1, is a summable family (Multivariate/      *)
-(* family_sums.ml); its two-sided sum is the limit of the sums over          *)
+(* over n >= 0 and over -n, n >= 1, is a summable family                     *)
+(* (Multivariate/family_sums.ml); its two-sided sum is the limit of the      *)
+(* sums over                                                                 *)
 (* abs i <= t, and if ps 0 = 1 the distance of the sum from 1 is at most     *)
 (* the sum of the norms minus 1.                                             *)
 (* ------------------------------------------------------------------------- *)

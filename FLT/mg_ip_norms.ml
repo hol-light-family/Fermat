@@ -57,8 +57,9 @@ type_invention_error := true;;
 (* The theorem. It uses the existence of the instance (MG_IP_INSTANCE_EXISTS *)
 (* of FLT/mg_ip_exists.ml), the Atkin-Lehner automorphism behind the         *)
 (* four morphisms of charts, and the degree of the function field of X_0(N)  *)
-(* over k(j) in characteristic p (RELFINRANK_ADJOIN_JQMODC_MODULAR_FUNCTION_ *)
-(* FIELDC_EQ_DEDEKIND_PSI of FLT/modcurve_relfinrankpsi.ml).                 *)
+(* over k(j) in characteristic p                                             *)
+(* (RELFINRANK_ADJOIN_JQMODC_MODULAR_FUNCTION_FIELDC_EQ_DEDEKIND_PSI of      *)
+(* FLT/modcurve_relfinrankpsi.ml).                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let MG_IP_KUMMER_RESIDUES_BY_NORMS = prove

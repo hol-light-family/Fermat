@@ -7,11 +7,7 @@
 (* of k that fixes some L, a finite extension of Q in k: elements, places and *)
 (* Pic0 classes are fixed by the automorphisms that fix a finite subset of k, *)
 (* and a finite set of algebraic elements generates a finite extension of Q.  *)
-(* The local lets QH498_FIX_ELEM, QH498_FIX_PLACE, QH498_FIX_PIC0 and        *)
-(* QH498_FINITE_FIELD_OF_FINITE are copies of the local lets of              *)
-(* LAURENT_BASE_CHANGE_PIC0_TORSION_FIXED (FLT/jonetorsion5.ml); the         *)
-(* torsion hypothesis of that theorem is not needed here. No new             *)
-(* definitions.                                                              *)
+(* No new definitions.                                                       *)
 (* ========================================================================= *)
 
 type_invention_error := false;;

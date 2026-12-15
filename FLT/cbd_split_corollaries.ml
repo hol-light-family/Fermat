@@ -1,5 +1,5 @@
 (* ========================================================================= *)
-(* The seven corollaries of the tensor rule at a prime that splits           *)
+(* The six corollaries of the tensor rule at a prime that splits             *)
 (* completely in a cyclic extension of number fields of prime degree         *)
 (* (Langlands-Tunnell).                                                      *)
 (*                                                                           *)
@@ -7,9 +7,6 @@
 (* of the Galois group, v a nonzero prime of k that splits completely, K_v   *)
 (* and L_q the completions, GL2(K_v) with the Haar measure local_haar k v.   *)
 (*                                                                           *)
-(*   LS_LOCAL_CONVOLUTION_UNIT   f * 1_U = vol(U) f for an open subgroup U   *)
-(*                               of the integral group and f right U-        *)
-(*                               invariant (part C)                          *)
 (*   LS_SPHERICAL_CONVOLUTION    on the spherical Hecke algebra of K_v the   *)
 (*                               Hecke convolution is cbd_local_convolution, *)
 (*                               commutative, and stays spherical (part E)   *)
@@ -144,9 +141,10 @@ let MEASURE_INTEGRAL_RIGHT_INVARIANT_LEFT_COSET = prove
 (* ------------------------------------------------------------------------- *)
 (* A3. A Hecke function of a pair (G,u), u a compact open subgroup of a      *)
 (* topological group, is locally constant with compact support. This is      *)
-(* HECKE_FUNCTIONS_LOCALLY_CONSTANT_COMPACT_SUPPORT of work/cbd_inert_place  *)
-(* .ml (same proof), repeated here because that file needs the closure of    *)
-(* local class field theory; it goes when the two files meet.                *)
+(* HECKE_FUNCTIONS_LOCALLY_CONSTANT_COMPACT_SUPPORT of                       *)
+(* FLT/cbd_inert_place.ml (same proof), repeated here because that file      *)
+(* needs the closure of local class field theory; it goes when the two       *)
+(* files meet.                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let S2B_HECKE_FUNCTIONS_TEST_FN = prove
@@ -793,9 +791,9 @@ let S2B_LOCAL_RIGHT_INVARIANT_TEST_FN = prove
     EXISTS_TAC `c:s2b_ka^2^2->bool` THEN ASM_REWRITE_TAC[]]);;
 
 (* ========================================================================= *)
-(* PART C. LS_LOCAL_CONVOLUTION_UNIT: the indicator of an open subgroup uv   *)
-(* of the integral group is a test function, and f * 1_uv = vol(uv) f for    *)
-(* every f that is right invariant under uv (A1).                            *)
+(* PART C. The indicator of an open subgroup uv of the integral group is a   *)
+(* test function, and f * 1_uv = vol(uv) f for every f that is right         *)
+(* invariant under uv (A1).                                                  *)
 (* ========================================================================= *)
 
 let S2B_INDICATOR_TEST_FN = prove
@@ -1309,8 +1307,9 @@ let S2B_REGULAR_IWAHORI = prove
 (* Transport of the Iwahori group and of its double cosets of diag(p^n,1)    *)
 (* along an isomorphism of the fields of fractions of two DVRs that is       *)
 (* induced by an isomorphism of the rings: by the explicit descriptions      *)
-(* GL2_IWAHORI_SUBGROUP and GL2_IWAHORI_DOUBLE_COSET_DIAG of work/           *)
-(* localgl2iwahori.ml, which do not depend on the irreducible element.       *)
+(* GL2_IWAHORI_SUBGROUP and GL2_IWAHORI_DOUBLE_COSET_DIAG of                 *)
+(* FLT/localgl2iwahori.ml, which do not depend on the irreducible            *)
+(* element.                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let S2B_DVR_UNIT_POW_IRREDUCIBLE =
@@ -1567,8 +1566,8 @@ let S2B_IWAHORI_TRANSPORT = prove
 (* For the seventh: by LS_SPLIT_ISO_GROUP (of cbd_split_tensor.ml) the       *)
 (* isomorphism iso q carries the integral group of L_q onto that of K_u, so  *)
 (* the integers onto the integers (S2B_GL2_IMAGE_INTEGERS); it is therefore  *)
-(* induced by an isomorphism of the completion rings (RING_ISOMORPHISM_OF_   *)
-(* EQUAL_IMAGES), and S2B_IWAHORI_TRANSPORT applies.                         *)
+(* induced by an isomorphism of the completion rings                         *)
+(* (RING_ISOMORPHISM_OF_EQUAL_IMAGES), and S2B_IWAHORI_TRANSPORT applies.    *)
 (* ------------------------------------------------------------------------- *)
 
 let LS_REGULAR_IWAHORI_SPLIT = prove

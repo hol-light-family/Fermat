@@ -785,8 +785,6 @@ let POWSER_INT_SUBGROUP_ISUM = prove
 (* additive group of the power series ring over integer_ring; n . p is (\k.  *)
 (* n * p k); c times u is the product with poly_const L c; u has             *)
 (* coefficients in v since it lies in the A-span.                            *)
-(* The valuation subring lemma with a minimal divisor is a local copy of     *)
-(* VALUATION_SUBRING_FINITE_MIN_DIVISOR (FLT/valuationtr17.ml).              *)
 (* ------------------------------------------------------------------------- *)
 
 let POWSER_EXISTS_EQ_C_MUL_MAP_AND_MEM_SPAN_OF_SATURATED =

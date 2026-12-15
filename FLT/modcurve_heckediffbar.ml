@@ -1,15 +1,4 @@
 (* ========================================================================= *)
-(* The Hecke operator U_p on differentials of X_0(n) for a prime p           *)
-(* dividing n, on q-expansions: a_i(U_p om) = a_(i p)(om). As in             *)
-(* FLT/modcurve_diffqexp.ml the coefficient field is complex_ring and        *)
-(* the q-expansion of om = f dj is f theta(j) (laurent_theta of              *)
-(* modular_jq). U_p is the trace along hecke_beta_bar of the pullback        *)
-(* along hecke_alpha_bar, written in place (curve_differential_trace of      *)
-(* kahler_lift; no new constant). The trace along hecke_beta_bar is the      *)
-(* sum of the p twists q -> z^b q over the q^p-expansion, from the           *)
-(* general ALGEBRA_TRACE_SUM_DISTINCT_EMBEDDINGS (into an algebraic          *)
-(* closure of the Laurent field).                                            *)
-(*                                                                           *)
 (* No new definitions, overloads or infix. Numeral priority: num,            *)
 (* pinned after the needs; prioritize_real at the end and the                *)
 (* interface is restored as the last line.                                   *)
@@ -336,14 +325,6 @@ let ALGEBRA_TRACE_SUM_DISTINCT_EMBEDDINGS = prove
   W(MP_TAC o PART_MATCH (lhand o rand) RING_SUM_IMAGE o lhand o snd) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN SUBST1_TAC] THEN
   MATCH_MP_TAC RING_SUM_EQ THEN ASM_SIMP_TAC[o_THM; RESTRICTION]);;
-
-(* ========================================================================= *)
-(* For p prime dividing n (n <> 0) and om in the Kahler module of the        *)
-(* full function field of X_0(n) over complex_ring, the i-th                 *)
-(* q-expansion coefficient of U_p om (the trace along hecke_beta_bar         *)
-(* of the pullback of om along hecke_alpha_bar) is the (i p)-th              *)
-(* coefficient of om.                                                        *)
-(* ========================================================================= *)
 
 prioritize_real();;
 

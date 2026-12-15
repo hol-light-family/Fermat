@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* A lemma on real embeddings and primitive cube roots of unity that the     *)
-(* proofs of this repository use beside ANT/infinite_places.ml.              *)
+(* A lemma on real embeddings and primitive cube roots of unity beside       *)
+(* ANT/infinite_places.ml.                                                   *)
 (* ========================================================================= *)
 
 needs "ANT/infinite_places.ml";;

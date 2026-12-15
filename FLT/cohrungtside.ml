@@ -1,7 +1,7 @@
 (* ========================================================================= *)
 (* T-side adapter at p: perfect pairings on a submodule (fixed parts of      *)
-(* self-adjoint idempotents), the Gamma_0 levels of the cohomology carrier   *)
-(* (full unit group H), and the ordinary point form.                         *)
+(* self-adjoint idempotents) and the Gamma_0 levels of the cohomology        *)
+(* carrier (full unit group H).                                              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 5 of the 6 theorems of this file are kept.    *)
 

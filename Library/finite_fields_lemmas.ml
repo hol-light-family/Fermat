@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* A lemma on the power map of an extension of a finite field that the       *)
-(* proofs of this repository use beside Library/finite_fields.ml.            *)
+(* A lemma on the power map of an extension of a finite field beside         *)
+(* Library/finite_fields.ml.                                                 *)
 (* ========================================================================= *)
 
 needs "Library/finite_fields.ml";;

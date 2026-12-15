@@ -10,10 +10,8 @@
 (*     epimorphism h : r -> s is a module over s by any lift, and            *)
 (*     finitely generated over s when it is over r.                          *)
 (*                                                                           *)
-(* The same lemmas stand under the same names in the files on sheaves of     *)
-(* modules where they were first proved (FLT/omodulefree.ml and              *)
-(* FLT/omodulefreebase2.ml); this file gives them to users that need no      *)
-(* schemes. It needs Library/modules.ml and the restriction of scalars of    *)
+(* This file gives them to users that need no schemes. It needs              *)
+(* Library/modules.ml and the restriction of scalars of                      *)
 (* FLT/restrictscalars.ml.                                                   *)
 (* ========================================================================= *)
 

@@ -14,16 +14,17 @@
 (* residue of a scaling, on the first chart, of a function with the divisor  *)
 (* p dw - da. curve_cover_torsion_orders .. x a: the same for a divisor dw   *)
 (* of the class x and da = 0. They exist (_EXISTS), subtract (_SUB), have a  *)
-(* sum divisible by p (_SUM), and the tropical lemma of FLT/                 *)
-(* mg_cover_trop.ml reads: if p divides all a e, the class of dw lies in K0  *)
-(* (CURVE_COVER_NODE_ORDERS_TROPICAL, _KERNEL).                              *)
+(* sum divisible by p (_SUM), and the tropical lemma of                      *)
+(* FLT/mg_cover_trop.ml reads: if p divides all a e, the class of dw         *)
+(* lies in K0 (CURVE_COVER_NODE_ORDERS_TROPICAL, _KERNEL).                   *)
 (*                                                                           *)
 (* THE THEOREMS.                                                             *)
 (*  CURVE_COVER_K0_TORSION_COUNT: if K0 has at most p^t classes              *)
 (*     killed by p, it has exactly p^t, and every family of integers is,     *)
 (*     modulo p and for e < t, the family of node orders of a class killed   *)
-(*     by p (the p^(2t) classes of Pic0 killed by p, CURVE_PIC0_PRIME_POWER_ *)
-(*     TORSION_CARD, map to p^t families with kernel in K0).                 *)
+(*     by p (the p^(2t) classes of Pic0 killed by p,                         *)
+(*     CURVE_PIC0_PRIME_POWER_TORSION_CARD, map to p^t families with kernel  *)
+(*     in K0).                                                               *)
 (*  CURVE_COVER_K0_TORSION_CARD: K0 has exactly p^t classes killed by p.     *)
 (*  CURVE_COVER_K0_DIVISIBLE: every class of K0 is p times a class of K0     *)
 (*     (CURVE_PIC0_ZDIVISIBLE and the count).                                *)
@@ -49,12 +50,11 @@
 
 let mg_cover_div_saved_tie = !type_invention_error;;
 (* The needs lines. The first is read as in a fresh load of that file. The   *)
-(* two calls after it put the files of the third line that are still to be   *)
-(* read into the numeral priorities of a fresh load of that line (FLT/       *)
-(* curvelaplacian.ml: complex on top; the files after it: num on top). The   *)
-(* three files that the fourth line reads set their own priorities. The      *)
-(* call before the fifth puts Library/integer.ml (divisibility of integers)  *)
-(* into the numeral priorities of a fresh load of it (num on top).           *)
+(* two calls after it put the files of the second line that are still to be  *)
+(* read into the numeral priorities of a fresh load of that line (num on     *)
+(* top). The three files that the third line reads set their own priorities. *)
+(* The call before the fourth puts Library/integer.ml (divisibility of       *)
+(* integers) into the numeral priorities of a fresh load of it (num on top). *)
 type_invention_error := false;;
 needs "FLT/curveabelthm.ml";;
 prioritize_complex();;
@@ -1036,10 +1036,10 @@ let CURVE_COVER_K0_TORSION_COUNT = prove
 (* 4. A PRIME p WITH 0 < |p| < 1: THE COUNT AND DIVISIBILITY.                *)
 (* ========================================================================= *)
 
-(* The theorems from here on rest on theorems of FLT/                        *)
-(* mg_cover_k0_levels.ml and FLT/mg_cover_k0_genus0.ml. They are proved      *)
-(* with a variant of prove without its test on the hypotheses of the result  *)
-(* (they have none).                                                         *)
+(* The theorems from here on rest on theorems of                             *)
+(* FLT/mg_cover_k0_levels.ml and FLT/mg_cover_k0_genus0.ml. They             *)
+(* are proved with a variant of prove without its test on the hypotheses of  *)
+(* the result (they have none).                                              *)
 
 let mg_cover_div_prove(t,tac) =
   let th = TAC_PROOF(([],t),tac) in

@@ -162,8 +162,8 @@ let HNF_PRIM_DIAG = prove
     MESON_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* For p prime every HNF of determinant p is primitive (HNF_PRIME of         *)
-(* mf_petersson.ml lists them), and there are p + 1.                         *)
+(* For p prime every HNF of determinant p is primitive (HNF_PRIME lists      *)
+(* them), and there are p + 1.                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let HNF_PRIM_PRIME = prove

@@ -4,8 +4,7 @@
 (* f).                                                                       *)
 (*                                                                           *)
 (*   GAMMA1_HAS_NEBENTYPUS_IFF_CHAR: for a Dirichlet character chi mod N     *)
-(*   these are the cusp forms with character chi (cusp_form_char), and the   *)
-(*   diamond <d> acts as chi(d) (GAMMA1_NEBENTYPUS_DIAMOND).                 *)
+(*   these are the cusp forms with character chi (cusp_form_char).           *)
 (*                                                                           *)
 (*   GAMMA1_NEBENTYPUS_QCOEFF_HECKE: for (n,N) = 1 the q-coefficients of     *)
 (*   T_n f (heckeg1) are those of the Hecke operator with character chi      *)
@@ -15,9 +14,8 @@
 (*   GAMMA1_NEBENTYPUS_DEGENERACY: for M d | N, f(d z) has the nebentypus    *)
 (*   chi extended to level N.                                                *)
 (*                                                                           *)
-(*   GAMMA1_UOP_CUSP_FORM: U_p with p | N preserves S_k(Gamma1(N)), with     *)
-(*   the q-coefficients a_(p n) (GAMMA1_UOP_QCOEFF), and the nebentypus      *)
-(*   (GAMMA1_NEBENTYPUS_UOP).                                                *)
+(*   U_p with p | N preserves the nebentypus (GAMMA1_NEBENTYPUS_UOP), with   *)
+(*   the q-coefficients a_(p n) (GAMMA1_UOP_QCOEFF).                         *)
 (*                                                                           *)
 (*   GAMMA1_DEPLETION: for m /= 0 and f in S_k(Gamma1(N)) there is g in      *)
 (*   S_k(Gamma1(N m^2)) with the coefficients a_n of f for n prime to m and  *)
@@ -27,11 +25,10 @@
 (* form itself (CHARPROJ_SELF_DIAMOND, since |chi(d)| = 1 on the units); T_n *)
 (* comes from HECKEG1_CHAR and HECKEW_QCOEFF_CHAR, the degeneracy maps from  *)
 (* MODULAR_FORM_CHAR_DILATE_LIFT and the vanishing at infinity of f | A for  *)
-(* every A in SL2(Z) (CUSP_FORM_CHAR_DILATE_LIFT). U_p and the depletion go  *)
+(* every A in SL2(Z) (CUSP_FORM_CHAR_DILATE_LIFT). The depletion goes        *)
 (* through the character decomposition of S_k(Gamma1(N))                     *)
-(* (MODULAR_FORM_GAMMA1_CHAR_DECOMPOSITION): UOP_CUSP_FORM_CHAR on each      *)
-(* component, and the twist of each component by the principal character mod *)
-(* m (TWIST_ANY).                                                            *)
+(* (MODULAR_FORM_GAMMA1_CHAR_DECOMPOSITION): the twist of each component by  *)
+(* the principal character mod m (TWIST_ANY).                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 12 of the 20 theorems of this file are kept.  *)
 
@@ -206,8 +203,7 @@ let GAMMA1_NEBENTYPUS_DEGENERACY = prove
   ASM_SIMP_TAC[] THEN ASM_MESON_TAC[GAMMA1_HAS_NEBENTYPUS_IFF_CHAR]);;
 
 (* ------------------------------------------------------------------------- *)
-(* U_p on S_k(Gamma1(N)) for p | N, through the character decomposition, and *)
-(* its q-coefficients.                                                       *)
+(* U_p on S_k(Gamma1(N)) for p | N, and its q-coefficients.                  *)
 (* ------------------------------------------------------------------------- *)
 
 let QEXP1_GAMMA1 = prove

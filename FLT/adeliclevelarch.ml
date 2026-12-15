@@ -1,11 +1,3 @@
-(* ========================================================================= *)
-(* Conjugating the archimedean unipotent matrices by diag(a,1), and the      *)
-(* standard additive character at one half at a real place.                  *)
-(*                                                                           *)
-(* General lemmas used: real places fixed by conjugation, the archimedean    *)
-(* inclusion of a real unipotent matrix, adeles supported at one real place, *)
-(* a diagonal-unipotent commutation in any ring.                             *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 6 theorems of this file is kept.     *)
 
 type_invention_error := false;;
@@ -82,13 +74,5 @@ let REAL_INFINITE_PLACE_EMBEDDING_CNJ = prove
                 complex_embeddings k` THEN
   REWRITE_TAC[complex_embeddings; IN_ELIM_THM; EXTENSIONAL] THEN
   ASM_SIMP_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* For a real place w, an adele a and a real x, diag(a,1) times the          *)
-(* archimedean inclusion at w of [1 x; 0 1] is [1 s; 0 1] diag(a,1) with s   *)
-(* the adele with value a_w x at w and 0 elsewhere, and the standard         *)
-(* additive character is -1 at the adele with value 1/2 at w. Here a is any  *)
-(* adele.                                                                    *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := adeliclevelarch_saved_interface;;

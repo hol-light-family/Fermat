@@ -51,8 +51,8 @@ needs "FLT/ml_aut_cornermult_ln.ml";;
 (* COHCARRIER_DEGENERACY_TABLE_PRIME *)
 type_invention_error := false;;
 needs "FLT/cohdescent.ml";;
-(* COHCARRIER_HECKE_T_I_DEG_INTERCHANGE; with it COHCARRIER_HECKE_T_I_DEG_   *)
-(* Q_EQ_SMUL (FLT/cohuq.ml)                                                  *)
+(* COHCARRIER_HECKE_T_I_DEG_INTERCHANGE; with it                             *)
+(* COHCARRIER_HECKE_T_I_DEG_Q_EQ_SMUL                                        *)
 type_invention_error := false;;
 (* COHCARRIER_HECKE_LOWER_EQ_HECKE_T_TOP_PRIME *)
 type_invention_error := false;;

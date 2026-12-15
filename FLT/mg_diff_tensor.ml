@@ -31,8 +31,7 @@ new_type_abbrev("mgd_la",`:((1->num)->A)#((1->num)->A)->bool`);;
 new_type_abbrev("mgd_lb",`:((1->num)->B)#((1->num)->B)->bool`);;
 
 (* ------------------------------------------------------------------------- *)
-(* A homomorphism of abelian groups carries finite sums to finite sums (the  *)
-(* lemma GROUP_HOMOMORPHISM_GROUP_SUM_FINITE of FLT/matrixadjoinint.ml).     *)
+(* A homomorphism of abelian groups carries finite sums to finite sums.      *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_HOMOMORPHISM_GROUP_SUM_FINITE_ABELIAN = prove

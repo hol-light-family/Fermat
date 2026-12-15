@@ -19,21 +19,21 @@
 (*   component (curve_one_component_covering of FLT/mg_cover_one.ml):        *)
 (*   X_0(N) has good reduction at q, and the reduction is X_0(N) over k.     *)
 (*                                                                           *)
-(* X0N_COVERING_ONE_EXISTS is the same with the chart under an existential   *)
-(* quantifier. The chart is named in the first form because a regular        *)
-(* prolongation of v with this residue field is not unique: a statement on   *)
-(* the maps from X_0(N q) to X_0(N) has to speak of the same chart.          *)
+(* The chart is named because a regular prolongation of v with this residue  *)
+(* field is not unique: a statement on the maps from X_0(N q) to X_0(N) has  *)
+(* to speak of the same chart.                                               *)
 (*                                                                           *)
 (* How the proof goes. A regular prolongation with a place map is a covering *)
 (* with one component as soon as it has the degree law, a coordinate over    *)
-(* every place of the residue curve, and equal genera (FLT/                  *)
-(* mg_cover_one_laws.ml).                                                    *)
+(* every place of the residue curve, and equal genera                        *)
+(* (FLT/mg_cover_one_laws.ml).                                               *)
 (*  1. X0N_RESIDUE_CURVE of FLT/mg_x0n_reduction.ml: the residue curve       *)
 (*     x0_function_field k N over the image of the constants of v, with the  *)
 (*     genus and the places it has over k.                                   *)
 (*  2. X0N_DEGREE_LAW_OF_REDUCES_DIVISORS: a place map that reduces          *)
-(*     principal divisors has the degree law. X0N_COORDINATE_OF_HAS_         *)
-(*     COORDINATES: a place map with coordinates has the coordinate.         *)
+(*     principal divisors has the degree law.                                *)
+(*     X0N_COORDINATE_OF_HAS_COORDINATES: a place map with coordinates has   *)
+(*     the coordinate.                                                       *)
 (*  3. X0N_COVERING_ONE_OF_COORDINATES, X0N_COVERING_ONE_OF_LAWS: the        *)
 (*     covering for ANY place map with these two laws, from the degree       *)
 (*     dedekind_psi N of x0_function_field k N over k(j) and the equality of *)
@@ -64,11 +64,9 @@ needs "FLT/mg_cover_one_laws.ml";;
 type_invention_error := false;;
 needs "FLT/mg_x0model_defs.ml";;
 needs "FLT/mg_x0model_chartbase.ml";;
-(* Priorities and flag as mg_fibremodel_pifin_coeffred.ml set them here. *)
 let mg_x0model_cover_one_saved_tie_1 = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/fibremodelpifin_state.ml";;
-(* Priorities and flag as mg_fibremodel_pifin_coeffred.ml set them here. *)
 type_invention_error := mg_x0model_cover_one_saved_tie_1;;
 needs "FLT/modcurve_jbarchart.ml";;
 needs "FLT/fibremodelcentre.ml";;

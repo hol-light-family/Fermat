@@ -1,19 +1,5 @@
 (* ========================================================================= *)
-(* Parabolic period homomorphisms.                                           *)
-(*                                                                           *)
-(* On top of FLT/modcurve_periodalong.ml                                     *)
-(* (EPERIOD_EQ_PATH_INTEGRAL_LINEPATH) and FLT/mf_esinj.ml                   *)
-(* (EPERIOD_PARABOLIC_HOM). As in FLT/modcurve_periodalong.ml, the period    *)
-(* of f at A is path_integral (linepath(ii,fractional_linear A ii)) f; a     *)
-(* functional on the weight 2 cusp forms on Gamma0(N) is a map of type       *)
-(* (complex->complex)->complex, compared on cusp forms (as                   *)
-(* gamma0_period_lattice of FLT/cohperiodlattice.ml), and a parabolic        *)
-(* homomorphism is sl2z_parabolic_hom of FLT/mf_parhoms.ml.                  *)
-(*                                                                           *)
-(* Main statement: MODULAR_EXISTS_PARABOLIC_HOM_APPLY_EQ_PERIOD.             *)
-(*                                                                           *)
-(* General lemma: MOEBIUS_SL2Z_ANALYTIC_DERIVATIVE_NZ (a copy of the local   *)
-(* let moeb_an of FLT/modcurve_orbitfinite.ml).                              *)
+(* General lemma: MOEBIUS_SL2Z_ANALYTIC_DERIVATIVE_NZ.                       *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 
@@ -68,10 +54,6 @@ needs "FLT/modcurve_periodalong.ml";;
 let modcurve_periodparabolic_saved_interface = !the_interface;;
 
 prioritize_real();;
-
-(* ------------------------------------------------------------------------- *)
-(* The period functionals form a parabolic homomorphism                      *)
-(* ------------------------------------------------------------------------- *)
 
 (* A matrix of SL2(Z) acts on the upper half plane by a map analytic at      *)
 (* every point there with nonzero derivative.                                *)

@@ -1,11 +1,5 @@
 (* ========================================================================= *)
-(* Weight-one cusp forms from cusp realizations over the rationals: a        *)
-(* continuous smooth cusp realization f of weight one on GL2(A_Q) at a       *)
-(* level N with the production pins of the centre-cut Siegel set, whose      *)
-(* Hecke eigenvalues at the good primes p are chi3(p) / p, gives the         *)
-(* classical descent F(y) = f(g y) / Im y (g y the Iwasawa section of y)     *)
-(* a nonzero cusp form of weight one for Gamma1(N) with character chi3       *)
-(* (the character of Q(sqrt(-3))), and 3 divides the norm of N.              *)
+(* Weight-one cusp forms from cusp realizations over the rationals.          *)
 (* ========================================================================= *)
 (* Pruned for this repository: 48 of the 55 theorems of this file are kept.  *)
 
@@ -1548,10 +1542,9 @@ let RAT_IDEAL_NORM_DIVIDES_IMP_IN = prove
   MATCH_MP_TAC IN_RING_IDEAL_RMUL THEN ASM_REWRITE_TAC[RING_OF_INT]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The lemmas of the proof of WEIGHT_ONE_CUSP_FORM_OF_REALIZATION, in the    *)
-(* order of the proof. They are top-level theorems, so that the weight n     *)
-(* form of the descent can use them (FLT/ltdescentweight.ml). The            *)
-(* theorem itself is the last one of the file.                               *)
+(* The lemmas of the proof, in the order of the proof. They are top-level    *)
+(* theorems, so that the weight n form of the descent can use them           *)
+(* (FLT/ltdescentweight.ml).                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let MAXIMAL_IDEAL_OUTSIDE_BEZOUT = prove

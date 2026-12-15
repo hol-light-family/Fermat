@@ -1,32 +1,18 @@
 (* ========================================================================= *)
-(* Dilations, degeneracy maps, finite dimension and the structure of level   *)
-(* one.                                                                      *)
+(* Dilations and finite dimension.                                           *)
 (*                                                                           *)
 (*   ring_mat2 (&d) (&0) (&0) (&1) acts on the upper half-plane by z |-> d   *)
 (*   z; qexpand d is q |-> q^d on coefficient sequences.                     *)
 (*                                                                           *)
-(*   QCOEFF_COMP_HECKE_DIAG_MATRIX and LEVEL_ONE_QCOEFF_HECKE_DIAG_MATRIX:   *)
-(*   the q-coefficients of f(d z) are qexpand d of those of f.               *)
+(*   QCOEFF_COMP_HECKE_DIAG_MATRIX: the q-coefficients of f(d z) are qexpand *)
+(*   d of those of f.                                                        *)
 (*                                                                           *)
-(*   GAMMA0_DEGENERACY and GAMMA0_CUSP_DEGENERACY: for M d | N, f(d z) is a  *)
-(*   form for Gamma0(N) when f is one for Gamma0(M).                         *)
+(*   GAMMA0_CUSP_FORMS_FINITE_DIM: the space has a finite basis              *)
+(*   (fspace_finite_dim), from FSPACE_FDIMLE_FINITE_DIM.                     *)
 (*                                                                           *)
-(*   GAMMA0_CUSP_FORMS_FINITE_DIM and GAMMA0_MODULAR_FORMS_FINITE_DIM: the   *)
-(*   spaces have finite bases (fspace_finite_dim), from                      *)
-(*   FSPACE_FDIMLE_FINITE_DIM.                                               *)
-(*                                                                           *)
-(*   LEVEL_ONE_MODULAR_FORM_IFF_E4E6: the modular forms of weight k for      *)
-(*   SL2(Z) are the weighted homogeneous polynomials level_one_e4e6 k of     *)
-(*   weight k in E4 and E6.                                                  *)
-(*                                                                           *)
-(* Proofs. The dilation theorems are QCOEFF_DILATE_QEXP1 and                 *)
-(* MODULAR_FORM_LEVEL_RAISE with GAMMA0_MONO. A maximal independent subset   *)
-(* of a space with fdimle d spans it (FINDEP_INSERT_OUTSIDE_SPAN,            *)
-(* FINDEP_CARD_LE). Level one by strong induction on the weight: odd weights *)
-(* and weight 2 give 0, weight 0 the constants; otherwise E4^a E6^b with     *)
-(* 4a + 6b = k has constant term 1, the difference is a cusp form, zero      *)
-(* below weight 12 and Delta times a form of weight k - 12 above, with       *)
-(* 1728 Delta = E4^3 - E6^2.                                                 *)
+(* Proofs. The dilation theorem is QCOEFF_DILATE_QEXP1. A maximal            *)
+(* independent subset of a space with fdimle d spans it                      *)
+(* (FINDEP_INSERT_OUTSIDE_SPAN, FINDEP_CARD_LE).                             *)
 (* ========================================================================= *)
 (* Pruned for this repository: 8 of the 20 theorems of this file are kept.   *)
 
@@ -38,7 +24,7 @@ prioritize_complex();;
 
 (* ------------------------------------------------------------------------- *)
 (* ring_mat2 (&d) (&0) (&0) (&1) acts by z |-> d z: the q-coefficients of    *)
-(* f(d z), the degeneracy maps of Gamma0, and finite dimension at Gamma0(N). *)
+(* f(d z) and finite dimension at Gamma0(N).                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let MOEBIUS_HECKE_DIAG_MATRIX = prove
@@ -161,11 +147,6 @@ let GAMMA0_CUSP_FORMS_FINITE_DIM = prove
   EXISTS_TAC `(CARD (group_cosets modular_group (congruence_subgroup_0 N)) * k)
       DIV 12 + 1` THEN
   ASM_SIMP_TAC[FDIMLE_CUSP_GAMMA0; FSPACE_CUSP_GAMMA0]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The structure of level one: the modular forms of weight k for SL2(Z)      *)
-(* are the weighted homogeneous polynomials of weight k in E4 and E6.        *)
-(* ------------------------------------------------------------------------- *)
 
 let QCOEFF_LEVEL_ONE_MUL_0 = prove
  (`!k l f g. modular_form k (group_carrier modular_group) f /\

@@ -1,29 +1,23 @@
 (* ========================================================================= *)
 (* Atkin-Lehner slashes of modular forms for Gamma1(M) meet Gamma0(M l):     *)
-(* modularity, integrality up to a nonzero integer, and the upper-left       *)
-(* diamond relation for Gamma1(M p).                                         *)
+(* modularity and integrality up to a nonzero integer.                       *)
 (*                                                                           *)
 (* For g in Gamma0(M) with l | d(g) and D = diag(l,1), z |-> (f|_k g)(D z)   *)
 (* is again a form for Gamma1(M) meet Gamma0(M l) (the helper                *)
 (* MODULAR_FORM_ATKINLEHNERSLASH_GAMMA1_INTER_GAMMA0: g D conjugates the     *)
-(* group into itself); for p prime not dividing M this group is Gamma1(M)    *)
-(* meet Gamma0(p). For even k and f with integral q-expansion the width-l    *)
-(* coefficients of (G o g) Delta^m are rational                              *)
+(* group into itself). For even k and f with integral q-expansion the        *)
+(* width-l coefficients of (G o g) Delta^m are rational                      *)
 (* (GAMMA0_DVD_MOEBIUS_QCOEFF_RATIONAL of FLT/mf_qcoeffdvd.ml, G = f E_w /   *)
 (* Delta^m), so dividing by E_w and dilating gives rational width-1          *)
 (* coefficients, and GAMMA1_INTEGRAL_QEXP_CMUL_OF_RATIONAL_QCOEFF of         *)
-(* FLT/mf_ratslash.ml clears the denominators. The diamond relation comes    *)
-(* from an explicit C in Gamma1(M p) with e (g D) = C (g D) e'.              *)
+(* FLT/mf_ratslash.ml clears the denominators.                               *)
 (*                                                                           *)
 (* The helpers QAI_ and the copied helpers QAL_ (local lets of               *)
-(* FLT/modcurve_alslashp.ml and FLT/modcurve_alslashgal.ml) are local        *)
-(* lets.                                                                     *)
+(* FLT/modcurve_alslashp.ml) are local lets.                                 *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 4 theorems of this file are kept.    *)
 
-(* Proved here: EXISTS_MODULARFORM_COE_EQ_ATKINLEHNERSLASH_X1X0_GAMMA0,
-   EXISTS_ISINTEGRALQEXP_SMUL_ATKINLEHNERSLASH_OF_EVEN,
-   ATKINLEHNERSLASH_SLASH_EQ_SLASH_UPPERLEFT_GAMMA1_MUL. *)
+(* Proved here: EXISTS_ISINTEGRALQEXP_SMUL_ATKINLEHNERSLASH_OF_EVEN. *)
 
 needs "Multivariate/misc.ml";;
 needs "Multivariate/metric.ml";;

@@ -1,10 +1,7 @@
 (* ========================================================================= *)
 (* Haar measures on the centralizers of regular semisimple elements of       *)
 (* GL_2(R): the centralizer of diag(a1,a2) (a1 <> a2) is the diagonal torus  *)
-(* and that of an elliptic element r * rotation(th) is {[[p,q],[-q,p]]};     *)
-(* every Haar measure on them is a positive multiple of an explicit          *)
-(* pushforward measure (of inv(abs(x1 x2)) dx, and of inv(r) dr dt along the *)
-(* polar chart).                                                             *)
+(* and that of an elliptic element r * rotation(th) is {[[p,q],[-q,p]]}.     *)
 (*                                                                           *)
 (* Top-level copies of local lets: MONOID_UNITS_MUL and                      *)
 (* GROUP_OF_MONOID_UNITS are unit_mul and units_group of                     *)
@@ -696,13 +693,6 @@ let TORUS_REAL2_DIAG_HOMEOMORPHIC = prove
     REWRITE_TAC[IN_INTER; IN_IMAGE; IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN
     ASM_REWRITE_TAC[VECTOR_2] THEN NO_TAC]);;
 
-(* ------------------------------------------------------------------------- *)
-(* For a1 a2 with a1 * a2 <> 0 and a1 <> a2, every Haar measure on the       *)
-(* centralizer of diag(a1,a2) in GL_2(R) is a positive multiple of the       *)
-(* pushforward of inv(abs(x1 * x2)) dx along the diagonal map, on the Borel  *)
-(* sets.                                                                     *)
-(* ------------------------------------------------------------------------- *)
-
 let CENTRALIZER_ELLIPTIC_GL2_REAL = prove
  (`!r th:real.
      &0 < r /\ ~(sin th = &0)
@@ -747,12 +737,6 @@ let CENTRALIZER_ELLIPTIC_GL2_REAL = prove
       CONV_TAC REAL_RING;
       DISCH_TAC THEN REPEAT CONJ_TAC THEN CONV_TAC REAL_RING]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The same for the elliptic element r * rotation(th) (r > 0, sin th <> 0),  *)
-(* whose centralizer is the image of the chart (p,q) |-> [[p,q],[-q,p]],     *)
-(* with the density inv(abs(p^2 + q^2)) (intermediate form).                 *)
-(* ------------------------------------------------------------------------- *)
-
 let MEASURE_MEASURABLE_RESTRICT_LEBESGUE_CONTINUOUS_OPEN = prove
  (`!(w:real^N->real) S.
      open S /\ continuous_map (subtopology euclidean S,euclideanreal) w
@@ -774,11 +758,5 @@ let MEASURE_MEASURABLE_RESTRICT_LEBESGUE_CONTINUOUS_OPEN = prove
   UNDISCH_TAC `continuous_map (subtopology euclidean S,euclideanreal)
                  (w:real^N->real)` THEN
   REWRITE_TAC[CONTINUOUS_MAP_EQ_LIFT; CONTINUOUS_MAP_EUCLIDEAN; o_DEF]);;
-
-(* ------------------------------------------------------------------------- *)
-(* For r > 0 and sin th <> 0, every Haar measure on the centralizer of the   *)
-(* elliptic element r * rotation(th) in GL_2(R) is a positive multiple of    *)
-(* the pushforward of inv(r) dr dt along the polar chart, on the Borel sets. *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := archcentrhaar_saved_interface;;

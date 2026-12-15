@@ -12,8 +12,7 @@
 (* _NEG, _CONST), and the series is 0 only for the zero form                 *)
 (* (MODULAR_FORM_SERIES_EQ_0). The Laurent series x with x * series(f2) =    *)
 (* series(f1) for two forms of one weight for G, f2 not 0, form a subfield   *)
-(* (modular_form_ratio, MODULAR_FORM_RATIO_SUBFIELD; the case of Gamma0(N)   *)
-(* is GAMMA0_FORM_RATIO_SUBFIELD of FLT/modcurve_formratio.ml).              *)
+(* (modular_form_ratio, MODULAR_FORM_RATIO_SUBFIELD).                        *)
 (* ========================================================================= *)
 
 let mg_cpx_forms_saved_tie = !type_invention_error;;

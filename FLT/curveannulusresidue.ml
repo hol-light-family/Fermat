@@ -1,23 +1,16 @@
 (* ========================================================================= *)
-(* Residues of units on an annulus with a regular prolongation: a unit of    *)
-(* order 0 on the annulus whose residue has order 0 at the attached place x  *)
-(* evaluates at every place of the annulus to a unit of v whose residue is   *)
-(* the value at x of its residue. The file needs FLT/curveattached.ml and    *)
-(* (for the linear disjointness) FLT/curvebcplaces.ml.                       *)
+(* Residues of units on an annulus with a regular prolongation. The file     *)
+(* needs FLT/curveattached.ml and FLT/curvebcplaces.ml.                      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 6 theorems of this file are kept.    *)
 
 needs "FLT/curveattached.ml";;
 needs "FLT/curvebcplaces.ml";;
 
-(* ------------------------------------------------------------------------- *)
-(* Integer rings of two attached places differ (a cross unit)                *)
-(* ------------------------------------------------------------------------- *)
-
 (* An annulus (dom,t,q) with q nonzero over an algebraically closed k has    *)
 (* places P1, P2 of dom with eval_P1 t = e and eval_P2 t = e * e for some    *)
-(* nonzero non-unit e of v (from a cube root of q). It serves the next two   *)
-(* theorems.                                                                 *)
+(* nonzero non-unit e of v (from a cube root of q). It serves the next       *)
+(* theorem.                                                                  *)
 let CURVE_ANNULUS_PARAM_EVAL_SQUARE_EXISTS = prove
  (`!k l (h:A->B) v dom t q.
      field_extension (k,l) h /\ algebraically_closed_field k /\

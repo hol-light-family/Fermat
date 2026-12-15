@@ -20,9 +20,9 @@
 (*    unramified_cyclic_dvr_extension (cbd_inert_defs.ml) of degree n; the   *)
 (*    image of GL2(O_w) under h' is semilocal_integral_set (k,l) h v; and    *)
 (*    the ideal of pp is the maximal ideal of O_v in the tree's form.        *)
-(*    Here h' r = (w |-> the image of r in L_w), j' = adic_completion_ring_  *)
-(*    hom (ring_of_integers l) w h, and s' is the restriction to O_w of the  *)
-(*    automorphism of L_w induced by sg.                                     *)
+(*    Here h' r = (w |-> the image of r in L_w), j' =                        *)
+(*    adic_completion_ring_hom (ring_of_integers l) w h, and s' is the       *)
+(*    restriction to O_w of the automorphism of L_w induced by sg.           *)
 (*  INERT_PLACE_SEMILOCAL_GROUP: semilocal_haar is a Haar measure on GL2(E)  *)
 (*    with value 1 on the semilocal integral set, which is a compact open    *)
 (*    subgroup; the topology is second countable; the matrix map of          *)
@@ -31,14 +31,12 @@
 (*  HECKE_FUNCTIONS_LOCALLY_CONSTANT_COMPACT_SUPPORT: for a compact open     *)
 (*    subgroup U of a topological group G, the Hecke functions of (G,U) are  *)
 (*    locally constant with compact support.                                 *)
-(*  INERT_PLACE_HECKE_TEST_FN: hence the Hecke functions of                  *)
-(*    (GL2(K_v),local_integral_set) and of (GL2(E),semilocal_integral_set)   *)
-(*    are test functions (is_local_test_fn, is_semilocal_test_fn).           *)
 (*                                                                           *)
 (* Route. Section 2 proves two lemmas about the abstract setting that do     *)
-(* not mention number fields: a criterion (CBDP_UNRAMIFIED_CYCLIC_DVR_       *)
-(* EXTENSION_AUTOMORPHISM: two complete discrete valuation rings with        *)
-(* residue cardinalities q and q^n, an unramified integral homomorphism,     *)
+(* not mention number fields: a criterion                                    *)
+(* (CBDP_UNRAMIFIED_CYCLIC_DVR_EXTENSION_AUTOMORPHISM: two complete discrete *)
+(* valuation rings with residue cardinalities q and q^n, an unramified       *)
+(* integral homomorphism,                                                    *)
 (* and an endomorphism th of the upper fraction field with ITER n th = id    *)
 (* and fixed field the lower one that maps the integers into themselves;     *)
 (* then th restricts to an automorphism s' of the upper ring and all         *)
@@ -71,9 +69,8 @@
 (* Section 4 assembles the topological facts from SEMILOCAL_HAAR             *)
 (* (localhaar.ml), COMPACT_OPEN_SEMILOCAL_INTEGRAL_SET, SEMILOCAL_TOPOLOGY,  *)
 (* SECOND_COUNTABLE_SEMILOCAL_TOPOLOGY, SIGMA_TENSOR_RING_HOMOMORPHISM       *)
-(* (orbscalar.ml), SIGMA_GL_SEMILOCAL_INTEGRAL_SET, SIGMA_GL_ITER_EXTENSION_ *)
-(* DEGREE, SIGMA_TENSOR_CONTINUOUS (twistedsum.ml), and the test function    *)
-(* statement from LOCAL_HAAR and COMPACT_OPEN_LOCAL_INTEGRAL_SET.            *)
+(* (orbscalar.ml), SIGMA_GL_SEMILOCAL_INTEGRAL_SET,                          *)
+(* SIGMA_GL_ITER_EXTENSION_DEGREE, SIGMA_TENSOR_CONTINUOUS (twistedsum.ml).  *)
 (*                                                                           *)
 (* Section 1 holds general lemmas in library form.                           *)
 (* Loading: the needs lines below in this order (about 90 minutes, 24 GB).   *)
@@ -719,8 +716,9 @@ let CBDP_INERT_PLACE_RESIDUE_CARD = prove
     ASM_REWRITE_TAC[] THEN MESON_TAC[]]);;
 
 (* With ramification index 1 an irreducible element of the lower ring stays  *)
-(* irreducible in the upper ring (DEDEKIND_ADIC_COMPLETION_FIELD_HOM_        *)
-(* VALUATION: its valuation is again 1).                                     *)
+(* irreducible in the upper ring                                             *)
+(* (DEDEKIND_ADIC_COMPLETION_FIELD_HOM_VALUATION: its valuation is again     *)
+(* 1).                                                                       *)
 
 let CBDP_INERT_PLACE_UNIFORMIZER = prove
  (`!(k:A ring) (l:B ring) (h:A->B) (v:A->bool) (w:B->bool) pp.
@@ -1222,8 +1220,7 @@ let INERT_PLACE_UNRAMIFIED_CYCLIC_DVR_EXTENSION = prove
   ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* 4. The group GL2 of the fibre ring: topological facts, and Hecke          *)
-(* functions as test functions.                                              *)
+(* 4. The group GL2 of the fibre ring: topological facts.                    *)
 (* ------------------------------------------------------------------------- *)
 
 (* The facts about GL2 of the fibre ring that the abstract statements and    *)

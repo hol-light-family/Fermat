@@ -191,9 +191,8 @@ let GL2_DIAG_GROUP_POW = prove
   REPEAT CONJ_TAC THEN LOCALGL2_RING_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The operations of the general linear group as matrix operations (the      *)
-(* last three clauses of GENERAL_LINEAR_GROUP, as rewrite rules that leave   *)
-(* the carrier alone).                                                       *)
+(* The operations of the general linear group as matrix operations (clauses  *)
+(* of GENERAL_LINEAR_GROUP, as rewrite rules that leave the carrier alone).  *)
 (* ------------------------------------------------------------------------- *)
 
 let RSO_GL_MUL = prove
@@ -961,8 +960,7 @@ let RSO_LEVEL_EMBED = prove
      [UNDISCH_TAC `(q:A->bool) IN s` THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[RSO_LOCAL_AT_EMBED; RSO_GL_ID]]);;
 
-(* The idele norm of the determinant is 1 on a level (after the local lemma  *)
-(* H119Q of FLT/spectralleaves.ml).                                          *)
+(* The idele norm of the determinant is 1 on a level.                        *)
 
 let RSO_FINITE_EMBEDDING_DET_NORM = prove
  (`!(k:A ring) (q:rso_fa^2^2).

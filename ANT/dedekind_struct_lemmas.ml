@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* A lemma on divisibility among finitely many elements of a discrete        *)
-(* valuation ring that the proofs of this repository use beside              *)
-(* ANT/dedekind_struct.ml.                                                   *)
+(* valuation ring beside ANT/dedekind_struct.ml.                             *)
 (* ========================================================================= *)
 
 needs "ANT/dedekind_struct.ml";;

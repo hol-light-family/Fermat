@@ -1,9 +1,6 @@
 (* ======================================================================= *)
-(* q-expansions on the upper half-plane: two periodic holomorphic          *)
-(* functions bounded at infinity with the same q-coefficients agree on     *)
-(* the upper half-plane; the q-coefficients at width M h from those at     *)
-(* width h; the q-expansion of E6 by divisor sums; E4 and E6 as forms on   *)
-(* Gamma1(M) with integral q-expansions.                                   *)
+(* q-expansions on the upper half-plane: the q-coefficients at width M h   *)
+(* from those at width h.                                                  *)
 (* ======================================================================= *)
 (* Pruned for this repository: 1 of the 4 theorems of this file is kept.     *)
 

@@ -4,10 +4,9 @@
 (*                                                                           *)
 (* One statement on the reduction map ec_vreduce of Elliptic/ecgalfrob.ml,   *)
 (* the good-reduction group map of Elliptic/ecflatgood.ml, the inertia       *)
-(* groups of ANT/decomposition.ml and the integral variable changes of       *)
-(* FLT/ecfullkvred.ml. A curve is W = (k,a1,a2,a3,a4,a6)                     *)
-(* (Elliptic/ecgroup.ml) and ec_cov W (u,r,s,t) is the curve after the       *)
-(* variable change (u,r,s,t) (Elliptic/ecmorph.ml).                          *)
+(* groups of ANT/decomposition.ml and the integral variable changes. A curve *)
+(* is W = (k,a1,a2,a3,a4,a6) (Elliptic/ecgroup.ml) and ec_cov W (u,r,s,t) is *)
+(* the curve after the variable change (u,r,s,t) (Elliptic/ecmorph.ml).      *)
 (* ========================================================================= *)
 
 needs "Elliptic/ecflatgood.ml";;

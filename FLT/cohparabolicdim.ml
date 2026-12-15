@@ -1,9 +1,3 @@
-(* ========================================================================= *)
-(* A dimension count for SL2(Z): for a subgroup G of finite index in SL2(Z)  *)
-(* containing -I and a field K in which 2 and 3 are invertible,              *)
-(*   dim Hom(G,K) + #(<S>-orbits on SL2(Z)/G) + #(<ST>-orbits on SL2(Z)/G)   *)
-(*   <= [SL2(Z):G] + 1.                                                      *)
-(* ========================================================================= *)
 (* Pruned for this repository: 2 of the 7 theorems of this file are kept.    *)
 
 needs "FLT/psl2zpresent.ml";;

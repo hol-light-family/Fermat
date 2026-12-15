@@ -1,18 +1,3 @@
-(* ========================================================================= *)
-(* Coefficients of modular functions in valuation subrings.                *)
-(*                                                                         *)
-(* A modular function f of X_0(n) over an algebraically closed field k,    *)
-(* algebraic over the rationals, such that at every pole of f the          *)
-(* j-function is congruent to an element of a valuation subring A, has a   *)
-(* nonzero constant multiple whose Laurent coefficients all lie in A       *)
-(* (MODULAR_FUNCTION_FIELD_BAR_COEFF_SMUL_MEM). The proof writes f as a    *)
-(* quotient of polynomial extensions over the number field of finitely     *)
-(* many coefficients, completes that field at the valuation subring and    *)
-(* bounds the orders of the Taylor shifts of the power series images over  *)
-(* an algebraic closure of the completion (FLT/qdisc_poles.ml,             *)
-(* FLT/powsertaylorshift_loc.ml, FLT/localfield_finext.ml). No new         *)
-(* constants.                                                              *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 22 theorems of this file is kept.    *)
 
 let modcurve_coeffsmul_saved_interface = !the_interface;;

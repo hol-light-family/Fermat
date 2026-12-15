@@ -11,9 +11,8 @@
 (* homomorphisms from the generic point of the function field to every       *)
 (* affine point (EC_JLADDER, EC_JLADDER_REP). Hence nP = O iff               *)
 (* psi_n(P) = 0, and x(nP) psi_n(P)^2 = phi_n(P) otherwise (EC_ZPOW_PSI);    *)
-(* the statements EC_ZPOW_EQ_NONE_PSI, EC_ZPOW_X_PSI_SQ, EC_ZPOW_DIVPOLY,    *)
-(* EC_POW_EQ_NONE_PREPSI_ODD; and, by base change to an algebraic closure,   *)
-(* EC_BIGPHI_PSISQ_COPRIME (Phi_n and PsiSq_n are coprime).                  *)
+(* the statements EC_ZPOW_EQ_NONE_PSI, EC_ZPOW_DIVPOLY and                   *)
+(* EC_POW_EQ_NONE_PREPSI_ODD.                                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 38 of the 42 theorems of this file are kept.  *)
 
@@ -23,7 +22,7 @@ needs "FLT/ecdivpoly.ml";;
 needs "FLT/ecedsnet.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* Psi at a point is a normalised EDS (E4): the hypotheses of EDS_NET for    *)
+(* Psi at a point is a normalised EDS: the hypotheses of EDS_NET for         *)
 (* W n = sgn n P(|n|) e(|n|), P = ec_preeds r (b^4,c,d), and their instance  *)
 (* at ec_psi_at; the net and elliptic sequence relations.                    *)
 (* ------------------------------------------------------------------------- *)
@@ -251,7 +250,7 @@ let EC_PSI_AT_ELLSEQ = prove
   REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* Jacobian doubling and addition (E5): the constants ec_jdbl, ec_jadd and   *)
+(* Jacobian doubling and addition: the constants ec_jdbl, ec_jadd and        *)
 (* their representation of ec_add (EC_JDBL_REP, EC_JADD_REP).                *)
 (* ------------------------------------------------------------------------- *)
 
@@ -683,7 +682,7 @@ let EC_JADD_REP = prove
     JAC_HYPS_TAC THEN JAC_RING_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The ladder at a non-torsion point (E6): x and eta of jP from psi,         *)
+(* The ladder at a non-torsion point: x and eta of jP from psi,              *)
 (* by induction on j (EC_NT_STEP, EC_NT_DOUBLE, EC_NT_LADDER), and           *)
 (* psi_n(P) <> 0 for n <> 0 (EC_PSI_NONTORSION).                             *)
 (* ------------------------------------------------------------------------- *)
@@ -1371,7 +1370,7 @@ let EC_PSI_NONTORSION = prove
 (* ------------------------------------------------------------------------- *)
 (* Ring homomorphisms; the Jacobian ladder at a non-torsion point            *)
 (* (EC_NT_JLADDER), its transfer (EC_JLADDER_TRANSFER) and the ladder at     *)
-(* every affine point (EC_JLADDER, EC_JLADDER_REP) (E7).                     *)
+(* every affine point (EC_JLADDER, EC_JLADDER_REP).                          *)
 (* ------------------------------------------------------------------------- *)
 
 let EC_HOM_ATOMS_TAC : tactic =
@@ -2267,11 +2266,7 @@ let EC_JLADDER_REP = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Multiplication by n: EC_ZPOW_PSI and the statements                       *)
-(* EC_ZPOW_EQ_NONE_PSI,                                                      *)
-(* EC_ZPOW_X_PSI_SQ,                                                         *)
-(* EC_ZPOW_DIVPOLY,                                                          *)
-(* EC_POW_EQ_NONE_PREPSI_ODD,                                                *)
-(* EC_BIGPHI_PSISQ_COPRIME.                                                  *)
+(* EC_ZPOW_EQ_NONE_PSI, EC_ZPOW_DIVPOLY and EC_POW_EQ_NONE_PREPSI_ODD.       *)
 (* ------------------------------------------------------------------------- *)
 
 let EC_PHI_AT_NEG = prove

@@ -31,10 +31,7 @@
 (* Algebra/completion.ml), in particular X |-> X + e2 X^2 + e3 X^3 for e2,   *)
 (* e3 in j (RING_MATRIX_ADIC_CUBIC_PERTURBATION); this is the n-th power     *)
 (* map on 1 + c M_N, because (1 + c X)^2 = 1 + 2c (X + (c/2) X^2) and        *)
-(* (1 + c X)^3 = 1 + 3c (X + c X^2 + (c^2/3) X^3): square and cube roots of  *)
-(* 1 + 2c Y and 1 + 3c Y exist in 1 + c M_N                                  *)
-(* (RING_MATRIX_ADIC_SQUARE_ROOT_ONE_PLUS, RING_MATRIX_ADIC_CUBE_ROOT_ONE_   *)
-(* PLUS) and are unique over a domain (..._ONE_PLUS_INJECTIVE).              *)
+(* (1 + c X)^3 = 1 + 3c (X + c X^2 + (c^2/3) X^3).                           *)
 (*                                                                           *)
 (* Route. (1) With t = trace g and d = det g: g^2 = t g - d and g^3 =        *)
 (* (t^2 - d) g - t d, so trace and determinant of g^n are polynomials in     *)
@@ -95,8 +92,8 @@ let GROUP_POW_CONJUGATION = prove
 (* ------------------------------------------------------------------------- *)
 (* Matrices over a ring that is complete for an ideal j: congruences of      *)
 (* products modulo an ideal; a map X |-> X + p(X) with p contracting for the *)
-(* j-adic filtration is a bijection of the N x N matrices; the cases p(X) =  *)
-(* e2 X^2 + e3 X^3 and p(X) = e X^2 with coefficients in j.                  *)
+(* j-adic filtration is a bijection of the N x N matrices; the case p(X) =   *)
+(* e2 X^2 + e3 X^3 with coefficients in j.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let RING_MATRIX_MUL_CONGRUENT = prove
@@ -383,16 +380,6 @@ let RING_MATRIX_ADIC_CUBIC_PERTURBATION = prove
   ASM_SIMP_TAC[RING_IDEAL_IDEAL_POW; RING_MUL; entry] THEN
   CONJ_TAC THEN MATCH_MP_TAC scal THEN ASM_SIMP_TAC[entry]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The square and the cube on 1 + c M_N:                                     *)
-(* (1 + c X)^2 = 1 + 2c (X + e X^2) when c = 2e, and (1 + c X)^3 =           *)
-(* 1 + 3c (X + c X^2 + e X^3) when c^2 = 3e (any commutative ring). Over a   *)
-(* ring that is complete for an ideal j: every 1 + 2c Y is the square of     *)
-(* some 1 + c X when e is in j, and every 1 + 3c Y the cube of some 1 + c X  *)
-(* when c and e are in j; over a domain where 2c (3c) is not zero, X is      *)
-(* determined by the square (the cube) of 1 + c X.                           *)
-(* ------------------------------------------------------------------------- *)
-
 let RING_MATRIX_MUL_RSCALAR = prove
  (`!r (u:A^N^N) (v:A^N^N) d.
         d IN ring_carrier r /\ ring_matrix r u /\ ring_matrix r v
@@ -617,8 +604,9 @@ let CBDROOT_NA_RMUL = prove
 
 (* The goal f(E) <= b is reduced along the sums and products of E to the     *)
 (* assumptions (bounds of atoms: f x <= b, f x <= &1, !n. f(ring_of_num k n) *)
-(* <= &1); the assumptions must contain field k, nonarchimedean_absolute_    *)
-(* value k f and the carrier memberships of the atoms. It fails if it        *)
+(* <= &1); the assumptions must contain field k,                             *)
+(* nonarchimedean_absolute_value k f and the carrier memberships of the      *)
+(* atoms. It fails if it                                                     *)
 (* cannot finish.                                                            *)
 
 let cbdroot_na_tac =

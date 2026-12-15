@@ -19,11 +19,7 @@
 (* which gives the injectivity on evaluating at the elements of Gamma_H(M).  *)
 (*                                                                           *)
 (* The coordinate expansion in a base change along a ring homomorphism is    *)
-(* the top-level BASE_CHANGE_MODULE_BASIS_EXPANSION. The last section drops  *)
-(* the injectivity of h: for any ring homomorphism h from the PID r to the   *)
-(* field k, the k-linear map from the base change of H1(r) to H1(k) is       *)
-(* injective and commutes with the Hecke operators T_l                       *)
-(* (EXISTS_INJECTIVE_LINEAR_MAP_BASE_CHANGE_H1_HECKE_TL).                    *)
+(* the top-level BASE_CHANGE_MODULE_BASIS_EXPANSION.                         *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 5 theorems of this file are kept.    *)
 

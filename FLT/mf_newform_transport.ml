@@ -1,6 +1,5 @@
 (* ========================================================================= *)
-(* The newform theory in the vocabulary of FLT (mf_newforms.ml and           *)
-(* mf_newchar.ml with the files around them: forms as predicates on          *)
+(* The newform theory in the vocabulary of FLT (forms as predicates on       *)
 (* functions, matrices of type mat2, weights that are natural numbers) read  *)
 (* off the library Modular/: the transports between the two vocabularies.    *)
 (*                                                                           *)
@@ -24,7 +23,7 @@
 (*   normnew_char N k chi f <=> f IN hecke_newforms (&k) N /\                *)
 (*                              f IN cusp_forms_character (&k) N chi         *)
 (* (NFT_NORMNEW_CHAR). The forms on Gamma0(N) are the case of the principal  *)
-(* character chi_0 N (NFT_OLDSPACE, NFT_NEWSPACE, NFT_NORMNEW,               *)
+(* character chi_0 N (NFT_NEWSPACE, NFT_NORMNEW,                             *)
 (* NFT_PETERSSON0_1). With these the theorems of the newform theory of       *)
 (* FLT are those of the library (the first: NORMNEW_QCOEFF_UOP).             *)
 (*                                                                           *)
@@ -1807,8 +1806,7 @@ let NEWBASIS_EXISTS = prove
       ASM_SMT_TAC[IN_CUSP_FORMS_CHARACTER]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The bases of dilated newforms of the cusp forms on Gamma0(N): the text of *)
-(* FLT/mf_albasis.ml, which rests on the theorems above.                     *)
+(* The bases of dilated newforms of the cusp forms on Gamma0(N).             *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)

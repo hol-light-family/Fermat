@@ -1,10 +1,5 @@
 (* ========================================================================= *)
-(* Hecke relation of the weight-one descent over the rationals: for a        *)
-(* weight-one cusp realization f as in FLT/cuspdescent.ml and a good         *)
-(* prime p (p not 3, prime to the norm of the level N, its ideal outside     *)
-(* the finite bad set s), the q-coefficients c of the classical descent      *)
-(* F(y) = f(g y) / Im y satisfy c(p r) + chi3(p) c(r / p) = a(p) c(r),       *)
-(* the second term only when p divides r (a(p) the Hecke eigenvalue).        *)
+(* Hecke relation of the weight-one descent over the rationals.              *)
 (* ========================================================================= *)
 
 needs "Multivariate/paths.ml";;
@@ -39,10 +34,8 @@ needs "FLT/siegelsets.ml";;
 needs "FLT/cuspdescent.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* The lemmas of the proof of WEIGHT_ONE_CUSP_FORM_HECKE_RELATION, in the    *)
-(* order of the proof. They are top-level theorems, so that other files can  *)
-(* use them (FLT/ltheckepointwise.ml). The theorem itself is the last        *)
-(* one of the file.                                                          *)
+(* The lemmas of the proof, in the order of the proof. They are top-level    *)
+(* theorems, so that other files can use them (FLT/ltheckepointwise.ml).     *)
 (* ------------------------------------------------------------------------- *)
 
 let FRACTIONATE_IRREDUCIBLE_NE_1 = prove

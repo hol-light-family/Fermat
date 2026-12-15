@@ -3,7 +3,7 @@
 (* For t in the upper half-plane, |Im z| < Im t and z off the lattice Z t +  *)
 (* Z, with u = e^(2 pi i z) and q = e^(2 pi i t):                            *)
 (*                                                                           *)
-(*   WP_QEXPANSION and WP_QEXPANSION_EQ:                                     *)
+(*   WP_QEXPANSION:                                                          *)
 (*     wp t z = (2 pi i)^2 (1/12 + u/(1-u)^2                                 *)
 (*              + sum_(n>=1) wpqcoeff u n q^n),                              *)
 (*   where wpqcoeff u n = sum_(d|n) d (u^d + u^-d - 2).                      *)

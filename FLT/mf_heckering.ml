@@ -1,14 +1,10 @@
 (* ========================================================================= *)
-(* The Hecke ring of S_2(Gamma0(N)) is a finitely generated Z-module, and    *)
-(* its eigenvalues are algebraic integers. heckeops N is the smallest set of *)
-(* operators containing the identity, T_n for (n, N) = 1 and U_p for p | N,  *)
-(* closed under subtraction and composition. Its elements preserve           *)
-(* S_2(Gamma0(N)) (HECKEOPS_CUSP) and act on the periods at the generators   *)
-(* of Gamma0(N) by integer matrices (HECKEOPS_MATRIX, from                   *)
-(* HECKE_PERIOD_MATRIX and UOP_PERIOD_MATRIX).                               *)
-(*   HECKE_RING_FINITE: there is a finite B in heckeops N such that every    *)
-(*   element of heckeops N agrees on S_2(Gamma0(N)) with an element of the   *)
-(*   Z-span opzspan B.                                                       *)
+(* The eigenvalues of the Hecke ring of S_2(Gamma0(N)) are algebraic         *)
+(* integers. heckeops N is the smallest set of operators containing the      *)
+(* identity, T_n for (n, N) = 1 and U_p for p | N, closed under subtraction  *)
+(* and composition. Its elements preserve S_2(Gamma0(N)) (HECKEOPS_CUSP) and *)
+(* act on the periods at the generators of Gamma0(N) by integer matrices     *)
+(* (HECKEOPS_MATRIX, from HECKE_PERIOD_MATRIX and UOP_PERIOD_MATRIX).        *)
 (*   HECKE_EIGENVALUE_ALGEBRAIC_INTEGER: if s f = lam f on the upper         *)
 (*   half-plane for s in                                                     *)
 (*   heckeops N and f /= 0 in S_2(Gamma0(N)), then lam is a root of a monic  *)
@@ -455,10 +451,6 @@ let HECKEOPS_MATRIX = prove
              GSYM VSUM_COMPLEX_RMUL] THEN
     MATCH_MP_TAC VSUM_EQ THEN REWRITE_TAC[int_mul_th; CX_MUL] THEN
     REPEAT STRIP_TAC THEN CONV_TAC COMPLEX_RING]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The Hecke ring is a finitely generated Z-module.                          *)
-(* ------------------------------------------------------------------------- *)
 
 let opzspan_RULES,opzspan_INDUCT,opzspan_CASES = new_inductive_definition
  `(!s. s IN B ==> opzspan B s) /\

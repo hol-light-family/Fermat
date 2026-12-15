@@ -29,40 +29,9 @@
 (* facts about the fibres over the quotient that follow from                 *)
 (* HAAR_QUOTIENT_INTEGRAL_ITERATED). One-use helpers are local (let ... in). *)
 (*                                                                           *)
-(* HAAR_QUOTIENT_DENSITY_INTEGRAL_MUL_RIGHT (after                           *)
-(* HAAR_QUOTIENT_INTEGRAL_ITERATED: the density-weighted integral of an      *)
-(* h-invariant f is unchanged by a right translation x |-> x z that pushes m *)
-(* forward to m) and HAAR_QUOTIENT_INTEGRAL_ITERATED_COMPLEX (after          *)
+(* HAAR_QUOTIENT_INTEGRAL_ITERATED_COMPLEX (after                            *)
 (* HAAR_QUOTIENT_INTEGRAL_ITERATED_DOMAINS_COMPLEX: that theorem on the      *)
 (* whole group); helpers local.                                              *)
-(* HAAR_QUOTIENT_MEASURE_IMAGE_COMPACT_FINITE (after the Bourbaki function   *)
-(* lemma: compact images have finite quotient measure) and                   *)
-(* HAAR_QUOTIENT_DENSITY_INTEGRAL_INDICATOR_SUBGROUP_MUL (after              *)
-(* SET_LINTEGRAL_WITHDENSITY_EQ_INV_MUL_SET_LINTEGRAL_OF_FORALL_LINTEGRAL_   *)
-(* EQ: the density integral of the indicator of h k for an open compact      *)
-(* subgroup k); helpers local.                                               *)
-(* HAAR_QUOTIENT_INTEGRAL_MUL_RIGHT and                                      *)
-(* HAAR_QUOTIENT_DENSITY_INTEGRAL_MUL_RIGHT_SCALE, both right after          *)
-(* HAAR_QUOTIENT_DENSITY_INTEGRAL_MUL_RIGHT: right translates of quotient    *)
-(* and density integrals; helpers local.                                     *)
-(* HAAR_QUOTIENT_DENSITY_INTEGRAL_MUL_RIGHT_SCALE_COMPLEX, right after       *)
-(* HAAR_QUOTIENT_DENSITY_INTEGRAL_MUL_RIGHT_SCALE: its complex form; helpers *)
-(* local.                                                                    *)
-(* HAAR_QUOTIENT_DENSITY_INTEGRAL_HAAR_SCALE and                             *)
-(* HAAR_QUOTIENT_DENSITY_INTEGRAL_INVOLUTION, right after                    *)
-(* HAAR_QUOTIENT_DENSITY_INTEGRAL_MUL_RIGHT_SCALE_COMPLEX: two Haar pairs    *)
-(* give proportional density integrals, and involutive automorphisms         *)
-(* preserve them; helpers local.                                             *)
-(* HAAR_QUOTIENT_MEASURE_PUSHFORWARD_IMAGE_HAAR, right after                 *)
-(* HAAR_QUOTIENT_MEASURE_IMAGE_COMPACT_FINITE: the pushforward of the        *)
-(* quotient measure along an open-image continuous homomorphism is Haar;     *)
-(* helpers local except two before it: the open exhaustion of a second       *)
-(* countable locally compact space and the open map onto the open image.     *)
-(* HAAR_QUOTIENT_MEASURE_KERNEL_IMAGE_EQ_MULTIPLE, right after               *)
-(* HAAR_QUOTIENT_MEASURE_PUSHFORWARD_IMAGE_HAAR: for an open-image           *)
-(* continuous homomorphism of abelian groups, the quotient measure by the    *)
-(* kernel pushed to the image is a positive multiple of the Haar measure;    *)
-(* helpers local.                                                            *)
 (* ========================================================================= *)
 (* Pruned for this repository: 59 of the 81 theorems of this file are kept.  *)
 
@@ -5197,8 +5166,7 @@ let HAAR_QUOTIENT_INTEGRAL_ITERATED =
 (* HAAR_MEASURE_UNIQUE_POSITIVE_MULTIPLE: two Haar measures m, m' on a second
    countable group agree up to one positive factor a: same carrier, the same
    finite sets among the sets measurable for both, and measure_value m' s = a *
-   measure_value m s there. Named form of the local hq_haarcommon of
-   HAAR_QUOTIENT_DENSITY_INTEGRAL_HAAR_SCALE below. *)
+   measure_value m s there. *)
 let HAAR_MEASURE_UNIQUE_POSITIVE_MULTIPLE = prove
  (`!(G:A group) (top:A topology) (m:A measure_space) (m':A measure_space).
      haar_measure G top m /\ haar_measure G top m' /\ second_countable top
@@ -6276,9 +6244,7 @@ let EXISTS_HAS_COMPACT_SUPPORT_INTEGRAL_SUBGROUP_TRANSLATE_EQ_ONE_OF_SUBSET_MUL 
                    GROUP_MUL_LID] THEN
       ASM_SMT_TAC[SUBSET; subgroup_of]]);;
 
-(* CONTINUOUS_MAP_INTEGRAL_SUBGROUP_TRANSLATE (a helper shared by
-   EXISTS_CONTINUOUS_INTEGRAL_SUBGROUP_MUL_EQ_ONE_OF_INV_INVARIANT and
-   EXISTS_CONTINUOUS_INTEGRAL_SUBGROUP_MUL_EQ_ONE). For a closed subgroup T
+(* CONTINUOUS_MAP_INTEGRAL_SUBGROUP_TRANSLATE. For a closed subgroup T
    with a Haar measure nu and a continuous phi of compact support, the map x
    |-> integral over T of phi(t x) is continuous (uniform continuity of phi on
    a compact neighbourhood, bounded integrands). *)
@@ -6561,10 +6527,8 @@ let CONTINUOUS_MAP_INTEGRAL_SUBGROUP_TRANSLATE =
       REAL_ARITH_TAC;
       ASM_SIMP_TAC[REAL_DIV_RMUL; REAL_LT_IMP_NZ; REAL_LE_REFL]]);;
 
-(* EXISTS_CONTINUOUS_INTEGRAL_SUBGROUP_MUL_EQ_ONE_OF_SHIFT_INVARIANT (the
-   common core of
-   EXISTS_CONTINUOUS_INTEGRAL_SUBGROUP_MUL_EQ_ONE_OF_INV_INVARIANT and
-   EXISTS_CONTINUOUS_INTEGRAL_SUBGROUP_MUL_EQ_ONE). If the integrals of nu are
+(* EXISTS_CONTINUOUS_INTEGRAL_SUBGROUP_MUL_EQ_ONE_OF_SHIFT_INVARIANT. If the
+   integrals of nu are
    invariant under right translation by T, then for a compact d there is a
    continuous nonnegative w of compact support whose integral over T of w(t x)
    is 1 for every x IN T d: w = phi / max Phi m, with phi an Urysohn bump on d,

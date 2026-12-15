@@ -6,15 +6,13 @@
 (* form of weight one on Gamma_1(M) with an integral q-expansion that is not *)
 (* zero over kf: the field of q-expansions of X_1(M p) over kf is generated  *)
 (* over the field of X_1(M) by the Hasse root                                *)
-(* (X1_MUL_EQ_IGUSA_FUNCTION_FIELD); and the residue field of the Gauss ring *)
-(* of X_1(M p) over Q(zeta_p) is the Igusa field                             *)
-(* (GAUSS_REDUCTION_MEM_IGUSA_AND_SURJECTIVE_X1_MUL).                        *)
+(* (X1_MUL_EQ_IGUSA_FUNCTION_FIELD).                                         *)
 (*                                                                           *)
-(* The Igusa field lies in the field of X_1(M p) (FLT/                       *)
-(* mg_ig_igusa_sub3.ml). For the converse: over the residue field of a       *)
-(* cyclotomic setting at p the field of X_1(M p) has degree p - 1 over the   *)
-(* field of X_1(M) (the classification of the vertical valuations, with the  *)
-(* automorphism sg of mg_ig_sigma.ml) and the Igusa field has degree at      *)
+(* The Igusa field lies in the field of X_1(M p)                             *)
+(* (FLT/mg_ig_igusa_sub3.ml). For the converse: over the residue field       *)
+(* of a cyclotomic setting at p the field of X_1(M p) has degree p - 1 over  *)
+(* the field of X_1(M) (the classification of the vertical valuations, with  *)
+(* the automorphism sg of mg_ig_sigma.ml) and the Igusa field has degree at  *)
 (* least p - 1, so the two are equal (X1_MUL_SUBSET_IGUSA_OF_SETTING). Every *)
 (* field kf of characteristic p contains the residue field kf1 of such a     *)
 (* setting (CYCLOTOMIC_SETTING_RESIDUE_SUBFIELD_EXISTS: the zeta base of the *)
@@ -561,8 +559,7 @@ let X1_MUL_SUBSET_IGUSA_TRANSFER = prove
   MP_TAC THENL [ASM_SMT_TAC[SUBSET]; SIMP_TAC[IN_ELIM_THM]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Part 3. The equality of the two fields and the residue field of the Gauss *)
-(* ring of X_1(M p).                                                         *)
+(* Part 3. The equality of the two fields.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let X1_MUL_EQ_IGUSA_FUNCTION_FIELD = prove

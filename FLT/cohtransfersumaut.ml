@@ -2,8 +2,7 @@
 (* Two lemmas on homomorphisms of congruence subgroups: conjugation by an    *)
 (* element of the group does not change a homomorphism into an abelian       *)
 (* group, and a transfer sum is unchanged by an automorphism of the group    *)
-(* that preserves the subgroup. The statements and proofs are those of       *)
-(* FLT/cohatkinlehnerexplicit.ml, letter for letter.                         *)
+(* that preserves the subgroup.                                              *)
 (* ========================================================================= *)
 
 needs "FLT/cohlower.ml";;

@@ -12,7 +12,7 @@
 (*     subfield of a field into a field is an isomorphism onto the prime     *)
 (*     subfield of the target                                                *)
 (*                                                                           *)
-(* PART 2, GENERAL STATEMENTS OF FLT.                                        *)
+(* PART 2, GENERAL STATEMENTS.                                               *)
 (*   FORMAL_BASE_CHANGE_ISOMORPHIC_BASE  the base field may be replaced by   *)
 (*     an isomorphic copy, the eigenvalues being pulled back                 *)
 (*   FORMAL_BASE_CHANGE_AGREES  formal base change respects agreement away   *)
@@ -254,15 +254,14 @@ let RING_ISOMORPHISM_PRIME_SUBFIELDS = prove
   ASM_REWRITE_TAC[ring_image; SUBRING_GENERATED_BY_SUBFIELD_GENERATED]);;
 
 (* ========================================================================= *)
-(* PART 2. GENERAL STATEMENTS OF FLT.                                        *)
+(* PART 2. GENERAL STATEMENTS.                                               *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
 (* B2: the base field may be replaced by an isomorphic copy k' (through j),  *)
 (* the eigenvalues being pulled back along j. The integers correspond        *)
 (* (RING_ISOMORPHISM_RING_OF_INTEGERS), so the residue degrees are the same  *)
-(* (the rewriting of RESIDUE_DEGREE_ISOMORPHIC_BASE of FLT/cbd_tower.ml      *)
-(* done in place) and the primes below correspond.                           *)
+(* and the primes below correspond.                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let FORMAL_BASE_CHANGE_ISOMORPHIC_BASE = prove

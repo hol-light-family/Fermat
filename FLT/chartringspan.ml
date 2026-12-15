@@ -1,14 +1,3 @@
-(* ========================================================================== *)
-(* Chart rings of a base change of a subfield of Q((q)) to the algebraic     *)
-(* closure of Q lie in the span of the coefficient images of the chart       *)
-(* algebras over Z localized at p, proved by descent of integrality through  *)
-(* traces of a finite separable coefficient field; the Igusa case for        *)
-(* X_0(N). No new constants; with general lemmas on extensions into          *)
-(* algebraically closed fields, trace dual bases and integrality.            *)
-(* Theorems:                                                                 *)
-(*   CHART_RING_LAURENT_BASE_CHANGE_LE_SPAN_COEFF_EMB_CHART_ALG              *)
-(*   IGUSA_SCHEME_CHART_RING_LE_SPAN_COEFF_EMB_CHART_ALG                     *)
-(* ========================================================================== *)
 (* Pruned for this repository: 4 of the 18 theorems of this file are kept.   *)
 
 type_invention_error := false;;
@@ -502,12 +491,5 @@ let INTEGRAL_ELEMENT_SUBRING_GENERATED_SUBRING_TRANSFER = prove
                     IMAGE_I] THEN
     MATCH_MP_TAC SUBRING_GENERATED_MINIMAL THEN ASM_REWRITE_TAC[];
     DISCH_THEN SUBST1_TAC THEN ASM_REWRITE_TAC[]]);;
-
-(* -------------------------------------------------------------------------- *)
-(* The same for the Igusa model: F0 = x0_function_field_full rational_field  *)
-(* N, j = modular_jq rational_field, Fb = laurent_base_change                *)
-(* (rational_field,kb) h F0 (the same term as modular_function_field_bar kb  *)
-(* h N of FLT/jzerohecke.ml, not loaded here).                               *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := chartringspan_saved_interface;;

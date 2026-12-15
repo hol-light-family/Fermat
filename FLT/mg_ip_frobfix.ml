@@ -22,12 +22,9 @@
 (*     by a positive power of the q-th power map (k is algebraic over its    *)
 (*     prime field), the endomorphism te of Pic0 induced by the push         *)
 (*     forward has finitely many fixed classes under each positive iterate;  *)
-(*  X0_PIC0_FROBENIUS_SQUARE_FIXED_FINITE  the classes y with                *)
-(*     Frob (Frob y) = y, Frob the image of a class under the map of the     *)
-(*     divisors, are finite in number;                                       *)
-(*  MG_IP_RESIDUE_FIELD, MG_IP_P6_FIX  the residue field of a place over p   *)
-(*     of an algebraically closed field that is algebraic over the rational  *)
-(*     field is such a field k, and the statement for it.                    *)
+(*  MG_IP_RESIDUE_FIELD  the residue field of a place over p of an           *)
+(*     algebraically closed field that is algebraic over the rational field  *)
+(*     is such a field k.                                                    *)
 (*                                                                           *)
 (* How the proofs go. The model over the prime field: the coefficient map    *)
 (* is a field extension of the function fields whose image generates the     *)
@@ -35,10 +32,7 @@
 (* lower one is a finitely generated curve over the perfect field            *)
 (* integer_mod_ring q whose constants are the base, and a series with        *)
 (* coefficients in the prime field has f(T^q) = f(T)^q. The count of the     *)
-(* fixed classes is CURVE_PIC0_FROBENIUS_CHARPOLY_EXISTS. A class that the   *)
-(* square of the map on sets of divisors fixes is fixed by the square of te  *)
-(* (CURVE_PIC0_IMAGE_TWICE_FIXED_SUBSET, for any curve: the image of a       *)
-(* representative lies in the class).                                        *)
+(* fixed classes is CURVE_PIC0_FROBENIUS_CHARPOLY_EXISTS.                    *)
 (*                                                                           *)
 (* The file pins the numeral priorities after its needs lines and restores   *)
 (* the interface and the type invention flag at its end.                     *)
@@ -436,12 +430,6 @@ let MG_IP_RESIDUE_FIELD = prove
   X_GEN_TAC `a:A->bool` THEN DISCH_TAC THEN
   MATCH_MP_TAC VALUATION_LIES_OVER_RESIDUE_FROBENIUS_FIXED THEN
   ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The classes of degree 0 of the residue curve that the square of           *)
-(* Frobenius fixes are finitely many: the text IP_P6_FIX of the interface    *)
-(* of the area.                                                              *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_ip_frobfix_saved_interface;;
 type_invention_error := mg_ip_frobfix_saved_tie;;

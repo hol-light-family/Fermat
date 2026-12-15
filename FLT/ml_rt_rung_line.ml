@@ -2,8 +2,8 @@
 (* MODULARITY LIFTING ON RINGS OF TRACES: THE RUNG THAT ADDS A LINE AT A     *)
 (* PRIME.                                                                    *)
 (*                                                                           *)
-(* Two levels of Hecke data over the coefficient ring l (FLT/                *)
-(* ml_rt_defs.ml, ml_rt_types.ml): the lower one of the type                 *)
+(* Two levels of Hecke data over the coefficient ring l                      *)
+(* (FLT/ml_rt_defs.ml, ml_rt_types.ml): the lower one of the type            *)
 (* (Smin,ins,lin,zl,cp), with a point piT1 and its pairing; the upper one of *)
 (* the type (Smin,ins,t INSERT lin,zl,cp), with a point in the full sense.   *)
 (* Here t is a prime other than p outside Smin, ins and lin, f a Frobenius   *)
@@ -26,8 +26,8 @@
 (*       has the upper type: it is unramified at t, and zl t is a simple     *)
 (*       root of the characteristic polynomial of r at f;                    *)
 (*   ML_GALOIS_REP_LINE_AT_FROB_CONDITION, ML_LIFT_TYPE_LINE_FROB_CONDITION  *)
-(*       a lift of a type with a line at t has the line condition of         *)
-(*       FLT/ml_rt_line.ml at every place over t;                            *)
+(*       a lift of a type with a line at t has the line condition at every   *)
+(*       place over t;                                                       *)
 (*   ML_LIFT_TYPE_LINE_OF_TRIVIAL_INERTIA   a lift of the upper type that is *)
 (*       trivial on the inertia group of a place over t has the lower type;  *)
 (*   ML_RT_RUNG_LINE_BOUND   the cotangent bound at a cover of the two       *)
@@ -45,7 +45,7 @@ type_invention_error := false;;
    FLT/ml_rt_types.ml, ml_rt_defs.ml, tracelifts.ml *)
 needs "FLT/ml_rt_rung_common.ml";;
 type_invention_error := false;;
-(* LENGTH_COTANGENT_LE_ADD_LINE_REP; in its closure FLT/ml_rt_line.ml:
+(* LENGTH_COTANGENT_LE_ADD_LINE_REP; in its closure
    ml_line_frob_condition, ML_LINE_CONDITION_OF_MATRIX_LINE *)
 needs "FLT/rungbound_line.ml";;
 needs "FLT/ml_rt_linecond.ml";;
@@ -218,9 +218,9 @@ let ML_LIFT_TYPE_LINE_OF_POINT_ROOT = prove
 (* representation rho over a local ring b with the line at the prime t and   *)
 (* the scalar z (ml_galois_rep_line_at of FLT/ml_rt_type2.ml) has, at        *)
 (* every place (v,m) over t and every Frobenius element f of it, the line    *)
-(* condition ml_line_frob_condition of FLT/ml_rt_line.ml at the              *)
-(* decomposition group, the inertia group, f and the residue of z: the       *)
-(* matrix P of the place serves (ML_LINE_CONDITION_OF_MATRIX_LINE).          *)
+(* condition ml_line_frob_condition at the decomposition group, the inertia  *)
+(* group, f and the residue of z: the matrix P of the place serves           *)
+(* (ML_LINE_CONDITION_OF_MATRIX_LINE).                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_GALOIS_REP_LINE_AT_FROB_CONDITION = prove

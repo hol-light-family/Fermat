@@ -22,7 +22,7 @@
 (* The loads run with type_invention_error off; it is set back on before     *)
 (* the theorems of this file. The real Multivariate files load first         *)
 (* (transcendentals, realanalysis, moretop, cauchy), then lpspaces, the      *)
-(* Fourier library and the work files cinfinity.ml and archcasimir.ml.       *)
+(* Fourier library and the files cinfinity.ml and archcasimir.ml.            *)
 (* ========================================================================= *)
 
 type_invention_error := false;;

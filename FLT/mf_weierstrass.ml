@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* The Weierstrass function of the lattice Z t + Z (t in the upper           *)
-(* half-plane), its differential equation, and the parametrization of        *)
-(* complex elliptic curves.                                                  *)
+(* half-plane) and its differential equation.                                *)
 (*                                                                           *)
 (* The lattice points are lat t (m,n) = m t + n, and                         *)
 (*   wp t z = sum_{(m,n)} (1/(z - lat t (m,n))^2 - 1/lat t (m,n)^2),         *)
@@ -46,13 +45,7 @@
 (* j(t) = 1728 g_2^3/(g_2^3 - 27 g_3^2) (JINV_WEIERSTRASS).                  *)
 (*                                                                           *)
 (* Applying ELLIPTIC_CONSTANT to 1/(wp - c) shows that wp takes every value  *)
-(* (WP_SURJECTIVE). Since wp' is odd, every point of                         *)
-(* y^2 = 4 x^3 - g_2 x - g_3 is (wp z, wp' z) for some z off the lattice     *)
-(* (WEIERSTRASS_CURVE_POINT). By the surjectivity of j, every pair (a, b)    *)
-(* with a^3 - 27 b^2 <> 0 is (mu^4 g_2(t), mu^6 g_3(t)) for some t and       *)
-(* mu <> 0 (ELLIPTIC_CURVE_UNIFORMIZATION). Hence                            *)
-(* z |-> (mu^2 wp z, mu^3 wp' z) maps the complement of the lattice onto the *)
-(* affine curve y^2 = 4 x^3 - a x - b (ELLIPTIC_CURVE_PARAMETRIZATION).      *)
+(* (WP_SURJECTIVE).                                                          *)
 (* ========================================================================= *)
 (* Pruned for this repository: 95 of the 100 theorems of this file are kept. *)
 
@@ -1538,8 +1531,7 @@ let WEIERSTRASS_DISCRIMINANT = prove
   CONV_TAC COMPLEX_FIELD);;
 
 (* ------------------------------------------------------------------------- *)
-(* wp takes every value, so every point of y^2 = 4 x^3 - g2 x - g3 is        *)
-(* (wp z, wp' z).                                                            *)
+(* wp takes every value.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let WPD_ODD = prove
@@ -1673,7 +1665,7 @@ let WP_SURJECTIVE = prove
                  COMPLEX_SUB_0]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The j-invariant, and every complex elliptic curve is parametrized by wp.  *)
+(* The j-invariant.                                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let WEIERSTRASS_DISCRIMINANT_NZ = prove

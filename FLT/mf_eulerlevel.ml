@@ -1,14 +1,5 @@
 (* ========================================================================= *)
-(* Hecke's bound and the L-series at level N, and the Euler product of a     *)
-(* normalized newform. Trivial character; a(n) is qcoefficient (&1) f n.     *)
-(*                                                                           *)
-(* Hecke's bound. For f in S_k(Gamma0(N)),                                   *)
-(* |f|^2 y^k is bounded on the upper half-plane                              *)
-(* (CUSP_FORM_PETERSSON_BOUNDED_GAMMA0), and a(n) is the integral of         *)
-(* f(z) e^(-2 pi i n z) over [iy,1+iy] (QCOEFF_PATH_INTEGRAL). With y = 1/n  *)
-(* this gives |a(n)|^2 <= C n^k (HECKE_BOUND_GAMMA0), so                     *)
-(* L(f,s) = sum a(n) n^(-s) converges absolutely for Re s > k/2 + 1          *)
-(* (LSERIES_ABSCONV_GAMMA0, LSERIES_SUMS_GAMMA0).                            *)
+(* Trivial character; a(n) is qcoefficient (&1) f n.                         *)
 (*                                                                           *)
 (* Multiplicativity. For a normalized newform, a(mn) = a(m) a(n) whenever    *)
 (* (m,n) = 1 (NORMNEW_MULTIPLICATIVE). The proof is by induction on m: a     *)
@@ -21,10 +12,6 @@
 (* otherwise, both cases read                                                *)
 (* a(p^(r+1)) = a(p) a(p^r) - chi0(p) p^(k-1) a(p^(r-1))                     *)
 (* (NORMNEW_PRIME_POWER).                                                    *)
-(*                                                                           *)
-(* The Euler product. By EULER_PRODUCT_GEN and HECKE_LOCAL_FACTOR, for       *)
-(* Re s > k/2 + 1 (NEWFORM_EULER_PRODUCT)                                    *)
-(*   L(f,s) = prod_p (1 - a(p) p^(-s) + chi0(p) p^(k-1) p^(-2s))^(-1).       *)
 (* ========================================================================= *)
 (* Pruned for this repository: 3 of the 7 theorems of this file are kept.    *)
 
@@ -154,7 +141,4 @@ let NORMNEW_PRIME_POWER = prove
   DISCH_THEN(MP_TAC o C AP_THM `p EXP r`) THEN
   ASM_SIMP_TAC[HECKECOEFF_PRIME_PRIMEPOW] THEN CONV_TAC COMPLEX_RING);;
 
-(* ------------------------------------------------------------------------- *)
-(* The Euler product of a normalized newform.                                *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_eulerlevel_saved_interface;;

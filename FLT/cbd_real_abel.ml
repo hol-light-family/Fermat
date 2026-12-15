@@ -12,8 +12,6 @@
 (* linear, and intertwine the Casimir operators:                             *)
 (*   CR_SPLIT_TRANSFORM_INJECTIVE  (U): split_transform f = 0 on the         *)
 (*       positive quadrant implies f = 0;                                    *)
-(*   CR_RESTRICT_DET_POS    cutting a function down to det > 0 keeps the     *)
-(*       class;                                                              *)
 (*   CR_CONSTANT_TERMS      (H6): the split transforms of a pair f0 + f1 of  *)
 (*       weights 0 and 1 whose sum has the split transform of ph are forced  *)
 (*       on all four quadrants;                                              *)
@@ -43,8 +41,7 @@
 (* (RT2_K5_V_SPLIT_HALF) for the pair b0 ph, b1 ph, and CR_BC_FORCED.        *)
 (*                                                                           *)
 (* The first section has the general lemmas on the Abel transform; its first *)
-(* lemmas and the first five of the last section are local lemmas of         *)
-(* archabel.ml and archcasimirmatch.ml, restated here with their proofs      *)
+(* lemmas are local lemmas of archabel.ml, restated here with their proofs   *)
 (* because they are not bound at top level there. From cbd_real_twisted.ml:  *)
 (* CR_TWISTED_SPLIT_REGULAR, CR_TWISTED_SPLIT_LINEAR.                        *)
 (* Loading: cbd_real_defs.ml loads the common block of the family (about     *)
@@ -938,9 +935,8 @@ let CR_ABEL_RESTRICT_SPLIT = prove
   MP_TAC(SPEC `th:real` SIN_CIRCLE) THEN CONV_TAC REAL_RING);;
 
 (* Linearity of the split transform on smooth compactly supported            *)
-(* conjugation invariant functions (CR_ABEL_SPLIT_ADD is the local lemma     *)
-(* MATCH_SPLIT_ADD of archcasimirmatch.ml, restated), and the class of the   *)
-(* functions of bi-weight m that vanish on det <= 0 is a linear space.       *)
+(* conjugation invariant functions, and the class of the functions of        *)
+(* bi-weight m that vanish on det <= 0 is a linear space.                    *)
 
 let CR_ABEL_SPLIT_ADD = prove
  (`!(f0:real^2^2->complex) (f1:real^2^2->complex) (a1:real) (a2:real).
@@ -1695,11 +1691,8 @@ let CR_BC_FORCED = prove
 (* The Casimir operators (C)                                                 *)
 (* ------------------------------------------------------------------------- *)
 
-(* The local lemmas MATCH_DDC, MATCH_CASR_CMUL, MATCH_CASR_LEFT,             *)
-(* MATCH_CASR_BI_WEIGHT, MATCH_CASR_ADD of archcasimirmatch.ml (inside       *)
-(* RT2_K5_V_ELLIPTIC_HALF), restated: local_casimir_real is homogeneous,     *)
-(* commutes with left translations, keeps the bi-weight and is additive on   *)
-(* smooth compactly supported functions.                                     *)
+(* local_casimir_real is homogeneous, commutes with left translations, keeps *)
+(* the bi-weight and is additive on smooth compactly supported functions.    *)
 
 let CR_ABEL_CASR_DDC = prove
  (`!(c:complex) (p:real^1->complex) (a:real^1).

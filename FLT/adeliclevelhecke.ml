@@ -1,12 +1,6 @@
 (* ========================================================================= *)
-(* Hecke generator factorizations in the level-one and principal-level       *)
-(* subgroups and an entry valuation bound for diagonal conjugates.           *)
-(*                                                                           *)
-(* The level-one and principal-level forms of the Hecke generator inverse    *)
-(* factorization and the valuation bound                                     *)
-(* DIAG_ONE_CONJ_FINITE_ENTRY_VALUATION_BOUND, with the general lemmas they  *)
-(* use (swap conjugation of local embeddings, ring-homomorphism images of    *)
-(* diagonal conjugates, finite adele valuation bounds).                      *)
+(* The general lemmas (swap conjugation of local embeddings, finite adele    *)
+(* valuation bounds).                                                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 13 theorems of this file are kept.   *)
 
@@ -237,14 +231,5 @@ let FINITE_ADELE_VALUATION_INTEGRAL_NONNEG = prove
   REWRITE_TAC[integral_finite_adeles; cartesian_product; IN_ELIM_THM] THEN
   DISCH_THEN(MP_TAC o SPEC `P:A->bool` o CONJUNCT2) THEN
   ASM_REWRITE_TAC[IN_ELIM_THM]);;
-
-(* ------------------------------------------------------------------------- *)
-(* For h with trivial finite part, kappa with integral finite part           *)
-(* (finite_level_zero O (ring_carrier O)) and ideles t0, t1 of P-orders      *)
-(* --(a0 P), --(a1 P), the nonzero P-components of the entries of h          *)
-(* diag(t0)^-1 diag(t1) kappa and of its inverse have valuation >= --(|a0 P| *)
-(* + |a1 P|) (x = 0 is excluded since the valuation of 0 is unspecified      *)
-(* here).                                                                    *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := adeliclevelhecke_saved_interface;;

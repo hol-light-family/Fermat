@@ -24,8 +24,7 @@ prioritize_real();;
 prioritize_num();;
 
 (* ------------------------------------------------------------------------- *)
-(* Two forms of "the function f has the value c at the place w": that of     *)
-(* curve_glued_principal and that of CURVE_HAS_VALUE_NORM_FIBRE.             *)
+(* Two forms of "the function f has the value c at the place w".             *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_HAS_VALUE_FORMS = prove

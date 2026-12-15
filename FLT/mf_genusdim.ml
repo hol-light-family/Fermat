@@ -1,8 +1,7 @@
 (* ========================================================================= *)
 (* Dimension and genus theorems for X0(N) in weight 2: dim S2(Gamma0(N)) is  *)
 (* the genus formula (GAMMA0_DIM_S2_EQ_GENUS_FORMULA), the parabolic         *)
-(* homomorphism bound, genus 0 for X0(1), and two Riemann-Roch consequences  *)
-(* on the full function field of X0(n).                                      *)
+(* homomorphism bound, and genus 0 for X0(1).                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 3 of the 4 theorems of this file are kept.    *)
 

@@ -157,9 +157,10 @@ let MLSEP_ITLIST_COMMUTING = prove
   DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The list of a finite set has no repetitions. This is PAIRWISE_DISTINCT_   *)
-(* LIST_OF_SET of FLT/cbd_split_arch_wave.ml with its proof, repeated        *)
-(* here because that file is not among the files that this one loads.        *)
+(* The list of a finite set has no repetitions. This is                      *)
+(* PAIRWISE_DISTINCT_LIST_OF_SET of FLT/cbd_split_arch_wave.ml with          *)
+(* its proof, repeated here because that file is not among the files that    *)
+(* this one loads.                                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let MLSEP_PAIRWISE_LIST_OF_SET = prove

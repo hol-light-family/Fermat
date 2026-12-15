@@ -1,38 +1,8 @@
-(* ========================================================================= *)
-(* Haar measure on nonarchimedean local fields and on Q_p.                   *)
-(*                                                                           *)
-(* Generic setting LF(k,f,c,q,R): k a field with a nonarchimedean absolute   *)
-(* value f whose nonzero values are exactly the c zpow n (n:int, &1 < c), a  *)
-(* finite set R SUBSET k of CARD R = q residue representatives (f <= &1 on   *)
-(* R, every x with f x <= &1 has exactly one r IN R with f(x - r) < &1) and  *)
-(* a compact closed unit ball. The balls B(a,n) = mcball                     *)
-(* (absolute_value_metric k f) (a,c zpow n) split into q balls of the next   *)
-(* level, and the covering measure caratheodory_measure (ring_carrier k)     *)
-(* with costs {(B(b,m),&q zpow m)} gives every ball B(a,n) the value &q zpow *)
-(* n.                                                                        *)
-(*                                                                           *)
-(* Main results: LF_RADON (the ball measure is a Radon measure for the       *)
-(* metric topology), LF_HAAR (it is a Haar measure of the additive group     *)
-(* ring_additive_group k), QP_LF (Q_p with c = &2, q = p and R the residues  *)
-(* of 0, ..., p - 1 is an instance) and QP_HAAR (a Haar measure on Q_p with  *)
-(* measure_value of Z_p equal to &1). These need FLT/measureproduct.ml:      *)
-(* PUSHFORWARD_INVARIANT_FINITE, PROD_PUSHFORWARD_INVARIANT (products of     *)
-(* measure-preserving bijections preserve prod_measure),                     *)
-(* LEBESGUE_MEASURE_TRANSLATION, LF_SIGMA_FINITE, LF_ADD_INVARIANT and the   *)
-(* product of Lebesgue measure on real^N with the local-field measure:       *)
-(* RLF_SIGMA_FINITE, RLF_RECTANGLE_SETS, RLF_TRANSLATION_INVARIANT and       *)
-(* RQP_UNIT_BOX (the unit cube times Z_p has measure &1).                    *)
-(* ========================================================================= *)
 (* Pruned for this repository: 14 of the 75 theorems of this file are kept.  *)
 
 needs "FLT/measurespace.ml";;
 needs "FLT/measureproduct.ml";;
 needs "FLT/localfield_topology.ml";;
-
-(* ------------------------------------------------------------------------- *)
-(* The ball costs: the covering sums of a ball and its value &q zpow n;      *)
-(* balls are open and compact.                                               *)
-(* ------------------------------------------------------------------------- *)
 
 let LF_SUM_MEMBER = prove
  (`!(g:B->real) s x. FINITE s /\ (!y. y IN s ==> &0 <= g y) /\ x IN s
@@ -48,10 +18,6 @@ let LF_SUMS_ONE = prove
                  `from 0`] REAL_SERIES_FINITE_SUPPORT) THEN
   REWRITE_TAC[FROM_0; INTER_UNIV; FINITE_SING; IN_SING; SUM_SING] THEN
   DISCH_THEN MATCH_MP_TAC THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Balls are measurable for the ball measure.                                *)
-(* ------------------------------------------------------------------------- *)
 
 let COVERING_INF_FINITE_UNIONS = prove
  (`!(p:(A->bool)#real->bool) (e:B->A->bool).
@@ -218,11 +184,6 @@ let CARA_FROM_COSTS = prove
    `!a b x y l1 l2 r:real. l1 + l2 <= r ==> y <= l2 ==> x <= l1 ==>
                            b <= y ==> a <= x ==> a + b <= r`));;
 
-(* ------------------------------------------------------------------------- *)
-(* Countably many balls, open and Borel sets, inner and outer regularity:    *)
-(* the ball measure is Radon (LF_RADON).                                     *)
-(* ------------------------------------------------------------------------- *)
-
 let CARA_MEASURE_CARRIER = prove
  (`!u (p:(A->bool)#real->bool).
         (!z. z IN p ==> &0 <= SND z)
@@ -267,8 +228,7 @@ let COVERING_INF_APPROX = prove
   ASM_REWRITE_TAC[GSYM REAL_NOT_LT] THEN MESON_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Translation invariance of covering measures and the Haar property         *)
-(* (LF_HAAR).                                                                *)
+(* Translation invariance of covering measures.                              *)
 (* ------------------------------------------------------------------------- *)
 
 (* A special case of COVERING_SUMS_PREIMAGE_BIJ (FLT/measurespace.ml). *)

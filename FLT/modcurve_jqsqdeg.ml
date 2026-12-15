@@ -1,11 +1,8 @@
 (* -------------------------------------------------------------------------- *)
-(* Degrees and non-membership for the q-expansions of j adjoined to subfields *)
-(* of Q((q)): Mazur's prime and square steps.                                *)
-(* Main statements: FINRANK_ADJOIN_JQN_PRIME_OF_NOT_MEM,                     *)
-(* FINRANK_ADJOIN_JQN_SQ_OF_NOT_MEM, JQN_PRIME_NOT_MEM_ADJOIN,               *)
-(* JQN_SQ_NOT_MEM_ADJOIN.                                                    *)
-(* General lemma: ROOT_OF_UNITY_RATIONAL_AUTOMORPHISM_EXISTS; helpers         *)
-(* JQN_SQ_SLOT_POLY_FACTOR and JQN_PRIME_MINPOLY_OF_NOT_MEM.                  *)
+(* Degrees for the q-expansions of j adjoined to subfields of Q((q)):        *)
+(* Mazur's prime step.                                                       *)
+(* General lemma: ROOT_OF_UNITY_RATIONAL_AUTOMORPHISM_EXISTS; helper         *)
+(* JQN_PRIME_MINPOLY_OF_NOT_MEM.                                             *)
 (* -------------------------------------------------------------------------- *)
 (* Pruned for this repository: 2 of the 7 theorems of this file are kept.    *)
 
@@ -393,11 +390,10 @@ let ROOT_OF_UNITY_RATIONAL_AUTOMORPHISM_EXISTS =
   ASM_SIMP_TAC[] THEN
   ASM_MESON_TAC[ring_automorphism; RING_ISOMORPHISM_IMP_HOMOMORPHISM]);;
 
-(* The prime step behind the degree theorem below, with the modular data
-   c, m of Phi_p given: j(q^p) is algebraic over the subfield s, its
-   minimal polynomial is Phi_p(X,j) (the slice at j), separable, of
-   degree p + 1, and so is the degree of the adjunction (local copy of
-   the prime-subfield lemma as above). *)
+(* The prime step, with the modular data c, m of Phi_p given: j(q^p) is
+   algebraic over the subfield s, its minimal polynomial is Phi_p(X,j)
+   (the slice at j), separable, of degree p + 1, and so is the degree of
+   the adjunction (local copy of the prime-subfield lemma as above). *)
 let JQN_PRIME_MINPOLY_OF_NOT_MEM =
   let RATIONAL_FIELD_HOMOMORPHISM_INTO_PRIME_SUBFIELD = prove
  (`!(k:A ring) h x.

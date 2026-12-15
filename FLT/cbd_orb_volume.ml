@@ -27,8 +27,9 @@
 (*  ORBV_UPPER_DOMAIN_P1   an exact Borel domain om of the principal ideles  *)
 (*      of norm one in the ideles of l; compact traces of the supports.      *)
 (*  ORBV_UPPER_FOLDED   the upper term = (band of T') * INT over om of       *)
-(*      xil(z) times the twisted orbital integral at sg(z) d (PROD_          *)
-(*      FUNDAMENTAL_DOMAIN_FOLD for the group of the pairs (w,gq) with       *)
+(*      xil(z) times the twisted orbital integral at sg(z) d                 *)
+(*      (PROD_FUNDAMENTAL_DOMAIN_FOLD for the group of the pairs (w,gq)      *)
+(*      with                                                                 *)
 (*      gq d = sg(w) d sg(gq), then ORBV_UPPER_UNFOLD_Z for every z).        *)
 (*  ORBV_NORM_PUSHFORWARD   INT over om of F(N z) dz = lam * INT over the    *)
 (*      norms of F, for every F measurable there.                            *)
@@ -2238,8 +2239,8 @@ let RING_MATRIX_DET_CONJUGATE_SCALAR_2 = prove
 (* The supports. For f with compact support and c elliptic: the central      *)
 (* units z for which f(x^-1 c (z x)) is not 0 for some x lie in a compact    *)
 (* set of ideles (the determinant and COMPACT_IN_IDELE_SQUARE_PREIMAGE), and *)
-(* the x lie in the centralizer times a compact set (GENERAL_LINEAR_GROUP_2_ *)
-(* CONJ_COMPACT_PREIMAGE_ADELE).                                             *)
+(* the x lie in the centralizer times a compact set                          *)
+(* (GENERAL_LINEAR_GROUP_2_CONJ_COMPACT_PREIMAGE_ADELE).                     *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBV_LOWER_SUPPORT = prove
@@ -3208,11 +3209,12 @@ let MEASURE_INTEGRAL_RESTRICT_ZERO_ON = prove
   ASM_SIMP_TAC[RESTRICT_MEASURE]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The parameter side of the lower formula. For a weight wt as in ORBV_      *)
-(* LOWER_WEIGHT there is a function psi on GL2 of the adeles that is the     *)
-(* central integral INT over u of chi(z) f(x^-1 c (z x)) dz at the points of *)
-(* the group, is measurable, and whose integral against wt is the integral   *)
-(* over u of chi(z) times the integral of wt(x) f(x^-1 (z c) x) dx (Fubini). *)
+(* The parameter side of the lower formula. For a weight wt as in            *)
+(* ORBV_LOWER_WEIGHT there is a function psi on GL2 of the adeles that is    *)
+(* the central integral INT over u of chi(z) f(x^-1 c (z x)) dz at the       *)
+(* points of the group, is measurable, and whose integral against wt is the  *)
+(* integral over u of chi(z) times the integral of wt(x) f(x^-1 (z c) x) dx  *)
+(* (Fubini).                                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBV_LOWER_PARAM = prove
@@ -4058,13 +4060,7 @@ let ORB_CLASS_VANISH = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Fundamental domains in a product.                                         *)
-(* The first lemma is a COPY, with its proof, of                             *)
-(* RESTRICT_MEASURE_PUSHFORWARD_EQ_SELF of FLT/convslabhaar.ml, which        *)
-(* is not in the closure of the needs lines of this file.                    *)
 (* ------------------------------------------------------------------------- *)
-
-(* ------------------------------------------------------------------------- *)
-(* The projected measure nu (the pushforward along p of m restricted to      *)
 
 let FUNDAMENTAL_DOMAIN_OF_EXACT = prove
  (`!(h:B->bool) (act:B->A->A) (m:A measure_space) (s:A->bool).
@@ -5971,9 +5967,9 @@ let ORBV_UPPER_GP_FACTS = prove
 (* An exact Borel fundamental domain of a discrete subgroup of a locally     *)
 (* compact second countable group that meets the saturation of every compact *)
 (* set in a relatively compact set. The three lemmas below are the local     *)
-(* lemmas of EXACT_FUNDAMENTAL_DOMAIN_DISCRETE_SUBGROUP (FLT/                *)
-(* exactfundomain.ml), copied with the variable V renamed v0 (they are not   *)
-(* visible outside that theorem); the theorem after them repeats its         *)
+(* lemmas of EXACT_FUNDAMENTAL_DOMAIN_DISCRETE_SUBGROUP                      *)
+(* (FLT/exactfundomain.ml), copied with the variable V renamed v0 (they      *)
+(* are not visible outside that theorem); the theorem after them repeats its *)
 (* construction with cosets of a neighbourhood inside a compact set.         *)
 (* ------------------------------------------------------------------------- *)
 
@@ -7020,8 +7016,8 @@ let ORBV_UPPER_DET_NORM = prove
 (* ------------------------------------------------------------------------- *)
 (* The support in the central variable, upper side: when the twisted         *)
 (* conjugate x^-1 ((w dA) sg(x)) lies in a compact set, the idelic norm of w *)
-(* lies in a compact set of ideles of k (determinant, idelic norm, COMPACT_  *)
-(* IN_IDELE_SQUARE_PREIMAGE).                                                *)
+(* lies in a compact set of ideles of k (determinant, idelic norm,           *)
+(* COMPACT_IN_IDELE_SQUARE_PREIMAGE).                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBV_UPPER_SUPPORT_NORM = prove
@@ -7912,8 +7908,9 @@ let ORBV_UPPER_WEIGHT = prove
     (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC)))) THEN
   USE_THEN "one" MATCH_MP_TAC THEN CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC);;
 (* ------------------------------------------------------------------------- *)
-(* Units b, c of l with sg(c) sg(b) = b: c has norm 1 over k (HILBERT_90_    *)
-(* CYCLIC_NORM_EQ, the direction from the element to the norm).              *)
+(* Units b, c of l with sg(c) sg(b) = b: c has norm 1 over k                 *)
+(* (HILBERT_90_CYCLIC_NORM_EQ, the direction from the element to the         *)
+(* norm).                                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBV_NORM_ONE_OF_RELATION = prove
@@ -9208,8 +9205,8 @@ let ORBV_UPPER_RATIONAL_TORUS_SUBSET = prove
 (* domain s of gam in the slab is (the band of hs) times the integral of     *)
 (* f wt, wt a continuous weight with compact support and unit integrals over *)
 (* hs where f is not 0; and f is absolutely integrable over s when the band  *)
-(* is finite. (HAAR_QUOTIENT_INTEGRAL_FUNDAMENTAL_DOMAIN_BAND and HAAR_      *)
-(* QUOTIENT_INTEGRABLE_FUNDAMENTAL_DOMAIN_BAND with ORBV_BAND_GENERAL.)      *)
+(* is finite. (HAAR_QUOTIENT_INTEGRAL_FUNDAMENTAL_DOMAIN_BAND and            *)
+(* HAAR_QUOTIENT_INTEGRABLE_FUNDAMENTAL_DOMAIN_BAND with ORBV_BAND_GENERAL.) *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBV_UNFOLD_GENERAL = prove
@@ -10114,8 +10111,7 @@ let FUNDAMENTAL_DOMAIN_OF_EXACT_SUBGROUP = prove
 (* Integrability on a product from the sections (Tonelli with the first      *)
 (* variable outside): a measurable vector function whose sections have norm  *)
 (* integrals b times the section integrals of an integrable function >= 0    *)
-(* is integrable. The first lemma is the local lemma l112_integrable_of_norm *)
-(* of FLT/measureusums.ml (same proof).                                      *)
+(* is integrable.                                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBV_INTEGRABLE_OF_NORM = prove
@@ -10230,8 +10226,9 @@ let BOREL_MEASURABLE_MAP_CROSS_RESTRICT = prove
 (* centralizer T' of dA, dt a fundamental domain of the rational twisted     *)
 (* centralizer in T' with a band of finite measure: the upper term is (the   *)
 (* band) times the integral over om of xil(z) times the twisted orbital      *)
-(* integral at sg(z) d written with one weight wt. (PROD_FUNDAMENTAL_DOMAIN_ *)
-(* FOLD for the group gp, ORBV_UPPER_UNFOLD_Z for every z, PROD_TONELLI.)    *)
+(* integral at sg(z) d written with one weight wt.                           *)
+(* (PROD_FUNDAMENTAL_DOMAIN_FOLD for the group gp, ORBV_UPPER_UNFOLD_Z for   *)
+(* every z, PROD_TONELLI.)                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBV_UPPER_FOLDED = prove
@@ -11361,9 +11358,9 @@ let ORBV_UPPER_FOLDED = prove
 (* ------------------------------------------------------------------------- *)
 (* Two measures that are proportional on the sets measurable for both:       *)
 (* integrals of functions measurable for both are proportional. The proofs   *)
-(* are those of BOREL_SCALED_MEASURE_REAL_INTEGRAL_SIGNED and MEASURE_       *)
-(* INTEGRAL_BOREL_SCALED_MEASURE of FLT/archorbsplit.ml, on top of SCALED_   *)
-(* MEASURE_REAL_INTEGRAL_NONNEG, without the Borel hypothesis.               *)
+(* are those of BOREL_SCALED_MEASURE_REAL_INTEGRAL_SIGNED and                *)
+(* MEASURE_INTEGRAL_BOREL_SCALED_MEASURE of FLT/archorbsplit.ml, on top of   *)
+(* SCALED_MEASURE_REAL_INTEGRAL_NONNEG, without the Borel hypothesis.        *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBV_CONTINUOUS_AT_MAX_SCALE = prove
@@ -13760,8 +13757,9 @@ let ORBV_LOWER_ORBITAL_KERNEL_CONTINUOUS = prove
 
 
 (* The lower orbital integral, times a continuous function of the central    *)
-(* parameter, is measurable in the central parameter (MEASURE_MEASURABLE_    *)
-(* PARAMETER_INTEGRAL with the weight inside the kernel).                    *)
+(* parameter, is measurable in the central parameter                         *)
+(* (MEASURE_MEASURABLE_PARAMETER_INTEGRAL with the weight inside the         *)
+(* kernel).                                                                  *)
 
 let ORBV_LOWER_ORBITAL_MEASURABLE = prove
  (`!(k:A ring) nuz chi (f:orbv_ak^2^2->complex) (c:A^2^2)

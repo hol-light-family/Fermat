@@ -8,8 +8,7 @@
 (* TWO_CHART_LIFT_DATUM_X1 with the definitions of the base unfolded; the    *)
 (* hypotheses prime q, q divides M, ~(q EXP 2 divides M), 5 <= M DIV q and   *)
 (* the residue map of the base are not used.                                 *)
-(* LIFT_DATUM_X1_GAUSS_BASE_LOCAL: the base is local with maximal ideal      *)
-(* (q), in the form of the second hypothesis of LIFT_GOOD_IDEAL.             *)
+(* LIFT_DATUM_X1_GAUSS_BASE_LOCAL: the base is local with maximal ideal (q). *)
 (* ========================================================================= *)
 
 let mg_lift_bundle7_saved_tie = !type_invention_error;;

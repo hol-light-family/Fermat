@@ -786,15 +786,6 @@ let IDELE_FST_COMPONENT_NONZERO = prove
         ==> ~(FST x s = Cx(&0))`,
   MESON_TAC[ADELE_RING_UNIT_FST; RING_UNIT_INFINITE_ADELE_RING]);;
 
-(* ------------------------------------------------------------------------- *)
-(* At a real embedding s, if a, b, z are ideles with finite parts 1, a and b *)
-(* agree off s, b(s) = 1, a(s) = e * u (e = +/-1, u > 0), z = 1 off s and    *)
-(* z(s) =                                                                    *)
-(* sqrt u, then diag(a,1) = diag(b,1) * L * z, where L is the lift at s of   *)
-(* the real matrix diag(e sqrt u, 1 / sqrt u) (the identity off s), and the  *)
-(* archimedean matrix of diag(b,1) at s is the identity.                     *)
-(* ------------------------------------------------------------------------- *)
-
 let ADIC_LOCAL_HEIGHT_MAT2_UPPER_SCALAR =
   let max_lmul = prove
    (`!n c d:real. &0 < n ==> max (n * c) (n * d) = n * max c d`,

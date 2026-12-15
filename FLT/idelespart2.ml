@@ -170,8 +170,7 @@ let REAL_INTEGRAL_EXP_SUBSTITUTION = prove
 (* General: Tonelli for a finite product measure: a product over 0..n of     *)
 (* nonnegative integrable coordinate functions is integrable for             *)
 (* pi_measure n m, with the product of the integrals as its integral         *)
-(* (local copies of PROD_MEASURABLE_FST_SND, FLT/torusfe.ml, and             *)
-(* MEASURE_MEASURABLE_LIFT_O_MUL, FLT/adele_glhaar.ml).                      *)
+(* (a local copy of MEASURE_MEASURABLE_LIFT_O_MUL, FLT/adele_glhaar.ml).     *)
 (* ------------------------------------------------------------------------- *)
 
 let PI_MEASURE_REAL_INTEGRAL_PRODUCT = prove
@@ -530,9 +529,7 @@ let MEASURE_REAL_INTEGRAL_REAL_LEBESGUE = prove
     DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[o_ASSOC]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* General: log of a positive continuous real map is continuous (promoted    *)
-(* copy of the local let lemma_log_continuous of                             *)
-(* FLT/adelic_height_nhds.ml).                                               *)
+(* General: log of a positive continuous real map is continuous.             *)
 (* ------------------------------------------------------------------------- *)
 
 let CONTINUOUS_MAP_REAL_LOG = prove

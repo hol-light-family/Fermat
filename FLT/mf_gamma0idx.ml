@@ -1,12 +1,10 @@
 (* ========================================================================= *)
-(* The index of Gamma0(N) in SL2(Z), and weight 2 cusp forms of small level. *)
+(* The index of Gamma0(N) in SL2(Z).                                         *)
 (* For N /= 0,                                                               *)
 (*   [SL2(Z) : Gamma0(N)] = N prod_(p|N) (1 + 1/p)                           *)
 (* (GAMMA0_INDEX), so [SL2(Z) : Gamma0(p^k)] = p^(k-1) (p + 1)               *)
 (* (GAMMA0_INDEX_PRIMEPOW) and the index is multiplicative on coprime levels *)
-(* (GAMMA0_INDEX_MULT). With the Sturm bound and the dimension of the weight *)
-(* 2 Eisenstein space, S_2(Gamma0(N)) = 0 for N in {1,2,3,4,6,8,9,12,16,18}  *)
-(* (S2_GAMMA0_SMALL).                                                        *)
+(* (GAMMA0_INDEX_MULT).                                                      *)
 (*                                                                           *)
 (* Cosets. For A, B in SL2(Z), Gamma0(N) A = Gamma0(N) B iff N divides       *)
 (* c_A d_B - d_A c_B (GAMMA0_COSET_EQ_ROWS), and the condition is unchanged  *)
@@ -25,17 +23,6 @@
 (*   [SL2(Z) : Gamma0(N)] * (p if p | N, p + 1 otherwise)                    *)
 (* (GAMMA0_INDEX_TOWER), and GAMMA0_INDEX follows by induction on N through  *)
 (* a prime factor.                                                           *)
-(*                                                                           *)
-(* Weight 2. The q-coefficients up to n <= [SL2(Z) : Gamma0(N)] k/12         *)
-(* determine a                                                               *)
-(* form in M_k(Gamma0(N)) (FDIMLE_MODULAR_GAMMA0), so                        *)
-(* dim M_2(Gamma0(N)) <= (2 [SL2(Z) : Gamma0(N)]) DIV 12 + 1, while          *)
-(* dim M_2(Gamma0(N)) + 1 is the number of cusps plus dim S_2(Gamma0(N))     *)
-(* (FDIM_MODULAR_FORM_GAMMA0_2). Hence S_2(Gamma0(N)) = 0 when               *)
-(* (2 [SL2(Z) : Gamma0(N)]) DIV 12 + 2 is at most the number of cusps        *)
-(* (S2_GAMMA0_ZERO_CRITERION). The indices and cusp counts of the small      *)
-(* levels are evaluated explicitly (GAMMA0_INDEX_SMALL, CUSPS_GAMMA0_SMALL); *)
-(* for N <= 3 the plain Sturm bound suffices.                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 18 of the 24 theorems of this file are kept.  *)
 
@@ -588,8 +575,4 @@ let GAMMA0_INDEX_MULT = prove
    `P2 = product {p | prime p /\ p divides N} (\p. &1 + inv(&p))` THEN
   CONV_TAC REAL_RING);;
 
-(* ------------------------------------------------------------------------- *)
-(* Weight 2 cusp forms of small level: the Sturm bound on M_2(Gamma0(N))     *)
-(* against the dimension of the Eisenstein space.                            *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_gamma0idx_saved_interface;;

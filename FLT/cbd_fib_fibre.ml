@@ -15,14 +15,15 @@
 (*    product over the twists by the powers of the Artin character against   *)
 (*    the table below, are not bounded on any interval (1,1+d) when the      *)
 (*    sums of norm(a P)^2 / N(P) diverge. Method: at a good prime the factor *)
-(*    is at least exp(norm(a P)^2 N(P)^-x) (EULER_FACTOR_4_UNITARY_LOWER_    *)
-(*    BOUND); the finitely many other primes are removed (their factors      *)
+(*    is at least exp(norm(a P)^2 N(P)^-x)                                   *)
+(*    (EULER_FACTOR_4_UNITARY_LOWER_BOUND); the finitely many other primes   *)
+(*    are removed (their factors                                             *)
 (*    have finitely many zeros, so they are bounded below near 1); the       *)
 (*    product over the twists at a prime P is the product of the factors of  *)
 (*    the table above at the primes over P (P split: p equal factors; P      *)
-(*    inert: the product over the p-th roots of unity, CPRODUCT_ONE_SUB_     *)
-(*    ROOTS_UNITY); a bound for the products near 1 bounds the finite sums   *)
-(*    at x = 1.                                                              *)
+(*    inert: the product over the p-th roots of unity,                       *)
+(*    CPRODUCT_ONE_SUB_ROOTS_UNITY); a bound for the products near 1 bounds  *)
+(*    the finite sums at x = 1.                                              *)
 (*  FIB_CONJUGATE_BASE_CHANGE: the formal base change of the seed to the     *)
 (*    field K6 of the tower is invariant under the Galois group of K over    *)
 (*    the rationals (a lift to K6 permutes the primes over a prime and       *)
@@ -2790,10 +2791,7 @@ let FIBB_PAIR_TRANSLATE = prove
      RIGHT_TRANSLATE_ADJOINT_WEIGHTED_PAIRING_OF_IS_LS_XI_FUNCTION)) THEN
   ASM_REWRITE_TAC[]);;
 (* ------------------------------------------------------------------------- *)
-(* The weight of the pairing: a power of the idele norm of the determinant   *)
-(* is continuous on GL2 of the adeles (as in the proof of the tree's theorem *)
-(* RIGHT_TRANSLATE_ADJOINT_WEIGHTED_PAIRING_OF_IS_LS_XI_FUNCTION), so it is  *)
-(* measurable for the Haar measure; a slab fundamental domain is measurable. *)
+(* A slab fundamental domain is measurable.                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let FIBB_SLAB_MEASURABLE = prove
@@ -2845,8 +2843,7 @@ let FIBB_SLAB_MEASURABLE = prove
   ASM_SIMP_TAC[RESTRICT_MEASURE; IN_ELIM_THM] THEN
   STRIP_TAC THEN ASM_SIMP_TAC[RESTRICT_MEASURE]);;
 (* ------------------------------------------------------------------------- *)
-(* The integrand of the weighted pairing of two square integrable functions  *)
-(* on a slab fundamental domain is integrable; the conjugate of an integral. *)
+(* The conjugate of an integral.                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let FIBB_MEASURE_INTEGRAL_CNJ = prove

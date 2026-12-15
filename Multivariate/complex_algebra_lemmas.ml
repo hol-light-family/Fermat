@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* A lemma on integer powers of the negative of a complex number that the    *)
-(* proofs of this repository use beside Multivariate/complex_algebra.ml.     *)
+(* A lemma on integer powers of the negative of a complex number beside      *)
+(* Multivariate/complex_algebra.ml.                                          *)
 (* ========================================================================= *)
 
 needs "Multivariate/complex_algebra.ml";;

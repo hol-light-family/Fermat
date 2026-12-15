@@ -1,8 +1,8 @@
 (* ========================================================================= *)
 (* Local Gauss integrals on the completion K_p of a number field K at a      *)
 (* prime p (k = fraction_ring of the adic completion, nv = N(p)^-v, m a Haar *)
-(* measure on the additive group): the balls and the inverse standard        *)
-(* character over Q_p, with the K_p environment as a top-level helper.       *)
+(* measure on the additive group): the K_p environment as a top-level        *)
+(* helper.                                                                   *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 
@@ -13,11 +13,11 @@ needs "FLT/haarconstruct.ml";;
 needs "FLT/tatelocal_zetaone.ml";;
 needs "FLT/measureconv.ml";;
 
-(* H1: a helper for L1 below: the K_p environment of a prime p of a number   *)
-(* field K (field, nonarchimedean nv, 0 < nv p0 < 1, value group, the        *)
-(* topology as the metric topology of nv, compact balls, the standard        *)
-(* character facts, inv(nv p0) = N(p)). H1 is the local SD2_ENV of           *)
-(* tatelocal_selfdual.ml without the CARD conjunct.                          *)
+(* H1: the K_p environment of a prime p of a number field K (field,          *)
+(* nonarchimedean nv, 0 < nv p0 < 1, value group, the topology as the metric *)
+(* topology of nv, compact balls, the standard character facts, inv(nv p0) = *)
+(* N(p)). H1 is the local SD2_ENV of tatelocal_selfdual.ml without the CARD  *)
+(* conjunct.                                                                 *)
 
 let ADIC_COMPLETION_FIELD_STANDARD_ENV =
   let SD2_ZLT = prove

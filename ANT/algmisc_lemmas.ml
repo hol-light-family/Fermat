@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* Lemmas on initial segments of the natural numbers and on powers of a real *)
-(* number below one that the proofs of this repository use beside            *)
-(* ANT/algmisc.ml.                                                           *)
+(* number below one beside ANT/algmisc.ml.                                   *)
 (* ========================================================================= *)
 
 needs "ANT/algmisc.ml";;

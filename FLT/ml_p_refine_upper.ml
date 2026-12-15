@@ -1,25 +1,3 @@
-(* ========================================================================= *)
-(* REFINE, the second antecedent of the rung at p (COHCARRIER_RUNG_AT_P,     *)
-(* FLT/cohrungp.ml), at the instance of the anemic Hecke algebras of         *)
-(* the levels N and N * p0: LEMMAS ON THE POINTS OF THE LOCAL HECKE ALGEBRA  *)
-(* t1.                                                                       *)
-(*                                                                           *)
-(* Notation: S0 = p0 INSERT {q | prime q /\ q divides N}; L = (N * r) * p    *)
-(* (p = p0 in the instance); a point is a homomorphism chp of t1 into a      *)
-(* discrete valuation ring Ap, finite over O, with a field of fractions      *)
-(* jf : Ap -> Fr.                                                            *)
-(*                                                                           *)
-(* Section 1 holds general lemmas: MLRM_POINT_FACTS (what a point gives:     *)
-(* hAp is injective, p lies in the maximal ideal of Ap, the other primes     *)
-(* are units of Ap), MLRM_SYSTEM_DATA and MLRM_POINT_NEWFORM (the newform    *)
-(* of the point with values in Fr, MLPT_POINT_NEWFORM of                     *)
-(* FLT/ml_aut_point.ml, as the data of a system at the level L) and          *)
-(* MLRM_I_DEG_ONE_UQ (i_1 and U_q). Section 2 holds lemmas at the instance:  *)
-(* the primes of the level (MLRM_UPPER_PRIMES) and the operators U_q, q^2    *)
-(* dividing N, in the ring b1 (MLRM_UPPER_Q2).                               *)
-(*                                                                           *)
-(* The needs lines, with the reason for each, follow.                        *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 7 theorems of this file is kept.     *)
 
 let ml_p_refine_upper_saved_tie = !type_invention_error;;
@@ -40,8 +18,7 @@ type_invention_error := false;;
 needs "FLT/ml_p_castspan.ml";;
 needs "FLT/ml_aut_lift.ml";;
 
-(* USED: MLRR_I_DEG_ONE_EIGEN; in its closure FLT/ml_aut_point.ml            *)
-(* (MLPT_POINT_NEWFORM).                                                     *)
+(* USED: in its closure FLT/ml_aut_point.ml (MLPT_POINT_NEWFORM).            *)
 type_invention_error := false;;
 needs "FLT/ml_p_refine_sign.ml";;
 

@@ -1,15 +1,3 @@
-(* ========================================================================== *)
-(* The Z_(p)-subalgebras of Q[mu_q] for primes p, q: mu_ring rational_field  *)
-(* q, with mu_const, mu_counit and the Adams operations psi_a (x |-> x^a)    *)
-(* given by poly_quotient_lift, as in FLT/hopfranktwo.ml.                    *)
-(*                                                                            *)
-(* Proof: a non-integral element of B (finite type, not module-finite); a    *)
-(* psi-invariant one (the orbit polynomial); its form                        *)
-(* al + be S; the idempotent e = 1 - (1/q) S times an element of Q outside    *)
-(* Z_(p) lies in B, so (1/m) p^(-j) e lies in B for all m prime to p and      *)
-(* all j; then counit-0 elements are in B, and so is every v with counit      *)
-(* in Z_(p).                                                                  *)
-(* ========================================================================== *)
 (* Pruned for this repository: 1 of the 10 theorems of this file is kept.    *)
 
 let muadamssubalg_saved_interface = !the_interface;;
@@ -177,12 +165,5 @@ let INTEGRAL_ELEMENT_FROM_INVARIANT_ORBIT = prove
     ASM_REWRITE_TAC[] THEN
     ASM_SIMP_TAC[POLY_EVAL_SUB; RING_POLYNOMIAL_VAR; RING_POLYNOMIAL_CONST;
                  POLY_EVAL_VAR; POLY_EVAL_CONST; RING_SUB_REFL]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* For primes p and q, a Z_(p)-subalgebra B of Q[mu_q] of finite type, not   *)
-(* finite as a Z_(p)-module, stable under the psi_a with a coprime to q,     *)
-(* with counit(B) in Z_(p) and a positive integer multiple of each v in B,   *)
-(* consists of the v with counit(v) in Z_(p).                                *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := muadamssubalg_saved_interface;;

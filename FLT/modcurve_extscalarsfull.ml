@@ -1,7 +1,7 @@
 (* ========================================================================= *)
 (* Base change to a field l over Q of the full function fields of X_0(N):    *)
-(* finiteness over the smaller level and separability over l(j). No new      *)
-(* constants. The file needs FLT/modcurve_x0degree.ml.                       *)
+(* finiteness over the smaller level. No new constants. The file needs       *)
+(* FLT/modcurve_x0degree.ml.                                                 *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 3 theorems of this file are kept.    *)
 
@@ -271,13 +271,5 @@ let FINITE_DIMENSIONAL_EXTEND_SCALARS_FULL_PRIME = prove
   AP_THM_TAC THEN AP_TERM_TAC THEN
   REWRITE_TAC[x0_function_field_full;
     SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED]);;
-
-(* ------------------------------------------------------------------------- *)
-(* For a field l over Q and M <> 0, the base change to l of the full         *)
-(* function field of X_0(M) is separable over l(j): it is finite over l(j)   *)
-(* and l has characteristic 0 (CURVE_TOWER_SEPARABLE_CHAR_0). The            *)
-(* characteristic step is a local copy of                                    *)
-(* RATIONAL_FIELD_HOMOMORPHISM_RING_CHAR (FLT/mfbarcoeff.ml).                *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_extscalarsfull_saved_interface;;

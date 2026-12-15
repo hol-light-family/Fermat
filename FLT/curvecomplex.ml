@@ -17,17 +17,12 @@
 (*                                                                           *)
 (* Main theorems:                                                            *)
 (*   CURVE_COMPLEX_CHARTS_READ_ANALYTIC                                      *)
-(*   CURVE_COMPLEX_CHARTS_COORD_CENTER_ANALYTIC                              *)
-(*   CURVE_COMPLEX_CHARTS_COORD_AGREE_ANALYTIC                               *)
-(*   CURVE_COMPLEX_CHARTS_LOCAL_COORD_POW                                    *)
 (*   CURVE_COMPLEX_CHARTS_ORD_ANALYTIC_ORDER                                 *)
-(*   CURVE_READ_DIFFERENTIAL_POLE_RESIDUE                                    *)
 (*   CURVE_READ_DIFFERENTIAL_SMUL_KAHLER_D                                   *)
 (*   CURVE_COMPLEX_CHARTS_RESTRICT_CONTINUOUS                                *)
 (*   CURVE_LOCAL_PARAM_AGREE                                                 *)
 (*   CURVE_LOCAL_PARAM_FINITE_COVER                                          *)
 (*   CURVE_COMPLEX_CHARTS_CONNECTED                                          *)
-(*   CURVE_COMPLEX_CHARTS_MEROMORPHIC_EVAL                                   *)
 (*                                                                           *)
 (* The Laurent embedding of a place, local parameters, existence of the      *)
 (* charts.                                                                   *)
@@ -91,8 +86,8 @@ let CURVE_PLACE_DEGREE_COMPLEX = prove
         field_extension (complex_ring,l) h /\ curve_over (complex_ring,l) h /\
         curve_place (complex_ring,l) h w
         ==> curve_place_degree (complex_ring,l) h w = 1`,
-  (* Twin of ALGEBRAICALLY_CLOSED_FIELD_COMPLEX_RING, Multivariate/       *)
-  (* complex_field.ml (not in this closure).                              *)
+  (* Twin of ALGEBRAICALLY_CLOSED_FIELD_COMPLEX_RING,                     *)
+  (* Multivariate/complex_field.ml (not in this closure).                 *)
   let cxalg = prove
    (`algebraically_closed_field complex_ring`,
     REWRITE_TAC[algebraically_closed_field; FIELD_COMPLEX_RING] THEN

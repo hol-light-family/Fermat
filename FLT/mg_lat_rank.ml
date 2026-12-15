@@ -11,8 +11,9 @@
 (* with real q-expansions the matrices of the Hecke algebra on the           *)
 (* differentials are real and the row of first q-coefficients is cyclic.     *)
 (* The elements killed by m are m EXP (2 * n) in number, n the genus         *)
-(* (X1_COMPLEX_PIC0_TORSION_SIZE). So RATIONAL_TATE_MODULE_RANK_TWO_OF_REAL_ *)
-(* TORUS applies: RATIONAL_TATE_MODULE_JONE_RANK_TWO_NONTRIVIAL.             *)
+(* (X1_COMPLEX_PIC0_TORSION_SIZE). So                                        *)
+(* RATIONAL_TATE_MODULE_RANK_TWO_OF_REAL_TORUS applies:                      *)
+(* RATIONAL_TATE_MODULE_JONE_RANK_TWO_NONTRIVIAL.                            *)
 (* ========================================================================= *)
 
 let mg_lat_rank_saved_tie = !type_invention_error;;

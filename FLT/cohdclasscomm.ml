@@ -1,11 +1,9 @@
 (* ========================================================================= *)
 (* Commutation of the Hecke operators on the first cohomology of the         *)
 (* congruence subgroups Gamma_H(N): the operators T_l of the correspondence  *)
-(* at a prime l (conjugation map c_top) and the operators T_s of conjugation *)
-(* by elements s of Gamma0(N) commute pairwise on H^1(Gamma_H(N), X) when    *)
-(* the action on X extends to a representation rho of a monoid of integer    *)
-(* matrices containing Gamma0(N) and the twists are given by rho; hence      *)
-(* every family of operators each equal on H^1 to a T_l or a T_s commutes.   *)
+(* at a prime l (conjugation map c_top) commute pairwise on H^1(Gamma_H(N),  *)
+(* X) when the action on X extends to a representation rho of a monoid of    *)
+(* integer matrices containing Gamma0(N) and the twists are given by rho.    *)
 (* The Hecke operator hcoh_h1 on H^1 is that of FLT/cohtransferhecke.ml,     *)
 (* c_top that of FLT/cohheckedclass.ml. The file needs                       *)
 (* FLT/cohheckedclass.ml and FLT/cohheckeh1.ml.                              *)
@@ -14,11 +12,6 @@
 
 needs "FLT/cohheckedclass.ml";;
 needs "FLT/cohheckeh1.ml";;
-
-(* ------------------------------------------------------------------------- *)
-(* Twisted and inner-conjugated cocycles; the operators of conjugation by    *)
-(* elements of Gamma0(N) commute.                                            *)
-(* ------------------------------------------------------------------------- *)
 
 (* Every element of H^1(G, M) is the class of a crossed homomorphism.        *)
 let HCOH_H1_SPACE_REPRESENTATIVE = prove

@@ -694,8 +694,8 @@ let MEASURE_VALUE_SUBADDITIVE = prove
   REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* Disjointification, countable subadditivity, continuity from below and     *)
-(* above, null sets, a.e., sigma-finiteness.                                 *)
+(* Disjointification, countable subadditivity, continuity from below, null   *)
+(* sets, a.e., sigma-finiteness.                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let MEASURE_SETS_UNIONS_LT = prove
@@ -779,7 +779,7 @@ let MEASURE_VALUE_COUNTABLE_SUBADDITIVE = prove
   ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Continuity from below and from above.                                     *)
+(* Continuity from below.                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let MEASURE_SEQ_SUBSET_UNIONS = prove

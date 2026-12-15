@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* A lemma on the nonzero elements of a field under a field extension that   *)
-(* the proofs of this repository use beside Library/fieldtheory.ml.          *)
+(* A lemma on the nonzero elements of a field under a field extension beside *)
+(* Library/fieldtheory.ml.                                                   *)
 (* ========================================================================= *)
 
 needs "Library/fieldtheory.ml";;

@@ -1,8 +1,6 @@
 (* ========================================================================= *)
-(* Supersingular diamond at full level: a maximal ideal of the finite chart  *)
-(* algebra over the supersingular places, with general lemmas on chart       *)
-(* algebras, lying over and evaluation at rational places.                   *)
-(* The library needs come first, then the work files.                        *)
+(* General lemmas on chart algebras.                                         *)
+(* The library needs come first, then the files of FLT/.                     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 7 theorems of this file are kept.    *)
 
@@ -19,8 +17,7 @@ let mf_ssdiamond_saved_interface = !the_interface;;
 prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
-(* General lemmas: rational independence, Laurent coefficient maps, chart    *)
-(* algebras, lying over and evaluation at rational places                    *)
+(* General lemmas: Laurent coefficient maps and chart algebras               *)
 (* ------------------------------------------------------------------------- *)
 
 (* Coefficient maps of Laurent series compose: mapping by h and then by h'   *)
@@ -66,9 +63,5 @@ let TWO_CHART_CHART_ALG_INTEGRAL_OVER = prove
   REWRITE_TAC[tc_inc; IMAGE_I] THEN
   MATCH_MP_TAC SUBRING_GENERATED_MINIMAL THEN
   EXPAND_TAC "s1" THEN ASM SET_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* A maximal ideal of the chart algebra over the supersingular places        *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mf_ssdiamond_saved_interface;;

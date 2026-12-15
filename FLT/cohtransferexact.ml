@@ -1,8 +1,7 @@
 (* ========================================================================= *)
 (* Transfer exactness for Gamma_H(L,H) <= Gamma_H(L,H') when every unit of   *)
-(* H' is 1 mod a divisor r >= 4 of L, and the unconditional forms of the     *)
-(* degeneracy-map, corner-image and ML(HQ) group-ring basis theorems that    *)
-(* assumed it.                                                               *)
+(* H' is 1 mod a divisor r >= 4 of L, and the unconditional form of the      *)
+(* degeneracy-map theorem that assumed it.                                   *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 4 theorems of this file are kept.    *)
 

@@ -476,8 +476,9 @@ let REGULAR_DIFFERENTIALS_X1_COMPLEX_MATRIX_REAL = prove
 (* In a basis of the regular differentials of X_1(M) over the complex        *)
 (* numbers with real q-coefficients, the matrices of a representation of     *)
 (* hecke_alg_one are real: induction over the polynomial ring; the matrices  *)
-(* of the generators are real by REGULAR_DIFFERENTIALS_X1_COMPLEX_MATRIX_    *)
-(* REAL, because the correspondences preserve real q-coefficients.           *)
+(* of the generators are real by                                             *)
+(* REGULAR_DIFFERENTIALS_X1_COMPLEX_MATRIX_REAL, because the                 *)
+(* correspondences preserve real q-coefficients.                             *)
 (* ------------------------------------------------------------------------- *)
 
 let REGULAR_DIFFERENTIALS_X1_HECKE_MATRICES_REAL = prove

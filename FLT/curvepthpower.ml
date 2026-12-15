@@ -1,18 +1,12 @@
 (* ========================================================================= *)
-(* f = g^p from df = 0 in characteristic p, with no new constant. For a      *)
-(* perfect k of characteristic p, t in l with l separable algebraic over     *)
-(* k(t) and dt nonzero, a nonzero f with f^-1 df = 0 and div(f) = p d is g^p *)
-(* with div(g) = d (l is not assumed finite over k(t)).                      *)
+(* f = g^p from df = 0 in characteristic p, with no new constant.            *)
 (*                                                                           *)
 (* Route: the coefficient derivation D of dt has D t = 1 and D f = 0. In the *)
 (* finite layer E = k(t)(f), the kernel of D is a subfield between E^p and E *)
 (* that misses t, and [E:E^p] = p is prime (curveseparating.ml's             *)
 (* FUNCTION_FIELD_FROBENIUS_DEGREE), so the kernel is E^p                    *)
 (* (FUNCTION_FIELD_FROBENIUS_INTERMEDIATE) and f = g^p                       *)
-(* (DERIVATION_KERNEL_PTH_POWER); then p ord_v(g) = ord_v(f) = p d(v). No    *)
-(* basis 1, t, ..., t^(p-1) is needed.                                       *)
-(*                                                                           *)
-(* The theorem does not use that d is a divisor.                             *)
+(* (DERIVATION_KERNEL_PTH_POWER). No basis 1, t, ..., t^(p-1) is needed.     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 6 theorems of this file are kept.    *)
 
@@ -89,7 +83,7 @@ let FUNCTION_FIELD_FROBENIUS_INTERMEDIATE = prove
   STRIP_TAC THEN ASM_SMT_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Derivations and differentials                                             *)
+(* Derivations                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 (* A derivation into l kills p-th powers in characteristic p                 *)

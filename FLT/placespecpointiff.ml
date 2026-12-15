@@ -1,9 +1,8 @@
 (* ========================================================================= *)
 (* Lemmas for reduction of the first place at a point, the iff form, and the *)
 (* point j(q tau) = y.                                                       *)
-(* The place of a point is never the place at infinity. j(q tau) is          *)
-(* modular_jnbar k0 hq q, the image of j under laurent_qexpand k0 q          *)
-(* (LAURENT_QEXPAND_MODULAR_JBAR).                                           *)
+(* j(q tau) is modular_jnbar k0 hq q, the image of j under laurent_qexpand   *)
+(* k0 q (LAURENT_QEXPAND_MODULAR_JBAR).                                      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 3 theorems of this file is kept.     *)
 

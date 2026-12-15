@@ -1,11 +1,3 @@
-(* ========================================================================= *)
-(* Linear algebra of commuting operators: an operator-algebra projector      *)
-(* onto one eigenspace, divisor strings of commuting operators with at most  *)
-(* one-dimensional joint eigenspaces, and finite-dimensional cyclic          *)
-(* representations of a commutative algebra with one-dimensional joint       *)
-(* eigenspaces, with general lemmas on module bases, ring actions and        *)
-(* finite algebras.                                                          *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 16 theorems of this file is kept.    *)
 
 needs "Library/prime.ml";;
@@ -95,14 +87,5 @@ let MODULE_BASIS_DUAL_COORDINATES = prove
         `module (r:A ring) (G:B group,e)`)) THEN
       ASM SET_TAC[];
       REWRITE_TAC[GROUP_SUM_ID]]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* A commutative ring R acting faithfully through h : K -> R on a finitely   *)
-(* generated module G over a field K, with G spanned by submodules V i (i in *)
-(* a finite set k), elements e i of R that are the identity on V i and zero  *)
-(* on the other V j, each V i the orbit of one vector, and joint eigenspaces *)
-(* of dimension at most one inside each V i, makes G free of rank one over   *)
-(* R, and the joint eigenspace of every K-algebra character of R is a line.  *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := moduleendeigen_saved_interface;;

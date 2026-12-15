@@ -73,12 +73,13 @@ prioritize_real();;
 prioritize_num();;
 (* MLRPB_TWIST_CORE, MLRPB_CORE_CHARACTER, MLRPB_COMPLEX_CHARACTER,         *)
 (* MLRPB_ALGEBRAIC_EMBEDDING, MLRPB_POINT_SYSTEM, MLRPB_TW_UNITS, ..;       *)
-(* through it FLT/ml_aut_repchi_ring.ml (MLREP_RING_AT, MLREP_              *)
-(* DIAMONDS_AT, MLREP_TW_NONZERO), ml_aut_repchi_class.ml (MLREP_POINT_     *)
-(* EIGENCLASS), ml_aut_point.ml (MLPT_POINT_OLD_OR_NEW, MLPT_EIGENCLASS_OF_ *)
-(* POINT), ml_aut_chi.ml (MLCHI_EIGENFORM_CHI, MLCHI_EIGEN_DESCENT_DIA),    *)
-(* ml_aut_chiperiod.ml (ml_period_hom, MLCHP_PERIOD_HOM_PARABOLIC),         *)
-(* ml_aut_lift.ml (MLLIFT_HECKEDATA_EIGENVECTOR) and ml_q_iacore.ml         *)
+(* through it FLT/ml_aut_repchi_ring.ml (MLREP_RING_AT,                     *)
+(* MLREP_DIAMONDS_AT, MLREP_TW_NONZERO), ml_aut_repchi_class.ml             *)
+(* (MLREP_POINT_EIGENCLASS), ml_aut_point.ml (MLPT_POINT_OLD_OR_NEW,        *)
+(* MLPT_EIGENCLASS_OF_POINT), ml_aut_chi.ml (MLCHI_EIGENFORM_CHI,           *)
+(* MLCHI_EIGEN_DESCENT_DIA), ml_aut_chiperiod.ml (ml_period_hom,            *)
+(* MLCHP_PERIOD_HOM_PARABOLIC), ml_aut_lift.ml                              *)
+(* (MLLIFT_HECKEDATA_EIGENVECTOR) and ml_q_iacore.ml                        *)
 (* (ML_IAC_RA81_TW_FREE_ZERO, ML_IAC_RA81_STEPC_F0, ML_IAC_RA82_TW_SIDE)    *)
 needs "FLT/ml_aut_repchi_form.ml";;
 type_invention_error := false;;
@@ -87,17 +88,18 @@ prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
 (* CUSP_FORMS_CHARACTER_EIGENFUNCTION_HECKE_NEWFORMS (an eigenfunction is a *)
-(* combination of dilations of a newform), HECKE_NEWFORMS_STRONG_           *)
-(* MULTIPLICITY_ONE_PRIMES, HECKE_NEWFORMS_DILATION_CUSP_FORMS_CHARACTER    *)
+(* combination of dilations of a newform),                                  *)
+(* HECKE_NEWFORMS_STRONG_MULTIPLICITY_ONE_PRIMES,                           *)
+(* HECKE_NEWFORMS_DILATION_CUSP_FORMS_CHARACTER                             *)
 needs "Modular/newform_basis.ml";;
 type_invention_error := false;;
 prioritize_int();;
 prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
-(* MODULAR_TWIST_CUSP_FORMS_CHARACTER, HECKE_OPERATOR_LEVEL_MODULAR_TWIST_  *)
-(* EIGEN (the twist of an eigenform); through it Sieve/characters.ml        *)
-(* (PRIMITIVE_CHARACTER_EXISTS)                                             *)
+(* MODULAR_TWIST_CUSP_FORMS_CHARACTER,                                      *)
+(* HECKE_OPERATOR_LEVEL_MODULAR_TWIST_EIGEN (the twist of an eigenform);    *)
+(* through it Sieve/characters.ml (PRIMITIVE_CHARACTER_EXISTS)              *)
 needs "Modular/twists.ml";;
 needs "FLT/iatwfreedirect.ml";;
 needs "FLT/iatwcoinvdirect.ml";;

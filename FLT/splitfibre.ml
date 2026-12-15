@@ -44,9 +44,7 @@
 (*     (INTEGRAL_UNITS_SET_PRODUCT_RING for any product ring).               *)
 (*   SEMILOCAL_HAAR_INTEGRAL_CPRODUCT: semilocal_haar integrates a product   *)
 (*     of integrable functions of the components as the product of their     *)
-(*     integrals for the measures local_haar (SEMILOCAL_HAAR_PRODUCT is the  *)
-(*     same statement with the further hypothesis that the factors are       *)
-(*     Borel measurable, which is not used). More generally                  *)
+(*     integrals for the measures local_haar. More generally                 *)
 (*     (HAAR_MEASURE_GENERAL_LINEAR_PRODUCT_RING_INTEGRAL) this holds for a  *)
 (*     Haar measure on GL_N of a finite product ring that is normalized on   *)
 (*     a box of sets of measure 1 in the factors: it is the image of the     *)
@@ -75,8 +73,8 @@
 (*   PROD_MEASURE_INTEGRAL_COMPLEX_TENSOR: the integral of f(x) h(y) over a  *)
 (*     product of sigma-finite measures is the product of the integrals,     *)
 (*     for integrable real and complex functions (with                       *)
-(*     MEASURE_MEASURABLE_PROD_MEASURE_FST, MEASURE_MEASURABLE_PROD_MEASURE_ *)
-(*     SND and MEASURE_REAL_INTEGRAL_RMUL).                                  *)
+(*     MEASURE_MEASURABLE_PROD_MEASURE_FST,                                  *)
+(*     MEASURE_MEASURABLE_PROD_MEASURE_SND and MEASURE_REAL_INTEGRAL_RMUL).  *)
 (*   HAAR_MEASURE_PRODUCT_GROUP_INTEGRAL: the Haar measure of a finite       *)
 (*     product of second countable groups (HAAR_MEASURE_PRODUCT_GROUP of     *)
 (*     FLT/haarconstruct.ml) integrates products of complex integrable       *)
@@ -1724,9 +1722,7 @@ let SEMILOCAL_INTEGRAL_SET_PRODUCT = prove
 
 (* ------------------------------------------------------------------------- *)
 (* semilocal_haar integrates a product of integrable functions of the        *)
-(* components as the product of the integrals for local_haar; then the       *)
-(* statement, which also assumes that the factors are Borel measurable       *)
-(* (that hypothesis is not used).                                            *)
+(* components as the product of the integrals for local_haar.                *)
 (* ------------------------------------------------------------------------- *)
 
 let SEMILOCAL_HAAR_INTEGRAL_CPRODUCT = prove

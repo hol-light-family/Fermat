@@ -397,8 +397,7 @@ let X0_FUNCTION_FIELD_EXISTS_PLACE_ORD_JQ_SUB_POS = prove
   ASM_REWRITE_TAC[] THEN INT_ARITH_TAC));;
 
 (* ------------------------------------------------------------------------- *)
-(* For N <> 0, red is surjective; the level-1 case is *)
-(* PLACE_SPECIALIZATION_RED_SURJECTIVE. *)
+(* For N <> 0, red is surjective. *)
 (* ------------------------------------------------------------------------- *)
 let PLACE_SPECIALIZATION_RED_SURJECTIVE_OF_LEVEL = prove
  (`!(k:A ring) (k0:B ring) hq N q v m red sp sppic.

@@ -191,8 +191,9 @@ let RATFUNC_FIELD_EMBEDDING = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The polynomial of the data (c,m) over Fr = fraction_ring (poly_ring k0    *)
-(* (:1)), in the form of MODULAR_POLYNOMIAL_DATA_RATFUNC_SEPARABLE_OF_       *)
-(* NATCAST_NONZERO: it is a polynomial, not 0, of degree dedekind_psi N.     *)
+(* (:1)), in the form of                                                     *)
+(* MODULAR_POLYNOMIAL_DATA_RATFUNC_SEPARABLE_OF_NATCAST_NONZERO: it is a     *)
+(* polynomial, not 0, of degree dedekind_psi N.                              *)
 (* ------------------------------------------------------------------------- *)
 
 let CYCLIC_ROOTS_POLY = prove

@@ -23,9 +23,6 @@
 (*                            (QBAR_VALUATION_SUBRING_TRANSITIVE)            *)
 (*   res_e(D_V) = D_{Q_L}     (QBAR_DECOMPOSITION_GROUP_RESTRICTION)         *)
 (*   res_e(I_V) = I_{Q_L}     (QBAR_INERTIA_GROUP_RESTRICTION)               *)
-(*   for e SUBSET e' with Q_L' unramified, Q_L is unramified and             *)
-(*   res_e Frob_{Q_L'} = Frob_{Q_L}                                          *)
-(*                            (QBAR_FROBENIUS_ELEMENT_RESTRICTION)           *)
 (*   some f IN D_V has f(x) == x^p (mod m) on O_k and restricts to           *)
 (*   Frob_{Q_L} at every unramified finite level (QBAR_FROBENIUS_LIFT);      *)
 (*   such f form one coset of I_V (QBAR_FROBENIUS_COSET)                     *)
@@ -40,9 +37,6 @@
 (*                            (QBAR_NUMBER_SUBFIELD_DVR); Z_(p) = v INTER k0 *)
 (*   is a DVR with fraction field k0, maximal ideal (p) and units a / b      *)
 (*   with p dividing neither (QBAR_VALUATION_PRIME_SUBFIELD_DVR)             *)
-(*   every x IN m has a power in p v (QBAR_VALUATION_POW_DIVISIBLE), so a    *)
-(*   homomorphism from v to a field of characteristic p has kernel m         *)
-(*                            (QBAR_VALUATION_REDUCTION_KERNEL)              *)
 (*   f IN D_V makes f(z) / z a unit of v, i.e. v o f = v                     *)
 (*                            (QBAR_DECOMPOSITION_GROUP_VALUATION)           *)
 (*   for any valuation subring v, over p or not, an f IN Gal(k / k0) with    *)
@@ -84,8 +78,6 @@
 (*   O is a DVR (so a PID) with uniformizer p: each nonzero c IN O is p^s    *)
 (*   times a unit of O                                                       *)
 (*                            (QBAR_DECOMPOSITION_FIELD_DVR)                 *)
-(*   for k algebraically closed, k(V) is an algebraic closure of F_p         *)
-(*                            (QBAR_RESIDUE_FIELD_ALGEBRAIC_CLOSURE)         *)
 (*                                                                           *)
 (* Routes: each result lifts compatible finite data by the compactness of    *)
 (* the Krull topology, GALOIS_GROUP_COMPATIBLE_RESTRICTIONS, on families     *)
@@ -120,9 +112,8 @@
 (* elements, where v INTER l is the localization of O_l at Q                 *)
 (* (VALUATION_SUBRING_NUMBER_SUBFIELD), so that v_Q decides membership in v  *)
 (* and in m; D_V acts on v_Q through a finite Galois subfield                *)
-(* (NUMBER_FIELD_DEDEKIND_VALUATION_CONJUGATE), a power x^N / p of x IN m    *)
-(* lies in v by the valuation axiom since v_Q(p) is finite, and roots of     *)
-(* unity are compared in v by ROOTS_OF_UNITY_EQ_MOD_IDEAL.                   *)
+(* (NUMBER_FIELD_DEDEKIND_VALUATION_CONJUGATE), and roots of unity are       *)
+(* compared in v by ROOTS_OF_UNITY_EQ_MOD_IDEAL.                             *)
 (*                                                                           *)
 (* Reference: Neukirch, Algebraic Number Theory, Chap. II, section 9:        *)
 (* Proposition (9.1), p. 167 (transitivity, by the same compactness          *)
@@ -2147,9 +2138,6 @@ let QBAR_INERTIA_GROUP_RESTRICTION = prove
 (* fixes them and a Frobenius lift raises them to the p-th power:            *)
 (* QBAR_CYCLOTOMIC_INERTIA and QBAR_CYCLOTOMIC_CONGRUENCE of                 *)
 (* FLT/cyclochar.ml).                                                        *)
-(* Over any base (k,l) h the decomposition and inertia groups of m INTER     *)
-(* ring_of_integers l are those of the valuation subring:                    *)
-(* ALGEBRAIC_VALUATION_SUBRING_DECOMPOSITION_INERTIA_RELATIVE.               *)
 
 let QBAR_INERTIA_GROUP_VALUATION = prove
  (`!(k:A ring) v m.
@@ -4372,7 +4360,7 @@ let QBAR_INERTIA_GROUP_INTEGERS_SUBSET_VALUATION = prove
     ASM_MESON_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Frobenius elements: compatibility at finite levels and a lift to D_V.     *)
+(* Frobenius elements: a lift to D_V.                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let QBAR_FROBENIUS_COSET = prove
@@ -5458,9 +5446,7 @@ let QBAR_DECOMPOSITION_GROUP_RESIDUE_EPIMORPHISM = prove
 (* decomposition group maps onto the Galois group of the residue field,      *)
 (* QBAR_FROBENIUS_LIFT), so O = Z + p^n O for every n                        *)
 (* (QBAR_DECOMPOSITION_FIELD_APPROXIMATION, by the form c = p^s u of the     *)
-(* elements of O in QBAR_DECOMPOSITION_FIELD_DVR). The maximal ideal of      *)
-(* Z_(p) is (p), with finite residue field F_p                               *)
-(* (RAT_LOCALIZED_AT_RESIDUE_FINITE, the same argument at a place over p).   *)
+(* elements of O in QBAR_DECOMPOSITION_FIELD_DVR).                           *)
 (* ------------------------------------------------------------------------- *)
 
 let rat_localized_at = new_definition

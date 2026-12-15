@@ -1,18 +1,3 @@
-(* ========================================================================= *)
-(* Facts of commutative algebra: an idempotent from a coprime pair with zero *)
-(* product, the characteristic of a quotient ring meeting the integers       *)
-(* trivially, the closed form of an affine recurrence s x = lam * x + u      *)
-(* along a ring endomorphism s of finite order, the exponents of roots of    *)
-(* unity with respect to a primitive root in an integral domain, four facts  *)
-(* on integrally closed domains, a minimal prime below a prime ideal         *)
-(* avoiding the integers, the Krull intersection theorem for submodules and  *)
-(* an ideal in the Jacobson radical, the membership in a submodule c of each *)
-(* x approximated by c modulo all t^n * M with t in the Jacobson radical,    *)
-(* the prime ideal of an adic completion above the maximal ideal, regular    *)
-(* scalars on modules with a basis, the coprimality of the numerator of      *)
-(* (p - 1) / 12, and the divisibility of l - chi(l) by 3 for the nontrivial  *)
-(* character chi modulo 3.                                                   *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 15 theorems of this file is kept.    *)
 
 needs "Library/ringtheory.ml";;

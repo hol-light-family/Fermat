@@ -17,8 +17,8 @@
 (*   X-coefficient 1 and has a compositional inverse g, so that q = g(1/j)   *)
 (*   (TATE_PARAMETER_SERIES)                                                 *)
 (*                                                                           *)
-(* Algebra/completelocal.ml is loaded with the constants V, Z, PI and FV of  *)
-(* arithlib.ml hidden, if they exist, and type_invention_error off; both are *)
+(* Algebra/completelocal.ml is loaded with the constants V, Z, PI and FV     *)
+(* hidden, if they exist, and type_invention_error off; both are             *)
 (* restored. Its chain adds the notation :: for CONS (Permutation).          *)
 (* ========================================================================= *)
 

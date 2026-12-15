@@ -38,8 +38,8 @@
 (* GPS_HECKE_ADJOINT     the Hecke operator of a coset system keeps the      *)
 (*                       invariant members and                               *)
 (*                       <T u,v> = N(pr)^(-md) * inv(xc(det gen)) * <u,T v>: *)
-(*                       RIGHT_TRANSLATE_ADJOINT_WEIGHTED_PAIRING_OF_IS_LS_  *)
-(*                       XI_FUNCTION of the tree for each representative,    *)
+(*       RIGHT_TRANSLATE_ADJOINT_WEIGHTED_PAIRING_OF_IS_LS_XI_FUNCTION       *)
+(*                       of the tree for each representative,                *)
 (*                       invariance of y |-> <u, R_y v> under the level on   *)
 (*                       both sides, and inv(gen) = scalar * w gen w with    *)
 (*                       the embedded local swap w, which lies in the level. *)
@@ -49,9 +49,8 @@
 (*                       and cnj(a P) in terms of a P and b P                *)
 (*                       (GPS_HECKE_ADJOINT on an eigenvector).              *)
 (*                                                                           *)
-(* GPS_PRINCIPAL, GPS_PRINCIPAL_LEVEL and the level rules                    *)
-(* GPS_LEVEL_CONJUGATE, GPS_LEVEL_PRINCIPAL, GPS_PRINCIPAL_SAME are in       *)
-(* FLT/cbd_gps_levels.ml.                                                    *)
+(* GPS_PRINCIPAL and the level rules GPS_LEVEL_CONJUGATE,                    *)
+(* GPS_LEVEL_PRINCIPAL, GPS_PRINCIPAL_SAME are in FLT/cbd_gps_levels.ml.     *)
 (*                                                                           *)
 (* The first section holds general lemmas (measures with a bounded density,  *)
 (* restrictions, fundamental domains, L^p membership). The names GPSD_...    *)
@@ -341,8 +340,7 @@ let FUNDAMENTAL_DOMAIN_RESTRICT_INVARIANT_SUBSET = prove
 (* measure restricted to a measurable gam-invariant set en give the same     *)
 (* integral of a gam-invariant function (the general lemma                   *)
 (* FUNDAMENTAL_DOMAIN_REAL_INTEGRAL_INVARIANT_EQ of the tree at the          *)
-(* restricted measure; the steps are those of the tree's proof of            *)
-(* FUNDAMENTAL_DOMAIN_TRANSLATE_REAL_INTEGRAL).                              *)
+(* restricted measure).                                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let FUNDAMENTAL_DOMAIN_RESTRICT_REAL_INTEGRAL_EQ = prove
@@ -736,8 +734,9 @@ let GPS_DEFINITE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The chosen Haar measure of GL2 of the adeles is a Haar measure, and a     *)
-(* slab domain has finite Haar measure (ADELE_GL2_HAAR_FUNDAMENTAL_DOMAIN_   *)
-(* DET_BAND_FINITE of the tree, FLT/siegelvolume.ml).                        *)
+(* slab domain has finite Haar measure                                       *)
+(* (ADELE_GL2_HAAR_FUNDAMENTAL_DOMAIN_DET_BAND_FINITE of the tree,           *)
+(* FLT/siegelvolume.ml).                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSD_HAAR = prove
@@ -2091,8 +2090,7 @@ let GPSD_LEVEL_SPLIT = prove
 (* ------------------------------------------------------------------------- *)
 (* A local Hecke coset system at a prime P outside the bad set, for the      *)
 (* integral group GL2(O_P), embeds into a Hecke coset system of the level    *)
-(* (HECKE_COSET_SYSTEM_SPLIT_TRANSFER of the tree; the analogue for product  *)
-(* levels of HECKE_COSET_SYSTEM_LOCAL_ADELIC).                               *)
+(* (HECKE_COSET_SYSTEM_SPLIT_TRANSFER of the tree).                          *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSD_LEVEL_SPLIT_TRANSFER = prove
@@ -2484,10 +2482,10 @@ let GPSD_LEVEL_DET_NORM = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The determinant of the Hecke generator at P is the uniformizer idele at   *)
-(* P (the tree has this as LTHC_HECKE_GENERATOR_DET in FLT/                  *)
-(* ltheckechar.ml, outside the closure of this file, and as a local lemma of *)
-(* FLT/dirichletidele.ml, whose proof is repeated here); its idele norm      *)
-(* is the inverse of the norm of P.                                          *)
+(* P (the tree has this as LTHC_HECKE_GENERATOR_DET in                       *)
+(* FLT/ltheckechar.ml, outside the closure of this file, and as a local      *)
+(* lemma of FLT/dirichletidele.ml, whose proof is repeated here); its        *)
+(* idele norm is the inverse of the norm of P.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSD_HECKE_GENERATOR_DET = prove

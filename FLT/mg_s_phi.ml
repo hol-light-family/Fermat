@@ -13,8 +13,6 @@
 (* of PHI are proved.                                                        *)
 (*                                                                           *)
 (* Main results:                                                             *)
-(*   MG_S_PHI_VALUE        PHI(z)((s mod m) x0) = c(s22) (f' | s^-1)(z) for  *)
-(*                         every s in Gamma_0(n).                            *)
 (*   MG_S_PHI_EQUIVARIANT  PHI(s z)(x) = j(s,z)^k c(s22) PHI(z)(s^-1 x).     *)
 (*   MG_S_PHI_PRODUCT      the PHI of a product f es, where es(z / m)        *)
 (*                         transforms under Gamma_0(n) with a character, is  *)

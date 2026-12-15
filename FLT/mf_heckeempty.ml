@@ -17,13 +17,6 @@
 (*   half plane, and so does every operator of heckeops N                    *)
 (*   (GAMMA0_HECKEOPS_IN_ALGEBRA_OPS). Hence gamma0_hecke_ring N =           *)
 (*   gamma0_hecke_algebra N {} (GAMMA0_HECKE_RING_ALGEBRA_EMPTY).            *)
-(*                                                                           *)
-(*   GAMMA0_HECKE_ALGEBRA_OPS_QCOEFF (from GAMMA0_HECKEOPS_QCOEFF): a(n) of  *)
-(*   a cusp form of weight 2 on Gamma0(N) is a(1) of its image under a       *)
-(*   member of the family for S = {}; at a prime level p this is             *)
-(*   GAMMA0_HECKE_ALGEBRA_OPS_QCOEFF_PRIME, and                              *)
-(*   GAMMA0_HECKE_ALGEBRA_QCOEFF_EMPTY gives the same for the elements of    *)
-(*   the ring gamma0_hecke_algebra N {}.                                     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 15 of the 18 theorems of this file are kept.  *)
 
@@ -322,7 +315,7 @@ let GAMMA0_HECKE_ALGEBRA_OPS_UOP_ALL = prove
 (* ------------------------------------------------------------------------- *)
 (* Every operator of heckeops N agrees on S_k x the upper half plane with    *)
 (* one of the family for S = {}; in weight 2 the Hecke ring is               *)
-(* gamma0_hecke_algebra N {}; the theorems on a_1(t f) = a_n(f).             *)
+(* gamma0_hecke_algebra N {}.                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let GAMMA0_HECKEOPS_IN_ALGEBRA_OPS = prove

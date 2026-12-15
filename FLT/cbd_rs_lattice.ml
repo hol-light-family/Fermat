@@ -411,11 +411,10 @@ let CBDRST_NORM_LINE_POW_2 = prove
   CONV_TAC REAL_RING);;
 
 (* ------------------------------------------------------------------------- *)
-(* A criterion for mixed_shape_schwartz (a class of functions that           *)
-(* contains g, is closed under directional derivatives and has the decay     *)
-(* bounds). This is WARC_SCHWARTZ_CLOSURE of FLT/weilarch.ml (the            *)
-(* local lemma msi_closure of FLT/adelicinversion.ml), word for word;        *)
-(* and the point of a line at parameter 0 (WARC_MIXED_LINE_0 there).         *)
+(* A criterion for mixed_shape_schwartz (a class of functions that contains  *)
+(* g, is closed under directional derivatives and has the decay bounds).     *)
+(* This is WARC_SCHWARTZ_CLOSURE of FLT/weilarch.ml, word for word; and the  *)
+(* point of a line at parameter 0 (WARC_MIXED_LINE_0 there).                 *)
 (* ------------------------------------------------------------------------- *)
 
 let MIXED_SHAPE_SCHWARTZ_CLOSURE = prove
@@ -2653,13 +2652,14 @@ let ADELIC_SCHWARTZ_BRUHAT_TRANSLATE_SUM_BOUND = prove
 (* Schwartz-Bruhat function over the points a * r_y, y >= 1, are bounded     *)
 (* uniformly in y (the weights at scale y are summable uniformly in y >= 1:  *)
 (* MIXED_SPACE_FRACTIONAL_IDEAL_WEIGHT_TSUM_BOUND). For the nonzero a the    *)
-(* product of the norm(e a) is bounded below (THSM_NORM_PRODUCT_LOWER_       *)
-(* BOUND), which gives the decay in the norm of the idele.                   *)
+(* product of the norm(e a) is bounded below                                 *)
+(* (THSM_NORM_PRODUCT_LOWER_BOUND), which gives the decay in the norm of     *)
+(* the idele.                                                                *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* The weights at a scale y (THSM_PRODUCT_INV_POW_LOWER of FLT/              *)
-(* thetasum.ml for a general function of the place).                         *)
+(* The weights at a scale y (THSM_PRODUCT_INV_POW_LOWER of                   *)
+(* FLT/thetasum.ml for a general function of the place).                     *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDRST_PRODUCT_INV_POW_LOWER = prove
@@ -4266,11 +4266,11 @@ let ADELIC_GAUSSIAN_LATTICE_SUM_NONZERO_IDELE_BOUND = prove
 
 (* ------------------------------------------------------------------------- *)
 (* A function of mixed_shape_schwartz times a character of the mixed space.  *)
-(* These thirteen lemmas belong to the copy of local lemmas of FLT/          *)
-(* adelicinversion.ml that is described at the head of the section on the    *)
-(* Fourier transform of the Gaussian majorant below; they stand here because *)
-(* this section needs the last of them, and they are read with the numeral   *)
-(* priorities of that copy.                                                  *)
+(* These thirteen lemmas belong to the copy of local lemmas of               *)
+(* FLT/adelicinversion.ml that is described at the head of the section       *)
+(* on the Fourier transform of the Gaussian majorant below; they stand here  *)
+(* because this section needs the last of them, and they are read with the   *)
+(* numeral priorities of that copy.                                          *)
 (* ------------------------------------------------------------------------- *)
 
 prioritize_complex();;
@@ -6228,14 +6228,13 @@ let ADELIC_SCHWARTZ_BRUHAT_POISSON_SUMMATION_PAIR = prove
 (* ========================================================================= *)
 (* The Fourier transform of the Gaussian majorant of a Gaussian tensor.      *)
 (*                                                                           *)
-(* The next block of lemmas is a COPY of local lemmas of the proof of        *)
-(* MIXED_SHAPE_FOURIER_INVERSION in FLT/adelicinversion.ml (the ones         *)
-(* that its local lemma msi_ft_gau_c needs), renamed with the prefix         *)
-(* CBDRST_: for every Haar measure of a mixed shape the Fourier transform of *)
-(* exp(--(pi * Q)) is a positive constant times exp(--(pi * Q)). The text is *)
-(* read with the numeral priorities of that file (real, int, num, complex).  *)
-(* Thirteen lemmas of the copy, CBDRST_COMPLEX_LMUL_HAS_VECTOR_DERIVATIVE_AT *)
-(* to CBDRST_MIXED_SCHWARTZ_CHAR_MUL, stand above, in the section on the     *)
+(* The next block of lemmas is a COPY of local lemmas of                     *)
+(* FLT/adelicinversion.ml, renamed with the prefix CBDRST_: for every Haar   *)
+(* measure of a mixed shape the Fourier transform of exp(--(pi * Q)) is a    *)
+(* positive constant times exp(--(pi * Q)). The text is read with the        *)
+(* numeral priorities of that file (real, int, num, complex). Thirteen       *)
+(* lemmas of the copy, CBDRST_COMPLEX_LMUL_HAS_VECTOR_DERIVATIVE_AT to       *)
+(* CBDRST_MIXED_SCHWARTZ_CHAR_MUL, stand above, in the section on the        *)
 (* multiplication by a character.                                            *)
 (* ========================================================================= *)
 
@@ -10331,8 +10330,8 @@ let SCHWARTZ_BRUHAT_POSTCOMPOSE = prove
 (* ------------------------------------------------------------------------- *)
 (* The transform of the Gaussian tensor with parameter pi for a character    *)
 (* with standard infinite part: a constant times the same Gaussian times the *)
-(* finite transform of the indicator (APSB_MSI_PT_INNER of FLT/              *)
-(* adelicpoissonsb.ml and the transform of the Gaussian above).              *)
+(* finite transform of the indicator (APSB_MSI_PT_INNER of                   *)
+(* FLT/adelicpoissonsb.ml and the transform of the Gaussian above).          *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDRST_GAUSSIAN_TENSOR_FOURIER_STANDARD = prove
@@ -10493,8 +10492,9 @@ let CBDRST_GAUSSIAN_TENSOR_FOURIER_STANDARD = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The same for every nontrivial character: its infinite part is standard    *)
-(* after multiplication by a nonzero a of k (ADELIC_ADDITIVE_CHARACTER_      *)
-(* INFINITE_STANDARD of FLT/adelicinversion.ml).                             *)
+(* after multiplication by a nonzero a of k                                  *)
+(* (ADELIC_ADDITIVE_CHARACTER_INFINITE_STANDARD of                           *)
+(* FLT/adelicinversion.ml).                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDRST_GAUSSIAN_TENSOR_FOURIER_PI = prove

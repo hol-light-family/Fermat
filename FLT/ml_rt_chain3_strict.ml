@@ -47,18 +47,19 @@ type_invention_error := false;;
 (* mlc4b_frame_facts, mlc4b_witnesses, mlc4b_at_index, mlc4b_undisch_all,    *)
 (* mlc4b_nolow, mlc4b_junction, mlc4b_tie_top, mlc4b_tie_tm,                 *)
 (* mlc4b_frame_names, mlc4b_chooses, mlc4b_beta), in its closure             *)
-(* CHAIN2_RUNGS_STRICT, MLC4B_CUT_STRICT (FLT/                               *)
-(* ml_rt_chain2_strict_rungs.ml), ML_IA_PN (FLT/ml_aut_newat.ml),            *)
-(* MLJS_LEVEL_IDEALS (FLT/ml_rt_chain_strict.ml).                            *)
+(* CHAIN2_RUNGS_STRICT, MLC4B_CUT_STRICT                                     *)
+(* (FLT/ml_rt_chain2_strict_rungs.ml), ML_IA_PN                              *)
+(* (FLT/ml_aut_newat.ml), MLJS_LEVEL_IDEALS                                  *)
+(* (FLT/ml_rt_chain_strict.ml).                                              *)
 needs "FLT/ml_rt_chain2_strict.ml";;
 type_invention_error := false;;
-(* CHAIN3_MIN_STRICT; in its closure MLT3_COEFF_RING (FLT/                   *)
-(* ml_aut_t3h.ml).                                                           *)
+(* CHAIN3_MIN_STRICT; in its closure MLT3_COEFF_RING                         *)
+(* (FLT/ml_aut_t3h.ml).                                                      *)
 needs "FLT/ml_rt_chain3_min_strict.ml";;
 type_invention_error := false;;
 (* mlc7_chains_body, mlc7_frame_h, mlc7_scalars, mlc7_residual_unramified,   *)
-(* mlc7_generators, mlc7_det_clause; in its closure the rules of FLT/        *)
-(* ml_rt_chain3_fold.ml and CHAIN3_GEN.                                      *)
+(* mlc7_generators, mlc7_det_clause; in its closure the rules of             *)
+(* FLT/ml_rt_chain3_fold.ml and CHAIN3_GEN.                                  *)
 needs "FLT/ml_rt_chain3_flat.ml";;
 type_invention_error := true;;
 

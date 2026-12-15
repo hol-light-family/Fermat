@@ -2,22 +2,17 @@
 (* Taylor coefficients at a rational place, with no new constant. For a      *)
 (* uniformizer t at v every f in v expands as the sum of h(c_q) t^q: the     *)
 (* recursion rr 0 = f, rr (r + 1) = (rr r - h(curve_eval (rr r))) t^-1 gives *)
-(* the remainders, and c_r = curve_eval (rr r). The theorems: the shift of   *)
-(* the recursion; vanishing coefficients; constants; membership; sums,       *)
-(* multiples, products and inverses; and the Taylor series and the           *)
-(* uniqueness of a root of the series. Further: jet matrices at a confluent  *)
-(* pattern of rational places, the determinant under multiplication and its  *)
-(* unit criterion.                                                           *)
+(* the remainders, and c_r = curve_eval (rr r). The theorems: vanishing      *)
+(* coefficients; constants; membership; sums and products; and the Taylor    *)
+(* series.                                                                   *)
 (*                                                                           *)
 (* A step of the recursion stays in v when ord t = 1                         *)
 (* (CURVE_TAYLOR_STEP_IN_PLACE), so every remainder lies in v; while the     *)
 (* coefficients vanish the remainders are f t^-q (CURVE_ORD_MUL_INV_POW),    *)
-(* which gives the orders. Sums and multiples follow by induction with       *)
-(* CURVE_EVAL_ADD and CURVE_EVAL_SMUL, products from a closed form of the    *)
-(* remainders of f g (CURVE_TAYLOR_REM_MUL, with no t t^-1 = 1), and         *)
-(* inverses from the product with s^-1 and a triangular system               *)
-(* (RING_SUM_TRIANGULAR_UNIQUE). With one remainder function for all         *)
-(* elements (CURVE_TAYLOR_REM_EXISTS, CURVE_TAYLOR_REM_UNIQUE), the series   *)
+(* which gives the orders. Sums follow by induction with CURVE_EVAL_ADD, and *)
+(* products from a closed form of the remainders of f g                      *)
+(* (CURVE_TAYLOR_REM_MUL, with no t t^-1 = 1). With one remainder function   *)
+(* for all elements (CURVE_TAYLOR_REM_EXISTS), the series                    *)
 (* map is a ring homomorphism from v to powser_ring k (:1) sending h c to    *)
 (* poly_const k c (CURVE_TAYLOR_SERIES_HOMOMORPHISM), so it commutes with    *)
 (* the evaluation of polynomials (POLY_EXTEND_SUBRING_HOMOMORPHISM).         *)
@@ -27,15 +22,7 @@
 (* (k,l) h v (rr p))) t^-1, one for each element expanded (no constant is    *)
 (* defined; a constant would replace these hypotheses); the coefficient c_r  *)
 (* is curve_eval (k,l) h v (rr r). Some hypotheses are kept where the proofs *)
-(* do not need them. For jets, the families are num families on {i | i < M}; *)
-(* the jet matrix of f at (P,t,e) is (\i j. curve_eval (k,l) h (P i) (rf i j *)
-(* (e i))) on {i | i < M} with the remainder sequences rf i j of f j at P i; *)
-(* a confluent pattern is given by its three conditions with the             *)
-(* multiplicity of P i the CARD of {j | j < M /\ P j = P i}; the divisor D   *)
-(* is given by dest_frag D w = dest_frag A w - &(CARD {i | i < M /\ P i =    *)
-(* w}); independence says that a k-combination of the f j that is 0 has zero *)
-(* coefficients, and the span of the f j meeting L(D) in 0 says that a       *)
-(* k-combination of the f j in L(D) is 0.                                    *)
+(* do not need them.                                                         *)
 (* ========================================================================= *)
 (* Pruned for this repository: 22 of the 37 theorems of this file are kept.  *)
 
@@ -315,7 +302,7 @@ let CURVE_TAYLOR_COEFF_ORD_NONZERO = prove
   MATCH_MP_TAC CURVE_EVAL_NONZERO THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Finite sums and a triangular system                                       *)
+(* Finite sums                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 (* the top term of a sum over 0..n *)
@@ -425,7 +412,7 @@ let CURVE_EVAL_RING_SUM_RATIONAL = prove
                CURVE_EVAL_ADD]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Sums and multiples                                                        *)
+(* Sums                                                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_TAYLOR_REM_ADD = prove
@@ -499,7 +486,7 @@ let CURVE_TAYLOR_COEFF_ADD = prove
   ASM_SIMP_TAC[CURVE_EVAL_ADD]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Products and inverses                                                     *)
+(* Products                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 (* the remainders of a product f g, with c_i(f) the coefficients of f *)

@@ -1,13 +1,9 @@
 (* ========================================================================== *)
-(* Separability of the two degeneracy maps of the modular function fields     *)
-(* over any field k with q prime and nonzero in k: x0_function_field k N =    *)
-(* k(j, j(q^N)) into the roof k(j, j(q^N), j(q^q), j(q^(N q))) inside k((q)), *)
-(* along the inclusion and along the q-expansion by q, without any            *)
-(* separability hypothesis on the modular polynomial; and the descent of the  *)
-(* Hecke correspondence on divisors of x0_function_field k N to degree-0      *)
-(* divisor classes (degree 0 and principal divisors are preserved), with the  *)
-(* three facts in one statement. The finiteness inputs are                    *)
-(* FLT/modcurve_heckecfinite.ml. No new constants.                            *)
+(* Separability of the two degeneracy maps of the modular function fields    *)
+(* over any field k with q prime and nonzero in k: x0_function_field k N =   *)
+(* k(j, j(q^N)) into the roof k(j, j(q^N), j(q^q), j(q^(N q))) inside        *)
+(* k((q)), along the inclusion and along the q-expansion by q, without any   *)
+(* separability hypothesis on the modular polynomial. No new constants.      *)
 (* ========================================================================== *)
 (* Pruned for this repository: 6 of the 8 theorems of this file are kept.    *)
 
@@ -792,14 +788,5 @@ let SEPARABLE_ALONG_HECKE_BETA_C = prove
     ASM_REWRITE_TAC[UNION_SUBSET];
     REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN REPEAT STRIP_TAC THEN
     ASM_REWRITE_TAC[]]);;
-
-(* -------------------------------------------------------------------------- *)
-(* HECKE_INPUTS_FIBRE_OF_SEPARABLE_PHI_MAP: the Hecke inputs on the fibre     *)
-(* over any field k with q prime and nonzero in k: the roof is a finite       *)
-(* extension of x0_function_field k N along the q-expansion by q and along    *)
-(* the inclusion (FINITE_ALONG_HECKE_BETA_C, FINITE_ALONG_HECKE_ALPHA_C), and *)
-(* the Hecke correspondence on divisors preserves degree 0 and principal      *)
-(* divisors (HECKE_DIV_FIBRE_DESCENDS_OF_SEPARABLE_PHI_MAP).                 *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := modcurve_heckecfibre_saved_interface;;

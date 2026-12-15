@@ -50,9 +50,9 @@ type_invention_error := true;;
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* The sum of the diamond operators of a modular form or a cusp form of      *)
-(* Gamma_1(n) is a form of Gamma_0(n): it is phi(n) times the projection to  *)
-(* the principal character.                                                  *)
+(* The sum of the diamond operators of a cusp form of Gamma_1(n) is a form   *)
+(* of Gamma_0(n): it is phi(n) times the projection to the principal         *)
+(* character.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let CUSP_FORMS_CONGRUENCE_SUBGROUP_0_DIAMOND_SUM = prove

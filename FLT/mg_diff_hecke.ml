@@ -1,8 +1,6 @@
 (* ========================================================================= *)
 (* The Hecke correspondence T_l of X_1(M) at a prime l not dividing M on     *)
-(* q-expansions of differentials: a_n(T_l om) = a_(n l)(om) + l a_(n/l)      *)
-(* (<l> om), where <l> om is the correspondence of the diamond               *)
-(* automorphism (COEFF_DIFF_QEXP_CORRESPONDENCE_HECKE_ONE_BAR_OF_NOT_DVD).   *)
+(* q-expansions of differentials.                                            *)
 (*                                                                           *)
 (* The map q -> q^l carries the field l0 of X_1(M) into the field l1 of      *)
 (* Gamma_1(M) INTER Gamma_0(M l) with degree l + 1. The l + 1 embeddings of  *)
@@ -833,10 +831,6 @@ let COEFF_DIFF_QEXP_CORRESPONDENCE_QEXPAND_EXCHANGE = prove
   ASM_SIMP_TAC[LAURENT_COEFF_SUM_QTWIST_MUL_QEXPAND;
                LAURENT_COEFF_CONST_MUL_FIELD; LAURENT_QEXPAND;
                RING_OF_NUM; RING_MUL]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The Hecke correspondence of X_1(M) at a prime l not dividing M.           *)
-(* ------------------------------------------------------------------------- *)
 
 remove_type_abbrev "mgd_la";;
 remove_type_abbrev "mgd_lb";;

@@ -17,7 +17,6 @@
 (*                                                                           *)
 (* S3B_VERT_GAUSS: W0 is a vertical valuation.                               *)
 (* S3B_VERT_CHARTS: a vertical valuation contains a1 and a2.                 *)
-(* S3B_VERT_LOCAL: it is the ring of fractions of a1 at its centre.          *)
 (* S3B_VERT_DISTINCT: two vertical valuations have different centres on a1.  *)
 (* S3B_S1: the nonunits of W0 are its multiples of q, and W0 is the ring of  *)
 (* fractions of a1 at its centre.                                            *)
@@ -361,8 +360,8 @@ let S3B_VERT_CHARTS =
   ASM_REWRITE_TAC[UNION_SUBSET; SING_SUBSET; SUBSET; FORALL_IN_IMAGE]);;
 
 (* ------------------------------------------------------------------------- *)
-(* A vertical valuation is the ring of fractions of the first chart algebra  *)
-(* at its centre, and two vertical valuations have different centres there.  *)
+(* Two vertical valuations have different centres in the first chart         *)
+(* algebra.                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let S3B_VERT_DISTINCT = prove

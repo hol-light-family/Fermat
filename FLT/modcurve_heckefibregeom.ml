@@ -1,22 +1,4 @@
 (* ========================================================================= *)
-(* The Hecke correspondence of level q on X_0(N) in characteristic q (the    *)
-(* geometric-level Frobenius fibre): for a prime q not dividing N, a         *)
-(* field k of characteristic q and a specialization sp of the places of      *)
-(* the base change F N = modular_function_field_bar k0 hq N (k0 of           *)
-(* characteristic 0, every place of level N * q of degree 1) to places       *)
-(* of x0_function_field k N with the laws d1 and d2 of a place               *)
-(* specialization (place_spec_d1, place_spec_d2), sp pushes the Hecke        *)
-(* correspondence hecke_div_bar of a place v forward to the divisor          *)
-(* Frob(sp v) + q Ver(sp v). New constants: the Verschiebung on places       *)
-(* (the place whose Frobenius is u, by choice) and the Frobenius push        *)
-(* forward, pull back and Hecke fibre maps on divisors (frags).              *)
-(* The divisor of a place v is frag_of v, the push forward by sp is          *)
-(* frag_extend (frag_of o sp), divisors of x0_function_field k N are frags   *)
-(* of its places; HECKE_INPUTS_ALONG_OF_PRIME gives the finiteness here; the *)
-(* typing of sp (places to places) is a hypothesis. Residue degrees 1 come   *)
-(* from                                                                      *)
-(* CURVE_INERTIA_DEGREE_RATIONAL (FLT/curverestrict.ml).                     *)
-(*                                                                           *)
 (* Numeral priority: num, pinned after the needs; prioritize_real at         *)
 (* the end and the interface is restored as the last line.                   *)
 (* ========================================================================= *)
@@ -414,11 +396,6 @@ let CURVE_PLACE_FROB_ON_PLACES_GEOM_LEVEL = prove
     ASM_REWRITE_TAC[ring_endomorphism];
     MATCH_MP_TAC ALGEBRAIC_OVER_IMAGE THEN
     ASM_SIMP_TAC[X0_FUNCTION_FIELD_COEFFMAP_FROBENIUS_IN]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The specialization of the Hecke correspondence of a place v is the        *)
-(* Hecke fibre of sp v: Frob(sp v) + q Ver(sp v).                            *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

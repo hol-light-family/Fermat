@@ -1,9 +1,8 @@
 (* ========================================================================= *)
 (* Cohomology of the idele class group. Let l/k be a Galois extension of     *)
 (* number fields with group G and let C_l = I_l/l^x be the idele class       *)
-(* group. Then H^1(S, C_l) is trivial for every subgroup S of G, for every   *)
-(* cyclic subgroup S the groups H^0_T(S, C_l) and H^2(S, C_l) have |S|       *)
-(* elements, and for every subgroup S the group H^2(S, C_l) is finite with   *)
+(* group. Then H^1(S, C_l) is trivial for every subgroup S of G, and for     *)
+(* every subgroup S the group H^2(S, C_l) is finite with                     *)
 (* at most |S| elements. For cyclic l/k the norm index [I_k : k^x N(I_l)] is *)
 (* then [l:k].                                                               *)
 (*                                                                           *)
@@ -35,11 +34,7 @@
 (*                                                                           *)
 (* Section 3. For cyclic l/k, H^1(G, C_l) is trivial by section 2, so H^0_T  *)
 (* and H^2 have [l:k] elements by IDELE_CLASS_GROUP_COHOMOLOGY_CYCLIC_SIZE   *)
-(* (IDELE_CLASS_GROUP_COHOMOLOGY_CYCLIC). The same holds for a cyclic        *)
-(* subgroup S, with |S| elements, because the S-module C_l is the            *)
-(* Gal(l/l^S)-module C_l of the fixed field l^S                              *)
-(* (IDELE_CLASS_GROUP_COHOMOLOGY_CYCLIC_SUBGROUP, by                         *)
-(* NUMBER_FIELD_GALOIS_SUBGROUP_FIXED_FIELD). The first inequality           *)
+(* (IDELE_CLASS_GROUP_COHOMOLOGY_CYCLIC). The first inequality               *)
 (* identifies H^0_T with the norm quotient I_k/k^x N(I_l), so the norm index *)
 (* of a cyclic extension is its degree (IDELE_NORM_INDEX_CYCLIC).            *)
 (*                                                                           *)
@@ -314,9 +309,8 @@ let IDELE_CLASS_GROUP_COHOMOLOGY_1_TRIVIAL = prove
     DISCH_THEN(ACCEPT_TAC o CONJUNCT1)]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The cyclic case, for the whole group and for cyclic subgroups, and the    *)
-(* norm index of a cyclic extension (IDELE_CLASS_GROUP_COHOMOLOGY_CYCLIC,    *)
-(* IDELE_CLASS_GROUP_COHOMOLOGY_CYCLIC_SUBGROUP, IDELE_NORM_INDEX_CYCLIC).   *)
+(* The cyclic case, for the whole group, and the norm index of a cyclic      *)
+(* extension (IDELE_CLASS_GROUP_COHOMOLOGY_CYCLIC, IDELE_NORM_INDEX_CYCLIC). *)
 (* ------------------------------------------------------------------------- *)
 
 let IDELE_CLASS_GROUP_COHOMOLOGY_CYCLIC = prove

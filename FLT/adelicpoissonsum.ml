@@ -908,9 +908,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     UNDISCH_TAC `measure_value m (adelic_box (k:A ring) w) = &1` THEN
     ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC) in
 
-  (* Local copy of msi_mu_haar, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let msi_mu_haar = prove
    (`!(k:A ring) mi.
        haar_measure (ring_additive_group(infinite_adele_ring k))
@@ -1669,9 +1666,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     ASM_REWRITE_TAC[] THEN CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
     ASM_SMT_TAC[])) in
 
-  (* Local copy of msi_tr_sum, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let msi_tr_sum = prove
    (`!(k:A ring) z.
        number_field k /\ z IN ring_carrier(infinite_adele_ring k)
@@ -1734,9 +1728,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
         REWRITE_TAC[INFINITE_ADELE_RING; IN_ELIM_THM] THEN ASM_SIMP_TAC[];
         REWRITE_TAC[RE_CNJ] THEN REAL_ARITH_TAC]]) in
 
-  (* Local copy of msi_psi_inf, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let msi_psi_inf = prove
    (`!(k:A ring) psi u w.
        number_field k /\
@@ -1800,9 +1791,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
       SUBST1_TAC THENL [ASM_REAL_ARITH_TAC; REAL_ARITH_TAC];
       REWRITE_TAC[complex_neg; RE] THEN REAL_ARITH_TAC]) in
 
-  (* Local copy of msi_ft_push, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let msi_ft_push = prove
    (`!(k:A ring) psi mi g u.
        number_field k /\
@@ -1855,9 +1843,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     AP_THM_TAC THEN AP_TERM_TAC THEN MATCH_MP_TAC msi_psi_inf THEN
     ASM_REWRITE_TAC[]) in
 
-  (* Local copy of ADH_L198_BOXCPT, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let ADH_L198_BOXCPT = prove
    (`!(k:A ring) r.
        compact_in (mixed_space_topology k)
@@ -1885,9 +1870,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
                 COMPACT_IN_CARTESIAN_PRODUCT; COMPACT_IN_EUCLIDEANREAL_INTERVAL;
                 REAL_COMPACT_INTERVAL; COMPACT_IN_EUCLIDEAN; COMPACT_CBALL]) in
 
-  (* Local copy of ADH_L198_MIXSC, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let ADH_L198_MIXSC =
     let SCR = prove
      (`second_countable euclideanreal`,
@@ -1913,9 +1895,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
       CONJ_TAC THEN MATCH_MP_TAC SECOND_COUNTABLE_PRODUCT_TOPOLOGY THEN
       ASM_SIMP_TAC[FINITE_IMP_COUNTABLE; SCR; SECOND_COUNTABLE_EUCLIDEAN]) in
 
-  (* Local copy of ADH_L198_MIXTOP, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let ADH_L198_MIXTOP =
     let TRR = prove
      (`topological_ring real_ring euclideanreal`,
@@ -1978,9 +1957,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     EXISTS_TAC `ring_mul r (ring_inv r (a:A))` THEN
     ASM_SIMP_TAC[RING_MUL_ASSOC; RING_MUL_LID]) in
 
-  (* Local copy of ADH_L198_SCALE, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let ADH_L198_SCALE = prove
    (`!(k:A ring) m r s.
        number_field k /\
@@ -2052,9 +2028,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
       ALL_TAC] THEN
     ASM_SIMP_TAC[PRODUCT_CONST] THEN REWRITE_TAC[REAL_POW_ADD; REAL_POW_POW]) in
 
-  (* Local copy of ADH_L198_BOXMEAS, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let ADH_L198_BOXMEAS = prove
    (`!(k:A ring) m r.
        number_field k /\
@@ -2208,9 +2181,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
      RULE_ASSUM_TAC(REWRITE_RULE[real_pow]) THEN REWRITE_TAC[LT; real_pow] THEN
      ASM_REAL_ARITH_TAC]) in
 
-  (* Local copy of ADH_L198_PLACES, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let ADH_L198_PLACES = prove
    (`!k:A ring. number_field k
        ==> ~(real_infinite_places k UNION complex_infinite_places k = {})`,
@@ -2220,9 +2190,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     REWRITE_TAC[infinite_places; IMAGE_EQ_EMPTY] THEN
     ASM_SIMP_TAC[COMPLEX_EMBEDDINGS_NONEMPTY]) in
 
-  (* Local copy of ADH_L198_SUPF, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let ADH_L198_SUPF = prove
    (`!(k:A ring) (y:((A->real)->real)#((A->real)->complex)).
        number_field k
@@ -2272,9 +2239,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     (* Multivariate/realanalysis.ml *)
     ACCEPT_TAC REAL_TERM_LE_INFSUM) in
 
-  (* Local copy of ADH_L198_MIXINT, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let ADH_L198_MIXINT = prove
    (`!(k:A ring) m (G:((A->real)->real)#((A->real)->complex)->complex) n C.
        number_field k /\
@@ -2516,9 +2480,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
           MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[REAL_ABS_POS]]];
       DISCH_THEN(fun th -> REPEAT GEN_TAC THEN MATCH_ACCEPT_TAC th)]) in
 
-  (* Local copy of AP_MIXED_LINE, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let AP_MIXED_LINE = prove
    (`!(k:A ring) (d:(((A->real)->real)#((A->real)->complex))list->
                     ((A->real)->real)#((A->real)->complex)->complex) e x b.
@@ -2623,9 +2584,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     ASM_REWRITE_TAC[LIFT_DROP; DROP_VEC; VECTOR_SUB_RZERO; NORM_LIFT] THEN
     EXPAND_TAC "P" THEN REWRITE_TAC[]) in
 
-  (* Local copy of AP_MIXED_STEP, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let AP_MIXED_STEP = prove
    (`!(k:A ring)
      (d:((((A->real)->real)#((A->real)->complex))list->((A->real)->real)#((A->
@@ -2782,9 +2740,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
         norm(a - x) <= w /\ norm(b - a) <= y /\ norm(c - b) <= z
         ==> norm(c - x) <= w + y + z`]) in
 
-  (* Local copy of AP_MIXED_COORD_INDUCT, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let AP_MIXED_COORD_INDUCT = prove
    (`!(k:A ring)
      (d:((((A->real)->real)#((A->real)->complex))list->((A->real)->real)#((A->
@@ -2879,9 +2834,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
      `!a b c:real^2 p q. norm(c - b) <= p /\ norm(b - a) <= q
                          ==> norm(c - a) <= p + q`]) in
 
-  (* Local copy of AP_MIXED_COORD, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let AP_MIXED_COORD = prove
    (`!(k:A ring) g.
        number_field k /\ mixed_schwartz k g
@@ -2987,9 +2939,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
                   REWRITE_RULE[IN] IN_EXTENSIONAL] THEN
       ASM_MESON_TAC[IN]]) in
 
-  (* Local copy of AP_MIXED_CONTINUOUS, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let AP_MIXED_CONTINUOUS = prove
    (`!(k:A ring) (g:((A->real)->real)#((A->real)->complex)->complex).
        number_field k /\ mixed_schwartz k g
@@ -3096,9 +3045,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
       MATCH_MP_TAC(REAL_ARITH `(a:real) <= b ==> b < r ==> a < r`) THEN
       ASM_SIMP_TAC[]]) in
 
-  (* Local copy of AP_MIXED_DECAY, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let AP_MIXED_DECAY = prove
    (`!(k:A ring) g n.
        number_field k /\ mixed_schwartz k g
@@ -3174,9 +3120,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
         ASM_SIMP_TAC[REAL_ARITH `~((M:real) <= &1) ==> max (&1) M = M`] THEN
         ASM_REAL_ARITH_TAC]]) in
 
-  (* Local copy of AP_MIXED_SUP_DECAY, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let AP_MIXED_SUP_DECAY = prove
    (`!(k:A ring) (g:((A->real)->real)#((A->real)->complex)->complex) n.
        number_field k /\ mixed_schwartz k g
@@ -3257,9 +3200,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
        ASM_REWRITE_TAC[REAL_ABS_POS; NORM_POS_LE] THEN
        ASM_MESON_TAC[REAL_LE_REFL])]) in
 
-  (* Local copy of MIXED_SCHWARTZ_CONTINUOUS_INTEGRABLE, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let MIXED_SCHWARTZ_CONTINUOUS_INTEGRABLE = prove
    (`!(k:A ring) mu g.
      number_field k /\
@@ -3281,9 +3221,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
       * CARD(complex_infinite_places k) + 1`; `C:real`] THEN
     ASM_SIMP_TAC[AP_MIXED_CONTINUOUS] THEN ARITH_TAC) in
 
-  (* Local copy of msi_ms_comp, a local let of *)
-  (* ADELIC_FOURIER_INVERSION_PURE_TENSOR_STANDARD in *)
-  (* FLT/adelicinversion.ml. *)
   let msi_ms_comp = prove
    (`!(k:A ring) mi (g:((A->real)->real)#((A->real)->complex)->complex).
        number_field k /\
@@ -3366,7 +3303,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     DISCH_THEN(MP_TAC o SPEC `z:(A->complex)->complex` o CONJUNCT1) THEN
     ASM_SIMP_TAC[MIXED_SPACE_ALGEBRA_TRACE]) in
 
-  (* Local copy of the theorem USUM_SUPERSET of FLT/mf_eisnh.ml. *)
   let USUM_SUPERSET = prove
    (`!s t f:A->real^N.
           t SUBSET s /\ (!x. x IN s /\ ~(x IN t) ==> f x = vec 0)
@@ -3375,7 +3311,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
     MATCH_MP_TAC FAMILY_SUMS_SUPERSET THEN ASM_REWRITE_TAC[]) in
 
-  (* Local copy of the theorem USUM_EQ of FLT/mf_eisnh.ml. *)
   let USUM_EQ = prove
    (`!s f g:A->real^N. (!x. x IN s ==> f x = g x) ==> family_sum s f =
     family_sum s g`,
@@ -3869,8 +3804,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
                     RING_OF_INTEGERS] THEN
     ASM SET_TAC[]) in
 
-  (* Local copy of AFF, a local let of FINITE_ADELE_FOURIER_INVERSION in *)
-  (* FLT/adelicpoisson.ml. *)
   let AFF = prove
    (`!(r:B ring) top a b.
        topological_ring r top /\ a IN ring_carrier r /\ b IN ring_carrier r
@@ -3891,8 +3824,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     ASM_REWRITE_TAC[CONTINUOUS_MAP_PAIRWISE; o_DEF; CONTINUOUS_MAP_CONST;
                     CONTINUOUS_MAP_ID]) in
 
-  (* Local copy of AP_COSET_CLOPEN, a local let of *)
-  (* FINITE_ADELE_FOURIER_INVERSION in FLT/adelicpoisson.ml. *)
   let AP_COSET_CLOPEN = prove
    (`!(k:A ring) q d.
      number_field k /\
@@ -4490,8 +4421,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
       type_of(lhs(concl th)) = `:real`))) THEN
     CONV_TAC REAL_RING) in
 
-  (* Local copy of AP_I_MEAS, a local let of FINITE_ADELE_FOURIER_INVERSION *)
-  (* in FLT/adelicpoisson.ml. *)
   let AP_I_MEAS = prove
    (`!(top:A topology) m (q:A->real^N).
        radon_measure top m /\ continuous_map (top,euclidean) q
@@ -4505,8 +4434,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
     EXISTS_TAC `euclidean:(real^N)topology` THEN ASM_REWRITE_TAC[GSYM
       OPEN_IN]) in
 
-  (* Local copy of AP_I_BDD, a local let of FINITE_ADELE_FOURIER_INVERSION *)
-  (* in FLT/adelicpoisson.ml. *)
   let AP_I_BDD = prove
    (`!m (q:A->real^N) k B.
        measure_measurable m q /\ k IN measure_finite m /\
@@ -4540,8 +4467,6 @@ let ADELIC_PURE_TENSOR_POISSON_SUMMATION =
        [ASM_SIMP_TAC[]; REAL_ARITH_TAC];
       ASM_SIMP_TAC[VEC_COMPONENT; REAL_ABS_0; REAL_LE_REFL; REAL_ADD_LID]]) in
 
-  (* Local copy of AP_INTEGRABLE_CLOPEN_CASES, a local let of *)
-  (* FINITE_ADELE_FOURIER_INVERSION in FLT/adelicpoisson.ml.  *)
   let AP_INTEGRABLE_CLOPEN_CASES = prove
    (`!(top:B topology) m (f:B->complex) s.
        radon_measure top m /\ continuous_map (top,euclidean) f /\

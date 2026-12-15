@@ -1,8 +1,6 @@
 (* ========================================================================= *)
 (* Valuation subrings of Q-bar over a prime q: a DVR between the elements    *)
-(* fixed by the inertia group and v, and the finite flat model over such     *)
-(* a DVR of the inertia displacement quotient, and the points over Z_(q)     *)
-(* that reduce to the counit.                                                *)
+(* fixed by the inertia group and v.                                         *)
 (* No new constants, no helpers.                                             *)
 (*                                                                           *)
 (* Numeral priority: num, pinned after the needs; prioritize_real at         *)
@@ -197,18 +195,6 @@ let VALUATION_SUBRING_EXISTS_DVR_SUBRING_INERTIA_FIXED = prove
    `v INTER ring_carrier(subfield_generated k {}):A->bool` THEN
   ASM_REWRITE_TAC[SUBSET_INTER] THEN
   ASM_SMT_TAC[RAT_LOCALIZED_AT_DVR]);;
-
-(* ------------------------------------------------------------------------- *)
-(* For q odd, a finite flat cocommutative Hopf algebra over Z_(q) whose      *)
-(* Q-bar points are a Galois module M, a valuation subring v of Q-bar over   *)
-(* q and a subgroup W of J that contains every inertia displacement g(y) -   *)
-(* y (y IN M), every point over Z_(q) that reduces to the counit modulo m    *)
-(* maps into W. Proof:                                                       *)
-(* FINITEFLAT_INERTIA_DISPLACEMENT_QUOTIENT_EXISTS_DVR gives a point x over  *)
-(* the DVR that reduces to the counit, so x is the identity by               *)
-(* POINT_EQ_ONE_OF_POW_EQ_ONE_OF_SUB_COUNIT_MEM_MAXIMALIDEAL, and the coset  *)
-(* of the image of the point is trivial.                                     *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

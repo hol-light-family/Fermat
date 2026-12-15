@@ -4,14 +4,12 @@
 (*                                                                           *)
 (* Over an algebraically closed k, for l finite over k(x) (x                 *)
 (* transcendental) and l' finite and separable over l, all but finitely      *)
-(* many places of l' are unramified over l (CURVE_UNRAMIFIED_COFINITE), and  *)
-(* all but finitely many places of l have exactly [l':l] places above them   *)
-(* (CURVE_UNRAMIFIED_FIBRE_CARD). The Galois case comes first                *)
-(* (CURVE_UNRAMIFIED_COFINITE_GALOIS): off a finite set of places every      *)
-(* stabilizer is trivial (an element moved by s has residue fixed by s,      *)
-(* CURVE_GALOIS_STABILIZER_FIX), so a fibre has [l':l] places and the        *)
-(* fundamental identity gives e = f = 1; then a Galois closure               *)
-(* (GALOIS_CLOSURE_EXISTS) and the tower law for e.                          *)
+(* many places of l' are unramified over l (CURVE_UNRAMIFIED_COFINITE). The  *)
+(* Galois case comes first (CURVE_UNRAMIFIED_COFINITE_GALOIS): off a finite  *)
+(* set of places every stabilizer is trivial (an element moved by s has      *)
+(* residue fixed by s, CURVE_GALOIS_STABILIZER_FIX), so a fibre has [l':l]   *)
+(* places and the fundamental identity gives e = f = 1; then a Galois        *)
+(* closure (GALOIS_CLOSURE_EXISTS) and the tower law for e.                  *)
 (* ========================================================================= *)
 (* Pruned for this repository: 5 of the 6 theorems of this file are kept.    *)
 
@@ -340,7 +338,7 @@ let CURVE_UNRAMIFIED_COFINITE_GALOIS = prove
   ASM_REWRITE_TAC[IN_ELIM_THM]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Unramified places and the fibre count                                     *)
+(* Unramified places                                                         *)
 (* ------------------------------------------------------------------------- *)
 
 (* Over an algebraically closed k, all but finitely many places of l' are    *)

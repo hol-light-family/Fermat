@@ -1,8 +1,6 @@
 (* ========================================================================= *)
 (* Fundamental domains of subgroup actions and integrals over them.          *)
 (*                                                                           *)
-(* EXISTS_MEASURABLESET_ISFUNDAMENTALDOMAIN_OP_OF_DISCRETETOPOLOGY (a        *)
-(* discrete subgroup has a Borel fundamental domain),                        *)
 (* FUNDAMENTAL_DOMAIN_SETLINTEGRAL_IUNION_INV_SMUL_EQ_AND_SETINTEGRAL_EQ     *)
 (* (integrals over a union of translates of a fundamental domain) and        *)
 (* INTEGRAL_MUL_EQ_INTEGRAL_MUL_OF_INTEGRAL_SUBGROUP_TRANSLATE_EQ_ONE (two   *)
@@ -10,21 +8,10 @@
 (* integral). No new constants; the helpers of each theorem are local (let   *)
 (* ... in).                                                                  *)
 (*                                                                           *)
-(* INTEGRABLE_MUL_OF_INTEGRAL_SUBGROUP_TRANSLATE_EQ_ONE (F w is integrable)  *)
-(* and                                                                       *)
-(* INTEGRABLE_INTEGRAL_MUL_MUL_EQ_OF_SUBGROUP_TRANSLATE_EQ_ONE_CONTINUOUS (F *)
-(* W w1 is integrable with the integral of F W w2, W continuous).            *)
-(*                                                                           *)
-(* FUNDAMENTAL_DOMAIN_HAAR_MODULUS_EQ_1 after                                *)
-(* FUNDAMENTAL_DOMAIN_MEASURE_SET_EQ (a topological automorphism preserving  *)
-(* a countable subgroup with a fundamental domain of finite Haar measure has *)
-(* modulus 1 and preserves the Haar measure).                                *)
+(* INTEGRABLE_MUL_OF_INTEGRAL_SUBGROUP_TRANSLATE_EQ_ONE (F w is integrable). *)
 (*                                                                           *)
 (* LINTEGRAL_MUL_EQ_LINTEGRAL_MUL_OF_FORALL_LINTEGRAL_SUBGROUP_MUL_EQ_ONE    *)
-(* (the integrals of F w1 and F w2 agree, F >= 0 not bounded) and            *)
-(* INTEGRABLE_INTEGRAL_WITHDENSITY_EQ_OF_FORALL_LINTEGRAL_SUBGROUP_MUL_      *)
-(* EQ_ONE (the same for a vector-valued f against the density measures of    *)
-(* w1 and w2).                                                               *)
+(* (the integrals of F w1 and F w2 agree, F >= 0 not bounded).               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 16 of the 22 theorems of this file are kept.  *)
 
@@ -33,10 +20,6 @@ needs "FLT/measureproduct.ml";;
 needs "FLT/haarmeasure.ml";;
 needs "FLT/haarquotient.ml";;
 needs "Library/ringtheory.ml";;
-
-(* ------------------------------------------------------------------------- *)
-(* A discrete subgroup has a Borel fundamental domain.                       *)
-(* ------------------------------------------------------------------------- *)
 
 
 (* Under a group action preserving m, translates of measurable sets are      *)

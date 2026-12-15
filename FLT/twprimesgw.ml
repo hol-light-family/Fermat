@@ -2689,8 +2689,7 @@ let TRACE_ZERO_COHOMOLOGY_1_AUXILIARY_PRIMES = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The Taylor-Wiles primes for the dual of ad0 with the cyclotomic twist, in *)
-(* the form that the comparison of two levels reads: under the hypotheses of *)
-(* TAYLOR_WILES_PRIMES_DUAL_SELMER_Q of FLT/twprimesq.ml there is a set      *)
+(* the form that the comparison of two levels reads: there is a set          *)
 (* Q of Taylor-Wiles primes, as many as the dimension of H^1 of the group    *)
 (* unramified outside S, such that a continuous crossed homomorphism that is *)
 (* a coboundary on one decomposition group over each prime of Q is principal *)

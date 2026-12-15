@@ -41,9 +41,9 @@
 (*     in one variable, the piece of i at infinity and the composites of     *)
 (*     pieces are such operators (from the statements of                     *)
 (*     FLT/cbd_ann_complex.ml).                                              *)
-(*   ANN_COMP_LIST, ANN_COMP_WAVE_ACCEPTED, ANN_COMP_PIECES.                 *)
+(*   ANN_COMP_LIST, ANN_COMP_PIECES.                                         *)
 (* PART 3, the companion:                                                    *)
-(*   ANN_COMP_EXISTS (C0), ANN_COMP_CONV (C2), ANN_COMP_CLASS (C3)           *)
+(*   ANN_COMP_EXISTS (C0), ANN_COMP_CLASS (C3)                               *)
 (*     (interface; see the sections for what each rests on).                 *)
 (*   (C1) ANN_COMP_ANNIHILATED, the companion is annihilated by a, is proved *)
 (*   in FLT/cbd_ann_companion_kernel.ml.                                     *)
@@ -80,8 +80,6 @@ needs "FLT/cbd_ann_finite.ml";;
 (* _LINEAR, _CONVOLUTION.                                                    *)
 type_invention_error := false;;
 needs "FLT/cbd_ann_complex.ml";;
-(* HECKE_CONVOLUTION_HAAR_INTEGRAL (the bridge from Haar integrals to the    *)
-(* Hecke convolution).                                                       *)
 type_invention_error := false;;
 needs "FLT/cbd_reg_vanish.ml";;
 (* The files on the trace formula: STF_LEVEL_UNIT_PURE,                      *)
@@ -1601,10 +1599,8 @@ let CBDANN5_TERMS_PURE = prove
       USE_THEN "z" (fun th -> USE_THEN "z0" (fun th0 ->
         REWRITE_TAC[MATCH_MP th nth; MATCH_MP th0 nth])))]);;
 (* ------------------------------------------------------------------------- *)
-(* 3c. Local convolutions of spherical functions: for the Haar measure with  *)
-(* measure 1 on the integral units the convolution of the definitions is the *)
-(* convolution of the Hecke algebra (HECKE_CONVOLUTION_HAAR_INTEGRAL), and   *)
-(* the Hecke algebra is commutative and associative.                         *)
+(* 3c. Local convolutions of spherical functions: the Hecke algebra is       *)
+(* commutative and associative.                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDANN5_HECKE_CONVOLUTION_SWAP = prove
@@ -1659,15 +1655,6 @@ let CBDANN5_HECKE_CONVOLUTION_SWAP = prove
     `f2:((num->A->bool)#(num->A->bool)->bool)^2^2->complex`]
    GL2_LOCAL_HECKE_MUL_COMM) THEN
   ASM_REWRITE_TAC[GSYM LOCAL_INTEGRAL_SET_EQ_IMAGE]);;
-(* ------------------------------------------------------------------------- *)
-(* 3d. (C2) ANN_COMP_CONV: the companion passes through the convolution.     *)
-(* The terms are pure test functions (3b), so cbd_convolution is additive    *)
-(* over them (STF_CONVOLUTION_VSUM); the                                     *)
-(* j-th terms on both sides are convolutions of pure tensors, with unit      *)
-(* factorizations by STF_CONV_PURE whose archimedean factors agree on GL2 of *)
-(* the infinite adeles (the pieces pass through cbd_arch_convolution on both *)
-(* sides) and whose components agree (3c); both are 0 off GL2 of the adeles. *)
-(* ------------------------------------------------------------------------- *)
 
 let CBDANN5_PURE_CC = prove
  (`!(k:A ring) chis ul s1 f.

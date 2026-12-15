@@ -16,10 +16,7 @@
 (*   CURVE_PRIMITIVE_ALONG_EXISTS_UNIQUE                                     *)
 (*   CURVE_PRIMITIVE_ALONG_REGULAR                                           *)
 (*   CURVE_PATH_INTEGRAL_GROUP_SUM                                           *)
-(*   CURVE_PATH_INTEGRAL_LOOP_COMBINATION                                    *)
 (*   CURVE_PRIMITIVE_ALONG_COMPOSE_CHART                                     *)
-(*   CURVE_MEROMORPHIC_ORDER_OF_PERIODS                                      *)
-(*   CURVE_PRINCIPAL_DIVISOR_OF_PERIODS                                      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 7 of the 10 theorems of this file are kept.   *)
 

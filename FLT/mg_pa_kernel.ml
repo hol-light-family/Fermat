@@ -50,9 +50,10 @@
 let mg_pa_kernel_saved_tie = !type_invention_error;;
 (* The needs lines: FLT/mg_pa_defs.ml (the definition of                     *)
 (* jzero_reduction_modl) with the files of J_0(N), FLT/mg_acl_joins.ml       *)
-(* (the full torsion model), FLT/localfield_topology.ml and FLT/             *)
-(* ml_p_flatconn.ml (the chain of the flat Galois modules: flatcases.ml,     *)
-(* flatordinary.ml, flatordline.ml, flatrep_padic.ml, localfield_l2g.ml).    *)
+(* (the full torsion model), FLT/localfield_topology.ml and                  *)
+(* FLT/ml_p_flatconn.ml (the chain of the flat Galois modules:               *)
+(* flatcases.ml, flatordinary.ml, flatordline.ml, flatrep_padic.ml,          *)
+(* localfield_l2g.ml).                                                       *)
 type_invention_error := false;;
 needs "FLT/mg_acl_joins.ml";;
 type_invention_error := false;;

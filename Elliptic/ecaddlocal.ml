@@ -20,8 +20,8 @@
 (*   EC_WEIERSTRASS_SUM_UNIQUE, EC_WEIERSTRASS_SUM_ZERO,                     *)
 (*   EC_WEIERSTRASS_SUM_NEG, EC_WEIERSTRASS_SUM_COMM)                        *)
 (*                                                                           *)
-(* FLT/fibreproducts.ml is loaded with the constants V, Z, PI and FV of      *)
-(* arithlib.ml hidden, if they exist, and type_invention_error off; both are *)
+(* FLT/fibreproducts.ml is loaded with the constants V, Z, PI and FV hidden, *)
+(* if they exist, and type_invention_error off; both are                     *)
 (* restored.                                                                 *)
 (* ========================================================================= *)
 

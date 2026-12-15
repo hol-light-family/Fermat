@@ -584,8 +584,7 @@ let COHCARRIER_FAMT_COVER = prove
 (* The families of the diamonds. For s in Gamma_0(M), the singleton {s} with *)
 (* delta = iota, act k g = k and eta k g = k g k^-1 is a family              *)
 (* (COHCARRIER_FAMD_HECKE_FAMILY; Gamma_H(M) is normalized by Gamma_0(M),    *)
-(* COHCARRIER_GAMMA_H_NORMAL), trivially distinct                            *)
-(* (COHCARRIER_FAMD_DISTINCT), and its operator at g is                      *)
+(* COHCARRIER_GAMMA_H_NORMAL), and its operator at g is                      *)
 (* cohcarrier_diamond_raw s f g (COHCARRIER_DIAMOND_RAW_EQ_FAMD).            *)
 (* ------------------------------------------------------------------------- *)
 

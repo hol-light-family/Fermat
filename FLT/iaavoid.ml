@@ -1,8 +1,3 @@
-(* ========================================================================= *)
-(* Ihara avoidance level lowering: the Taylor-Wiles patching argument over *)
-(* the scalar slices ring lowers the level of a modular residual           *)
-(* eigensystem from N to N DIV v0 (helpers are local lets).                *)
-(* ========================================================================= *)
 (* Pruned for this repository: the one theorem of this file is not kept;     *)
 (* the file stays for what it loads and for the parser state that it sets.   *)
 

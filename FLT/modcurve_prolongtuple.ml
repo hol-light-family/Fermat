@@ -11,11 +11,7 @@
 (* integral q-expansions reduce coefficientwise, w1 is the localized modular *)
 (* ring modular_localized (FLT/modcurve_charpred.ml), w2 is its preimage     *)
 (* under the Atkin-Lehner involution atkin_lehner_bar, r2 is r1 after it,    *)
-(* and iota o r1 is modular_red_loc_hom. At level one the Atkin-Lehner       *)
-(* involution is the Fricke involution fricke_involution_bar                 *)
-(* (FLT/modcurve_mazurff.ml), ATKIN_LEHNER_BAR_ONE_EQ_FRICKE, and a          *)
-(* prolongation tuple at level one gives a level-one prolongation pair with  *)
-(* the same prolongations.                                                   *)
+(* and iota o r1 is modular_red_loc_hom.                                     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 4 theorems of this file is kept.     *)
 
@@ -493,10 +489,6 @@ let PROLONGATION_TUPLE = new_definition
        f IN modular_localized (k0,k) v red (N * q)
        ==> f IN w1 /\
            iota(r1 f) = modular_red_loc_hom (k0,k) v red (N * q) f)`;;
-
-(* ------------------------------------------------------------------------- *)
-(* Atkin-Lehner at level one and the level-one pair                          *)
-(* ------------------------------------------------------------------------- *)
 
 (* A base-change automorphism maps the base-changed field into itself (both  *)
 (* branches of base_change_aut: an element of the Galois group or the        *)

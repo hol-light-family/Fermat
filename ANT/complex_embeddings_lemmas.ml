@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* Lemmas on the ring of algebraic integers in the complex numbers that the  *)
-(* proofs of this repository use beside ANT/complex_embeddings.ml.           *)
+(* Lemmas on the ring of algebraic integers in the complex numbers beside    *)
+(* ANT/complex_embeddings.ml.                                                *)
 (* ========================================================================= *)
 
 needs "ANT/complex_embeddings.ml";;

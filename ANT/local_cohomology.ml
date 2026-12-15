@@ -1142,7 +1142,7 @@ let LOCAL_BRAUER_CLASS_EQ_IMAGE = prove
   ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The p-power invariants of the work files, normalized at the classes of    *)
+(* The p-power invariants of the files of FLT/, normalized at the classes of *)
 (* invariant 1/p^m, and their behaviour under restriction (interface to      *)
 (* LOCAL_BRAUER_INVARIANTS and LOCAL_BRAUER_INVARIANTS_RESTRICTION, which    *)
 (* are stated for subfields K = subfield_generated c E with j = I).          *)

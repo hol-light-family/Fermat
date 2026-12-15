@@ -8,10 +8,6 @@
 (* of the reduction; then a/b or b/a lies in the valuation ring.             *)
 (*                                                                           *)
 (* No new definitions, overloads or infixes; no numeral priority is pinned.  *)
-(* The seven lemmas before the main theorem are top-level copies of the      *)
-(* local lemmas of MEM_MODULAR_LOCALIZED_OF_EVAL2_MONIC                      *)
-(* (FLT/modcurve_charpredval.ml); the proof of the main theorem follows the  *)
-(* final proof of that theorem.                                              *)
 (* ========================================================================= *)
 
 needs "Library/binomial.ml";;

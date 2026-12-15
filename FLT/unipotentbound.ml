@@ -5,14 +5,13 @@
 (* tame_local_structure) and a discrete representation rb of Gv on k^2 that  *)
 (* is unipotent and ramified on Iv (k finite, char k odd and prime to q),    *)
 (* the condition "unipotent on Iv" of unipotent.ml, together with the        *)
-(* open-kernel condition, satisfies the local clause of twtangent.ml's       *)
-(* TAYLOR_WILES_TANGENT_SPACE_Q at q: invariance under strict equivalence,   *)
-(* tangent cocycles a k-submodule between the principal and the continuous   *)
-(* crossed homomorphisms, and a local bound. The bound is the unramified     *)
-(* subspace Lt = H^1_ur(Gv, ad^0) of procyclic.ml, of dimension h^0          *)
-(* (unramified.ml's MODULE_DIMENSION_GROUP_UNRAMIFIED_COHOMOLOGY), which     *)
-(* contains the classes of the trace-zero tangent cocycles                   *)
-(* (UNIPOTENT_LOCAL_CONDITION).                                              *)
+(* open-kernel condition, satisfies the local clause at q: invariance under  *)
+(* strict equivalence, tangent cocycles a k-submodule between the principal  *)
+(* and the continuous crossed homomorphisms, and a local bound. The bound is *)
+(* the unramified subspace Lt = H^1_ur(Gv, ad^0) of procyclic.ml, of         *)
+(* dimension h^0 (unramified.ml's                                            *)
+(* MODULE_DIMENSION_GROUP_UNRAMIFIED_COHOMOLOGY), which contains the classes *)
+(* of the trace-zero tangent cocycles (UNIPOTENT_LOCAL_CONDITION).           *)
 (*                                                                           *)
 (* The containment is UNIPOTENT_CROSSED_HOMOMORPHISM_INERTIA: a continuous   *)
 (* crossed homomorphism c with tr c(g) = 0 and tr(c(g) rb(g)) = 0 on Iv      *)
@@ -1237,8 +1236,7 @@ let UNIPOTENT_CROSSED_HOMOMORPHISM_INERTIA = prove
       EXPAND_TAC "d" THEN ASM_REWRITE_TAC[RESTRICTION]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The unipotent local condition at q, in the clause form of                 *)
-(* TAYLOR_WILES_TANGENT_SPACE_Q, with Lt = H^1_ur(Gv, ad^0).                 *)
+(* The unipotent local condition at q, with Lt = H^1_ur(Gv, ad^0).           *)
 (* ------------------------------------------------------------------------- *)
 
 let UNIPOTENT_LOCAL_CONDITION = prove

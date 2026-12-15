@@ -16,7 +16,6 @@
 (*                                           sum of its Fourier series       *)
 (*   ADELIC_BOX_PARSEVAL_FINITE_LEVEL        the CF(f1,b) cnj(CF(f2,b)) sum  *)
 (*                                           to the integral of f1 cnj(f2)   *)
-(*   ADELIC_BOX_PARSEVAL_NORM_FINITE_LEVEL   the case f1 = f2, real form     *)
 (*                                                                           *)
 (* Uniqueness: scaling by a nonzero integer d of k reduces to level 1        *)
 (* (invariance under the integral finite adeles; CBDRSF_SMALL_BOX,           *)
@@ -1394,8 +1393,9 @@ let CBDRSF_SUM_FINITE_SUPPORT_IMAGE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The integers of k are the integer combinations of an integral basis.      *)
-(* (The first is the local lemma sumok_lemma of INFINITE_ADELE_BOX_INTEGER_  *)
-(* TRANSLATE, FLT/adelic_box.ml; the second follows okzero_lemma.)           *)
+(* (The first is the local lemma sumok_lemma of                              *)
+(* INFINITE_ADELE_BOX_INTEGER_TRANSLATE, FLT/adelic_box.ml; the second       *)
+(* follows okzero_lemma.)                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDRSF_LATTICE_POINT = prove
@@ -1612,8 +1612,8 @@ let CBDRSF_TENT_LATTICE = prove
 (* Unfolding with a window: if the translates of a real function win by the  *)
 (* elements of k add up to 1 at every point of the box (finitely many terms) *)
 (* then for a k-periodic function gg the integral of gg * win over the       *)
-(* adeles is the integral of gg over the box (from ADELIC_BOX_INTEGRAL_      *)
-(* PERIODIZATION of FLT/adelicpoisson.ml).                                   *)
+(* adeles is the integral of gg over the box (from                           *)
+(* ADELIC_BOX_INTEGRAL_PERIODIZATION of FLT/adelicpoisson.ml).               *)
 (* ========================================================================= *)
 
 let CBDRSF_FIELD_ENUMERATION = prove
@@ -2808,8 +2808,8 @@ let CBDRSF_CHARACTER_COORD = prove
 
 (* ------------------------------------------------------------------------- *)
 (* For b in the codifferent the character x |-> psi(--(b x)) does not see    *)
-(* the finite component of x when that is integral (ADELIC_CHARACTER_        *)
-(* FINITE_PART_CODIFFERENT of FLT/adelicdual.ml).                            *)
+(* the finite component of x when that is integral                           *)
+(* (ADELIC_CHARACTER_FINITE_PART_CODIFFERENT of FLT/adelicdual.ml).          *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDRSF_CHARACTER_FINITE_TRIVIAL = prove
@@ -3949,11 +3949,6 @@ let CBDRSF_LEVEL_ONE_POINT = prove
 (* ========================================================================= *)
 (* A neighbourhood of 0 in the finite adeles contains a multiple d O^ of the *)
 (* integral finite adeles, d a nonzero element of the Dedekind domain.       *)
-(* Top-level copies of the local lemmas LCS_COMMON_NONZERO,                  *)
-(* LCS_ADIC_MAP_IN_POW, LCS_COMPONENT and LCS_SMALL_BOX of                   *)
-(* FLT/adelicpoisson.ml (inside the proof of                                 *)
-(* FINITE_ADELE_LOCALLY_CONSTANT_COSET_SUM), which cannot be used by name;   *)
-(* two bound variables renamed.                                              *)
 (* ========================================================================= *)
 
 let CBDRSF_COMMON_NONZERO = prove

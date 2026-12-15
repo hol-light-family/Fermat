@@ -36,15 +36,7 @@
 (*                                                                           *)
 (* The local theory enters as theorems (LOCAL_FUNDAMENTAL_CLASS_EXISTS,      *)
 (* LOCAL_FUNDAMENTAL_CLASS_STRUCTURE, LOCAL_FUNDAMENTAL_CLASS_TOWER,         *)
-(* LOCAL_FUNDAMENTAL_CLASS_UNIQUE_CROSS, LOCAL_RECIPROCITY_CARRY).           *)
-(*                                                                           *)
-(* The theorems are those of FLT/ideleclass_pgroup.ml up to the              *)
-(* invariant map, with the same proofs. That file states four of them with   *)
-(* the local statements carried as antecedents; here these four have no such *)
-(* antecedents and new names (IDELE_INFLATION_COORDINATE_POWER,              *)
-(* IDELE_INFLATION_LOCAL_SUM, IDELE_UNITS_LOCAL_SUM_ZERO_PGROUP,             *)
-(* IDELE_CLASS_INVARIANT_PGROUP); the other theorems are restated under      *)
-(* their names.                                                              *)
+(* LOCAL_FUNDAMENTAL_CLASS_UNIQUE_CROSS).                                    *)
 (* ========================================================================= *)
 
 let idele_invariant_pgroup_saved_tie = !type_invention_error;;

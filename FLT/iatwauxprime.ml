@@ -20,8 +20,7 @@
 (* irreducibility there.  Chebotarev density then turns the seed into        *)
 (* the Frobenius elements of infinitely many primes, and the finitely        *)
 (* many exceptions are avoided.  The helpers are local lets of the           *)
-(* theorem; IA_K1_EIGEN_INDEP and IA_K1_DIAG2 repeat lemmas of               *)
-(* FLT/galrepindex2.ml and FLT/galrepirred.ml.                               *)
+(* theorem; IA_K1_EIGEN_INDEP repeats a lemma of FLT/galrepindex2.ml.        *)
 (* ========================================================================= *)
 
 needs "Library/dickson.ml";;

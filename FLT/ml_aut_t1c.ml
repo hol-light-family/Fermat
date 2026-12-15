@@ -12,11 +12,11 @@
 (*                                                                           *)
 (* The main theorem, ML_T1_CORNER: under the hypotheses of ML_T1_RING (and   *)
 (* because every local domain of characteristic 0 in which an odd prime is   *)
-(* not a unit has a family of pairings with the block property cusp_form_    *)
-(* bfam0_block: Q1a, MLJD_Q1A of FLT/mf_bfam.ml), there are the action       *)
-(* eT of Th on Mo of ML_T1_RING, an idempotent splitting n, es, ms of TT     *)
-(* with an index i0, a character pik of the corner ring of es i0 and an      *)
-(* O-linear isomorphism e of Mo with the corner es i0 (H1) such that         *)
+(* not a unit has a family of pairings with the block property               *)
+(* cusp_form_bfam0_block: Q1a, MLJD_Q1A of FLT/mf_bfam.ml), there are        *)
+(* the action eT of Th on Mo of ML_T1_RING, an idempotent splitting n, es,   *)
+(* ms of TT with an index i0, a character pik of the corner ring of es i0    *)
+(* and an O-linear isomorphism e of Mo with the corner es i0 (H1) such that  *)
 (*   - pik takes the values pl c on the scalars and thetabar gn on the       *)
 (*     operators of the generators;                                          *)
 (*   - the corner consists of parabolic classes;                             *)
@@ -26,7 +26,7 @@
 (*     for eT, nondegenerate and perfect.                                    *)
 (*                                                                           *)
 (* Lemmas:                                                                   *)
-(*   MLT1C_HML_<X>   seventeen local lemmas of the proof of                  *)
+(*   MLT1C_HML_<X>   fourteen local lemmas of the proof of                   *)
 (*        COHCARRIER_HECKEDATA_ML_FINITE_FREE, copied to top level;          *)
 (*   MLT1C_CORNER_DATA   the splitting, the index i0 and the isomorphism of  *)
 (*        Mo with the corner over P;                                         *)
@@ -85,12 +85,12 @@ prioritize_complex();;
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* FLT/heckedatamlfree.ml proves COHCARRIER_HECKEDATA_ML_FINITE_FREE         *)
-(* with local lemmas: two localizations of a module are isomorphic over the  *)
-(* ring, compatibly with the maps of the module; the operator subalgebra is  *)
-(* a finite algebra; the image of a maximal ideal under an epimorphism; the  *)
+(* FLT/heckedatamlfree.ml proves COHCARRIER_HECKEDATA_ML_FINITE_FREE with    *)
+(* local lemmas: two localizations of a module are isomorphic over the ring, *)
+(* compatibly with the maps of the module; the operator subalgebra is a      *)
+(* finite algebra; the image of a maximal ideal under an epimorphism; the    *)
 (* corner of an idempotent splitting of the operator subalgebra is the       *)
-(* localization at the preimage of its maximal ideal; the trivial case.      *)
+(* localization at the preimage of its maximal ideal.                        *)
 (* They are needed here by name, so they are copied to top level with their  *)
 (* proofs: the text of that file, the names HML_<X> becoming MLT1C_HML_<X>,  *)
 (* and the variables K, S, V, g (constants elsewhere in the tree) renamed    *)
@@ -860,9 +860,9 @@ let MLT1C_HML_MTHETA_MAXIMAL = prove
       RING_HOMOMORPHISM_POLY_CONST) THEN
   REWRITE_TAC[ring_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
   ASM_SIMP_TAC[]);;
-(* The corner index: a patched copy of the main proof of COHCARRIER_
-   HECKEDATA_ML_FINITE_FREE, heckedatamlfree.ml (new
-   statement; the two ends of the proof replaced). *)
+(* The corner index: a patched copy of the main proof of
+   COHCARRIER_HECKEDATA_ML_FINITE_FREE, heckedatamlfree.ml (new statement;
+   the two ends of the proof replaced). *)
 let MLT1C_HML_CORNER_INDEX = prove
  (`!r (V2:B group) (e:A->B->B) (gens:G->bool) op (k:K ring) (alg:A->K)
     thetabar m.

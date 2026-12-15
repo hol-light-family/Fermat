@@ -166,7 +166,6 @@ let CARD_DEPENDENT_PAIRS = prove
  (`!(D:A->bool) (E:A->B->bool).
         FINITE D /\ (!t. t IN D ==> FINITE(E t))
         ==> CARD {t,e | t IN D /\ e IN E t} = nsum D (\t. CARD(E t))`,
-  (* FLT/mf_albasis.ml *)
   ACCEPT_TAC CARD_DEPENDENT_PRODUCT);;
 
 let GAMMA0_CUSP_REP_EXISTS = prove

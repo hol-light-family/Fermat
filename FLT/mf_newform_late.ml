@@ -1,7 +1,7 @@
 (* ========================================================================= *)
-(* The vocabulary of the newform theory of FLT, continued: the lemmas        *)
-(* on the conjugate form and on twists that speak of the completed           *)
-(* L-function and of the Fricke involution of FLT/mf_lfunchar.ml.            *)
+(* The vocabulary of the newform theory of FLT, continued: the lemmas on the *)
+(* conjugate form and on twists that speak of the Fricke involution of       *)
+(* FLT/mf_lfunchar.ml.                                                       *)
 (*                                                                           *)
 (* The numeral priorities num, real, complex are pinned after the needs      *)
 (* lines and the interface is restored at the end of the file.               *)
@@ -308,7 +308,7 @@ let HECKEW_WFRICKE_CHAR = prove
   CONV_TAC COMPLEX_RING);;
 
 (* ------------------------------------------------------------------------- *)
-(* W_N f = eta f^rho with |eta| = 1, and the functional equation.           *)
+(* W_N f = eta f^rho with |eta| = 1.                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let WFRICKE_CONJFORM = prove

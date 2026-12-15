@@ -16,16 +16,12 @@
 (*   LAURENT_RELATIONS_OVER_SUBFIELD  for finitely many series x i over s,   *)
 (*       every linear relation sum c i * x i = 0 with coefficients c i in k  *)
 (*       is a combination, with coefficients in k, of relations with         *)
-(*       coefficients in s;                                                  *)
-(*   LAURENT_INDEPENDENT_OVER_SUBFIELD  finitely many series over s that     *)
-(*       are linearly independent over s are linearly independent over k.    *)
+(*       coefficients in s.                                                  *)
 (*                                                                           *)
-(* The last two are linear algebra over a subfield, proved first for vectors *)
+(* The last one is linear algebra over a subfield, proved first for vectors  *)
 (* given by coordinates: the relations over an extension field of vectors    *)
 (* with coordinates in a subfield are spanned by the relations over the      *)
-(* subfield (FIELD_RELATIONS_OVER_SUBFIELD), so that vectors with            *)
-(* coordinates in the subfield that are independent over it are independent  *)
-(* over the extension field (FIELD_INDEPENDENT_OVER_SUBFIELD). The proof is  *)
+(* subfield (FIELD_RELATIONS_OVER_SUBFIELD). The proof is                    *)
 (* an induction on the number of vectors: a zero vector contributes the      *)
 (* relation that picks it out, and a vector v a with a nonzero coordinate    *)
 (* v a d0 is eliminated: the relations among the vectors                     *)
@@ -669,7 +665,7 @@ let FIELD_RELATIONS_OVER_SUBFIELD = prove
       ASM_SIMP_TAC[]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The same for Laurent series over a subfield: relations and independence.  *)
+(* The same for Laurent series over a subfield: relations.                   *)
 (* ------------------------------------------------------------------------- *)
 
 let LAURENT_RELATIONS_OVER_SUBFIELD = prove

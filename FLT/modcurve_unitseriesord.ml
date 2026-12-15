@@ -267,8 +267,7 @@ let INTEGRAL_ADJOIN_JQ_LAURENT_COEFFMAP = prove
 (* -------------------------------------------------------------------------- *)
 (* laurent_qexpand n keeps integrality over k[j]: the image is integral over  *)
 (* k[j(q^n)], and j(q^n) is integral over k[j]                                *)
-(* (MODULAR_POLYNOMIAL_DATA_INTEGRAL_JQN_MUL). The local adjtrans is a copy   *)
-(* of INTEGRAL_ELEMENT_ADJOIN_TRANS (FLT/lambdanminpoly.ml).                  *)
+(* (MODULAR_POLYNOMIAL_DATA_INTEGRAL_JQN_MUL).                               *)
 (* -------------------------------------------------------------------------- *)
 let INTEGRAL_ADJOIN_JQ_LAURENT_QEXPAND =
   let adjtrans = prove
@@ -585,10 +584,6 @@ let ORD_COEFF_EMB_MODULAR_UNIT_SERIES_EQ_0_OF_NOT_IS_CUSP = prove
     MATCH_MP_TAC INTEGRAL_ADJOIN_JQ_LAURENT_COEFFMAP THEN
     ASM_SIMP_TAC[FIELD_RATIONAL_FIELD;
                  ISINTEGRAL_ADJOIN_JQ_MODULAR_UNIT_SERIES_INV_ANY]]);;
-
-(* -------------------------------------------------------------------------- *)
-(* The prime level l = N = delta instance of the theorem above.              *)
-(* -------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

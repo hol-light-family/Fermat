@@ -10,7 +10,7 @@
 (*  - X0NQ_TOWER_RESIDUE_MAPS: both maps are finite and separable (the       *)
 (*    theorems of FLT/modcurve_heckecfinite.ml and                           *)
 (*    modcurve_heckecfibre.ml for the field with four generators).           *)
-(*  - X0NQ_TOWER_RESIDUE_DEGREES, X0NQ_TOWER_DEGREE_SUBST: both have the     *)
+(*  - X0NQ_TOWER_RESIDUE_DEGREES: both have the                              *)
 (*    degree psi (N l) / psi N; X0NQ_TOWER_BASE_DEGREES: the same for the    *)
 (*    function fields of the levels M and M l over a field k0 of             *)
 (*    characteristic 0; X0NQ_TOWER_DEGREES_EQ: the degrees of the residue    *)

@@ -2772,11 +2772,11 @@ let HAS_SIZE_SPECIAL_UPPER_TRIANGULAR_2_UNITS = prove
 (* automorphism group of the module r^N.                                     *)
 (*                                                                           *)
 (* Main results: MODULE_RING_VECTOR_MODULE, RING_MATRIX_VECTOR_MUL_ASSOC,    *)
-(* MODULE_HOMOMORPHISM_RING_MATRIX_VECTOR_MUL, GROUP_ACTION_GENERAL_LINEAR_  *)
-(* GROUP, MODULE_HOMOMORPHISM_RING_VECTOR_EQ (homomorphisms out of r^N are   *)
-(* determined by the standard basis), RING_MATRIX_VECTOR_MUL_MATRIX_OF       *)
-(* (every homomorphism r^N -> r^M is a matrix), and                          *)
-(* GROUP_ISOMORPHISM_GENERAL_LINEAR_GROUP_AUTOMORPHISM.                      *)
+(* MODULE_HOMOMORPHISM_RING_MATRIX_VECTOR_MUL,                               *)
+(* GROUP_ACTION_GENERAL_LINEAR_GROUP, MODULE_HOMOMORPHISM_RING_VECTOR_EQ     *)
+(* (homomorphisms out of r^N are determined by the standard basis),          *)
+(* RING_MATRIX_VECTOR_MUL_MATRIX_OF (every homomorphism r^N -> r^M is a      *)
+(* matrix), and GROUP_ISOMORPHISM_GENERAL_LINEAR_GROUP_AUTOMORPHISM.         *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
@@ -6759,23 +6759,22 @@ let PROJECTIVE_SPECIAL_LINEAR_GROUP_2_MOD_3_NOT_SIMPLE = prove
   ASM_REWRITE_TAC[CARD_SING; ARITH_EQ]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Small linear groups. The group-theoretic input to the                     *)
-(* Langlands-Tunnell step of the 3-5 switch: the image of a mod-3            *)
-(* representation, and its projective image, are solvable. Every group of    *)
-(* order 4 is abelian and every group of order 6 or 12 is solvable (from the *)
-(* normal subgroups of grouptheory.ml). For any ring, GL_N/SL_N is abelian,  *)
-(* so GL_N is solvable exactly when SL_N is, SL_N is solvable when PSL_N is  *)
-(* (the scalars are central) and then so is PGL_N. Since PSL_2(F_3) has      *)
-(* order 12, GL_2(F_3), SL_2(F_3), PGL_2(F_3) and all their subgroups are    *)
-(* solvable; likewise GL_2(F_2) and PGL_2(F_2). Over a field F, PGL_N(F)     *)
-(* acts faithfully on the lines of F^N; over F_q there are (q^N - 1)/(q - 1) *)
-(* lines and |PGL_N(F_q)| = |SL_N(F_q)|. For N = 2 and q = 2 or 3 the orders *)
-(* q(q^2 - 1) and (q + 1)! agree, so PGL_2(F_3) is the symmetric group of    *)
-(* the 4 points of P^1(F_3), and PGL_2(F_2) that of the 3 points of          *)
-(* P^1(F_2). Since symmetric groups of sets of the same finite size are      *)
-(* isomorphic, PGL_2(F_3) is isomorphic to S_4 and PGL_2(F_2) to S_3, and    *)
-(* the symmetric group of a finite set is solvable exactly when the set has  *)
-(* at most 4 elements.                                                       *)
+(* Small linear groups. The image of a mod-3 representation, and its         *)
+(* projective image, are solvable. Every group of order 4 is abelian and     *)
+(* every group of order 6 or 12 is solvable (from the normal subgroups of    *)
+(* grouptheory.ml). For any ring, GL_N/SL_N is abelian, so GL_N is solvable  *)
+(* exactly when SL_N is, SL_N is solvable when PSL_N is (the scalars are     *)
+(* central) and then so is PGL_N. Since PSL_2(F_3) has order 12, GL_2(F_3),  *)
+(* SL_2(F_3), PGL_2(F_3) and all their subgroups are solvable; likewise      *)
+(* GL_2(F_2) and PGL_2(F_2). Over a field F, PGL_N(F) acts faithfully on the *)
+(* lines of F^N; over F_q there are (q^N - 1)/(q - 1) lines and |PGL_N(F_q)| *)
+(* = |SL_N(F_q)|. For N = 2 and q = 2 or 3 the orders q(q^2 - 1) and (q +    *)
+(* 1)! agree, so PGL_2(F_3) is the symmetric group of the 4 points of        *)
+(* P^1(F_3), and PGL_2(F_2) that of the 3 points of P^1(F_2). Since          *)
+(* symmetric groups of sets of the same finite size are isomorphic,          *)
+(* PGL_2(F_3) is isomorphic to S_4 and PGL_2(F_2) to S_3, and the symmetric  *)
+(* group of a finite set is solvable exactly when the set has at most 4      *)
+(* elements.                                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
@@ -6973,7 +6972,7 @@ let SOLVABLE_LINEAR_GROUPS_FROM_PROJECTIVE_SPECIAL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Any action of a group on a set s gives a homomorphism to the symmetric    *)
-(* group of s. For the action of GL_N(F) on the lines of F^N (pslsimple.ml)  *)
+(* group of s. For the action of GL_N(F) on the lines of F^N                 *)
 (* over a field the kernel is the group of nonzero scalars, so PGL_N(F)      *)
 (* embeds in the symmetric group of the lines, by the map induced by the     *)
 (* action.                                                                   *)
@@ -7587,12 +7586,11 @@ let SOLVABLE_SYMMETRIC_GROUP = prove
       REWRITE_TAC[SOLVABLE_LINEAR_GROUPS_2_MOD_3]]]);;
 
 (* ========================================================================= *)
-(* Supplements: membership in the                                            *)
-(* general linear group, matrix maps (inverses, pairs, evaluation), the      *)
-(* inverse of diag(a,1), determinants of matrices with entries in a subring, *)
-(* a nonzero bottom row extends to an invertible 2 x 2 matrix over a field,  *)
-(* and eigenvalues as the zeros of det(Y - c) and, for 2 x 2 matrices, of    *)
-(* the characteristic polynomial.                                            *)
+(* Membership in the general linear group, matrix maps (inverses, pairs,     *)
+(* evaluation), the inverse of diag(a,1), determinants of matrices with      *)
+(* entries in a subring, a nonzero bottom row extends to an invertible 2 x 2 *)
+(* matrix over a field, and eigenvalues as the zeros of det(Y - c) and, for  *)
+(* 2 x 2 matrices, of the characteristic polynomial.                         *)
 (* ========================================================================= *)
 
 let IN_GENERAL_LINEAR_GROUP = prove
@@ -7803,10 +7801,6 @@ let RING_MAT2_EIGENVECTOR_CHARPOLY = prove
   MATCH_MP_TAC(MESON[] `(x:A) = y ==> (x = z <=> y = z)`) THEN
   RING_TAC);;
 
-(* ------------------------------------------------------------------------- *)
-(* Supplements.                                                              *)
-(* ------------------------------------------------------------------------- *)
-
 let RING_MATRIX_VECTOR_MUL_MAT2 = prove
  (`!(K:A ring) a b c d (v:A^2).
         a IN ring_carrier K /\ b IN ring_carrier K /\
@@ -8007,7 +8001,7 @@ let RING_MAT2_EXISTS_SCALAR = prove
   REWRITE_TAC[RING_MAT2_EQ_SCALAR] THEN MESON_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Supplements: the trace is in the carrier; ring_matrix_map of a            *)
+(* The trace is in the carrier; ring_matrix_map of a                         *)
 (* homomorphism preserves sums; trace and determinant of a scalar            *)
 (* multiple; isomorphic rings have isomorphic general linear groups;         *)
 (* invertible matrices lift along a surjective homomorphism that reflects    *)
@@ -8141,7 +8135,7 @@ let RING_MATRIX_DET_UNIT_JACOBSON_RADICAL = prove
     DISCH_THEN(SUBST1_TAC o SYM) THEN REWRITE_TAC[RING_UNIT_1]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Supplements: membership in SL_N(r), and the identity matrix as an element *)
+(* Membership in SL_N(r), and the identity matrix as an element              *)
 (* of GL_N(r) and SL_N(r); for 2 x 2 matrices: scalar matrices and matrix    *)
 (* maps written with ring_mat2, the triangular elements of GL_2 and SL_2,    *)
 (* products with diagonal matrices, with [1 u; 0 1] and with the Weyl        *)

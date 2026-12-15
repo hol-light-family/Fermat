@@ -2,22 +2,18 @@
 (* Norm classes at infinity and the local matching theorem (M) at the place  *)
 (* C over R for GL2 (Langlands-Tunnell).                                     *)
 (*                                                                           *)
-(* Main theorems:                                                            *)
-(*   CR_MATCHING_OF_TRANSFORMS  Let muR, muC be Haar measures of GL2(R) and  *)
-(*       GL2(C), ph a continuous bi-U(2)-invariant function with compact     *)
-(*       support on GL2(C) and f a continuous function with compact support  *)
-(*       on GL2(R). If split_transform f = kap * twisted_split_transform ph  *)
-(*       off a1 * a2 = 0 and elliptic_transform f = kap *                    *)
-(*       twisted_elliptic_transform ph for r > 0, 0 < th < pi, with kap =    *)
-(*       cbd_real_kappa muR muC, then ph and f are matching (are_matching_on *)
-(*       for real_ring, complex_ring, Cx, cnj, 2).                           *)
-(*   CR_MATCHING_LOCAL  (M) For ph smooth with compact support and bi-U(2)-  *)
-(*       invariant, ph and kap * (cbd_real_bc 0 ph + cbd_real_bc 1 ph) are   *)
-(*       matching.                                                           *)
+(* Main theorem:                                                             *)
+(*   CR_MATCHING_LOCAL  (M) Let muR, muC be Haar measures of GL2(R) and      *)
+(*       GL2(C) and kap = cbd_real_kappa muR muC. For ph smooth with compact *)
+(*       support and bi-U(2)-invariant, ph and kap * (cbd_real_bc 0 ph +     *)
+(*       cbd_real_bc 1 ph) are matching (are_matching_on for real_ring,      *)
+(*       complex_ring, Cx, cnj, 2).                                          *)
 (*                                                                           *)
-(* Both follow from one theorem on the values of the orbital integrals,      *)
+(* It follows from one theorem on the values of the orbital integrals,       *)
 (* which uses no property of the transforms:                                 *)
-(*   CR_MATCHING_VALUES  For data d, c, y, nu1, nu2 as in the first clause   *)
+(*   CR_MATCHING_VALUES  For ph a continuous bi-U(2)-invariant function with *)
+(*       compact support on GL2(C), f a continuous function with compact     *)
+(*       support on GL2(R), data d, c, y, nu1, nu2 as in the first clause    *)
 (*       of are_matching_on, a twisted orbital integral v' of ph at d and an *)
 (*       orbital integral v of f at c, there is a real n with                *)
 (*         v' = muC(box_c) / n * twisted_split_transform ph a1 a2 /          *)
@@ -30,15 +26,16 @@
 (*       split_transform f a1 a2 / (2 |a1 - a2|) with a1 or a2 negative.     *)
 (*                                                                           *)
 (* The route.                                                                *)
-(*  (1) Norm classes (two-by-two matrix algebra). N1 (CR_NORM_REAL_NORMAL_   *)
-(*      FORM): a regular semisimple c in GL2(R) is conjugate in GL2(R) to    *)
-(*      diag(a1,a2), a1 <> a2, or to r rot(th), r > 0, 0 < th < pi. N2 (CR_  *)
-(*      NORM_REAL_COMMUTES): if the norm d cnj(d) is real, d commutes with   *)
-(*      it. N3, N4 (CR_NORM_DIAG_FACTOR, CR_NORM_ROT_FACTOR): if the norm of *)
-(*      d is diag(a1,a2), then a1, a2 > 0 and t d = diag(sqrt a1, sqrt a2)   *)
-(*      cnj(t) for a diagonal t; if it is r rot(th), then t d = sqrt r       *)
-(*      rot(th/2) cnj(t) for a t of the form [[P,Q],[-Q,P]]; in both cases t *)
-(*      commutes with the image of the centralizer of the norm in GL2(R).    *)
+(*  (1) Norm classes (two-by-two matrix algebra). N1                         *)
+(*      (CR_NORM_REAL_NORMAL_FORM): a regular semisimple c in GL2(R) is      *)
+(*      conjugate in GL2(R) to diag(a1,a2), a1 <> a2, or to r rot(th), r >   *)
+(*      0, 0 < th < pi. N2 (CR_NORM_REAL_COMMUTES): if the norm d cnj(d) is  *)
+(*      real, d commutes with it. N3, N4 (CR_NORM_DIAG_FACTOR,               *)
+(*      CR_NORM_ROT_FACTOR): if the norm of d is diag(a1,a2), then a1, a2 >  *)
+(*      0 and t d = diag(sqrt a1, sqrt a2) cnj(t) for a diagonal t; if it is *)
+(*      r rot(th), then t d = sqrt r rot(th/2) cnj(t) for a t of the form    *)
+(*      [[P,Q],[-Q,P]]; in both cases t commutes with the image of the       *)
+(*      centralizer of the norm in GL2(R).                                   *)
 (*      N5: the standard elements have these norms (CR_NORM_DIAG_STANDARD,   *)
 (*      CR_NORM_ROT_STANDARD), so a regular element that is not conjugate to *)
 (*      a norm is conjugate to diag(a1,a2) with a negative entry.            *)
@@ -47,23 +44,24 @@
 (*      orbital integral at x^-1 d s(x) for a Haar measure nu of its twisted *)
 (*      centralizer is one at d for the image of nu under the conjugation by *)
 (*      x (from IS_TWISTED_ORBITAL_INTEGRAL_ON_CONJUGATE_PUSHFORWARD of      *)
-(*      twistedsum.ml, which goes the other way, and PUSHFORWARD_MEASURE_    *)
-(*      COMPOSE). TWISTED_COUPLED_STANDARD_FORM: for data coupled as in      *)
-(*      are_matching_on, the transported measures nu1' on the centralizer of *)
-(*      the standard c0 and nu0 on the twisted centralizer of the standard   *)
-(*      d0 satisfy nu0 (j b) = nu1' b (TWISTED_COUPLED_PUSHFORWARD_VALUE):   *)
-(*      the coupling is used only through the values of the measures, and no *)
-(*      uniqueness of orbital integrals or of Haar measures is needed.       *)
+(*      twistedsum.ml, which goes the other way, and                         *)
+(*      PUSHFORWARD_MEASURE_COMPOSE). TWISTED_COUPLED_STANDARD_FORM: for     *)
+(*      data coupled as in are_matching_on, the transported measures nu1' on *)
+(*      the centralizer of the standard c0 and nu0 on the twisted            *)
+(*      centralizer of the standard d0 satisfy nu0 (j b) = nu1' b            *)
+(*      (TWISTED_COUPLED_PUSHFORWARD_VALUE): the coupling is used only       *)
+(*      through the values of the measures, and no uniqueness of orbital     *)
+(*      integrals or of Haar measures is needed.                             *)
 (*  (3) The four formulas "orbital integral = constant * transform" at the   *)
 (*      standard elements: GL2_REAL_ORBITAL_INTEGRAL_SPLIT_HALF              *)
 (*      (archorbsplit.ml), GL2_REAL_ORBITAL_INTEGRAL_ELLIPTIC_HALF           *)
 (*      (cbd_real_orbell.ml), GL2_COMPLEX_TWISTED_ORBITAL_INTEGRAL_SPLIT,    *)
 (*      .._ELLIPTIC (cbd_real_twistedorb.ml). The boxes of the two tori      *)
-(*      correspond under j (CR_MATCHING_BOX_                                 *)
-(*      DIAG, _ROT), so the two values have the same n.                      *)
-(*  (4) For f = kap * g an orbital integral of f is kap times one of g (IS_  *)
-(*      ORBITAL_INTEGRAL_ON_COMPLEX_LMUL; measure_integral is 0 for a non-   *)
-(*      integrable function, so no integrability is needed), and the         *)
+(*      correspond under j (CR_MATCHING_BOX_DIAG, _ROT), so the two values   *)
+(*      have the same n.                                                     *)
+(*  (4) For f = kap * g an orbital integral of f is kap times one of g       *)
+(*      (IS_ORBITAL_INTEGRAL_ON_COMPLEX_LMUL; measure_integral is 0 for a    *)
+(*      non-integrable function, so no integrability is needed), and the     *)
 (*      transforms of g = cbd_real_bc 0 ph + cbd_real_bc 1 ph are those of   *)
 (*      ph (CR_BC_SPLIT_SUM, CR_BC_ELLIPTIC).                                *)
 (*                                                                           *)
@@ -415,8 +413,6 @@ let IS_ORBITAL_INTEGRAL_ON_CONJUGATE_HAAR = prove
    IS_TWISTED_ORBITAL_INTEGRAL_ON_CONJUGATE_HAAR) THEN
   ASM_REWRITE_TAC[GROUP_HOMOMORPHISM_ID] THEN
   DISCH_THEN(fun th -> REWRITE_TAC[th]));;
-
-(* reduction to standard forms with coupled measures (draft).               *)
 
 (* ------------------------------------------------------------------------- *)
 (* C. The reduction to standard forms: algebra, and the coupled measures.    *)
@@ -1256,8 +1252,6 @@ let CR_NORM_ROT_FACTOR = prove
                 RING_MATRIX_MAP_MAT2; CX_NEG] THEN
     REPEAT STRIP_TAC THEN MATCH_ACCEPT_TAC CR_NORM_ROT_COMMUTE]);;
 
-(* the standard elements (draft).                                            *)
-
 (* ------------------------------------------------------------------------- *)
 (* G. GL2(R) inside GL2(C): the norm relation of are_matching_on and the     *)
 (*    standard elements; which regular elements are conjugate to norms.      *)
@@ -1454,8 +1448,6 @@ let CR_NORM_CLASS_DIAG = prove
     ASM_REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN
     DISCH_THEN(fun th -> REWRITE_TAC[th]) THEN
     ASM_REWRITE_TAC[CONJUNCT2 GENERAL_LINEAR_GROUP]]);;
-
-(* (draft).                                                                  *)
 
 let CR_NORM_CLASS_ROT = prove
  (`!(d:complex^2^2) (y:complex^2^2) (c:real^2^2) (g:real^2^2)
@@ -1723,8 +1715,6 @@ let CR_MATCHING_BOX_R_POS = prove
   MATCH_MP_TAC REAL_LT_MUL THEN CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LT_MUL THEN ASM_REWRITE_TAC[PI_POS]);;
 
-(* of data, and the two interface theorems (draft).                          *)
-
 (* ------------------------------------------------------------------------- *)
 (* Part III. Matching.                                                       *)
 (*                                                                           *)
@@ -1873,8 +1863,6 @@ let CR_MATCHING_VALUES_DIAG = prove
     DISCH_THEN(MP_TAC o SPECL
      [`a1:real`; `a2:real`; `nu1':(real^2^2)measure_space`; `v:complex`]) THEN
     ASM_SIMP_TAC[]]);;
-
-(* theorem and the two interface theorems (draft).                           *)
 
 let CR_MATCHING_VALUES_ROT = prove
  (`!(muR:(real^2^2)measure_space) (muC:(complex^2^2)measure_space)
@@ -2211,7 +2199,7 @@ let CR_MATCHING_VALUES_NOT_NORM = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* J. The two interface theorems.                                            *)
+(* J. The interface theorem.                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 (* The constant kap = mu_C(box_c) / (2 mu_R(box_r)) in the two values.       *)

@@ -1785,8 +1785,8 @@ let CBDANN7_ARCH_RATIO = prove
 
 (* ========================================================================= *)
 (* The bridge: a function with a unit factorization against a pure test      *)
-(* function with the same components up to power sums (STF_CLASS_ARCH_       *)
-(* FACTOR and the chain).                                                    *)
+(* function with the same components up to power sums                        *)
+(* (STF_CLASS_ARCH_FACTOR and the chain).                                    *)
 (* ========================================================================= *)
 
 let CBDANN7_LOWER_KILLED = prove

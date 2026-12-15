@@ -12,12 +12,8 @@
 (*   a_n(T om) = a_(n l)(om)                                   (l | M),      *)
 (*   a_n(T om) = a_(n l)(om) + l a_(n/l)(<l> om)               (l not | M),  *)
 (* the second term only for l | n, <l> the diamond correspondence at l.      *)
-(* These are the theorems COEFF_DIFF_QEXP_CORRESPONDENCE_HECKE_ONE_BAR_OF_   *)
-(* DVD and _OF_NOT_DVD of FLT/mg_diff_trace.ml and FLT/mg_diff_hecke.ml,     *)
-(* which are stated for k algebraic over the rationals; their proofs use     *)
-(* that hypothesis only to have the homomorphism. Here the five theorems of  *)
-(* that chain are proved again with the homomorphism as the hypothesis (the  *)
-(* same proofs): the exchange automorphism of X_H(M;l) and of X_1(M;l) over  *)
+(* Here the five theorems are proved with the homomorphism as the            *)
+(* hypothesis: the exchange automorphism of X_H(M;l) and of X_1(M;l) over    *)
 (* every field with a homomorphism from the rationals, the two fields of the *)
 (* correspondence, and the two formulas.                                     *)
 (*                                                                           *)
@@ -299,9 +295,7 @@ let EXISTS_ALGEQUIV_ATKIN_LEHNER_HECKE_ALPHA_BETA_H_BAR_FIELD = prove
       DISCH_THEN(SUBST1_TAC o SYM) THEN ASM_SIMP_TAC[]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The case of the trivial subgroup: the exchange automorphism of X_1(M;l)   *)
-(* (EXISTS_ALGEQUIV_X1X0_FUNCTION_FIELD_C_ATKIN_LEHNER of                    *)
-(* FLT/mg_ops_exchange.ml in the same generality).                           *)
+(* The case of the trivial subgroup: the exchange automorphism of X_1(M;l).  *)
 (* ------------------------------------------------------------------------- *)
 
 let EXISTS_ALGEQUIV_X1X0_FUNCTION_FIELD_C_ATKIN_LEHNER_FIELD = prove
@@ -416,8 +410,7 @@ let EXISTS_ALGEQUIV_X1X0_FUNCTION_FIELD_C_ATKIN_LEHNER_FIELD = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The two fields of the Hecke correspondence of X_1(M) at a prime l over an *)
-(* algebraically closed field with a homomorphism from the rationals         *)
-(* (X1_HECKE_ONE_BAR_FIELDS of FLT/mg_diff_trace.ml in this generality).     *)
+(* algebraically closed field with a homomorphism from the rationals.        *)
 (* ------------------------------------------------------------------------- *)
 
 let X1_HECKE_ONE_BAR_FIELDS_ALGCLOSED = prove

@@ -42,12 +42,6 @@
 (*      hyperbolic_laplacian (real_of_int n) Phi z = lam * Phi z             *)
 (*    on the upper half plane: Phi is an eigenfunction of the Laplacian of   *)
 (*    weight n.                                                              *)
-(*  LTCL_CASIMIR_WEIGHT_ONE_SECTION (T4): for n = 1 and lam = 1/4 the        *)
-(*    function F = v / y, written inv(Cx(Im z)) * f(..), is harmonic of      *)
-(*    weight one: shadow_operator (&1) F holomorphic_on upper_halfplane      *)
-(*    (the shadow xi_1 F = 2 i y cnj(dbar F) of                              *)
-(*    Modular/harmonic_weight_one.ml; by HOLOMORPHIC_ON_SHADOW_OPERATOR_     *)
-(*    HYPERBOLIC_LAPLACIAN there).                                           *)
 (* The lemmas about the adelic objects are stated with Frechet derivatives   *)
 (* in the real sense written out: v_x = frechet_derivative v (at z)          *)
 (* (Cx(&1)), v_y the same with ii, v_xx = frechet_derivative (\y.            *)
@@ -59,14 +53,10 @@
 (*    phi whose section function is differentiable at z.                     *)
 (*  LTCL_ARCH_DERIV_H_SECTION (c): H phi (g * incl(b(z))) = 2 y phi_y - phi  *)
 (*    for such a phi with the scalar law; LTCL_ARCH_DERIV_H_SCALAR_LAW: then *)
-(*    H phi has the scalar law too. (LTCL_ARCH_DERIV_E_SMOOTH_SECTION and    *)
-(*    LTCL_ARCH_DERIV_H_SMOOTH_SECTION: the same for phi = f smooth.)        *)
+(*    H phi has the scalar law too.                                          *)
 (*  LTCL_ARCH_CASIMIR_REAL_SECTION (d): for f smooth of weight n with the    *)
 (*    scalar law, arch_casimir_real k w f (g * incl(b(z))) =                 *)
 (*      -y^2 (v_xx + v_yy) + y v_y + i n y v_x - (3/4) v.                    *)
-(*  LTCL_CASIMIR_EIGENFUNCTION_SECTION (T2): if moreover f is an             *)
-(*    eigenfunction of the Casimir operator with eigenvalue lam, then        *)
-(*      -y^2 (v_xx + v_yy) + y v_y + i n y v_x - (3/4) v = lam v.            *)
 (*                                                                           *)
 (* The computation. Write u(m) = f(g * incl(m)) for a real matrix m of       *)
 (* nonzero determinant, a smooth function of the four entries.               *)
@@ -1116,7 +1106,7 @@ let LTCL_ARCH_DERIV_H_SECTION = prove
 
 (* ========================================================================= *)
 (* T1: the section function of a smooth f is twice continuously              *)
-(* differentiable; (d) the Casimir operator on the section; T2               *)
+(* differentiable; (d) the Casimir operator on the section                   *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
@@ -1605,13 +1595,5 @@ let LTCL_CASIMIR_EIGENFUNCTION_WEIGHT_LAPLACIAN = prove
    [ASM_SIMP_TAC[CX_INJ; SQRT_EQ_0; REAL_LT_IMP_LE; REAL_LT_IMP_NZ];
     ALL_TAC] THEN
   REWRITE_TAC[CX_INV] THEN CONV_TAC COMPLEX_FIELD);;
-
-(* ------------------------------------------------------------------------- *)
-(* T4. For weight 1 and eigenvalue 1/4 the function F(z) = f(g *             *)
-(* incl(b(z))) / Im z of arch_holomorphic_at (FLT/cuspgeneral.ml) is         *)
-(* harmonic of weight one: its shadow xi_1 F = 2 i y cnj(dbar F)             *)
-(* (shadow_operator, Modular/harmonic_weight_one.ml) is holomorphic on the   *)
-(* upper half plane; in terms of derivatives, y (F_xx + F_yy) = i F_x - F_y. *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := ltcasimirlaplace_saved_interface;;

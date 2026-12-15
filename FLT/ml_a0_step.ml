@@ -6,10 +6,7 @@
 (* dividing N q, (V,e) a module without elements of order 2, x and z' in     *)
 (* H1(Gamma_0(N q),V) with i_1 x + i_q z' = 0 in H1(Gamma_0(N q^2),V): then  *)
 (* there is w in H1(Gamma_0(N),V) such that z' - i_1 w and x + i_q w are     *)
-(* Eisenstein at l0. The conclusion is that of                               *)
-(* COHCARRIER_EXISTS_IS_EIS_OF_I_DEG_ADD_EQ_ZERO (FLT/cohdegeis.ml: q        *)
-(* >= 5, V without q-torsion, two hypotheses on SL2(Z/q)), whose proof is    *)
-(* the model of this file.                                                   *)
+(* Eisenstein at l0.                                                         *)
 (*                                                                           *)
 (* The file rests on three theorems of the tree:                             *)
 (*   SPECIAL_LINEAR_GROUP_2_INTEGER_MOD_CENTRAL_EXTENSION_POW2               *)
@@ -52,10 +49,9 @@
 (* One abstract extension lemma serves q >= 5 and q = 2, 3; the quotient     *)
 (* group is used only in (1).                                                *)
 (*                                                                           *)
-(* Sections: the general lemmas (groups; SL2(Z) and SL2(Z/q)); copies of     *)
-(* thirteen lemmas on the congruence subgroups and the                       *)
-(* carriers H1 that are local to a proof in FLT/cohdegeis.ml (that file      *)
-(* is not loaded here); the step itself. No new constant.                    *)
+(* Sections: the general lemmas (groups; SL2(Z) and SL2(Z/q)); thirteen      *)
+(* lemmas on the congruence subgroups and the carriers H1; the step itself.  *)
+(* No new constant.                                                          *)
 (*                                                                           *)
 (* Loading: the three needs lines below in this order                        *)
 (* (Library/linear_groups_mod_3.ml for the quaternion subgroup of SL2(Z/3)); *)
@@ -408,8 +404,7 @@ let ML_A0S_CENTRAL_KERNEL_DERIVED = prove
   DISCH_THEN MATCH_MP_TAC THEN EXISTS_TAC `n:num` THEN ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Restriction of a homomorphism of a subgroup to a smaller subgroup (the    *)
-(* local lemmas MCE_HOM_MONO, MCE_HOM_RESTRICT of FLT/cohdegeis.ml).         *)
+(* Restriction of a homomorphism of a subgroup to a smaller subgroup.        *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_A0S_HOM_MONO = prove
@@ -821,8 +816,9 @@ let ML_A0S_SL2_MOD_3_UNIPOTENT_SQUARE = prove
 (* For every prime q there is a subgroup bp of SL2(Z/q), made of images of   *)
 (* unipotent matrices, with SL2(Z/q) = bp [SL2(Z/q),SL2(Z/q)] and b^2 = 1    *)
 (* for b in bp INTER [SL2(Z/q),SL2(Z/q)]: bp = 1 for q >= 5, where SL2(Z/q)  *)
-(* is perfect (SPECIAL_LINEAR_GROUP_2_INTEGER_MOD_PERFECT, Library/          *)
-(* central_extensions.ml), and bp = the image of Gamma_1(q) for q = 2, 3.    *)
+(* is perfect (SPECIAL_LINEAR_GROUP_2_INTEGER_MOD_PERFECT,                   *)
+(* Library/central_extensions.ml), and bp = the image of Gamma_1(q) for q =  *)
+(* 2, 3.                                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_A0S_SL2_MOD_PRIME_COMPLEMENT = prove
@@ -936,14 +932,11 @@ let ML_A0S_SL2_MOD_PRIME_COMPLEMENT = prove
                 ML_A0S_SL2_MOD_3_UNIPOTENT_SQUARE]]);;
 
 (* ========================================================================= *)
-(* THE CONGRUENCE SUBGROUPS. The lemmas of this section are copies of the    *)
-(* local lemmas MCE_* of FLT/cohdegeis.ml (the names MCE_X became            *)
-(* ML_A0S_X; the variables V, g, K became M, s, h and the level M became L;  *)
-(* no change of the proofs): the reduction modulo q on Gamma_0(N) with its   *)
-(* kernel, the generation of Gamma_0(N) by Gamma_0(N q) and its conjugate,   *)
-(* the invariance of a character of Gamma_0(N q) on Gamma(q) INTER           *)
-(* Gamma_0(N) under conjugation by Gamma_0(N), the two conjugations, the     *)
-(* carriers H1.                                                              *)
+(* THE CONGRUENCE SUBGROUPS. The lemmas of this section: the reduction       *)
+(* modulo q on Gamma_0(N) with its kernel, the generation of Gamma_0(N) by   *)
+(* Gamma_0(N q) and its conjugate, the invariance of a character of          *)
+(* Gamma_0(N q) on Gamma(q) INTER Gamma_0(N) under conjugation by            *)
+(* Gamma_0(N), the two conjugations, the carriers H1.                        *)
 (* ========================================================================= *)
 
 let ML_A0S_REDQ_GAMMA0_SURJ = prove
@@ -1721,9 +1714,10 @@ let ML_A0S_INV_EXTENDS_BOREL = prove
 (* ------------------------------------------------------------------------- *)
 (* The same for every prime q not dividing N: the subgroup bp of the lemma   *)
 (* ML_A0S_SL2_MOD_PRIME_COMPLEMENT, and the hypothesis on the central        *)
-(* extensions of SL2(Z/q) from SPECIAL_LINEAR_GROUP_2_INTEGER_MOD_CENTRAL_   *)
-(* EXTENSION_POW2 (Library/sl2_prime_power_extensions.ml) at the type of the *)
-(* cosets of Gamma_0(N).                                                     *)
+(* extensions of SL2(Z/q) from                                               *)
+(* SPECIAL_LINEAR_GROUP_2_INTEGER_MOD_CENTRAL_EXTENSION_POW2                 *)
+(* (Library/sl2_prime_power_extensions.ml) at the type of the cosets of      *)
+(* Gamma_0(N).                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_A0S_INV_EXTENDS_SL2 = prove
@@ -1766,8 +1760,7 @@ let ML_A0S_INV_EXTENDS_SL2 = prove
 (* Gluing: homomorphisms x of Gamma_0(N q) and y of its conjugate (the       *)
 (* matrices of Gamma_0(N) with upper right entry divisible by q) that agree  *)
 (* on Gamma(q) INTER Gamma_0(N) agree there with a homomorphism of           *)
-(* Gamma_0(N) (after MCE_GLUE and MCE_LEMMA25 of FLT/cohdegeis.ml,           *)
-(* without their statement on the entry 22, which is not needed here).       *)
+(* Gamma_0(N).                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_A0S_GLUE = prove

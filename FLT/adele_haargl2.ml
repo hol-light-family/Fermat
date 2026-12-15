@@ -3,9 +3,9 @@
 (*                                                                           *)
 (*   - EXISTS_HAAR_MEASURE_GL2_ADELE_NUMBER_FIELD: for a number field        *)
 (*     k, GL_2 of the adele ring of k has a Haar measure (GL_2 of the        *)
-(*     infinite adeles has one, EXISTS_HAAR_MEASURE_GL2_INFINITE_ADELE_      *)
-(*     NUMBER_FIELD, and then EXISTS_HAAR_MEASURE_GL_ADELE_OF_INFINITE_      *)
-(*     ADELE).                                                               *)
+(*     infinite adeles has one,                                              *)
+(*     EXISTS_HAAR_MEASURE_GL2_INFINITE_ADELE_NUMBER_FIELD, and then         *)
+(*     EXISTS_HAAR_MEASURE_GL_ADELE_OF_INFINITE_ADELE).                      *)
 (* ========================================================================= *)
 
 needs "Multivariate/measure.ml";;

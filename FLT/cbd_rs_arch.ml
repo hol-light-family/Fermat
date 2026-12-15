@@ -7,10 +7,6 @@
 (*     invariant under the unitary groups at infinity;                       *)
 (*   RS_TABLE_CASIMIR_EXISTS: a table with a member that is not 0 has        *)
 (*     Casimir eigenvalues lam w at all the infinite places;                 *)
-(*   RS_MEMBER_CASIMIR: a member is an eigenfunction of the Casimir operator *)
-(*     at every complex place, with these eigenvalues;                       *)
-(*   RS_MEMBER_CASIMIR_BAR: on a member the antiholomorphic Casimir operator *)
-(*     at a complex place agrees with the holomorphic one;                   *)
 (*   RS_WHITTAKER_ARCH_PROPORTIONAL: over a field without real places the    *)
 (*     Whittaker functions of two members of spherical class spaces with the *)
 (*     same Casimir eigenvalues, and central characters that agree on the    *)
@@ -30,18 +26,17 @@
 (* (the complex twin of CRK_ARCH_CONV_SMOOTH: the left flow derivatives of a *)
 (* test factor stay in a class of test factors, by                           *)
 (* ARCH_TEST_FACTOR_COMPLEX_PLACE_LINE_CLASS, and one differentiates under   *)
-(* the Haar integral). With the invariance under SU(2) this gives            *)
-(* RS_MEMBER_CASIMIR_BAR from the statement ARCH_CASIMIR_BAR_COMPLEX_EQ. (4) *)
-(* The Whittaker function, translated by an element of the finite adelic     *)
-(* group and cut off to GL2 of the adeles, satisfies the same convolution    *)
-(* identities as the member (Fubini for the box integral and the convolution *)
-(* integral), so it is smooth and an eigenfunction of the Casimir operators. *)
-(* GL2 of the infinite adeles is the product of the groups GL2(C) over the   *)
-(* places; the slices of the Whittaker function at a place satisfy the five  *)
-(* conditions of GL2_COMPLEX_BOUNDED_WHITTAKER_UNIQUE_PRODUCT: smooth,       *)
-(* bounded on diag(t,1/t), t >= 1 (the member is bounded on the slabs of GL2 *)
-(* of the adeles: Siegel sets and GPS_DECAY), the unipotent law with kap = 4 *)
-(* pi (RS_WHITTAKER_UNIPOTENT, STANDARD_ADELIC_CHARACTER_COMPLEX_EMBEDDING), *)
+(* the Haar integral). (4) The Whittaker function, translated by an element  *)
+(* of the finite adelic group and cut off to GL2 of the adeles, satisfies    *)
+(* the same convolution identities as the member (Fubini for the box         *)
+(* integral and the convolution integral), so it is smooth and an            *)
+(* eigenfunction of the Casimir operators. GL2 of the infinite adeles is the *)
+(* product of the groups GL2(C) over the places; the slices of the Whittaker *)
+(* function at a place satisfy the five conditions of                        *)
+(* GL2_COMPLEX_BOUNDED_WHITTAKER_UNIQUE_PRODUCT: smooth, bounded on          *)
+(* diag(t,1/t), t >= 1 (the member is bounded on the slabs of GL2 of the     *)
+(* adeles: Siegel sets and GPS_DECAY), the unipotent law with kap = 4 pi     *)
+(* (RS_WHITTAKER_UNIPOTENT, STANDARD_ADELIC_CHARACTER_COMPLEX_EMBEDDING),    *)
 (* the law under the centre and the unitary group (RS_WHITTAKER_CENTRE,      *)
 (* RS_MEMBER_SPHERICAL, RS_WHITTAKER_TRANSLATE), the Casimir equation        *)
 (* (CBDSEL_SLICE_CASIMIR).                                                   *)
@@ -49,7 +44,7 @@
 (* Statements of other files that the proofs use: GPS_UNIT                   *)
 (* (cbd_gps_unit.ml), GPS_DECAY (cbd_gps_class.ml), ANN_ARCH_CASIMIR_CUTOFF  *)
 (* (cbd_ann_cutoff.ml), GL2_COMPLEX_BOUNDED_WHITTAKER_UNIQUE_PRODUCT         *)
-(* (cbd_rs_casimir.ml), ARCH_CASIMIR_BAR_COMPLEX_EQ (cbd_split_casimir.ml).  *)
+(* (cbd_rs_casimir.ml).                                                      *)
 (* General lemmas are taken from other files, loaded by needs lines:         *)
 (* FLT/cbd_real_casimir.ml, cbd_ann_selberg.ml, cbd_stf_testfn.ml (with      *)
 (* cbd_gps_kernel.ml under it), cbd_rs_whittaker.ml.                         *)
@@ -137,7 +132,6 @@ needs "FLT/cbd_gps_unit.ml";;
 (* GL2_COMPLEX_BOUNDED_WHITTAKER_UNIQUE_PRODUCT.                             *)
 type_invention_error := false;;
 needs "FLT/cbd_rs_casimir.ml";;
-(* ARCH_CASIMIR_BAR_COMPLEX_EQ.                                              *)
 type_invention_error := false;;
 needs "FLT/cbd_split_casimir.ml";;
 (* ANN_ARCH_CASIMIR_CUTOFF.                                                  *)
@@ -2490,9 +2484,8 @@ let CBD_ARCH_CONV_SMOOTH_AT_COMPLEX = prove
     REWRITE_TAC[]]);;
 
 (* ========================================================================= *)
-(* The antiholomorphic Casimir operator on the members of a class space of   *)
-(* the two K-types: smoothness at a complex place, invariance under SU(2),   *)
-(* and the statement ARCH_CASIMIR_BAR_COMPLEX_EQ.                            *)
+(* The members of a class space of the two K-types: smoothness at a complex  *)
+(* place.                                                                    *)
 (* ========================================================================= *)
 
 (* A continuous function v on GL2 of the adeles that is 0 off the group and  *)
@@ -3313,8 +3306,9 @@ let RSAB_EMBED_INCL_COMMUTE = prove
 (* ========================================================================= *)
 
 (* The adele with u at the embedding of w, cnj u at the conjugate embedding  *)
-(* and 0 elsewhere (the form of STANDARD_ADELIC_CHARACTER_COMPLEX_           *)
-(* EMBEDDING), and the idele with z, cnj z there and 1 elsewhere.            *)
+(* and 0 elsewhere (the form of                                              *)
+(* STANDARD_ADELIC_CHARACTER_COMPLEX_EMBEDDING), and the idele with z, cnj   *)
+(* z there and 1 elsewhere.                                                  *)
 
 let rsab_uadele =
  `(RESTRICTION (complex_embeddings (k:A ring))

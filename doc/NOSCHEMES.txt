@@ -31,35 +31,31 @@ T1  NAMES OF DEFINED CONSTANTS AND TYPES THAT HOLD A WORD OF THE VOCABULARY
     cartier          3  cartier_comul[hopf] cartier_ring[hopf] cartier_value_filtration[hopf_point_lifting]
 
 T2  THE WORDS IN THE TEXT OF THE FILES (comments included; case kept as listed)
-    'scheme'         in   20 files; outside comments in   0: 
+    'scheme'         in   14 files; outside comments in   0: 
     'sheaf'          in    1 files; outside comments in   0: 
-    'sheaves'        in    1 files; outside comments in   0: 
+    'sheaves'        in    0 files; outside comments in   0: 
     'Zariski'        in    3 files; outside comments in   0: 
-    'stalk'          in    2 files; outside comments in   0: 
-    'locally ringed' in    1 files; outside comments in   0: 
+    'stalk'          in    0 files; outside comments in   0: 
+    'locally ringed' in    0 files; outside comments in   0: 
     'Neron'          in    8 files; outside comments in   0: 
     'Picard scheme'  in    0 files; outside comments in   0: 
     'Picard functor' in    0 files; outside comments in   0: 
     'fppf'           in    0 files; outside comments in   0: 
     'etale'          in    5 files; outside comments in   3: etalebasechangepoints_state.ml hopfreductionkernel.ml mg_hopf_kernel_two_c.ml
-    'Spec '          in    3 files; outside comments in   0: 
+    'Spec '          in    0 files; outside comments in   0: 
     'Proj '          in    0 files; outside comments in   0: 
     THE FILES, word by word (the words stand in comments):
-    'scheme': Algebra/hopf.ml FLT/finflat.ml FLT/fibreproducts.ml Elliptic/ecaddlocal.ml FLT/valuation_algebra_lemmas.ml FLT/twochart.ml FLT/twochartfibre.ml FLT/module_scalars_lemmas.ml FLT/smoothcurves.ml FLT/mg_pa_defs.ml FLT/fvectschemes.ml FLT/mg_pa_kernel.ml FLT/hopf_point_lifting.ml FLT/mg_lift_bundle3.ml FLT/flat_points_ramification.ml FLT/flat_unipotent_kummer.ml FLT/flat_unipotent_count.ml FLT/unipotentflat.ml FLT/mg_selmer_pair_inertia.ml FLT/cbd_a1_weilcasimir.ml
+    'scheme': Algebra/hopf.ml FLT/finflat.ml Elliptic/ecaddlocal.ml FLT/module_scalars_lemmas.ml FLT/fvectschemes.ml FLT/mg_pa_kernel.ml FLT/hopf_point_lifting.ml FLT/mg_lift_bundle3.ml FLT/flat_points_ramification.ml FLT/flat_unipotent_kummer.ml FLT/flat_unipotent_count.ml FLT/unipotentflat.ml FLT/mg_selmer_pair_inertia.ml FLT/cbd_a1_weilcasimir.ml
     'sheaf': FLT/mg_lift_bundle2.ml
-    'sheaves': FLT/module_scalars_lemmas.ml
     'Zariski': Algebra/nullstellensatz.ml FLT/curvebcalgclosed.ml FLT/fielddegree.ml
-    'stalk': FLT/twochartfibre.ml FLT/smoothcurves.ml
-    'locally ringed': FLT/fibreproducts.ml
     'Neron': Elliptic/canheight.ml FLT/mg_ribet_jzero.ml FLT/mg_cover_parts.ml FLT/mg_ip_joins.ml FLT/mg_ip_core2.ml FLT/mg_ribet_stepp.ml FLT/mg_g8_close.ml FLT/fermat_reduction_sqf.ml
     'etale': Algebra/completion.ml FLT/flatcases.ml FLT/etalebasechangepoints_state.ml FLT/hopfreductionkernel.ml FLT/mg_hopf_kernel_two_c.ml
-    'Spec ': FLT/fibreproducts.ml FLT/twochart.ml FLT/smoothcurves.ml
-    THE LETTERS scheme INSIDE A LONGER NAME, in files without the word: 4 files: FLT/chartringspan.ml (IGUSA_SCHEME_CHART_RING_LE_SPAN_COEFF_EMB_CHART_ALG); FLT/flatkummer.ml (FLT/fvectschemes.ml fvectschemes.ml); FLT/ml_p_flatweights.ml (FLT/fvectschemes.ml fvectschemes.ml); FLT/raynaud.ml (FLT/fvectschemes.ml fvectschemes.ml)
+    THE LETTERS scheme INSIDE A LONGER NAME, in files without the word: 3 files: FLT/flatkummer.ml (FLT/fvectschemes.ml fvectschemes.ml); FLT/ml_p_flatweights.ml (FLT/fvectschemes.ml fvectschemes.ml); FLT/raynaud.ml (FLT/fvectschemes.ml)
     THE LETTERS scheme OUTSIDE COMMENTS: 3 files: FLT/flatkummer.ml (FLT/fvectschemes.ml); FLT/ml_p_flatweights.ml (FLT/fvectschemes.ml); FLT/raynaud.ml (FLT/fvectschemes.ml)
 
 T3  EVERY LINE WITH THE WORD scheme (all in comments), BY THE SENSE OF THE WORD
-    files with the word: 20
-    10 of the 20 files: the finite flat group schemes of the printed proofs, which are Hopf algebras here
+    files with the word: 14
+    10 of the 14 files: the finite flat group schemes of the printed proofs, which are Hopf algebras here
        Algebra/hopf.ml:2: (* Hopf algebras, affine and finite flat group schemes, and Cartier duality. *)
        Algebra/hopf.ml:4: (* Hopf algebras and affine group schemes (Waterhouse, chapters 1 and 2): a  *)
        Algebra/hopf.ml:12: (* 1.6), finite flat group schemes, free over a PID                          *)
@@ -68,45 +64,24 @@ T3  EVERY LINE WITH THE WORD scheme (all in comments), BY THE SENSE OF THE WORD
        Algebra/hopf.ml:4741: (* finite flat group scheme is a Hopf algebra that is finite and flat over   *)
        Algebra/hopf.ml:5406: (* Finite flat group schemes: Hopf algebras that are finite (finitely        *)
        FLT/finflat.ml:2: (* Finite flat group schemes as Hopf algebras. The Hopf core over a ring r,  *)
-       FLT/finflat.ml:65: (* action, through the constant group scheme (FLAT_GALOIS_MODULE_CONSTANT),  *)
-       FLT/finflat.ml:828: (* Tensor products of Hopf algebras, the products of group schemes. For Hopf *)
-       FLT/finflat.ml:8881: (* algebra module of the constant group scheme cgroup_ring r G is the free   *)
+       FLT/finflat.ml:61: (* action, through the constant group scheme (FLAT_GALOIS_MODULE_CONSTANT).  *)
+       FLT/finflat.ml:819: (* Tensor products of Hopf algebras, the products of group schemes. For Hopf *)
+       FLT/finflat.ml:8866: (* algebra module of the constant group scheme cgroup_ring r G is the free   *)
        FLT/fvectschemes.ml:2: (* F-vector space schemes: the uniqueness of their Hopf orders.              *)
        FLT/mg_pa_kernel.ml:2: (* Points in the kernel of reduction of a finite flat group scheme over      *)
        FLT/hopf_point_lifting.ml:2: (* Lifting of points of group schemes killed by a prime p.                   *)
        FLT/hopf_point_lifting.ml:14: (* finite flat group schemes killed by p (Invent. Math. 81 (1985), at level  *)
-       FLT/hopf_point_lifting.ml:2074: (* (multiplication by k on the group scheme). So if [k] is trivial, the      *)
+       FLT/hopf_point_lifting.ml:2072: (* (multiplication by k on the group scheme). So if [k] is trivial, the      *)
        FLT/flat_points_ramification.ml:3: (* finite flat group schemes killed by p over Z_p.                           *)
-       FLT/flat_unipotent_kummer.ml:41: (* is the Galois module of a finite flat group scheme over Z_p, then z has   *)
+       FLT/flat_unipotent_kummer.ml:40: (* is the Galois module of a finite flat group scheme over Z_p, then z has   *)
        FLT/flat_unipotent_count.ml:14: (* which is the module of points of a finite flat group scheme over Z_p with *)
        FLT/unipotentflat.ml:8: (* and which is the module of points of a finite flat group scheme over Z_p  *)
-       FLT/mg_selmer_pair_inertia.ml:34: (*   ml_p_flatconn.ml: a finite flat group scheme over Z_(q), q odd, has no  *)
-    4 of the 20 files: a comment of a cut-down file on theorems on schemes that the file no longer holds
-       FLT/fibreproducts.ml: the line under its head comment: none of 133 theorems of this file is kept;
-       FLT/fibreproducts.ml:13: (* spaces, not only schemes. The universal property for one test space is    *)
-       FLT/fibreproducts.ml:37: (* scheme when the charts are (FIBRE_GLUE_SCHEME). Hence schemes X and Y     *)
-       FLT/fibreproducts.ml:38: (* over an affine scheme Spec r have a fibre product X x_S Y which is a      *)
-       FLT/fibreproducts.ml:39: (* scheme (AFFINE_BASE_FIBRE_PRODUCT). Base changes compose                  *)
-       FLT/fibreproducts.ml:41: (* r_p / p r_p (FIELD_RESIDUE_FIELD), the fibre of an affine scheme over a   *)
-       FLT/fibreproducts.ml:49: (* form a scheme (WEIERSTRASS_CURVE_SCHEME). The curve maps to Spec r        *)
-       FLT/fibreproducts.ml:51: (* reduction mod m, exist and are schemes (WEIERSTRASS_BASE_CHANGE,          *)
-       FLT/twochart.ml: the line under its head comment: 16 of the 99 theorems of this file are kept.
-       FLT/twochart.ml:950: (* The two-chart scheme: Spec of the chart algebras {j} (INL) and {1/j}     *)
-       FLT/twochartfibre.ml: the line under its head comment: 4 of the 49 theorems of this file are kept.
-       FLT/twochartfibre.ml:6: (* INTEGRAL_SCHEME_AFFINE_SECTIONS_INTEGRALLY_CLOSED: on an integral scheme  *)
-       FLT/smoothcurves.ml: the line under its head comment: 1 of the 48 theorems of this file is kept.
-       FLT/smoothcurves.ml:5: (* Here X is an integral scheme, smooth of relative dimension 1 over Spec k  *)
-       FLT/smoothcurves.ml:26: (* Morphisms and places: a morphism of integral schemes sending the generic  *)
-    4 of the 20 files: a pointer to the files on schemes, which this repository lacks or holds cut down
+       FLT/mg_selmer_pair_inertia.ml:34: (*   (FLT/ml_p_flatconn.ml: a finite flat group scheme over Z_(q), q         *)
+    2 of the 14 files: a pointer to the files on schemes, which this repository lacks or holds cut down
        Elliptic/ecaddlocal.ml:3: (* vocabulary of the scheme files, with the ring-level facts it needs (part  *)
        Elliptic/ecaddlocal.ml:548: (* Points over local rings in the vocabulary of the scheme files.            *)
        Elliptic/ecaddlocal.ml:552: (* The cubic form of the scheme files and ours; small general lemmas.       *)
-       FLT/valuation_algebra_lemmas.ml:18: (* The same lemmas stand under the same names in the files on schemes where  *)
-       FLT/valuation_algebra_lemmas.ml:19: (* they were first proved (FLT/schememorphisms.ml,                           *)
-       FLT/valuation_algebra_lemmas.ml:21: (* them to users that need no schemes. It needs Library/ringtheory.ml,       *)
-       FLT/module_scalars_lemmas.ml:16: (* schemes. It needs Library/modules.ml and the restriction of scalars of    *)
-       FLT/mg_pa_defs.ml:34: (* (gamma0_hecke_algebra), relgrouplaw.ml, schememorphisms.ml and            *)
-       FLT/mg_pa_defs.ml:49: (* (schememorphisms.ml among its files) and smoothmorphisms.ml.              *)
-    2 of the 20 files: a remark on the meaning of a statement on rings, or another sense of the word
+       FLT/module_scalars_lemmas.ml:13: (* This file gives them to users that need no schemes. It needs              *)
+    2 of the 14 files: a remark on the meaning of a statement on rings, or another sense of the word
        FLT/mg_lift_bundle3.ml:723: (* over r (the zero scheme of the section is finite over r; here the two     *)
-       FLT/cbd_a1_weilcasimir.ml:60: (* rules WCAS_VD_* through WCAS_VDIFF_TAC (the scheme of COMPLEX_DIFF_TAC of *)
+       FLT/cbd_a1_weilcasimir.ml:45: (* rules WCAS_VD_* through WCAS_VDIFF_TAC (the scheme of COMPLEX_DIFF_TAC of *)

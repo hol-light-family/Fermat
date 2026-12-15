@@ -2,9 +2,7 @@
 (* Orders of zeros and poles of complex functions at a point: the predicates *)
 (* meromorphic_at f z and has_meromorphic_order f z n (f has order n at z, n *)
 (* an integer), the analytic order analytic_order f z, their basic algebra   *)
-(* and their invariance under analytic changes of coordinates. There are 27  *)
-(* main theorems; the other 12 theorems and the tactic AN_EVENTUALLY_TAC are *)
-(* their helpers.                                                            *)
+(* and their invariance under analytic changes of coordinates.               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 38 of the 39 theorems of this file are kept.  *)
 

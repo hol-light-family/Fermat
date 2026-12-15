@@ -3,17 +3,13 @@
 (* (spectral core), over the vocabulary of FLT/cfunspectral.ml and the       *)
 (* operator facts of FLT/cfunspecop.ml: for a symmetric compact operator t   *)
 (* the orthogonal complement of the span of the eigenspaces with nonzero     *)
-(* eigenvalue is the kernel of t; a subspace on which a compact operator     *)
-(* acts as the identity is finite-dimensional; a subspace compatible with    *)
-(* all high parts of t lies in the kernel of t or is finite-dimensional.     *)
+(* eigenvalue is the kernel of t.                                            *)
 (*                                                                           *)
 (* Explicit constants only: no new definitions, no overloads, no infix       *)
 (* or priority changes.                                                      *)
 (*                                                                           *)
-(* Theorems:                                                                 *)
+(* Theorem:                                                                  *)
 (*   ORTHOGONAL_ISUP_EIGENSPACE_NE_ZERO_EQ_KER                               *)
-(*   FINITE_DIMENSIONAL_OF_IS_COMPACT_OPERATOR_OF_FORALL_APPLY_EQ            *)
-(*   LE_KER_OR_FINITE_DIMENSIONAL_OF_FORALL_INF_HIGH_PART_ORTHOGONAL         *)
 (* ========================================================================= *)
 (* Pruned for this repository: 7 of the 9 theorems of this file are kept.    *)
 
@@ -926,7 +922,7 @@ let ORTHOGONAL_ISUP_EIGENSPACE_NE_ZERO_EQ_KER =
       ASM_REWRITE_TAC[COMPLEX_ENTIRE; CNJ_EQ_0]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Finite-dimensionality from compactness: orthonormal sequences.            *)
+(* Orthonormal sequences.                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)

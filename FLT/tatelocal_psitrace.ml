@@ -19,8 +19,7 @@
 needs "FLT/tatelocal_conductor.ml";;
 
 (* The local lemmas SLC342_INF to SLC344_TRL are the steps of the proof.     *)
-(* TOWER344 is a copy of ADIC_COMPLETION_FIELD_HOM_TOWER of                  *)
-(* FLT/ideleclass_pgroup.ml (that file is not loaded here).                  *)
+(* TOWER344 is a copy of ADIC_COMPLETION_FIELD_HOM_TOWER.                    *)
 
 let STANDARD_LOCAL_CHARACTER_TRACE =
   let SLC342_INF = prove
@@ -629,8 +628,7 @@ let STANDARD_LOCAL_CHARACTER_TRACE =
     DISCH_THEN(MP_TAC o MATCH_MP RING_ISOMORPHISM_RING_OF_INTEGERS) THEN
     REWRITE_TAC[RING_ISOMORPHISM_MONOMORPHISM] THEN
     DISCH_THEN(MP_TAC o CONJUNCT2) THEN SET_TAC[]) in
-  (* Verbatim copy of ADIC_COMPLETION_FIELD_HOM_TOWER of                 *)
-  (* FLT/ideleclass_pgroup.ml.                                            *)
+  (* Verbatim copy of ADIC_COMPLETION_FIELD_HOM_TOWER. *)
   let TOWER344 = prove
    (`!(k:A ring) (l:B ring) (N:C ring) h j P W W' x.
           number_field k /\ number_field l /\ number_field N /\

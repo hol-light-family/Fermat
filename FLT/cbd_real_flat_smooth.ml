@@ -27,13 +27,13 @@
 (* the matrix w = x^-1 and the matrix V of v it is -- w V w in the first     *)
 (* part and -- 2 Re tr(w V) in the second (CRFS_CHART_DERIVATIVE; computed   *)
 (* with the product and quotient rule for complex-valued functions). So the  *)
-(* composition is smooth by SMOOTH_ON_COMPOSE_VALUE_DERIVATIVE of FLT/       *)
-(* cbd_real_partner.ml (CRFS_SMOOTH_GL). The flat vanishes off the image     *)
-(* under the inverse of the compact set of ph, a compact set of invertible   *)
-(* matrices (CRFS_SUPPORT).                                                  *)
+(* composition is smooth by SMOOTH_ON_COMPOSE_VALUE_DERIVATIVE of            *)
+(* FLT/cbd_real_partner.ml (CRFS_SMOOTH_GL). The flat vanishes off the       *)
+(* image under the inverse of the compact set of ph, a compact set of        *)
+(* invertible matrices (CRFS_SUPPORT).                                       *)
 (*                                                                           *)
-(* Needs FLT/cbd_real_partner.ml: for SMOOTH_ON_COMPOSE_VALUE_               *)
-(* DERIVATIVE, HAS_DERIVATIVE_LIFT_COMPOSE_REAL and                          *)
+(* Needs FLT/cbd_real_partner.ml: for                                        *)
+(* SMOOTH_ON_COMPOSE_VALUE_DERIVATIVE, HAS_DERIVATIVE_LIFT_COMPOSE_REAL and  *)
 (* SMOOTH_ON_LIFT_FSTCART_COMPONENT_UNIV of its section of general lemmas,   *)
 (* and from the files it loads the smoothness lemmas on the whole space of   *)
 (* FLT/cbd_real_twisted.ml and FLT/archcasimir.ml,                           *)
@@ -569,9 +569,9 @@ let crfs_coef_tm =
 (* invertible matrices and vanishes off a compact set of them.               *)
 (* ========================================================================= *)
 
-(* The outer function of the chart: smooth on the whole space (CRS_FLAT_H_   *)
-(* SMOOTH of FLT/cbd_real_partner.ml is the case of real^4, with the         *)
-(* same proof).                                                              *)
+(* The outer function of the chart: smooth on the whole space                *)
+(* (CRS_FLAT_H_SMOOTH of FLT/cbd_real_partner.ml is the case of              *)
+(* real^4, with the same proof).                                             *)
 let CRFS_OUTER_SMOOTH = prove
  (`!(md:real) (gf:real^N->complex).
      smooth_on (:real^N) gf

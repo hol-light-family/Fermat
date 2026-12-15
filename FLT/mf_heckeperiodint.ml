@@ -1,8 +1,6 @@
 (* ======================================================================= *)
-(* Ring homomorphisms out of the Hecke algebra are fixed by the T_l, the   *)
-(* periods of a weight 2 cusp form on Gamma0(N) as differences of any      *)
-(* primitive, and the integrality of the prime coefficients of a           *)
-(* normalized eigenform.                                                   *)
+(* Ring homomorphisms out of the Hecke algebra are fixed by the T_l, and   *)
+(* the integrality of the prime coefficients of a normalized eigenform.    *)
 (* ======================================================================= *)
 (* Pruned for this repository: 2 of the 3 theorems of this file are kept.    *)
 

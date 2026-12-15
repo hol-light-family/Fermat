@@ -6,7 +6,7 @@
 (* polynomial of degree at most the number of cosets over Q(j)               *)
 (* (QEXP_FUNCTION_FIELD_C_RAT_ELEMENT_POLY): the norm polynomial over        *)
 (* distinct coset representatives, its coefficients level one forms written  *)
-(* in E4^3 and Delta, descended to rational relations. The thirty lemmas of  *)
+(* in E4^3 and Delta, descended to rational relations. The lemmas of         *)
 (* this part are the local lemmas QH487_* to QH493_* of FLT/jonefinite.ml    *)
 (* (proofs unchanged), here under names of their own, read under the         *)
 (* numeral priorities of that file in a fresh load (real, num, int,          *)

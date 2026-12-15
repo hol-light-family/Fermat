@@ -7,7 +7,7 @@
 (* t in Gc is an inertia element when g(t y - y) < 1 whenever g y <= 1.      *)
 (*                                                                           *)
 (* The other local lemmas and tactics of a proof (K3_LOCAL_*, K3_*_TAC) are  *)
-(* local lets, repeated in each proof that uses them, so only the 6          *)
+(* local lets, repeated in each proof that uses them, so only the 5          *)
 (* theorems are bound.                                                       *)
 (*                                                                           *)
 (* needs FLT/levelbounds.ml and FLT/unitkummerflat.ml (it brings             *)

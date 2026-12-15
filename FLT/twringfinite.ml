@@ -1,14 +1,8 @@
 (* ========================================================================= *)
-(* The TW Hecke ring is finite. When ML is finitely generated over a         *)
-(* Noetherian O, the TW Hecke ring is a finite O-algebra and a Noetherian    *)
-(* ring, and ML is a faithful finitely generated module over it. The file    *)
-(* needs FLT/twheckering.ml and Algebra/completion.ml.                       *)
+(* The file needs Algebra/completion.ml.                                     *)
 (*                                                                           *)
 (*   FINITE_ALGEBRA_MODULE_BICOMMUTANT_SUBRING: subrings of the              *)
 (*   bicommutant are finite algebras.                                        *)
-(*                                                                           *)
-(*   TWLEVEL_HECKE_RING_FINITE: the TW Hecke ring is finite and              *)
-(*   Noetherian.                                                             *)
 (* ========================================================================= *)
 (* Pruned for this repository: 3 of the 5 theorems of this file are kept.    *)
 
@@ -25,10 +19,8 @@ needs "Algebra/completion.ml";;
 (* product of copies of M indexed by b (MODULE_HOMOMORPHISM_EQ_ON_SPAN), and *)
 (* that product is a Noetherian module (NOETHERIAN_PRODUCT_MODULE and        *)
 (* NOETHERIAN_MODULE_MONOMORPHIC_PREIMAGE). M is a module over T, with f     *)
-(* acting as itself (MODULE_BICOMMUTANT_SUBRING_MODULE). It is generated     *)
-(* over T by b (FINITELY_GENERATED_MODULE_BICOMMUTANT_SUBRING), and it is    *)
-(* faithful: an element acting as 0 is 0                                     *)
-(* (MODULE_BICOMMUTANT_SUBRING_FAITHFUL).                                    *)
+(* acting as itself (MODULE_BICOMMUTANT_SUBRING_MODULE). It is faithful: an  *)
+(* element acting as 0 is 0 (MODULE_BICOMMUTANT_SUBRING_FAITHFUL).           *)
 (* ------------------------------------------------------------------------- *)
 
 let FINITE_ALGEBRA_MODULE_BICOMMUTANT_SUBRING = prove

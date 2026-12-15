@@ -15,21 +15,6 @@
 (* WEIL_ARCH_GAUSS_TORUS_DERIVATIVE                                          *)
 (*     The first and the second derivative in r of the family with the       *)
 (*     parameters (b,al e^(2r),be e^(-2r)).                                  *)
-(* WEIL_ARCH_GAUSS_CASIMIR_HOL_TORUS                                         *)
-(*     The first statement in the form: one quarter of the function minus    *)
-(*     one sixteenth of its second torus derivative at r = 0.                *)
-(*                                                                           *)
-(* Further statements.                                                       *)
-(* WEIL_ARCH_GAUSS_CASIMIR_BAR, WEIL_ARCH_GAUSS_CASIMIR_BAR_TORUS            *)
-(*     The first and the third statement for local_casimir_bar:              *)
-(*     local_casimir_bar w x is                                              *)
-(*     the conjugate of local_casimir_hol of the conjugate of w              *)
-(*     (WCAS_LOCAL_CASIMIR_BAR_CNJ), the conjugate of the family is the      *)
-(*     family with -s (WCAS_GAUSS_CNJ), and the closed form is real.         *)
-(* WCAS_GAUSS_ACT_CURVE                                                      *)
-(*     The derivative of t |-> weil_arch_gauss s (weil_arch_act (x t,tt)     *)
-(*     (b0,al0,be0)) y for a differentiable curve x of matrices, at every    *)
-(*     point where the second row of x t is not zero (for other users).      *)
 (*                                                                           *)
 (* Route. For a matrix x = [a b; c d] put l1 = b0 cnj(c b0 + d) + cnj c rr,  *)
 (* l2 = cnj(c b0 + d), m1 = b0 cnj(a b0 + b) + cnj a rr, m2 = cnj(a b0 + b)  *)
@@ -1690,13 +1675,5 @@ let WEIL_ARCH_GAUSS_TORUS_DERIVATIVE = prove
     REWRITE_TAC[GSYM CX_MUL; GSYM CX_NEG; GSYM CX_EXP; GSYM CX_ADD;
                 GSYM CX_SUB; GSYM CX_POW; CX_INJ] THEN
     CONV_TAC REAL_RING]);;
-
-(* ------------------------------------------------------------------------- *)
-(* For the users of this file: the derivative of the Gaussian family of      *)
-(* the tree along any differentiable curve of matrices [a b; c d], at        *)
-(* every point u where the second row is not zero; l1, l2, m1, m2 are        *)
-(* the forms of the header at the matrix, and their values at the            *)
-(* derivative (a1,b1,c1,d1) of the curve give the conjugate part.            *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := cbd_a1_weilcasimir_saved_interface;;

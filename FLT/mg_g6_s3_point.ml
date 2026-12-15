@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* The good points and the bundle of a divisor on the two-chart model of     *)
-(* X_1(M) over a base (k,w) at q with residue map pr onto kf.                *)
+(* The two-chart model of X_1(M) over a base (k,w) at q with residue map pr  *)
+(* onto kf.                                                                  *)
 (*                                                                           *)
 (* Let fk be the function field of X_1(M) over k, a1 and a2 the chart        *)
 (* algebras at j and 1/j, W0 the Gauss ring with its residue map res into    *)
@@ -12,16 +12,8 @@
 (* vertical valuations by S3B_VERT_GAUSS and S3B_VERT_CHARTS of              *)
 (* FLT/mg_g6_s3_base.ml, the fractions at a place by S3E_CLOC of             *)
 (* FLT/mg_g6_s3_curve.ml, the residue field by S3E_RESIDUE_FIELD).           *)
-(* S3E_GOOD_POINT: a place of ig that holds the residue jb of j and where    *)
-(* the residue of ea is a unit is a good point of the first chart, with an   *)
-(* element whose residue has order 1 there (G6S_GOOD_POINT).                 *)
-(* S3E_DIVISOR_BUNDLE: a divisor of ig with support in such places has a     *)
-(* bundle on the model whose modules lie in every vertical valuation, with   *)
-(* the orders of the residues bounded by the divisor at the places of each   *)
-(* chart, and with elements that are 1 modulo q and the square of ea (of     *)
-(* eb) (G6S_DIVISOR_BUNDLE of FLT/mg_g6_s3_divisor.ml).                      *)
 (*                                                                           *)
-(* The three theorems rest on the theorem S3E_RESIDUE_FIELD of               *)
+(* The theorem rests on the theorem S3E_RESIDUE_FIELD of                     *)
 (* FLT/mg_g6_s3_resfield2.ml (the residue field of the Gauss ring).          *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 4 theorems of this file are kept.    *)
@@ -172,10 +164,6 @@ let G6S_X1_SETTING = G6S_PROVE
     ASM_REWRITE_TAC[] THEN FIRST_ASSUM MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[];
     fa; fa; fa; fa; ex "m5"; ex "m6"; fa; fa; fa; fa; fa]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The bundle of a divisor with support in the good places.                  *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_g6_s3_point_saved_interface;;
 type_invention_error := mg_g6_s3_point_saved_tie;;

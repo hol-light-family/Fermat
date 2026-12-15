@@ -9,10 +9,7 @@
 (* characteristic p this map is the image of w under the coefficientwise     *)
 (* p-th power, an automorphism of qexp_function_field_c k G (as              *)
 (* ARITH_FROB_C_SMUL_EQ_FROB_ON_PLACES of FLT/modcurve_frobplaces.ml over    *)
-(* x0_function_field), hence a bijection on the places                       *)
-(* (CURVE_PLACE_IMAGE_BIJ, from CURVE_PLACE_IMAGE and                        *)
-(* CURVE_PLACE_IMAGE_INVERSE of FLT/curvegalois.ml). Over equal fields it    *)
-(* agrees with frob_on_places_geom_level of FLT/modcurve_frobplaces.ml.      *)
+(* x0_function_field).                                                       *)
 (* ========================================================================= *)
 (* Pruned for this repository: 3 of the 6 theorems of this file are kept.    *)
 

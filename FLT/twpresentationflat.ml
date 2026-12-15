@@ -18,7 +18,7 @@
 (* condition at any coefficient types.                                       *)
 (*                                                                           *)
 (* flat_tangent_bound qb (v,m) k rb pl is the ?Lt clause of the local        *)
-(* condition at p of TAYLOR_WILES_TANGENT_SPACE_Q for the flat condition at  *)
+(* condition at p for the flat condition at                                  *)
 (* the place (v,m): a submodule Lt of H^1_cont(D_V, ad^0) of dimension at    *)
 (* most h^0(D_V, ad^0) + 1 containing the classes of the trace-zero tangent  *)
 (* cocycles of the flat condition with open kernel. The cocycles are         *)
@@ -147,10 +147,9 @@ let flat_tangent_bound = new_definition
                       (d g) = ring_0 k}} SUBSET Lt`;;
 
 (* ------------------------------------------------------------------------- *)
-(* The flat condition at an actual place over p: the local clause of         *)
-(* TAYLOR_WILES_TANGENT_SPACE_Q with the bound from flat_tangent_bound       *)
-(* (FLAT_LOCAL_CONDITION_QBAR), and the closure axioms at any coefficient    *)
-(* types (FLAT_KERNEL_CONDITION_AXIOMS).                                     *)
+(* The flat condition at an actual place over p: the local clause with the   *)
+(* bound from flat_tangent_bound (FLAT_LOCAL_CONDITION_QBAR), and the        *)
+(* closure axioms at any coefficient types (FLAT_KERNEL_CONDITION_AXIOMS).   *)
 (* ------------------------------------------------------------------------- *)
 
 let FLAT_LOCAL_CONDITION_QBAR = prove

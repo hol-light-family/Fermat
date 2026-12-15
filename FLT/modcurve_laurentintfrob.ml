@@ -1,11 +1,5 @@
 (* ========================================================================== *)
-(* The q-expansion congruence for Laurent series over the integers: for q    *)
-(* prime, laurent_qexpand rational_field q f - f^q is q times a unique       *)
-(* Laurent series over the integers; with general lemmas: the                *)
-(* coefficientwise congruence P(x^q) = P^q mod q for power series over the   *)
-(* integers, the representation of a Laurent series with integer             *)
-(* coefficients over any field as P / t^m, and the q-expansion of t. No new  *)
-(* constants.                                                                *)
+(* General lemma: the q-expansion of t. No new constants.                    *)
 (* ========================================================================== *)
 (* Pruned for this repository: 1 of the 4 theorems of this file is kept.     *)
 
@@ -241,19 +235,5 @@ let LAURENT_QEXPAND_T = prove
   ASM_SIMP_TAC[MC_INT_DIV_LMUL] THEN
   COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
   UNDISCH_TAC `~((&n:int) * c = &n)` THEN ASM_REWRITE_TAC[INT_MUL_RID]);;
-
-(* -------------------------------------------------------------------------- *)
-(* EXISTS_UNIQUE_QEXPAND_SUB_POW_EQ_NATCAST_MUL: for q prime and f a Laurent  *)
-(* series over the integers there is a unique Laurent series S over the      *)
-(* integers with laurent_qexpand rational_field q f - f^q = q S. A Laurent   *)
-(* series over the integers is here a series in laurent_field rational_field *)
-(* all of whose coefficients have the form ring_of_int rational_field n (as  *)
-(* for LAURENT_POW_CHAR_QEXPAND_INT), and q is ring_of_num of the Laurent    *)
-(* field.                                                                    *)
-(* Proof: f = P / t^m (LAURENT_INT_SERIES_REP), t^(q m) times                *)
-(* laurent_qexpand rational_field q f - f^q is P(x^q) - P^q = q E            *)
-(* (POWSER_INT_QEXPAND_SUB_POW_DIVIDES, LAURENT_QEXPAND_T), S = E / t^(q m); *)
-(* S is unique since q is nonzero in characteristic 0.                       *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := modcurve_laurentintfrob_saved_interface;;

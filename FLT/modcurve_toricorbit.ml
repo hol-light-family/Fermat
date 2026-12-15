@@ -1,16 +1,13 @@
 (* ========================================================================= *)
 (* The orbit-sum identities of the toric points of modular_toricpoint.       *)
 (*                                                                           *)
-(* modular_toricpoint k p c (FLT/modcurve_tateslots.ml) is a pair of         *)
-(* Laurent series. For z of order l <> 0, c <> 0,                            *)
-(* c^l <> 1 and ring_char k = 0, the sum over j < l of the level-1 point     *)
-(* at c z^j minus the sum over 1 <= j < l of the level-1 point at z^j is,    *)
-(* in the fst component, l^2 times the level-l fst at c^l plus the constant  *)
-(* (l^2 - 1)/12, and in the snd component l^3 times the level-l snd plus     *)
-(* l^2(l - 1)/2 times the level-l fst minus (l^2 - 1)/24. Route: compare     *)
-(* Laurent coefficients (LAURENT_COEFF_EQ); at q^m, m >= 1, the divisor      *)
-(* sums of MODULAR_TORICPOINT_FST_COEFF_MUL and                              *)
-(* MODULAR_TORICPOINT_SND_COEFF_MUL_EQ_SUM_DIVISORS are reindexed by         *)
+(* modular_toricpoint k p c (FLT/modcurve_tateslots.ml) is a pair of Laurent *)
+(* series. For z of order l <> 0, c <> 0, c^l <> 1 and ring_char k = 0, the  *)
+(* sum over j < l of the level-1 point at c z^j minus the sum over 1 <= j <  *)
+(* l of the level-1 point at z^j is, in the fst component, l^2 times the     *)
+(* level-l fst at c^l plus the constant (l^2 - 1)/12. Route: compare Laurent *)
+(* coefficients (LAURENT_COEFF_EQ); at q^m, m >= 1, the divisor sums of      *)
+(* MODULAR_TORICPOINT_FST_COEFF_MUL are reindexed by                         *)
 (* RING_SUM_DIVIDES_RESTRICT_MUL after the orbit sums of powers              *)
 (* (RING_SUM_ORBIT_POW); the constant terms come from the closed forms of    *)
 (* the sums of y/(1 - y)^2 and y^2/(1 - y)^3 over the orbit of c and over    *)
@@ -1323,9 +1320,5 @@ let MODULAR_TORICPOINT_FST_ORBIT_COEFF = prove
   SUBGOAL_THEN `ring_inv k c:A IN ring_carrier k` ASSUME_TAC THENL
    [ASM_SIMP_TAC[RING_INV]; ALL_TAC] THEN
   RING_TAC);;
-
-(* ------------------------------------------------------------------------- *)
-(* The orbit-sum identities of toric points.                                 *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_toricorbit_saved_interface;;

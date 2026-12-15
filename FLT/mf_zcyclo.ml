@@ -18,8 +18,7 @@
 (*   zcyclo_RULES, zcyclo_INDUCT, zcyclo_CASES, ZCYCLO_NUM, ZCYCLO_ROOT,     *)
 (*   ZCYCLO_NEG, ZCYCLO_ADD, ZCYCLO_MUL, ZCYCLO_SUB, ZCYCLO_POW,             *)
 (*   ZCYCLO_VSUM, ZCYCLO_INT, ZCYCLO_INTEGER, ZCYCLO_ROOT_POW,               *)
-(*   ROOT_UNITY_INV_EQ_POW, ZCYCLO_ROOT_INV_POW, ZCYCLO_DIVIDES,             *)
-(*   ZCYCLO_CNJ.                                                             *)
+(*   ROOT_UNITY_INV_EQ_POW, ZCYCLO_ROOT_INV_POW.                             *)
 (*                                                                           *)
 (*   ZSPAN_POW_MOD, ZSPAN_POW_MONO, ZSPAN_POW_ADD, ZSPAN_POW_INTMUL,         *)
 (*   ZSPAN_POW_VSUM, ZSPAN_POW_MUL, ZCYCLO_EXPLICIT.                         *)
@@ -53,9 +52,7 @@ prioritize_complex();;
 (* negation, sums and products (zcyclo_RULES, zcyclo_INDUCT). It is closed   *)
 (* under differences, powers and finite sums, and contains the integers and  *)
 (* the powers of zeta_N and of its inverse (ROOT_UNITY_INV_EQ_POW: zeta_N^-1 *)
-(* = zeta_N^(N-1)). Z[zeta_M] lies in Z[zeta_N] for M | N, N /= 0            *)
-(* (ZCYCLO_DIVIDES), and Z[zeta_N] is closed under complex conjugation       *)
-(* (ZCYCLO_CNJ).                                                             *)
+(* = zeta_N^(N-1)).                                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let zcyclo_RULES,zcyclo_INDUCT,zcyclo_CASES = new_inductive_definition

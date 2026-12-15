@@ -1,6 +1,5 @@
 (* ========================================================================= *)
-(* Dual bases of finite free algebras and points of Cartier duals            *)
-(* (pdivisibleheight.ml can use them without loading flatcases.ml).          *)
+(* Dual bases of finite free algebras and points of Cartier duals.           *)
 (*                                                                           *)
 (* A finite basis b of s over r makes s finite and flat                      *)
 (* (FINITE_FLAT_ALGEBRA_MODULE_BASIS) and has a dual basis l in the dual     *)

@@ -33,10 +33,8 @@
 (* algebras, Hopf algebra maps and base change. Then the Cartier ring is     *)
 (* read as a ring of functionals: its operations at elements of s, equality  *)
 (* by values, divisibility of products, the points as elements               *)
-(* (CARTIER_RING_OPERATIONS_APPLY to CARTIER_RING_PRIME_POW_EQ_1; these nine *)
-(* theorems have the names and statements that they have in                  *)
-(* FLT/hopfrigidity.ml, where they stand on files that this one does         *)
-(* not need), and its filtration by the divisibility of the values.          *)
+(* (CARTIER_RING_OPERATIONS_APPLY to HOPF_POINTS_CARTIER_RING), and its      *)
+(* filtration by the divisibility of the values.                             *)
 (* ========================================================================= *)
 (* Pruned for this repository: 38 of the 40 theorems of this file are kept.  *)
 

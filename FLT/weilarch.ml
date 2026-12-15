@@ -27,8 +27,6 @@
 (*     |G_(b,al,be) (y)| = sqrt(al be) exp(-2 pi (al |y1|^2 + be |y2|^2)).   *)
 (* WEIL_ARCH_GAUSS_CONTINUOUS                                                *)
 (*     (p,y) |-> G_p (y) is continuous, in the same composition form.        *)
-(* WEIL_ARCH_GAUSS_INJECTIVE                                                 *)
-(*     The parameters are determined by the function.                        *)
 (* WEIL_ARCH_UNITARY                                                         *)
 (*     A matrix that preserves the standard Hermitian form (a unitary        *)
 (*     matrix) fixes the parameters (0,1,1) of the Gaussian.                 *)
@@ -53,14 +51,11 @@
 (* under directional derivatives and has the decay bounds; on a line the     *)
 (* function is the exponential of a polynomial in the parameter              *)
 (* (WARC_PHASE_GAUSS_LINE), differentiated as a holomorphic function         *)
-(* (HAS_VECTOR_DERIVATIVE_REAL_COMPLEX of Multivariate/canal.ml); the        *)
-(* criterion WARC_SCHWARTZ_CLOSURE is the local lemma msi_closure of         *)
-(* FLT/adelicinversion.ml (a file outside the closure of this one).          *)
+(* (HAS_VECTOR_DERIVATIVE_REAL_COMPLEX of Multivariate/canal.ml).            *)
 (*                                                                           *)
 (* The first section has general lemmas (complex algebra, scaled measures,   *)
 (* products of measures on euclidean spaces, Gaussian integrals, the decay   *)
-(* of t^n exp(-a t^2), the Schwartz criterion); some are copies of local     *)
-(* lemmas of FLT/archseedc1.ml.                                              *)
+(* of t^n exp(-a t^2), the Schwartz criterion).                              *)
 (*                                                                           *)
 (* Loading: the three needs lines below in this order. The file sets its     *)
 (* numeral priorities and restores the interface at its end.                 *)
@@ -186,10 +181,8 @@ let WARC_CX_AFFINE_DERIV = prove
   COMPLEX_DIFF_TAC THEN CONV_TAC COMPLEX_RING);;
 
 (* ------------------------------------------------------------------------- *)
-(* General lemmas: scaled measures (copies of local lemmas of                *)
-(* FLT/archseedc1.ml, TATEFOURIER_COMPLEXTESTFUN_ZERO_SELF; the real         *)
-(* integral is also MEASURE_REAL_INTEGRAL_MEASURE_SCALE of                   *)
-(* FLT/twistedorbital.ml).                                                   *)
+(* General lemmas: scaled measures (the real integral is also                *)
+(* MEASURE_REAL_INTEGRAL_MEASURE_SCALE of FLT/twistedorbital.ml).            *)
 (* ------------------------------------------------------------------------- *)
 
 let WARC_MEASURE_REAL_INTEGRABLE_SCALE = prove
@@ -282,14 +275,12 @@ let WARC_SIGMA_FINITE_SCALE = prove
   SIMP_TAC[sigma_finite_measure; MEASURE_SCALE_COMPONENTS]);;
 
 (* ------------------------------------------------------------------------- *)
-(* General lemmas: products of measures on euclidean spaces. A               *)
-(* continuous function is measurable for the product of two sigma-finite     *)
-(* measures that measure the open sets; integrability on the product from    *)
-(* the iterated integral of the norm (copies of local lemmas of              *)
-(* FLT/archseedc1.ml, COMPLEX_TATE_ZETA_STRIP_FE); and Fubini for a          *)
-(* continuous function on C x C whose absolute value is a product of         *)
-(* integrable functions, for twice the Lebesgue measure on                   *)
-(* each factor.                                                              *)
+(* General lemmas: products of measures on euclidean spaces. A continuous    *)
+(* function is measurable for the product of two sigma-finite measures that  *)
+(* measure the open sets; integrability on the product from the iterated     *)
+(* integral of the norm; and Fubini for a continuous function on C x C whose *)
+(* absolute value is a product of integrable functions, for twice the        *)
+(* Lebesgue measure on each factor.                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let WARC_PROD_MEASURABLE_CONTINUOUS = prove
@@ -490,8 +481,7 @@ let WARC_GAUSS_REAL_INTEGRABLE = prove
 (* ------------------------------------------------------------------------- *)
 (* General lemmas: a criterion for mixed_shape_schwartz (a class of          *)
 (* functions that contains g, is closed under directional derivatives and    *)
-(* has the decay bounds; the local lemma msi_closure of                      *)
-(* FLT/adelicinversion.ml), and the point of a line at parameter 0.          *)
+(* has the decay bounds), and the point of a line at parameter 0.            *)
 (* ------------------------------------------------------------------------- *)
 
 let WARC_SCHWARTZ_CLOSURE = prove
@@ -796,8 +786,7 @@ let WEIL_ARCH_ACT_CONTINUOUS = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The additive character and the Gaussian family: absolute value            *)
-(* (WEIL_ARCH_BOUND), continuity (WEIL_ARCH_GAUSS_CONTINUOUS), and the       *)
-(* parameters are determined by the function (WEIL_ARCH_GAUSS_INJECTIVE).    *)
+(* (WEIL_ARCH_BOUND) and continuity (WEIL_ARCH_GAUSS_CONTINUOUS).            *)
 (* ------------------------------------------------------------------------- *)
 
 let WARC_PSI_NORM = prove

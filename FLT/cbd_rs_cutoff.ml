@@ -352,9 +352,7 @@ let INTEGRAL_FINITE_ADELES_COMPONENTS = prove
 (* the ideal of a principal level.                                           *)
 (* ========================================================================= *)
 
-(* The intersection of two levels for the same set of primes is a level      *)
-(* (the statement of RSP_LEVEL_INTER of FLT/cbd_rs_factorization.ml,         *)
-(* which comes after this file).                                             *)
+(* The intersection of two levels for the same set of primes is a level.     *)
 
 let RSS_LEVEL_INTER = prove
  (`!(k:A ring) s (U:rss_ad^2^2->bool) U'.

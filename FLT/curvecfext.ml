@@ -21,11 +21,7 @@
 (* (CURVE_CONSTANT_FIELD_EXTENSION).                                         *)
 (* At a prime P of T as above, the base change hypotheses of                 *)
 (* curvebcplaces.ml hold for l0 and the residue field                        *)
-(* (CFEXT_BASE_CHANGE_SETUP); over an algebraically closed k the places of l *)
-(* extend to an injective place map (CURVE_BASE_CHANGE_PLACE_MAP_INJECTIVE); *)
-(* for a curve over an algebraically closed k0 and a perfect k1 the constant *)
-(* field extension keeps finite independent sets independent and has an      *)
-(* injective place map (CURVE_CONSTANT_FIELD_EXTENSION_PLACE_ALGCLOSED).     *)
+(* (CFEXT_BASE_CHANGE_SETUP).                                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 10 of the 12 theorems of this file are kept.  *)
 
@@ -828,11 +824,6 @@ let CURVE_CONSTANT_FIELD_EXTENSION = prove
   EXISTS_TAC `residue_hom (tensor_ring (k0,k1,l0) (g:A->C,h0:A->B)) P
                (tensor_ring_inr (k0,k1,l0) (g,h0) x)` THEN
   ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Places of the constant field extension of a curve over an algebraically   *)
-(* closed field.                                                             *)
-(* ------------------------------------------------------------------------- *)
 
 let CFEXT_BASE_CHANGE_SETUP =
   let fe = prove

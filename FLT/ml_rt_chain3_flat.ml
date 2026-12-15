@@ -72,7 +72,7 @@ type_invention_error := false;;
 (* mlc5_tie_derive), the witnesses and the normal forms of the top           *)
 (* (mlc3_witnesses, mlc3_norm, mlc3_norm0, mlc3_beta, mlc3_via, mlc3_hvs,    *)
 (* mlc3_tie_tm), the frames (mljd_flat_frame, mlc2_flat_vars,                *)
-(* mlc2_flat_frame), CHAIN_DATA_FLAT, CHAIN_RUNGS_FLAT, mljf_flat_parts,     *)
+(* mlc2_flat_frame), CHAIN_DATA_FLAT, CHAIN_RUNGS_FLAT,                      *)
 (* mljf_enter, mljf_setify, mljf_chooses, mljf_exists_list, mlc2_enter,      *)
 (* mlc2_chooses, mljr_min_flat, mljr_first_of.                               *)
 needs "FLT/ml_rt_chain2_tie.ml";;

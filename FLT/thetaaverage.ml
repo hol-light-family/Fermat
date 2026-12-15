@@ -37,52 +37,52 @@
 (*     translation by any idele (no bound is needed: with "integrable        *)
 (*     before iff after"). It comes from THAV_IDELE_BAND_INTEGRAL_TRANSLATE  *)
 (*     (a number field; the function is invariant under one idele that has   *)
-(*     the norm of the translating idele), THAV_IDELE_BAND_INTEGRAL_         *)
-(*     TRANSLATE_NORM_ONE and the abstract forms THAV_FUNDAMENTAL_DOMAIN_    *)
-(*     INTEGRAL_TRANSLATE, _INTER_INTEGRAL_TRANSLATE, _INTER_INTEGRAL_       *)
-(*     TRANSLATE_GEN (abelian group, left invariant measure, fundamental     *)
-(*     domain of a countable subgroup).                                      *)
+(*     the norm of the translating idele) and the abstract forms             *)
+(*     THAV_FUNDAMENTAL_DOMAIN_INTEGRAL_TRANSLATE,                           *)
+(*     _INTER_INTEGRAL_TRANSLATE, _INTER_INTEGRAL_TRANSLATE_GEN (abelian     *)
+(*     group, left invariant measure, fundamental domain of a countable      *)
+(*     subgroup).                                                            *)
 (* Class functions                                                           *)
-(*     THAV_CLASS_FUNCTION_CONST, _ADD, _SUB, _CMUL, _MUL, _VSUM,            *)
-(*     _TRANSLATE, _HECKE_CHARACTER (a Hecke character of m is a class       *)
-(*     function), _BOUNDED, _CONJ_RATIO (J o q is continuous on J(m) and     *)
-(*     invariant under the principal ideles and under the j(z) that are      *)
-(*     ideles of m).                                                         *)
+(*     THAV_CLASS_FUNCTION_SUB, _CMUL, _MUL, _HECKE_CHARACTER (a Hecke       *)
+(*     character of m is a class function), _BOUNDED, _CONJ_RATIO (J o q is  *)
+(*     continuous on J(m) and invariant under the principal ideles and under *)
+(*     the j(z) that are ideles of m).                                       *)
 (* The average                                                               *)
-(*     THAV_CLASS_AVERAGE_EQ (it depends only on J on H1), _ADD, _SUB,       *)
-(*     _CMUL, _VSUM, _CONST, _TRANSLATE_LEFT (u0 on the left), _CONJ_RATIO_  *)
-(*     TRANSLATE (A1 for u0 = q(y0)), _EIGEN (if J(u u0) = a J(u) on H1      *)
-(*     with a <> 1, the average is 0), _REAL, _NONNEG, _DOMINATED_           *)
-(*     CONVERGENCE (bounded pointwise convergence on H1 passes to the        *)
-(*     averages), _BAND (B has finite positive measure).                     *)
+(*     THAV_CLASS_AVERAGE_EQ (it depends only on J on H1), _SUB, _CMUL,      *)
+(*     _EIGEN (if J(u u0) = a J(u) on H1 with a <> 1, the average is 0),     *)
+(*     _BAND (B has finite positive measure).                                *)
 (*                                                                           *)
-(* Route of the proofs. B has finite positive measure: IDELE_FUNDAMENTAL_    *)
-(* DOMAIN_NORM_BAND_POS_FINITE (FLT/idelefundomain.ml). A class              *)
-(* function is bounded: H1 = m1 W with W compact (IDELIC_NORM_ONE_COMPACT_   *)
-(* COVER). J o q is continuous (IDELE_CONJ_RATIO_CONTINUOUS,                 *)
+(* Route of the proofs. B has finite positive measure:                       *)
+(* IDELE_FUNDAMENTAL_DOMAIN_NORM_BAND_POS_FINITE                             *)
+(* (FLT/idelefundomain.ml). A class function is bounded: H1 = m1 W           *)
+(* with W compact (IDELIC_NORM_ONE_COMPACT_COVER). J o q is continuous       *)
+(* (IDELE_CONJ_RATIO_CONTINUOUS,                                             *)
 (* _NORM_ONE), hence measurable for the Radon measure mu, and bounded:       *)
 (* INTEGRABLE and BOUND. Lemma A: for an idele w of norm 1 the function      *)
 (* 1[band] * f is invariant under the principal ideles, y -> w y preserves   *)
-(* mu, w d is a fundamental domain (FUNDAMENTAL_DOMAIN_LEFT_COSET, FLT/      *)
-(* FLT/fundomain.ml), and the integral of an invariant measurable function   *)
-(* is the same over two fundamental domains: FUNDAMENTAL_DOMAIN_REAL_        *)
-(* INTEGRAL_EQ (FLT/haarquotient.ml) for nonnegative real functions;         *)
-(* the passage to vector valued functions is that of the local lemmas        *)
-(* fdreal, fdvec, transint of IDELE_CLASS_CHARACTER_INTEGRAL_FUNDAMENTAL_    *)
-(* DOMAIN_EQ_0 there. A translation by any y0 is reduced to norm 1 by the    *)
-(* image j(z) of an idele z = Nm(v0) of k with |j(z)| = |y0|: j(Nm v0) =     *)
+(* mu, w d is a fundamental domain (FUNDAMENTAL_DOMAIN_LEFT_COSET,           *)
+(* FLT/fundomain.ml), and the integral of an invariant measurable            *)
+(* function is the same over two fundamental domains:                        *)
+(* FUNDAMENTAL_DOMAIN_REAL_INTEGRAL_EQ (FLT/haarquotient.ml) for             *)
+(* nonnegative real functions; the passage to vector valued functions is     *)
+(* that of the local lemmas fdreal, fdvec, transint of                       *)
+(* IDELE_CLASS_CHARACTER_INTEGRAL_FUNDAMENTAL_DOMAIN_EQ_0 there. A           *)
+(* translation by any y0 is reduced to norm 1 by the image j(z) of an idele  *)
+(* z = Nm(v0) of k with |j(z)| = |y0|: j(Nm v0) =                            *)
 (* v0 s(v0) (IDELIC_NORM_QUADRATIC) is an idele of m because s acts          *)
 (* on the ideles (ADELE_GALOIS_ACTION, FLT/adele_galois.ml). That j          *)
-(* maps every idele of k to an idele of m (ADELE_BASECHANGE, FLT/            *)
-(* first_inequality.ml) is not used: this file does not load that one.       *)
+(* maps every idele of k to an idele of m (ADELE_BASECHANGE,                 *)
+(* FLT/first_inequality.ml) is not used: this file does not load that        *)
+(* one.                                                                      *)
 (* TRANSLATE: u0 = q(y0) c with c in m1 (IDELIC_NORM_ONE_CONJ_RATIO), so     *)
 (* J(q(y) u0) = J(q(y y0)), and Lemma A for J o q. CHARACTER: chi(u q(y)) =  *)
 (* chi(q(y)) chi(u) and chi(q(y)) <> 1 for the y of the                      *)
 (* hypothesis. POS: the set V of the y with 1 < |y| < 2 and Re J(q(y)) >     *)
 (* Re J(1) / 2 is open, not empty (it has a point j(z), where q is 1) and    *)
 (* stable under the principal ideles; an invariant set that meets d in a     *)
-(* null set is null, and V is not (HAAR_MEASURE_OPEN_POS, FLT/               *)
-(* haarmeasure.ml); so the integral is at least mu(d INTER V) Re J(1) / 2.   *)
+(* null set is null, and V is not (HAAR_MEASURE_OPEN_POS,                    *)
+(* FLT/haarmeasure.ml); so the integral is at least mu(d INTER V) Re         *)
+(* J(1) / 2.                                                                 *)
 (*                                                                           *)
 (* The first section has the general lemmas (measure spaces, fundamental     *)
 (* domains, ideles of a number field); they do not mention the theta         *)
@@ -1138,9 +1138,8 @@ let THAV_CLASS_FUNCTION_BOUNDED = prove
   ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Constants, sums, differences, multiples, products, finite sums and        *)
-(* translates of class functions are class functions; a Hecke character of m *)
-(* is one.                                                                   *)
+(* Differences, multiples and products of class functions are class          *)
+(* functions; a Hecke character of m is one.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let THAV_CLASS_FUNCTION_SUB = prove
@@ -1269,8 +1268,7 @@ let THETA_CLASS_AVERAGE_INTEGRABLE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The average depends only on the values on the ideles of norm 1; it is     *)
-(* additive and complex linear on the class functions; the average of a      *)
-(* constant.                                                                 *)
+(* complex linear on the class functions.                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let THAV_CLASS_AVERAGE_EQ = prove
@@ -1343,8 +1341,7 @@ let THAV_CLASS_AVERAGE_CMUL = prove
   REWRITE_TAC[] THEN SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* THETA_CLASS_AVERAGE_TRANSLATE (corollary A1), the same with u0 on the     *)
-(* left, and the case u0 = y0 / s(y0).                                       *)
+(* THETA_CLASS_AVERAGE_TRANSLATE (corollary A1).                             *)
 (* ------------------------------------------------------------------------- *)
 
 let THETA_CLASS_AVERAGE_TRANSLATE = prove
@@ -1569,8 +1566,7 @@ let THETA_CLASS_AVERAGE_BOUND = prove
     MATCH_MP_TAC IDELE_CONJ_RATIO_NORM_ONE THEN ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Real and nonnegative class functions; THETA_CLASS_AVERAGE_POS (corollary  *)
-(* A4).                                                                      *)
+(* THETA_CLASS_AVERAGE_POS (corollary A4).                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let THETA_CLASS_AVERAGE_POS = prove
@@ -1756,12 +1752,6 @@ let THETA_CLASS_AVERAGE_POS = prove
     REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN
     REPEAT STRIP_TAC THEN ASM_SIMP_TAC[REAL_LT_IMP_LE];
     ASM_SIMP_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Dominated convergence for the average: class functions with a common      *)
-(* bound that converge pointwise on the ideles of norm 1                     *)
-(* (MEASURE_DOMINATED_CONVERGENCE, FLT/measureconv.ml).                      *)
-(* ------------------------------------------------------------------------- *)
 
 remove_type_abbrev "thav_adele";;
 

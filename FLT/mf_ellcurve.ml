@@ -1,14 +1,12 @@
 (* ========================================================================= *)
-(* The torus C/L and the Weierstrass curve: z |-> (wp t z, wpd t z) is a     *)
-(* bijection from (C - L)/L onto the finite points of                        *)
-(* y^2 = 4 x^3 - g_2 x - g_3, where L = lattice t.                           *)
+(* The torus C/L, where L = lattice t.                                       *)
 (*                                                                           *)
 (* Lattice coordinates. Every z is Cx(lcx t z) + Cx(lcy t z) * t with real   *)
 (* lcx, lcy (LC_DECOMP), and both are real-linear (LC_LINEAR). The closed    *)
 (* parallelogram with corner b is                                            *)
 (*   pset b t = {z | 0 <= lcx t (z - b) <= 1 /\ 0 <= lcy t (z - b) <= 1},    *)
-(* and pint b t is the same set with strict inequalities. It is convex and   *)
-(* compact (CONVEX_PSET, COMPACT_PSET). The boundary path pgram b t runs     *)
+(* and pint b t is the same set with strict inequalities. It is convex       *)
+(* (CONVEX_PSET). The boundary path pgram b t runs                           *)
 (* b -> b + 1 -> b + 1 + t -> b + t -> b. It is a closed valid path whose    *)
 (* image lies in pset b t DIFF pint b t (PGRAM_IMAGE_BOUNDARY), and it winds *)
 (* once round every point of pint b t (PGRAM_WINDING). Opposite sides cancel *)
@@ -41,9 +39,7 @@
 (* L (WP_THREE_ZEROS). If wpd vanishes at a zero of wp - c, there is no      *)
 (* other zero mod L (WP_DOUBLE_ZERO). Hence the zeros of wpd are             *)
 (* half-periods (WPD_ZERO_HALF_PERIOD), and wp t a = wp t b implies a == b   *)
-(* or a == -b mod L (WP_TWO_TO_ONE). So (wp, wpd) separates classes mod L    *)
-(* (WEIERSTRASS_INJECTIVE, WEIERSTRASS_MAP_EQ). With WEIERSTRASS_ODE and     *)
-(* WEIERSTRASS_CURVE_POINT this gives WEIERSTRASS_BIJECTION.                 *)
+(* or a == -b mod L (WP_TWO_TO_ONE).                                         *)
 (* ========================================================================= *)
 (* Pruned for this repository: 58 of the 64 theorems of this file are kept.  *)
 
@@ -1643,7 +1639,7 @@ let WP_ZERO_COUNT = prove
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; SIMP_TAC[]]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Consequences of the count: wp is 2-to-1 and (wp, wp') is injective.       *)
+(* Consequences of the count: wp is 2-to-1.                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let LATTICE_SUB = prove
@@ -1793,8 +1789,4 @@ let WP_TWO_TO_ONE = prove
     DISCH_THEN(MP_TAC o MATCH_MP LATTICE_NEG) THEN
     ASM_REWRITE_TAC[COMPLEX_NEG_NEG]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* Summary: z |-> (wp z, wp' z) is a bijection from (C - L)/L onto the       *)
-(* finite points of the curve y^2 = 4 x^3 - g2 x - g3.                       *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_ellcurve_saved_interface;;

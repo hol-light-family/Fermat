@@ -112,8 +112,8 @@ a proof in Lean 4 from which part of this proof was ported (`doc/DIFFERENCES.md`
 - *Level lowering without Shimura curves:* Mazur's principle, and a patching argument for
   the primes that are 1 modulo `p` (`LEVEL_LOWERING_UNRAMIFIED_PRIME`, `FLT/ml_q_llq.ml`).
 
-**Size.** The top file loads 3,014 files with 4.68 million lines: 2,834 files of this
-repository (4.06 million lines; `doc/LAYOUT.md`) and 180 files of HOL Light's own library.
+**Size.** The top file loads 3,014 files with 4.67 million lines: 2,834 files of this
+repository (4.04 million lines; `doc/LAYOUT.md`) and 180 files of HOL Light's own library.
 The top theorem depends on 3.71 million lines of definitions and proofs.
 
 ## Independent re-checking

@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* Lemmas on the complex exponential of a function and on square roots of    *)
-(* natural numbers that the proofs of this repository use beside             *)
-(* Multivariate/transcendentals.ml.                                          *)
+(* natural numbers beside Multivariate/transcendentals.ml.                   *)
 (* ========================================================================= *)
 
 needs "Multivariate/transcendentals.ml";;

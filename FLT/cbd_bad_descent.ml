@@ -494,8 +494,7 @@ let CBDOI_GL_CONJ_TRACE_DET = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The norm of a cyclic Galois extension as the product of the conjugates    *)
-(* under the powers of a generator (the local lemma tn1_norm_iter of         *)
-(* FLT/twistednorm.ml, copied: it is not exported there).                    *)
+(* under the powers of a generator.                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDOI_GALOIS_NORM_PRODUCT = prove

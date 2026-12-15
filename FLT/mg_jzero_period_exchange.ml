@@ -17,9 +17,10 @@
 (* an endomorphism (MODULE_ENDOMORPHISM_INJECTIVE_PULLBACK) and the base     *)
 (* changes commute (BASE_CHANGE_MAP_COMMUTE). An isomorphism that carries    *)
 (* one family of operators to another maps common eigenspace onto common     *)
-(* eigenspace, with bases of the same sizes (MODULE_COMMON_EIGENSPACE_       *)
-(* ISOMORPHIC_IMAGE, _ISOMORPHIC_BASIS); hence the same for the base         *)
-(* changes of M and N (MODULE_COMMON_EIGENSPACE_BASE_CHANGE_UNIT_MULTIPLE,   *)
+(* eigenspace, with bases of the same sizes                                  *)
+(* (MODULE_COMMON_EIGENSPACE_ISOMORPHIC_IMAGE, _ISOMORPHIC_BASIS); hence     *)
+(* the same for the base changes of M and N                                  *)
+(* (MODULE_COMMON_EIGENSPACE_BASE_CHANGE_UNIT_MULTIPLE,                      *)
 (* BASE_CHANGE_MAP_UNIT_MULTIPLE_EIGEN). If q^m N lies in f(M), N has no     *)
 (* torsion and u maps M into q M, then the (m+1)-th iterate of u' maps N     *)
 (* into q N (MODULE_ENDOMORPHISM_ITER_MULTIPLE).                             *)
@@ -346,8 +347,7 @@ let BASE_CHANGE_MAP_SMUL = prove
     ASM_REWRITE_TAC[]]);;
 
 (* The base change of a homomorphism is a homomorphism: BASE_CHANGE_MAP for  *)
-(* modules given as variables. (The theorem MODULE_HOMOMORPHISM_BASE_CHANGE_ *)
-(* MAP of FLT/kerbcfield.ml, a file that this one does not load.)            *)
+(* modules given as variables.                                               *)
 
 let MG_PX_MODULE_HOMOMORPHISM_BASE_CHANGE_MAP = prove
  (`!r s (h:A->C) (M:B group#(A->B->B)) (N:D group#(A->D->D)) u.

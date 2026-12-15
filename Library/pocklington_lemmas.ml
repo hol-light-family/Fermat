@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* Lemmas on multiplicative orders and on powers modulo a prime that the     *)
-(* proofs of this repository use beside Library/pocklington.ml.              *)
+(* Lemmas on multiplicative orders and on powers modulo a prime beside       *)
+(* Library/pocklington.ml.                                                   *)
 (* ========================================================================= *)
 
 needs "Library/pocklington.ml";;

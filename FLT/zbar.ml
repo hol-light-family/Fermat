@@ -12,13 +12,6 @@
 (* for ring_of_integers and                                                  *)
 (* RING_OF_INTEGERS_MAXIMAL_IDEAL_RING_OF_NUM_PRIME). No definitions, no     *)
 (* constants.                                                                *)
-(*                                                                           *)
-(* A homomorphism from the algebraic integers to an algebraically closed     *)
-(* field of prime characteristic:                                            *)
-(* COMPLEX_RING_OF_INTEGERS_HOMOMORPHISM_PRIME.                              *)
-(* It also uses Library/fieldtheory.ml                                       *)
-(* (ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM) and ANT/integral.ml, both loaded  *)
-(* by ANT/complex_embeddings.ml; no definitions, no constants.               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 

@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* A lemma on products of real numbers with finite support that the proofs   *)
-(* of this repository use beside Library/products.ml.                        *)
+(* A lemma on products of real numbers with finite support beside            *)
+(* Library/products.ml.                                                      *)
 (* ========================================================================= *)
 
 needs "Library/products.ml";;

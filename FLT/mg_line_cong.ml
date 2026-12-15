@@ -39,11 +39,12 @@
 (* group, m the matrix of an inertia element that squares the p^n-th roots   *)
 (* of unity (e = 2), dg a decomposition group and fg its Frobenius elements. *)
 (*                                                                           *)
-(* The file needs FLT/flatordline.ml (for RING_VECTOR_UNIMODULAR_            *)
-(* COLUMN_2; it brings FLT/galrepcond.ml with IN_RING_VECTOR_LINE_           *)
-(* COLUMN_2 and Library/matrix_groups.ml) and ANT/dedekind_struct.ml         *)
-(* (DVR_DIVIDES_TOTAL). Its text is read with num on top, then real, then    *)
-(* int; the interface and type_invention_error are restored at the end.      *)
+(* The file needs FLT/flatordline.ml (for                                    *)
+(* RING_VECTOR_UNIMODULAR_COLUMN_2; it brings FLT/galrepcond.ml with         *)
+(* IN_RING_VECTOR_LINE_COLUMN_2 and Library/matrix_groups.ml) and            *)
+(* ANT/dedekind_struct.ml (DVR_DIVIDES_TOTAL). Its text is read with num     *)
+(* on top, then real, then int; the interface and type_invention_error       *)
+(* are restored at the end.                                                  *)
 (* ========================================================================= *)
 
 let mg_line_cong_saved_tie = !type_invention_error;;

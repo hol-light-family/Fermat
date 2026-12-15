@@ -1,9 +1,7 @@
 (* ========================================================================= *)
 (* The type of the newform of weight one of a semistable curve with          *)
 (* irreducible 3-torsion at the primes other than 3 of its level: the line   *)
-(* reduction without twist in residue characteristic 3, and the system of    *)
-(* the curve in H^1 with coefficients in a subquotient of the functions on   *)
-(* the projective line.                                                      *)
+(* reduction without twist in residue characteristic 3.                      *)
 (*                                                                           *)
 (* MG_S_THEOREM_T: under mgs_lt_data, for a prime q other than 3 that        *)
 (* divides N (q = 2 included) and every discrete valuation ring os inside    *)
@@ -11,11 +9,7 @@
 (* primitive cube root of unity and on which iota followed by the residue    *)
 (* map is lt_red: mgs_line_reduction q os kf pl (mgs_w1 q N1 f1).            *)
 (*                                                                           *)
-(* MG_S_THEOREM_T_R: for such q the system of the curve occurs in            *)
-(* H^1(Gamma_0(N / q^2), sa/sb) for submodules sb inside sa of the functions *)
-(* on the projective line over Z/q with values in Z/3.                       *)
-(*                                                                           *)
-(* The proof of the first. The type is a simple type (MG_S_PROP_A for the    *)
+(* The proof. The type is a simple type (MG_S_PROP_A for the                 *)
 (* newform f1, whose level is q^2 times a number prime to q). At q = 2 this  *)
 (* is all (MG_S_PROP_D_TWO). At an odd q its character has rational values   *)
 (* (MG_S_PROP_C for the form mgs_f0 m h of weight two, which is not zero and *)
@@ -26,8 +20,7 @@
 (* given residue field by ISOMORPHIC_COPY_OF_RING (the alternatives of       *)
 (* MG_S_PROP_D speak of residue fields of one type). The third, the line     *)
 (* reduction with the quadratic twist, is excluded by MG_S_EXCL_3 at the     *)
-(* given ring. The second is the claim. The second theorem is the first at   *)
-(* the ring of MG_S_RING3 followed by Lemma AN (MGS3_AN_REDUCTION).          *)
+(* given ring. The second is the claim.                                      *)
 (*                                                                           *)
 (* Loading. The first needs line brings the exclusion modulo 3 with the      *)
 (* files under it, the others the case q = 2, the rationality of the         *)
@@ -181,7 +174,7 @@ let MGST_SP_FINITE = prove
     REWRITE_TAC[SUBSET; IN_UNION; IN_ELIM_THM] THEN MESON_TAC[]]);;
 
 (* ========================================================================= *)
-(* THE THEOREMS.                                                             *)
+(* THE THEOREM.                                                              *)
 (* ========================================================================= *)
 
 let MG_S_THEOREM_T = prove

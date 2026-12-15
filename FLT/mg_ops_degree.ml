@@ -1,5 +1,5 @@
 (* ========================================================================= *)
-(* The degrees of the Hecke embeddings of X_H(M) and of X_1(M).              *)
+(* The degrees of the Hecke embeddings of X_H(M).                            *)
 (*                                                                           *)
 (* For a subgroup G of SL2(Z) between Gamma_1(M) and Gamma_0(M) and a prime  *)
 (* l the index of G INTER Gamma_0(M l) in G is l when l divides M and l + 1  *)
@@ -8,10 +8,8 @@
 (* of the q-expansion function field of Gamma_H(M) INTER Gamma_0(M l) over   *)
 (* that of Gamma_H(M) is at most this index and, since the field holds       *)
 (* j(q^(M l)), at least this index; the degree of the inclusion is the same  *)
-(* over every field with a homomorphism from the rationals. Hence the        *)
-(* degree of the first Hecke embedding: FINRANK_ALONG_HECKE_ALPHA_H_BAR,     *)
-(* FINRANK_ALONG_HECKE_ALPHA_ONE_BAR, and the lower bound over the           *)
-(* rationals LE_RELRANK_XH_FUNCTION_FIELD_XH_TOP_FUNCTION_FIELD_C_OF_NOT_DVD.*)
+(* over every field with a homomorphism from the rationals. Hence the degree *)
+(* of the first Hecke embedding: FINRANK_ALONG_HECKE_ALPHA_H_BAR.            *)
 (* ========================================================================= *)
 (* Pruned for this repository: 8 of the 10 theorems of this file are kept.   *)
 
@@ -344,7 +342,7 @@ let X1_HECKE_ALPHA_DEGREE = prove
   ASM_REWRITE_TAC[ZMOD_UNIT_SUBGROUP_TRIVIAL; GAMMAH_TRIVIAL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The degrees of the first Hecke embedding.                                 *)
+(* The degree of the first Hecke embedding.                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let FINRANK_ALONG_HECKE_ALPHA_H_BAR = prove

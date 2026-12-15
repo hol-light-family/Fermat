@@ -10,9 +10,6 @@
 (*    w with f (x / r) = w^(N^(B+1)). Then every x has f in S, i <= B, t and *)
 (*    w with t^(N^i) = 1 and f x = t * w^N. (Among the B + 1 elements        *)
 (*    x^(N^i), i <= B, two have the same representative.)                    *)
-(*  - BOUNDED_QUOTIENT_SPLIT: the case of the identity alone: if for every   *)
-(*    m at most B elements represent G modulo the (q^m)-th powers, then      *)
-(*    every x is t * w^(q^k) with t of q-power order, for every k.           *)
 (*  - TWO_KERNELS_PRIME_TO_ORDER: the end game of a descent with two         *)
 (*    subgroups K1, K2 (kernels of specializations) that have no q-power     *)
 (*    torsion, are q-divisible and hold the M-th powers of the elements      *)
@@ -497,10 +494,6 @@ let TWO_KERNELS_PRIME_TO_ORDER = prove
     CONV_TAC NUMBER_RULE;
     ALL_TAC] THEN
   ASM_SIMP_TAC[GROUP_POW_EQ_ID; DIVIDES_RMUL2_EQ; PRIME_DIVPROD_EQ]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The case of the identity alone: bounded quotients by the q^m-th powers.   *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_bounded_quotients_saved_interface;;
 type_invention_error := mg_bounded_quotients_saved_tie;;

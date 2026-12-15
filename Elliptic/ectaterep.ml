@@ -869,7 +869,7 @@ let TRA_EC_TATE_REP_EQ_1 = prove
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
-(* Componentwise calculus for matrices over Z_p (ADB's own versions).        *)
+(* Componentwise calculus for matrices over Z_p.                             *)
 (* ------------------------------------------------------------------------- *)
 
 let TRB_COMPONENT_HOMOMORPHISM = prove
@@ -1300,9 +1300,9 @@ let EC_TATE_REP_ADIC = prove
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
-(* Componentwise calculus for matrices over Z_p (ADC's own versions, to be   *)
-(* replaced by ADA's lemmas): compatible sequences of integers give          *)
-(* elements of Z_p, and determinants are computed level by level.           *)
+(* Componentwise calculus for matrices over Z_p: compatible sequences of     *)
+(* integers give elements of Z_p, and determinants are computed level by     *)
+(* level.                                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let TRC_COSET_HOMOMORPHISM = prove

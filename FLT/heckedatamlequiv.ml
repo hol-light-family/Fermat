@@ -5,9 +5,7 @@
 (* field k, ML = cohcarrier_heckedata_ml is the localization of V at the     *)
 (* maximal ideal mtheta. Adding one more commuting operator op' h0 whose     *)
 (* action is congruent mod m to that of a polynomial z0 in the op g leaves   *)
-(* ML unchanged up to an r-linear isomorphism compatible with the op g, and  *)
-(* that congruence follows from an eigenvalue test over an algebraically     *)
-(* closed field.                                                             *)
+(* ML unchanged up to an r-linear isomorphism compatible with the op g.      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 3 of the 4 theorems of this file are kept.    *)
 

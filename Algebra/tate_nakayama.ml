@@ -4260,7 +4260,7 @@ let GROUP_TATE_COHOMOLOGY_MINUS1_AUGMENTATION_KERNEL = prove
 (* (GROUP_CARRY_CLASS_POW_DIVISOR), then corestriction back to G, Cor o Res  *)
 (* = [G:C], with the projection formula for character carry classes          *)
 (* (GROUP_TATE_CORESTRICTION_CHARACTER_CARRY: the Tate corestriction of the  *)
-(* work file gstatenakayama.ml, computed through the transfer elements;      *)
+(* file FLT/gstatenakayama.ml, computed through the transfer elements;       *)
 (* CHARACTER_CARRY_TRANSFER_ARITH and ABELIAN_GROUP_REARRANGE_CANCEL are     *)
 (* auxiliary).                                                               *)
 (* ------------------------------------------------------------------------- *)

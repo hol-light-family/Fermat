@@ -32,11 +32,11 @@
 (*                                                                           *)
 (* The proofs: the absolute value is that of ANT/valuation_rank_one.ml       *)
 (* (ALGEBRAIC_VALUATION_SUBRING_ABSOLUTE_VALUE, from the theory of number    *)
-(* fields); its open unit ball is m by VALUATION_SUBRING_MAXIMAL_IDEAL_      *)
-(* ABSOLUTE_VALUE and rank one follows by VALUATION_SUBRING_RANK_ONE_        *)
-(* ABSOLUTE_VALUE of ANT/valuation_absolute.ml; the bridge from              *)
-(* rational_field is PRIME_SUBFIELD_MONOMORPHIC_IMAGE with ALGEBRAIC_        *)
-(* EXTENSION_TRANS_EQ.                                                       *)
+(* fields); its open unit ball is m by                                       *)
+(* VALUATION_SUBRING_MAXIMAL_IDEAL_ABSOLUTE_VALUE and rank one follows by    *)
+(* VALUATION_SUBRING_RANK_ONE_ABSOLUTE_VALUE of                              *)
+(* ANT/valuation_absolute.ml; the bridge from rational_field is              *)
+(* PRIME_SUBFIELD_MONOMORPHIC_IMAGE with ALGEBRAIC_EXTENSION_TRANS_EQ.       *)
 (*                                                                           *)
 (* Each needs line is read as in a fresh load of that file. The text is      *)
 (* priority-robust (num on top, then real, then int); the interface and      *)
@@ -171,8 +171,9 @@ let VALUATION_LIES_OVER_ABSOLUTE_VALUE = prove
   SIMP_TAC[IN_ELIM_THM]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Such a valuation subring has rank one (the criterion of ANT/valuation_    *)
-(* absolute.ml): every nonzero x divides in v a power of every y of m.       *)
+(* Such a valuation subring has rank one (the criterion of                   *)
+(* ANT/valuation_absolute.ml): every nonzero x divides in v a power of       *)
+(* every y of m.                                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let VALUATION_LIES_OVER_RANK_ONE = prove

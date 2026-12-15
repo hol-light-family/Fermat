@@ -1,34 +1,3 @@
-(* ========================================================================= *)
-(* Mod-p modular forms at level N: the spaces gamma0_modp_forms and          *)
-(* gamma0_modp_cusp_forms, the operators modp_heckeV, modp_theta and         *)
-(* modp_hecke on q-expansions, and modp_eigen. A ring R plays the part of    *)
-(* the field F.                                                              *)
-(*                                                                           *)
-(*   gamma0_modp_forms N k R and gamma0_modp_cusp_forms N k R: for an        *)
-(*   integer weight k, the R-spans of the reductions modp_qexp R f of the    *)
-(*   integral q-expansions of f in M_k(Gamma0(N)) or S_k(Gamma0(N)) (k >=    *)
-(*   0), as inductive closures.                                              *)
-(*                                                                           *)
-(*   GAMMA0_MODP_CUSP_FORMS_SUBSET and GAMMA0_MODP_FORMS_NEG (for k < 0 only *)
-(*   the zero sequence).                                                     *)
-(*                                                                           *)
-(*   GAMMA0_MODP_FORMS_HECKEV: modp_heckeV R d, that is f(q) |-> f(q^d),     *)
-(*   maps level N to level N d.                                              *)
-(*                                                                           *)
-(*   GAMMA0_MODP_FORMS_HECKE, GAMMA0_MODP_CUSP_FORMS_HECKE: modp_hecke R N   *)
-(*   k l, the T_l (l prime to N) or U_l (l | N) of a prime l on sequences,   *)
-(*   maps the spaces of weight k >= 1 to themselves.                         *)
-(*                                                                           *)
-(*   MODP_QEXP_HECKE_EIGEN: the reduction of an integral eigenform of T_l    *)
-(*   with integer eigenvalue is an eigenvector of modp_hecke R N k l.        *)
-(*                                                                           *)
-(* Proofs. Induction over the closures. The reduction intertwines f(z) |->   *)
-(* f(d z) with V_d (QCOEFF_DILATE_QEXP1; the level by                        *)
-(* MODULAR_FORM_LEVEL_RAISE), T_l with modp_hecke (HECKE_QCOEFF_GAMMA0 at a  *)
-(* prime, HECKECOEFF_PRIME; integrality by HECKE_ZQEXP_GAMMA0) and U_l with  *)
-(* it (UOP_QCOEFF_GAMMA0, UOP_ZQEXP_GAMMA0); the operators are linear on     *)
-(* sequences with values in R (MODP_HECKE_ADD, MODP_HECKE_MUL).              *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 59 theorems of this file is kept.    *)
 
 needs "FLT/mf_heckeintegral.ml";;
@@ -38,11 +7,6 @@ let mf_modpforms_saved_interface = !the_interface;;
 prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
-
-(* ------------------------------------------------------------------------- *)
-(* Products of mod-p forms: modp_mul is the product of q-expansions, and     *)
-(* the spaces multiply, M_k x M_l into M_(k+l).                              *)
-(* ------------------------------------------------------------------------- *)
 
 let MODULAR_FORM_GAMMA0_ZQEXP_CONG_ONE =
   let bern = prove
@@ -123,7 +87,4 @@ let MODULAR_FORM_GAMMA0_ZQEXP_CONG_ONE =
       ASM_REWRITE_TAC[];
       ASM_SIMP_TAC[INT_DIVIDES_RMUL; ARITH_RULE `0 < n ==> ~(n = 0)`]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The operators V_d and T_l on sequences, and their action on the spaces.   *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_modpforms_saved_interface;;

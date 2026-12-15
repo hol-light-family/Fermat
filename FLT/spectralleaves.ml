@@ -1,12 +1,6 @@
 (* ========================================================================= *)
-(* Leaves of the cuspidal spectrum: a cusp form that vanishes on a set       *)
-(* covering adelic GL2 modulo the centre vanishes on all of adelic GL2;      *)
-(* every point of adelic GL2 has a neighbourhood covered by finitely many    *)
-(* right translates of one centre-cut Siegel set; and finite test factors    *)
-(* are closed under b |-> cnj(ff(inverse b)) * |det b|^(-s) (local constancy *)
-(* and compact support pass through inversion, and the idele norm of the     *)
-(* determinant is locally constant on the finite adelic GL2); the            *)
-(* archimedean twin: archimedean test factors are closed under the same map. *)
+(* Leaves of the cuspidal spectrum: archimedean test factors are closed      *)
+(* under b |-> cnj(ff(inverse b)) * |det b|^(-s).                            *)
 (*                                                                           *)
 (* One new definition: arch_gl_embedding, the inclusion of GL2 of the        *)
 (* infinite adeles into adelic GL2 (identity at the finite adeles), in       *)
@@ -15,10 +9,7 @@
 (*                                                                           *)
 (* Definition:                                                               *)
 (*   arch_gl_embedding                                                       *)
-(* Theorems:                                                                 *)
-(*   CUSP_FORM_EQ_ZERO_COVERS_MOD_CENTRE                                     *)
-(*   CENTRE_CUT_SIEGEL_SET_TRANSLATES_NHDS                                   *)
-(*   FIN_TEST_FACTOR_CONJ_INV_IDELE_NORM_RPOW                                *)
+(* Theorem:                                                                  *)
 (*   ARCH_TEST_FACTOR_CONJ_INV_IDELE_NORM_RPOW                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 4 theorems of this file is kept.     *)
@@ -47,16 +38,10 @@ let arch_gl_embedding = new_definition
         :(((A->complex)->complex)#
           ((A->bool)->(num->A->bool)#(num->A->bool)->bool))^N^N`;;
 
-(* ------------------------------------------------------------------------- *)
-(* Finite test factors are closed under                                      *)
-(* b |-> cnj(ff(inverse b)) * Cx(|det(finite_gl_embedding b)| rpow --s).     *)
-(* ------------------------------------------------------------------------- *)
-
 (* Archimedean test factors are closed under b |-> cnj(fa(inverse b)) *      *)
-(* |det b|^(-s) (the twin of the finite statement above): the                *)
-(* generated algebra of continuous functions smooth along lines, built       *)
-(* from |det|^(-s) and the inverse entries, carries the derivatives,         *)
-(* and compact support passes through inversion.                             *)
+(* |det b|^(-s): the generated algebra of continuous functions smooth along  *)
+(* lines, built from |det|^(-s) and the inverse entries, carries the         *)
+(* derivatives, and compact support passes through inversion.                *)
 
 let ARCH_TEST_FACTOR_CONJ_INV_IDELE_NORM_RPOW =
   let cmul539 = prove

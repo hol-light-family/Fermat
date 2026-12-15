@@ -30,11 +30,11 @@
 (*      the kernel of hh at (1, z y) is vol * INT_G hh (hh continuous of     *)
 (*      compact support);                                                    *)
 (*  (8) GPS_KERNEL_CONV_OP_EXPLICIT (the kernel represents conv_op on        *)
-(*      functions with central character), GPS_CONVOLUTION_CONTINUOUS_       *)
-(*      COMPACT_EXPLICIT, GPS_KERNEL_COMPOSE_EXPLICIT (kernel of a           *)
-(*      convolution = composition);                                          *)
-(*  (9) GPS_FLAT_CONTINUOUS_COMPACT, GPS_FLAT_FLAT, GPS_KERNEL_FLAT_         *)
-(*      EXPLICIT;                                                            *)
+(*      functions with central character),                                   *)
+(*      GPS_CONVOLUTION_CONTINUOUS_COMPACT_EXPLICIT,                         *)
+(*      GPS_KERNEL_COMPOSE_EXPLICIT (kernel of a convolution = composition); *)
+(*  (9) GPS_FLAT_CONTINUOUS_COMPACT, GPS_FLAT_FLAT,                          *)
+(*      GPS_KERNEL_FLAT_EXPLICIT;                                            *)
 (*  and the addendum STF_CONVOLUTION_VSUM_EXPLICIT (cbd_convolution written  *)
 (*  out).                                                                    *)
 (*                                                                           *)
@@ -298,7 +298,7 @@ let LEFT_INVARIANT_MEASURE_INTEGRAL_TRANSLATE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Two general lemmas that other files prove under library names, with the   *)
-(* same statements (MEASURE_INTEGRABLE_CX, FUNDAMENTAL_DOMAIN_ACTION_EQ).    *)
+(* same statements (FUNDAMENTAL_DOMAIN_ACTION_EQ).                           *)
 (* They carry the prefix of this file so that every name stays free.         *)
 (* ------------------------------------------------------------------------- *)
 
@@ -707,10 +707,11 @@ let GPSK_KERNEL_ON_CONTINUOUS = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Scalar matrices: the inverse, continuity of z |-> scalar z from the       *)
-(* ideles (the two local lemmas of EXISTS_HAS_MODULUS_OF_IS_AUTOMORPHIC_FN_  *)
-(* AT_OF_CONTINUOUS of FLT/spectralcuspops.ml, proofs copied; the named      *)
-(* copies of FLT/ltheckechar.ml are not on this chain), the scalar matrix    *)
-(* of a principal idele as a global point, and the kernel at (a t, c t . b   *)
+(* ideles (the two local lemmas of                                           *)
+(* EXISTS_HAS_MODULUS_OF_IS_AUTOMORPHIC_FN_AT_OF_CONTINUOUS of               *)
+(* FLT/spectralcuspops.ml, proofs copied; the named copies of                *)
+(* FLT/ltheckechar.ml are not on this chain), the scalar matrix of a         *)
+(* principal idele as a global point, and the kernel at (a t, c t . b        *)
 (* t) for continuous a, b, c.                                                *)
 (* ------------------------------------------------------------------------- *)
 
@@ -1058,10 +1059,10 @@ let GPSK_KERNEL_BAND = prove
 
 (* ------------------------------------------------------------------------- *)
 (* A band of ideles is covered by the translates of ONE compact set under    *)
-(* the principal ideles (the argument of the local lemma IDELE_NORM_BAND_    *)
-(* CLASS_COMPACT of FLT/idelefundomain.ml, kept on the level of the ideles:  *)
-(* the compact cover of the norm one ideles and the continuous section of    *)
-(* the norm).                                                                *)
+(* the principal ideles (the argument of the local lemma                     *)
+(* IDELE_NORM_BAND_CLASS_COMPACT of FLT/idelefundomain.ml, kept on the       *)
+(* level of the ideles: the compact cover of the norm one ideles and the     *)
+(* continuous section of the norm).                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSK_RING_UNIT_REARRANGE = prove
@@ -1507,8 +1508,8 @@ let GPSK_INTEGRAL_RESTRICT_SUPPORT = prove
     COND_CASES_TAC THEN ASM_SIMP_TAC[]]);;
 
 (* The arithmetic of the choice of e in a continuity proof (the local lemma  *)
-(* of CONTINUOUS_MAP_PARAMETRIC_INTEGRAL_COMPACT_CARRIER of work/            *)
-(* spectralcuspintegral.ml).                                                 *)
+(* of CONTINUOUS_MAP_PARAMETRIC_INTEGRAL_COMPACT_CARRIER of                  *)
+(* FLT/spectralcuspintegral.ml).                                             *)
 let GPSK_EPS_BOUND = prove
  (`!r b. &0 < r
          ==> &0 < r / (&2 * (abs b + &1)) /\
@@ -1688,9 +1689,10 @@ let GPSK_OMEGA_CONTINUOUS = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Statement (2): the band of the SQUARE of the norm in a fundamental        *)
-(* domain of the principal ideles has finite measure (IDELE_FUNDAMENTAL_     *)
-(* DOMAIN_NORM_BAND_FINITE of FLT/idelefundomain.ml: square roots; omega     *)
-(* consists of ideles). The band of the kernel in terms of the norm.         *)
+(* domain of the principal ideles has finite measure                         *)
+(* (IDELE_FUNDAMENTAL_DOMAIN_NORM_BAND_FINITE of FLT/idelefundomain.ml:      *)
+(* square roots; omega consists of ideles). The band of the kernel in        *)
+(* terms of the norm.                                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSK_SQ_BAND = prove
@@ -3300,9 +3302,10 @@ let GPSK_KERNEL_REAL_INFSUM = prove
 (* The unfolding on the slab: for a slab domain s0 and an enumeration e of   *)
 (* GL2(k), the translates (e i)^-1 s0 fill the slab up to a null set, and    *)
 (* the integral over their union of a nonnegative function is the integral   *)
-(* over s0 of the series of its translates (FUNDAMENTAL_DOMAIN_SETLINTEGRAL_ *)
-(* IUNION_INV_SMUL_EQ_AND_SETINTEGRAL_EQ and FUNDAMENTAL_DOMAIN_IUNION_INV_  *)
-(* SMUL of FLT/fundomain.ml with H2 = {1}, R i = ((e i)A)^-1).               *)
+(* over s0 of the series of its translates                                   *)
+(* (FUNDAMENTAL_DOMAIN_SETLINTEGRAL_IUNION_INV_SMUL_EQ_AND_SETINTEGRAL_EQ    *)
+(* and FUNDAMENTAL_DOMAIN_IUNION_INV_SMUL of FLT/fundomain.ml with H2 =      *)
+(* {1}, R i = ((e i)A)^-1).                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSK_SLAB_ACTION = prove
@@ -3884,8 +3887,9 @@ let GPSK_BAND_MEASURABLE = prove
 (* ------------------------------------------------------------------------- *)
 (* The idele slice of the band set: for x in GL2(A_k) the set of z in omega  *)
 (* with alpha |z|^2 <= |det x| <= beta |z|^2 has the measure of the band     *)
-(* alpha <= |z|^2 <= beta (EXISTS_IDELE_FUNDAMENTAL_DOMAIN_NORM_SQ_BAND_     *)
-(* CONST of FLT/idelefundomain.ml).                                          *)
+(* alpha <= |z|^2 <= beta                                                    *)
+(* (EXISTS_IDELE_FUNDAMENTAL_DOMAIN_NORM_SQ_BAND_CONST of                    *)
+(* FLT/idelefundomain.ml).                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSK_BAND_SHIFT_ARITH = prove

@@ -1801,7 +1801,7 @@ let CBDANN2B_CT_REFLECTED_CONVOLUTION = prove
 (* sums (twice the unit, the indicator of diag(p,1)^-1, and rw(i+2) =        *)
 (* T' * rw(i+1) - q R' * rw i with T', R' the indicators of diag(p,1)^-1     *)
 (* and diag(p,p)^-1): the constant term of rw n is 1 at (-n,0) plus q^n at   *)
-(* (0,-n). (Induction in steps of two, as ANN_POWER_SUM_CT.)                 *)
+(* (0,-n). (Induction in steps of two.)                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDANN2B_CT_REFLECTED_POWER_SUMS = prove

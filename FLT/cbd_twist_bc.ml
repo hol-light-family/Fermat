@@ -12,7 +12,7 @@
 (*     n > 0 (roots on one embedding of each conjugate pair, real positive   *)
 (*     roots at the real embeddings)                                         *)
 (*                                                                           *)
-(* PART 2, GENERAL STATEMENTS OF FLT.                                        *)
+(* PART 2, GENERAL STATEMENTS.                                               *)
 (*   HECKE_CHARACTER_TWIST_POW          xi om^m is a Hecke character         *)
 (*   HECKE_CHARACTER_TWIST_FINITE_ORDER the twist of xi by an even power of  *)
 (*                                      a character of finite order is a     *)
@@ -57,7 +57,7 @@
 (* residue degree; the character is then read off by                         *)
 (* HECKE_CHARACTER_FACTOR_UNIFORMIZER_POWERS of FLT/heckechar.ml.            *)
 (*                                                                           *)
-(* Loading: the needs lines below are the first thirteen needs lines of      *)
+(* Loading: the needs lines below are the first fourteen needs lines of      *)
 (* FLT/cbd_defs.ml, in its order (FLT/heckechar.ml loaded before             *)
 (* FLT/cuspspectral.ml is a known trap). Used from them:                     *)
 (* FLT/heckechar.ml, eigensystem.ml, adele_basechange.ml,                    *)
@@ -278,7 +278,7 @@ let INFINITE_IDELE_ROOT_POSITIVE = prove
     MESON_TAC[]]);;
 
 (* ========================================================================= *)
-(* PART 2. GENERAL STATEMENTS OF FLT.                                        *)
+(* PART 2. GENERAL STATEMENTS.                                               *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)

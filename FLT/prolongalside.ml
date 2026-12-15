@@ -1,17 +1,3 @@
-(* ========================================================================= *)
-(* The Atkin-Lehner automorphism of the level N * q bar field swaps the      *)
-(* infinity side and the zero side of a place. Route: atkin_lehner_bar swaps *)
-(* j and j(q^q) (the legs of                                                 *)
-(* the geometric automorphism, GEOM_AUT_ATKIN_LEHNER_COMP_LEGS, with the     *)
-(* automorphism of EXISTS_IS_ATKIN_LEHNER_AUT_FULL_OF_PRIME_OF_NOT_DVD),     *)
-(* hence the two parameters t; orders and values move with the place.        *)
-(* Definitions: prolong_t_infty, prolong_t_zero, prolong_is_cuspidal_snd,    *)
-(* prolong_is_infty_side, prolong_is_zero_side (the j functions and the      *)
-(* first cuspidality are modular_jbar, modular_jnbar and                     *)
-(* place_spec_is_cuspidal). No overloads or infixes. Numeral priority: num,  *)
-(* pinned after the needs; real at the end; the interface is restored as     *)
-(* the last line.                                                            *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 5 theorems of this file is kept.     *)
 
 
@@ -305,10 +291,6 @@ let ATKIN_LEHNER_BAR_JBAR_JNBAR = prove
   DISCH_THEN(CONJUNCTS_THEN (MP_TAC o SPEC `modular_jbar (k0:B ring) hq`)) THEN
   ASM_SIMP_TAC[MODULAR_JBAR_IN_BASE_CHANGE; hecke_alpha_bar; hecke_beta_bar;
                LAURENT_QEXPAND_MODULAR_JBAR; PRIME_IMP_NZ; ATKIN_LEHNER_BAR]);;
-
-(* ------------------------------------------------------------------------- *)
-(* IS_ZERO_SIDE_ATKIN_LEHNER_BAR_IMAGE_IFF: a projection of the helper.      *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

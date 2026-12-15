@@ -7,16 +7,14 @@
 (*       psi(M) <= [F_0 : k(j)] for the field F_0 of Gamma_0(M) over a field *)
 (*       k in which M is not zero: k(j) lies in the full function field of   *)
 (*       X_0(M), of degree psi(M), which lies in F_0; the tower law.         *)
-(*   INDEX_LE_RELFINRANK_QEXP_FIELD_GAMMA0_GAMMAH_OF_CHAR_ZERO               *)
+(*   INDEX_GAMMAH_SUP_NEG_LE_DEGREE_QEXP_FIELD                               *)
 (*       over a field of characteristic 0, for a subgroup H of the units     *)
-(*       modulo M (a set of residues below M): the index of H.{+-1} in the   *)
-(*       units modulo M is at most [F_H : F_0]. Gamma_0(M) acts on F_H by    *)
-(*       automorphisms that fix F_0, an element acts trivially only if its   *)
-(*       lower right entry is in H.{+-1}, and a field has at most as many    *)
-(*       automorphisms over a subfield as its degree. The matrix form        *)
-(*       INDEX_GAMMAH_SUP_NEG_LE_DEGREE_QEXP_FIELD counts the cosets of      *)
-(*       Gamma_H'(M), H' = H.{+-1}, in Gamma_0(M); the two counts are equal  *)
-(*       (CARD_EQ_COSETS_GAMMAH_IN_GAMMA0).                                  *)
+(*       modulo M (a set of residues below M): the cosets of Gamma_H'(M),    *)
+(*       H' = H.{+-1}, in Gamma_0(M) are at most [F_H : F_0] in number.      *)
+(*       Gamma_0(M) acts on F_H by automorphisms that fix F_0, an element    *)
+(*       acts trivially only if its lower right entry is in H.{+-1}, and a   *)
+(*       field has at most as many automorphisms over a subfield as its      *)
+(*       degree.                                                             *)
 (*   FINRANK_ADJOIN_JQ_LBC_GAMMA1_EQ_INDEX                                   *)
 (*       over an algebraically closed field of characteristic 0 the degree   *)
 (*       of the field of Gamma_1(M) over k(j) is the index of +-Gamma_1(M):  *)
@@ -33,82 +31,67 @@ let mg_ig_index_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/modcurve_fullcpsi.ml";;
 type_invention_error := false;;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/mf_dazlevel.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_complex();;
 prioritize_num();;
 needs "FLT/qexpresfield_int.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_charpred.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/qexpresfield_gauss.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_num();;
 prioritize_complex();;
 prioritize_real();;
 needs "FLT/qexpresfield_fin.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_num();;
 prioritize_complex();;
 prioritize_real();;
 needs "FLT/jonehecke_opcomm.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_num();;
 prioritize_complex();;
 needs "FLT/modcurve_j1728places.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_complex();;
 prioritize_int();;
 prioritize_real();;
 prioritize_num();;
 needs "FLT/curvedifftrace.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/restrictscalars.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_num();;
 prioritize_complex();;
 needs "FLT/jonehyp.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_complex();;
 prioritize_int();;
 prioritize_real();;
 prioritize_num();;
 needs "FLT/curvecovers.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_num();;
 prioritize_complex();;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_complex();;
 prioritize_num();;
 needs "FLT/modcurve_jorderstab.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_num();;
 prioritize_int();;
 prioritize_complex();;
 needs "FLT/modcurve_periodparabolic.ml";;
-(* Priorities and flag as the file mg_ig_needs.ml set them at this place. *)
 type_invention_error := false;;
 type_invention_error := false;;
 needs "FLT/mg_g1_defs.ml";;

@@ -1,7 +1,4 @@
 (* ========================================================================= *)
-(* The inverse modular invariant over the p-local integers: integral          *)
-(* elements of Q(j) over the adjoined ring are in it, and every element of    *)
-(* Q(j) is a fraction of that ring.                                           *)
 (* No new definitions, overloads or infix. Numeral priority:                 *)
 (* num, pinned after the needs; prioritize_real at the end, then the         *)
 (* interface is restored.                                                     *)
@@ -234,12 +231,6 @@ let RAT_LOCALIZED_AT_VALUATION_SUBRING = prove
    [`subring_generated rational_field (rat_localized_at rational_field p)`;
     `rational_field`; `I:real->real`] DVR_FRACTIONS_VALUATION_SUBRING) THEN
   ASM_SIMP_TAC[IMAGE_I; CARRIER_SUBRING_GENERATED_SUBRING]);;
-
-(* ------------------------------------------------------------------------- *)
-(* MODULAR_JQ_INV_ADJOIN_INTEGRAL_FRACTION: with A = Z_(p)[1/j] inside       *)
-(* the Laurent field of Q, integral elements of Q(j) over A lie in A and     *)
-(* every element of Q(j) is b / s with b, s in A, s nonzero.                 *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

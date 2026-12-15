@@ -12,8 +12,6 @@
 (* at the T_l in the Hecke algebra away from sp                              *)
 (* (HECKE_RELATION_JZERO_CUSP_FORM).                                         *)
 (*                                                                           *)
-(* The variant of prove is that of FLT/mg_e_hecke_relation.ml.               *)
-(*                                                                           *)
 (* No new definitions. Numeral priority: num, pinned after the needs; the    *)
 (* interface is restored at the end.                                         *)
 (* ========================================================================= *)

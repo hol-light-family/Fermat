@@ -15,7 +15,7 @@
 (*                                                                           *)
 (* General lemmas (first section): an integral q-expansion is unique; the    *)
 (* image of the q-expansion of Delta does not depend on the series chosen    *)
-(* and is not 0; ratios of forms of one weight lie in F; j - c is not 0.     *)
+(* and is not 0; ratios of forms of one weight lie in F.                     *)
 (*                                                                           *)
 (* The texts are read under prioritize_num with type_invention_error on;     *)
 (* the interface is restored at the end.                                     *)

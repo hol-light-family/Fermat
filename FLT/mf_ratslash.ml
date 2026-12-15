@@ -9,7 +9,7 @@
 (* weights k are split by parity; an even k uses level-one forms with        *)
 (* integral q-expansion and constant term 1, an odd k first multiplies by    *)
 (* the hexagonal theta series (weight 1, Gamma1(3)); the denominators are    *)
-(* bounded by FLT/mf_qbounded.ml. The weight k is a num: negative weights    *)
+(* bounded. The weight k is a num: negative weights                          *)
 (* are dropped (there are no such forms here). The helpers RS_ are local     *)
 (* lets of the one let below.                                                *)
 (* ========================================================================= *)

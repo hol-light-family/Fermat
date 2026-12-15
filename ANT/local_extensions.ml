@@ -405,7 +405,7 @@ let LOCAL_EXTENSION_DEGREE = prove
   ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Bridges to the p-adic setting of the work files, which speak of the       *)
+(* Bridges to the p-adic setting of the files of FLT/, which speak of the    *)
 (* integral closure of the p-adic integers in a finite extension of Q_p.     *)
 (* ------------------------------------------------------------------------- *)
 

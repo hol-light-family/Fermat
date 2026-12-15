@@ -102,10 +102,10 @@
 (* the components); the series is the unordered sum over the orbit almost    *)
 (* everywhere (INFSUM_REINDEX_USUM), and (1) is applied to the orbit.        *)
 (*                                                                           *)
-(* Loading: FLT/fundomain.ml (the measure layer) and FLT/                    *)
-(* mf_analysis.ml (unordered sums). The file pins the numeral priorities     *)
-(* after its needs lines and restores the interface at its end; its text     *)
-(* loads with type_invention_error on.                                       *)
+(* Loading: FLT/fundomain.ml (the measure layer) and                         *)
+(* FLT/mf_analysis.ml (unordered sums). The file pins the numeral            *)
+(* priorities after its needs lines and restores the interface at its        *)
+(* end; its text loads with type_invention_error on.                         *)
 (* ========================================================================= *)
 
 let fundomain_unfold_saved_tie = !type_invention_error;;
@@ -398,8 +398,7 @@ let MEASURE_MEASURABLE_RESTRICT_IMP = prove
 (* ------------------------------------------------------------------------- *)
 (* The norm of the integral of a vector valued function is at most the       *)
 (* integral of its norm (the tree has this for complex functions only, in a  *)
-(* later file). The three helpers are those of FLT/measureusums.ml,          *)
-(* where they are local as well.                                             *)
+(* later file).                                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let MEASURE_INTEGRAL_NORM_LE =

@@ -14,40 +14,26 @@
 (* X0_FUNCTION_FIELD_FULL_RATIONAL_BASE_CHANGE: the base change along h from *)
 (* rational_field to a field k carries the full X_0 field over               *)
 (* rational_field to the one over k;                                         *)
-(* X0_FUNCTION_FIELD_FULL_BASE_CHANGE_LE: an intermediate field of k'((q))   *)
-(* over k' holding the images of the generators holds the base change;       *)
 (* LAURENT_BASE_CHANGE_QEXPAND: q-expansion carries the base change of f0    *)
 (* into that of f1 when it carries f0 into f1. It also needs                 *)
 (* FLT/modcurve_x0.ml.                                                       *)
 (*                                                                           *)
-(* Statements:                                                               *)
-(* MODULAR_POLYNOMIAL_DATA_NATDEGREE_COEFF_LE,                               *)
-(* MODULAR_POLYNOMIAL_DATA_EQ_OF_PRIME and MODULAR_POLYNOMIAL_DATA_EQ_ALL:   *)
+(* Statement:                                                                *)
+(* MODULAR_POLYNOMIAL_DATA_NATDEGREE_COEFF_LE:                               *)
 (* integer coefficients c a b, zero outside a, b <= m, monic of degree       *)
 (* dedekind_psi N in the outer variable, with Phi(j, j(q^N)) = 0 over Q are  *)
 (* the coefficients of modular_polynomial N                                  *)
 (* (MODULAR_POLYNOMIAL_DATA_CX_COEFF, by the q-expansion of j on the upper   *)
 (* half plane and MODULAR_POLYNOMIAL_MINIMAL), so they vanish for b > p + 1  *)
-(* when N = p is prime and they are unique. It also needs                    *)
-(* FLT/modcurve_jqsum.ml and FLT/mf_modpolysym.ml.                           *)
+(* when N = p is prime. It also needs FLT/modcurve_jqsum.ml and              *)
+(* FLT/mf_modpolysym.ml.                                                     *)
 (*                                                                           *)
-(* Statements:                                                               *)
-(* MODULAR_POLYNOMIAL_DATA_NONEMPTY,                                         *)
-(* MODULAR_POLYNOMIAL_DATA_NONEMPTY_SQUAREFREE and                           *)
-(* MODULAR_POLYNOMIAL_DATA_PHI_UNIQUE_PRIME: for N > 0 the integer           *)
+(* Statement:                                                                *)
+(* MODULAR_POLYNOMIAL_DATA_NONEMPTY: for N > 0 the integer                   *)
 (* coefficients of modular_polynomial N with m = N * dedekind_psi N are      *)
 (* modular polynomial data (MODULAR_POLYNOMIAL_DATA_COMPLEX_ID gives Phi(j,  *)
 (* j(q^N)) = 0 over C by the q-expansion of j and MODULAR_POLYNOMIAL_ROOT,   *)
-(* and MODULAR_POLYNOMIAL_DATA_RATIONAL_OF_COMPLEX brings it down to Q), so  *)
-(* such data exist for squarefree N, and for N = p prime they are unique.    *)
-(*                                                                           *)
-(* Statement:                                                                *)
-(* MODULAR_POLYNOMIAL_DATA_DIAG_LEADING_UNIT: for 2 <= N not a square, the   *)
-(* diagonal Phi(x,x) of modular polynomial data has leading coefficient 1 or *)
-(* -1. By the local QP189_MP_DIAG: at z = i n the product over hnf_prim N    *)
-(* of j(z) - j(Mz), each factor times its larger q, tends to +/-1, while     *)
-(* Phi_N(j,j) q^D tends to the leading coefficient, so the norms force norm  *)
-(* 1 (QEXPANSION_LIMIT, LIM_CPRODUCT, NORM_CPRODUCT; no new constants).      *)
+(* and MODULAR_POLYNOMIAL_DATA_RATIONAL_OF_COMPLEX brings it down to Q).     *)
 (*                                                                           *)
 (* Statement:                                                                *)
 (* MODULAR_POLYNOMIAL_DATA_MINPOLY_JQN: for modular polynomial data c, m of  *)
@@ -56,14 +42,6 @@
 (* polynomial of j(q^N) over K when it is irreducible over K: it is monic of *)
 (* degree dedekind_psi N with root j(q^N) (MINIMAL_POLYNOMIAL_UNIQUE; no new *)
 (* constants).                                                               *)
-(*                                                                           *)
-(* Statements:                                                               *)
-(* LAURENT_QEXPAND_MODULAR_JQ_TRANSCENDENTAL: j(q^N) is transcendental over  *)
-(* Q; MODULAR_POLYNOMIAL_DATA_INTEGRAL_JQN: j(q^N) is integral over K =      *)
-(* Q(j); MODULAR_POLYNOMIAL_DATA_FINRANK_ADJOIN_JQN: under the hypotheses of *)
-(* MODULAR_POLYNOMIAL_DATA_MINPOLY_JQN, the degree over K of the field       *)
-(* K(j(q^N)) generated in Q((q)) by K and j(q^N) is dedekind_psi N           *)
-(* (EXTENSION_DEGREE_SIMPLE). No new constants.                              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 22 of the 31 theorems of this file are kept.  *)
 
@@ -266,15 +244,6 @@ let LAURENT_QEXPAND_CONST = prove
     ASM_SIMP_TAC[MC_INT_DIV_LMUL] THEN
     COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
     ASM_MESON_TAC[INT_MUL_RZERO]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* LAURENT_QEXPAND_MODULAR_JQ_TRANSCENDENTAL: for N > 0, j(q^N) is           *)
-(* transcendental over Q. Proof: laurent_qexpand N is a ring monomorphism    *)
-(* of the field Q((q)) (FIELD_RING_HOMOMORPHISM_MONOMORPHISM) that fixes     *)
-(* the constants (LAURENT_QEXPAND_CONST), so j(q^N) is algebraic over Q      *)
-(* iff j is (ALGEBRAIC_OVER_MONOMORPHIC_IMAGE, ALGEBRAIC_OVER_EQ_EQ), and    *)
-(* j is not (MODULAR_JQ_TRANSCENDENTAL_RAT).                                 *)
-(* ------------------------------------------------------------------------- *)
 
 let LAURENT_QEXPAND_QEXPAND = prove
  (`!(k:A ring) d n z.
@@ -1495,10 +1464,6 @@ let MODULAR_POLYNOMIAL_DATA_CX_COEFF =
      [ASM_SIMP_TAC[]; ALL_TAC] THEN
     ONCE_REWRITE_TAC[GSYM COMPLEX_SUB_0] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
     ASM_ARITH_TAC);;
-
-(* ------------------------------------------------------------------------- *)
-(* The modular polynomial data is unique.                                    *)
-(* ------------------------------------------------------------------------- *)
 
 let MODULAR_POLYNOMIAL_DATA_NATDEGREE_COEFF_LE = prove
  (`!p (c:num->num->int) m.

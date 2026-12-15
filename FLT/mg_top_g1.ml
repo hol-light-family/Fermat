@@ -530,12 +530,5 @@ let JONE_EIGENFORM_GALOIS_REP =
   MAP_EVERY MG_TP_EXISTS_TAC ["rb"; "ha"] THEN ASM_REWRITE_TAC[] THEN
   MG_TP_EXISTS_TAC "rc" THEN ASM_REWRITE_TAC[]);;
 
-(* ------------------------------------------------------------------------- *)
-(* At a level where J_1(M) is trivial there is no eigenform of weight 2: an  *)
-(* eigenform has a point (the theorem on the point of an eigenform, used at  *)
-(* p = 2, the ring of integers and all primes excepted), and a group with a  *)
-(* point is not trivial. So the statement above is empty at these levels.    *)
-(* ------------------------------------------------------------------------- *)
-
 the_interface := mg_top_g1_saved_interface;;
 type_invention_error := mg_top_g1_saved_tie;;

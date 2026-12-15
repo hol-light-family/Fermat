@@ -1918,10 +1918,8 @@ let RADON_MEASURE_DENSITY_CONTINUOUS_POS = prove
 
 (* ------------------------------------------------------------------------- *)
 (* General: for a Haar measure m and mutually inverse automorphisms f, g     *)
-(* that are homeomorphisms (second countable space), g scales the            *)
-(* measure of every subset by inv(haar_modulus f) (promoted copy of the      *)
-(* local HU_TF_HMG of FLT/tatelocal_mulhaar.ml; original TF_HMG of           *)
-(* FLT/tatelocal_fourier.ml).                                                *)
+(* that are homeomorphisms (second countable space), g scales the measure of *)
+(* every subset by inv(haar_modulus f).                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let HAAR_MEASURE_AUTOMORPHISM_INVERSE_IMAGE_SCALE = prove
@@ -1992,9 +1990,7 @@ let HAAR_MEASURE_AUTOMORPHISM_INVERSE_IMAGE_SCALE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* General: under the same hypotheses the pushforward of m by f is the       *)
-(* scaled measure inv(haar_modulus f) m (promoted copy of the local          *)
-(* HU_TF_PUSH of FLT/tatelocal_mulhaar.ml; original TF_PUSH of               *)
-(* FLT/tatelocal_fourier.ml).                                                *)
+(* scaled measure inv(haar_modulus f) m.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let HAAR_MEASURE_PUSHFORWARD_AUTOMORPHISM_SCALE = prove
@@ -2043,10 +2039,8 @@ let HAAR_MEASURE_PUSHFORWARD_AUTOMORPHISM_SCALE = prove
     ASM_SMT_TAC[MEASURE_SETS_SUBSET_CARRIER; MEASURE_FINITE_IMP_SETS]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* General: scaling a measure by c > 0 keeps measurability and               *)
-(* integrability and multiplies real integrals by c (promoted copy of the    *)
-(* local HU_SC of FLT/tatelocal_mulhaar.ml; original TF_SC of                *)
-(* FLT/tatelocal_fourier.ml).                                                *)
+(* General: scaling a measure by c > 0 keeps measurability and integrability *)
+(* and multiplies real integrals by c.                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let MEASURE_SCALE_MEASURABLE_INTEGRAL =
@@ -2126,9 +2120,8 @@ let MEASURE_SCALE_MEASURABLE_INTEGRAL =
 
 (* ------------------------------------------------------------------------- *)
 (* General: if f pushes m forward to c m and g o f = c g on an invariant     *)
-(* measurable set e, the integrals of g times the indicators of              *)
-(* {x IN e | f x IN t} and of t agree for t SUBSET e (promoted copy of       *)
-(* the local HU_PUSH_KEY of FLT/tatelocal_mulhaar.ml).                       *)
+(* measurable set e, the integrals of g times the indicators of {x IN e | f  *)
+(* x IN t} and of t agree for t SUBSET e.                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let PUSHFORWARD_SCALE_INDICATOR_INTEGRAL_INVARIANT = prove
@@ -2217,9 +2210,7 @@ let PUSHFORWARD_SCALE_INDICATOR_INTEGRAL_INVARIANT = prove
 
 (* ------------------------------------------------------------------------- *)
 (* General: under the same hypotheses with g > 0 measurable on e, the        *)
-(* density measure of m restricted to e with density g is invariant under    *)
-(* f (promoted copy of the local HU_DENS_PUSH of                             *)
-(* FLT/tatelocal_mulhaar.ml).                                                *)
+(* density measure of m restricted to e with density g is invariant under f. *)
 (* ------------------------------------------------------------------------- *)
 
 let PUSHFORWARD_DENSITY_RESTRICT_INVARIANT = prove

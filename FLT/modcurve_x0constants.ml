@@ -1,16 +1,14 @@
 (* ========================================================================= *)
-(* The function field x0_function_field k n = k(j, j_n) of X_0(n) inside     *)
-(* the Laurent series k((q)): its constants are k when k is perfect, and it  *)
-(* is a curve over k (so it has principal divisors) when j_n is separable    *)
-(* over k(j).                                                                *)
+(* The function field x0_function_field k n = k(j, j_n) of X_0(n) inside the *)
+(* Laurent series k((q)): its constants are k when k is perfect, and it is a *)
+(* curve over k when j_n is separable over k(j).                             *)
 (*                                                                           *)
 (* Routes: the q-adic place of k(j, j_n) has degree 1                        *)
 (* (LAURENT_QADIC_PLACE_DEGREE, j of order -1), so CURVE_CONSTANTS_BASE      *)
 (* with X0_FUNCTION_FIELD_HAS_PRINCIPAL_DIVISORS_PERFECT gives the           *)
 (* constants; j is transcendental and k(j, j_n) is finite and separable      *)
 (* over k(j) (X0_FUNCTION_FIELD_FINITE_SEPARABLE_OVER_JQ), so                *)
-(* CURVE_OVER_TRANSCENDENTAL gives the curve, whose first conjunct is the    *)
-(* principal-divisor property.                                               *)
+(* CURVE_OVER_TRANSCENDENTAL gives the curve.                                *)
 (*                                                                           *)
 (* That the constants are the base field is curve_lspace (k,l) h frag_0 =    *)
 (* IMAGE h (ring_carrier k), as in FLT/curvecurve.ml; the separability of    *)
@@ -76,7 +74,7 @@ REPEAT STRIP_TAC THEN
 (* X_0(n) as a curve when j_n is separable over k(j).                        *)
 (* ------------------------------------------------------------------------- *)
 
-(* The curve property and its principal-divisor conjunct.                    *)
+(* The curve property.                                                       *)
 
 let X0_FUNCTION_FIELD_CURVE_OVER_SEPARABLE = prove
  (`!(k:A ring) n.

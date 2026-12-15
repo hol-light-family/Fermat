@@ -820,8 +820,7 @@ let EC_MINDISC_INTEGRAL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Tools: the discriminant over Q in terms of the coefficients               *)
-(* (TFF_DISC_RAT, for the Frey curve) and TNA_PMULT_TAC (used by             *)
-(* tamagawa.ml).                                                             *)
+(* (TFF_DISC_RAT, for the Frey curve) and TNA_PMULT_TAC.                     *)
 (* ------------------------------------------------------------------------- *)
 
 let TFF_DISC_RAT = prove

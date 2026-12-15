@@ -1,16 +1,13 @@
 (* ========================================================================= *)
-(* Semistable flatness and the Frey flatness statement, from the series      *)
-(* identities of the Tate curve (H11 below: TATE_SERIES_IDENTITIES of        *)
-(* FLT/localfield_tate.ml):                                                  *)
+(* Semistable flatness, from the series identities of the Tate curve (H11    *)
+(* below: TATE_SERIES_IDENTITIES of FLT/localfield_tate.ml):                 *)
 (*                                                                           *)
 (*   H11 gives the Kummer step for its one-variable Tate series a4 = -5 s_3  *)
 (*   and a6 = -(5 s_3 + 7 s_5)/12 (TATE_H11_KUMMER_FLAT, TATE_KUMMER_FLAT at *)
 (*   the explicit series)                                                    *)
 (*   for a curve over Z semistable and peu ramifiee at an odd prime p,       *)
-(*   E[p](c) is flat over Z_p (EC_FLAT_GALOIS_MODULE_SEMISTABLE), rho_{E,p}  *)
-(*   is flat at p (EC_GALOIS_REP_FLAT_AT_SEMISTABLE, the Frey flatness       *)
-(*   statement), also along a base change of the coefficients                *)
-(*   (EC_GALOIS_REP_FLAT_AT_SEMISTABLE_BASE_CHANGE); the theorems of         *)
+(*   rho_{E,p} is flat at p along a base change of the coefficients          *)
+(*   (EC_GALOIS_REP_FLAT_AT_SEMISTABLE_BASE_CHANGE); the theorem of          *)
 (*   ecflatsemi.ml with the Kummer step discharged                           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 10 of the 12 theorems of this file are kept.  *)
@@ -347,7 +344,7 @@ let TATE_H11_KUMMER_FLAT = prove
   REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The statements.                                                           *)
+(* The statement.                                                            *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
@@ -381,7 +378,8 @@ let HXC_H11_TAC th =
   REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;;
 
 (* ------------------------------------------------------------------------- *)
-(* G4. The same along a base change F_p -> kk of the coefficients.           *)
+(* G4. rho_{E,p} is flat at p along a base change F_p -> kk                  *)
+(* of the coefficients.                                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let EC_GALOIS_REP_FLAT_AT_SEMISTABLE_BASE_CHANGE = prove

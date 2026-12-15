@@ -21,17 +21,14 @@
 (* Since t = q/w lies in J, the points are those of the parameters w of O    *)
 (* with q/w in J: in a valued field the annulus |q| < |w| <= 1.              *)
 (*                                                                           *)
-(*   TATE_CURVE_DISC   the discriminant of E_q is q times a unit of O;       *)
 (*   TATE_POINT_CURVE  P(w) is a point of E_q for q = w t <> 0;              *)
 (*   TATE_POINT_ADD    P(u) + P(v) = P(u v) for q = u v s, s in J;           *)
-(*   TATE_POINT_NEG    P(q/w) = -P(w) for w and q/w in J;                    *)
-(*   TATE_POINT_UNIT_NEG  P(1/w) = -P(w) for a unit w of O.                  *)
+(*   TATE_POINT_NEG    P(q/w) = -P(w) for w and q/w in J.                    *)
 (*                                                                           *)
-(* Proofs: the evaluation theorems TATE_EVAL_DISC, TATE_EVAL_CURVE,          *)
-(* TATE_EVAL_ADD and TATE_EVAL_NEG of Elliptic/ectateeval.ml, which hold     *)
-(* for any series with the identities (I1)-(I3) as antecedents, at the       *)
-(* series above, for which the identities are TATE_SERIES_IDENTITIES of      *)
-(* FLT/tateidentities.ml.                                                    *)
+(* Proofs: the evaluation theorems TATE_EVAL_CURVE, TATE_EVAL_ADD and        *)
+(* TATE_EVAL_NEG of Elliptic/ectateeval.ml, which hold for any series with   *)
+(* the identities (I1)-(I3) as antecedents, at the series above, for which   *)
+(* the identities are TATE_SERIES_IDENTITIES.                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 15 of the 18 theorems of this file are kept.  *)
 
@@ -218,7 +215,7 @@ let TATE_LAW_EVAL (th:thm) : thm =
       pick "a4q" `tate_a4_qseries` @ pick "a6q" `tate_a6_qseries`) tha);;
 
 (* ------------------------------------------------------------------------- *)
-(* The discriminant, the points, the addition theorem and the inversion.     *)
+(* The points, the addition theorem and the inversion.                       *)
 (* ------------------------------------------------------------------------- *)
 
 let TATE_POINT_CURVE = prove
@@ -256,8 +253,7 @@ let TATE_POINT_NEG = prove
   MATCH_ACCEPT_TAC(TATE_LAW_EVAL TATE_EVAL_NEG));;
 
 (* ------------------------------------------------------------------------- *)
-(* The group of E_q, the point at infinity, and the inverse of the point of  *)
-(* a unit.                                                                   *)
+(* The group of E_q and the point at infinity.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let TATE_POINT_EQ_NONE = prove

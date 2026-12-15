@@ -19,8 +19,7 @@
 (* 4. The q-expansion of a form of level one and weight 12 m with            *)
 (*    coefficients in a subring R of the complex numbers is P(j) Delta^m     *)
 (*    with a polynomial P of degree at most m over R                         *)
-(*    (LEVEL_ONE_FORM_SERIES_POLY_JQ; over R = C this is the theorem         *)
-(*    EXISTS_POLYNOMIAL_QEXPANSION_EQ_JQ_MUL_OF_LEVEL_ONE): the function is  *)
+(*    (LEVEL_ONE_FORM_SERIES_POLY_JQ): the function is                       *)
 (*    a polynomial in j times Delta^m, the series are equal by uniqueness,   *)
 (*    and P(j) = S j^m / E4^(3m) has its coefficients in R.                  *)
 (*                                                                           *)
@@ -710,11 +709,6 @@ let LEVEL_ONE_FORM_SERIES_POLY_JQ = prove
   DISCH_TAC THEN DISCH_TAC THEN
   MATCH_MP_TAC LAURENT_COEFF_MUL_SUBRING THEN EXISTS_TAC `2 * m` THEN
   ASM_SIMP_TAC[FIELD_COMPLEX_RING; RING_MUL; RING_POW]);;
-
-(* ------------------------------------------------------------------------- *)
-(* A form of level one and weight 12 m: its q-expansion is P(j) Delta^m for  *)
-(* a complex polynomial P of degree at most m.                               *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_ig_jint_saved_interface;;
 type_invention_error := mg_ig_jint_saved_tie;;

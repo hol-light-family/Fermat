@@ -3,10 +3,8 @@
 (* Gamma_H(N) WITH COEFFICIENTS IN A MODULE OF GL2(Z/m), in the notions      *)
 (* (hcoh_h1_space, hcoh_h1 of FLT/cohtransferhecke.ml) and the notions       *)
 (* of FLT/ml_aut_defs.ml (ml_coeff_module, ml_h1_coeff, ml_hecke_coeff,      *)
-(* ml_coeff_eigen). The five main statements:                                *)
+(* ml_coeff_eigen). The four main statements:                                *)
 (*                                                                           *)
-(*   ML_COEFF_CONST    the trivial module k: a system occurs in H^1 with     *)
-(*                     coefficients iff it occurs in Hom(Gamma_H(N), k)      *)
 (*   ML_COEFF_MIDDLE   0 -> v1 -> v2 -> v3 -> 0: a system of v2 occurs in    *)
 (*                     v1 or in v3                                           *)
 (*   ML_COEFF_SUB      a non-Eisenstein system of v1 occurs in v2            *)
@@ -35,18 +33,14 @@
 (* sum of the maximal ideal times X and the images of the T_l - c(l)         *)
 (* (Nakayama and a noetherian induction, section 1); X modulo the maximal    *)
 (* ideal embeds in H^1 of the reduction, and the first lemma applies to the  *)
-(* image. ML_COEFF_CONST: for the trivial action the classes are singletons  *)
-(* of homomorphisms; the Hecke operator of hcoh_h1 (right cosets, chosen     *)
-(* representatives) and cohcarrier_hecke_t (left cosets, the transfer        *)
-(* element) agree, by the section of the right cosets made of the inverses   *)
-(* of the left coset representatives.                                        *)
+(* image.                                                                    *)
 (*                                                                           *)
 (* ML_COEFF_TWIST: on the level group (determinant 1) the twisted action is  *)
 (* the original one, and the twisted T_l is eps(l) T_l. In ML_COEFF_REDUCE   *)
 (* the module vm is read over the valuation ring by restriction of scalars.  *)
 (*                                                                           *)
-(* Sections 1 and 2a hold general lemmas (modules, crossed homomorphisms,    *)
-(* cosets). No new constant; two tactics (MLCOEFF_ASM_REWRITE_TAC,           *)
+(* Sections 1 and 2a hold general lemmas (modules and crossed                *)
+(* homomorphisms). No new constant; two tactics (MLCOEFF_ASM_REWRITE_TAC,    *)
 (* MLCOEFF_ASM_SIMP_TAC). It pins the numeral                                *)
 (* priorities after its needs lines and restores the interface at its end.   *)
 (*                                                                           *)
@@ -57,9 +51,8 @@
 (*   ml_aut_defs.ml       the constants ml_coeff_module, ml_coeff_eigen; its *)
 (*                        own needs lines bring the H^1 with                 *)
 (*                        coefficients and the level groups                  *)
-(*                        (HCOH_H1_C_TOP_COMMUTE of cohdclasscomm.ml,        *)
-(*                        COHCARRIER_INDEX_GAMMA_H_UPPER_PRIME of            *)
-(*                        cohindex.ml)                                       *)
+(*                        (HCOH_H1_C_TOP_COMMUTE of cohdclasscomm.ml)        *)
+(*   cohcarrier_base.ml   COHCARRIER_INDEX_GAMMA_H_UPPER_PRIME               *)
 (* In this order a fresh load reads every file under the numeral priorities  *)
 (* of a fresh load of the needs line that brings it.                         *)
 (* ========================================================================= *)
@@ -2687,7 +2680,7 @@ let MLCOEFF_GAMMA_H_CARRIER = prove
   MATCH_MP_TAC COHCARRIER_GAMMA_H_SUBGROUP THEN ASM_REWRITE_TAC[]);;
 
 (* Reduction mod m is a homomorphism from any subgroup of SL2(Z) to          *)
-(* GL2(Z/m) (the local lemma gc317_redhom of cohshapirohecke.ml).            *)
+(* GL2(Z/m).                                                                 *)
 let MLCOEFF_RED_HOMOMORPHISM = prove
  (`!m (s:int^2^2->bool).
         group_homomorphism
@@ -3163,7 +3156,7 @@ let MLCOEFF_H1_NOETHERIAN = prove
     ASM_REWRITE_TAC[]]);;
 
 (* ========================================================================= *)
-(* 5. The five theorems. First the data of T_l on H^1 with                   *)
+(* 5. The four theorems. First the data of T_l on H^1 with                   *)
 (* coefficients, for a prime l not dividing N m.                             *)
 (* ========================================================================= *)
 

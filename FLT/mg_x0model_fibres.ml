@@ -23,8 +23,6 @@
 (* - CHART_FIBRE_DISC: degree, pointwise and a function z regular on d with  *)
 (*   r z of order 1 at y give the disc: z maps d one to one ONTO the         *)
 (*   maximal ideal (the clause H5 of a covering);                            *)
-(* - CHART_FIBRE_SEMICONTINUITY: regularity and such a z give                *)
-(*   ord_y (r g) <= the sum over d of ord_P g for g regular on d;            *)
 (* - CHART_FIBRE_ONE_SIDED: a degree law for the common units of two         *)
 (*   prolongations and for one function u gives the degree law for all       *)
 (*   units of the first (cusps);                                             *)

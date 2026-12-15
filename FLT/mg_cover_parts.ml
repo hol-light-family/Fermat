@@ -51,10 +51,8 @@
 (*     (sg,tg) is INERTIAL: it preserves the absolute value and fixes the    *)
 (*     residue map of v, the integers and residue maps of the two charts and *)
 (*     their domains and place maps, it maps every annulus to itself and     *)
-(*     KEEPS THE DEPTH abv (t1 e (P)) of its places. It is                   *)
-(*     curve_cover_inertial of FLT/mg_cover_defs.ml with "the depth is       *)
-(*     kept" in the place of "sg (t1 e) = t1 e": a condition that does not   *)
-(*     depend on the choice of the annulus parameters.                       *)
+(*     KEEPS THE DEPTH abv (t1 e (P)) of its places: a condition that does   *)
+(*     not depend on the choice of the annulus parameters.                   *)
 (*                                                                           *)
 (* The needs lines, with a constant that needs each:                         *)
 (*   FLT/mg_cover_defs.ml   curve_cover_good_class                           *)
@@ -219,8 +217,7 @@ let IN_CURVE_COVER_FINPART = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The inclusions: the toric part lies in the finite part; the finite part   *)
-(* lies in the extending part when the elements of ig fix the class 0; the   *)
-(* toric part at the level 0 is empty.                                       *)
+(* lies in the extending part when the elements of ig fix the class 0.       *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_COVER_TORIC_SUBSET_FIN = prove

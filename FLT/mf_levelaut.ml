@@ -1,27 +1,7 @@
-(* ========================================================================= *)
-(* Level automorphisms at full level: conjugated slashes.                    *)
-(*                                                                           *)
-(* full_level_conj_slash k m A f: the slash of weight k by [a, b / m; m c,   *)
-(* d] for A = [a, b; c, d] in SL2(Z). full_level_is_level_aut_at l n zt m    *)
-(* N0 H A K aut: aut sends the images in l((q)) of the ratios f / g of       *)
-(* forms for                                                                 *)
-(* gammaH N0 H with integral q-expansions to the ratios of their             *)
-(* conjugated slashes by A.                                                  *)
-(*                                                                           *)
-(* FULL_LEVEL_IS_LEVEL_AUT_AT_NEG_IFF:                                       *)
-(* A and -A give the same property when 1 IN H.                              *)
-(* FULL_LEVEL_VAL_NEG_NATCAST_POS_AND_MIN_NE_OF_COPRIME:                     *)
-(* the residues of -q and -q - g l modulo q l.                               *)
-(* The file needs FLT/modcurve_x1.ml then FLT/mf_gammah.ml.                  *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 9 theorems of this file is kept.     *)
 
 needs "FLT/modcurve_x1.ml";;
 needs "FLT/mf_gammah.ml";;
-
-(* ------------------------------------------------------------------------- *)
-(* Negated forms and their integral q-expansions.                            *)
-(* ------------------------------------------------------------------------- *)
 
 let INT_SERIES_C_IN_CARRIER =
   let fin1 = prove

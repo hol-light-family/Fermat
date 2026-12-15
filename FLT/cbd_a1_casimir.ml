@@ -138,9 +138,9 @@ let CONTINUOUS_MAP_NORM_BOUNDED_ON_COMPACT = prove
   REWRITE_TAC[BOUNDED_POS; FORALL_IN_IMAGE]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The integral for a Haar measure of a left translate (the lemma HAAR_      *)
-(* MEASURE_INTEGRAL_LEFT_TRANSLATE of FLT/cbd_real_twistedorb.ml, which      *)
-(* is outside the needs of this file).                                       *)
+(* The integral for a Haar measure of a left translate (the lemma            *)
+(* HAAR_MEASURE_INTEGRAL_LEFT_TRANSLATE of FLT/cbd_real_twistedorb.ml,       *)
+(* which is outside the needs of this file).                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let A1C_HAAR_INTEGRAL_LEFT_TRANSLATE = prove
@@ -770,8 +770,9 @@ let HAAR_INTEGRAL_FLOW_TRANSPOSE_2 = prove
 (* its flows.                                                                *)
 (* ========================================================================= *)
 
-(* The chosen measure is a Haar measure (CR_ARCH_HAAR_GL2 of FLT/            *)
-(* cbd_real_adelic.ml, which is outside the needs of this file).             *)
+(* The chosen measure is a Haar measure (CR_ARCH_HAAR_GL2 of                 *)
+(* FLT/cbd_real_adelic.ml, which is outside the needs of this                *)
+(* file).                                                                    *)
 
 let A1C_ARCH_HAAR_GL2 = prove
  (`!k:A ring.
@@ -806,8 +807,8 @@ let A1C_PLACE_EMBEDDING = prove
   ASM_REWRITE_TAC[NOT_IN_EMPTY]);;
 
 (* The inclusion is a matrix over the infinite adeles, and invertible if the *)
-(* complex matrix is (after ARCH_ROW_ISOMETRY0_INCL_IN_GL, FLT/              *)
-(* convantiinvol.ml).                                                        *)
+(* complex matrix is (after ARCH_ROW_ISOMETRY0_INCL_IN_GL,                   *)
+(* FLT/convantiinvol.ml).                                                    *)
 
 let A1C_INCL_MATRIX = prove
  (`!(k:A ring) w (c:complex^2^2).
@@ -1544,10 +1545,7 @@ let A1C_LD2_CONTINUOUS = prove
 (* ========================================================================= *)
 (* Three lemmas on vector derivatives of complex functions of a real         *)
 (* variable: a perturbation that is o(t - a), a mean value bound, the        *)
-(* derivative along the diagonal of a function of two variables (the last    *)
-(* two are local lemmas of the proof of                                      *)
-(* ISARCHTESTFACTOR_OF_FORALL_EQ_INTEGRAL_SNOC,                              *)
-(* FLT/archsplitmatch.ml).                                                   *)
+(* derivative along the diagonal of a function of two variables.             *)
 (* ========================================================================= *)
 
 let HAS_VECTOR_DERIVATIVE_PERTURB = prove
@@ -1827,8 +1825,9 @@ let A1C_LINE_DIR_SCALE = prove
   ASM_REWRITE_TAC[COMPLEX_MUL_LID] THEN COND_CASES_TAC THEN
   REWRITE_TAC[CNJ_MUL; CNJ_CX; COMPLEX_MUL_LID; COMPLEX_MUL_RZERO]);;
 
-(* The local Lipschitz bound of a member of a class (ARCH_LINE_DERIV_LOCAL_  *)
-(* LIPSCHITZ, FLT/archsmooth.ml) for perturbations at the place w.           *)
+(* The local Lipschitz bound of a member of a class                          *)
+(* (ARCH_LINE_DERIV_LOCAL_LIPSCHITZ, FLT/archsmooth.ml) for                  *)
+(* perturbations at the place w.                                             *)
 
 let A1C_FAMILY_LIPSCHITZ = prove
  (`!(k:A ring) w d q (x:a1c_gi).
@@ -6325,23 +6324,25 @@ let A1C_TRANSLATE_CONTINUOUS = prove
 (*                                                                           *)
 (* For y in GL2 of the infinite adeles let hy y be an idele of m as in       *)
 (* A1L_ARCH_PAIR (finite part 1, the determinant of y at the first embedding *)
-(* above every place and 1 at the second). The vector of THETA_WEIL_LIFT_    *)
-(* ARCH at y is the vector of the datum moved by the pair (embedded y,hy y)  *)
-(* (A1E_ARCH_VECTOR); hy is continuous into the ideles (A1E_ARCH_IDELE_      *)
-(* CONTINUOUS, from A1C_ARCH_IDELE_COMPONENT above), so the product of a     *)
-(* fixed pair with (embedded y,hy y) is continuous into the pairs (A1E_PAIR_ *)
-(* CONTINUOUS). The lift at gg times the embedded y is the product of the    *)
-(* absolute values of the determinants times the sum over the transversal    *)
+(* above every place and 1 at the second). The vector of                     *)
+(* THETA_WEIL_LIFT_ARCH at y is the vector of the datum moved by the pair    *)
+(* (embedded y,hy y) (A1E_ARCH_VECTOR); hy is continuous into the ideles     *)
+(* (A1E_ARCH_IDELE_CONTINUOUS, from A1C_ARCH_IDELE_COMPONENT above), so the  *)
+(* product of a fixed pair with (embedded y,hy y) is continuous into the     *)
+(* pairs (A1E_PAIR_CONTINUOUS). The lift at gg times the embedded y is the   *)
+(* product of the absolute values of the determinants times the sum over the *)
+(* transversal                                                               *)
 (* of the lifts of that vector at gg diag(t,1) (A1E_LIFT_ARCH); a term is 0  *)
-(* or the lift on the pairs at a pair that does not depend on y (A1E_TERM_   *)
-(* INTEGRAL), which is a class average of theta sums. The integral over y    *)
-(* goes inside the theta sum by THWH_MEASURE_INTEGRAL_USUM on the Haar       *)
-(* measure restricted to c, with the bound of the partial sums on the        *)
+(* or the lift on the pairs at a pair that does not depend on y              *)
+(* (A1E_TERM_INTEGRAL), which is a class average of theta sums. The integral *)
+(* over y goes inside the theta sum by THWH_MEASURE_INTEGRAL_USUM on the     *)
+(* Haar measure restricted to c, with the bound of the partial sums on the   *)
 (* compact image of c in the pairs (A1E_THETA_SUM_INTEGRAL), and inside the  *)
 (* class average by Fubini on the product of the band of the fundamental     *)
 (* domain and the group, where the kernel is continuous and bounded by       *)
-(* THLF_PAIRS_BOUND (A1E_CLASS_AVERAGE_INTEGRAL, MEASURE_INTEGRAL_FUBINI_    *)
-(* DOMINATED). A1E_PAIR_INTEGRAL joins the two for the lift on the pairs.    *)
+(* THLF_PAIRS_BOUND (A1E_CLASS_AVERAGE_INTEGRAL,                             *)
+(* MEASURE_INTEGRAL_FUBINI_DOMINATED). A1E_PAIR_INTEGRAL joins the two for   *)
+(* the lift on the pairs.                                                    *)
 (* No statement of FLT/cbd_a1_lift.ml or                                     *)
 (* FLT/cbd_a1_weilcasimir.ml is used, only general lemmas of                 *)
 (* FLT/cbd_a1_lift.ml.                                                       *)

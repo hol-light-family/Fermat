@@ -8,9 +8,7 @@
 (* integers (MODULE_HOMOMORPHISM_EXTEND_DIVISIBLE, by the maximal condition  *)
 (* of a Noetherian module). Here the module is arbitrary and the maximal     *)
 (* extension comes from Zorn's lemma (ZL_SUBSETS_UNIONS_NONEMPTY of          *)
-(* Library/wo.ml) on the graphs of the partial homomorphisms, as in          *)
-(* CHARACTER_EXTENSION_FROM_SUBGROUP of FLT/charactermodule.ml for the       *)
-(* rational circle group.                                                    *)
+(* Library/wo.ml) on the graphs of the partial homomorphisms.                *)
 (*                                                                           *)
 (* THE THEOREMS.                                                             *)
 (*  MODULE_HOMOMORPHISM_EXTEND_STEPWISE (any ring r): if every homomorphism  *)
@@ -23,12 +21,10 @@
 (*     is solvable for every c <> 0) extends to the whole module.            *)
 (*  MODULE_HOMOMORPHISM_EXTEND_DIVISIBLE_GEN: the same over the integers:    *)
 (*     MODULE_HOMOMORPHISM_EXTEND_DIVISIBLE without its antecedent           *)
-(*     finitely_generated_module; and _INJECTIVE_GEN: extension along a one  *)
-(*     to one homomorphism.                                                  *)
+(*     finitely_generated_module.                                            *)
 (*  GROUP_HOMOMORPHISM_EXTEND_DIVISIBLE: for abelian groups G, H with H      *)
 (*     divisible (group_pow H z n = y solvable for n <> 0) a homomorphism    *)
-(*     from a subgroup s of G to H extends to G; and _INJECTIVE: extension   *)
-(*     along a monomorphism.                                                 *)
+(*     from a subgroup s of G to H extends to G.                             *)
 (*                                                                           *)
 (* The file needs library files only. The text is priority-robust (num on    *)
 (* top, then real, then int); the interface and type_invention_error are     *)
@@ -348,9 +344,8 @@ let MODULE_HOMOMORPHISM_EXTEND_DIVISIBLE_PID = prove
   DISCH_THEN(fun th -> ASM_SIMP_TAC[th]));;
 
 (* ------------------------------------------------------------------------- *)
-(* Over the integers: MODULE_HOMOMORPHISM_EXTEND_DIVISIBLE and its           *)
-(* companion along an injective map, without the antecedent                  *)
-(* finitely_generated_module.                                                *)
+(* Over the integers: MODULE_HOMOMORPHISM_EXTEND_DIVISIBLE without the       *)
+(* antecedent finitely_generated_module.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULE_HOMOMORPHISM_EXTEND_DIVISIBLE_GEN = prove
@@ -369,7 +364,7 @@ let MODULE_HOMOMORPHISM_EXTEND_DIVISIBLE_GEN = prove
 
 (* ------------------------------------------------------------------------- *)
 (* For abelian groups: a homomorphism from a subgroup into a divisible       *)
-(* abelian group extends to the whole group; also along a monomorphism.      *)
+(* abelian group extends to the whole group.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_HOMOMORPHISM_EXTEND_DIVISIBLE = prove

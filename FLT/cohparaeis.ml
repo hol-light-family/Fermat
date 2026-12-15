@@ -1451,7 +1451,7 @@ let COHCARRIER_HECKE_T_APPLY_PARABOLIC = prove
 (* COHCARRIER_HECKE_T_SUB_SMUL_PARABOLIC: under the column conjugations and  *)
 (* with -1 in Gamma_H(M) or l odd, T_l f - (l + 1) f is in                   *)
 (* period_parabolic_homs (the scalar l + 1 is the module scalar ring_of_num  *)
-(* r (l + 1), as in COHCARRIER_TW_SMUL; MODULE_OF_NUM_SMUL).                 *)
+(* r (l + 1); MODULE_OF_NUM_SMUL).                                           *)
 (* COHCARRIER_HECKE_T_SUB_SMUL_MEM_PARABOLIC_HOMS_GAMMA_H: M nonzero, l      *)
 (* prime not dividing M with l = 1 mod M; for l = 2 then M = 1 and -1 is in  *)
 (* Gamma_H(1). COHCARRIER_HECKE_T_SUB_SMUL_MEM_PARABOLIC_HOMS_TOP: H the     *)

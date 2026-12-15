@@ -1,17 +1,3 @@
-(* ========================================================================= *)
-(* Leading and vanishing coefficients of the product polynomial              *)
-(* laurent_phiprod k l (modular_phiconj k l c) = prod_{i <= l} (X - f_i),    *)
-(* whose roots are the l + 1 conjugates f_0 = j(q^(l^2)) and                 *)
-(* f_(b+1) = j(c^b q) of j (MODULAR_PHICONJ_0, MODULAR_PHICONJ_SUC): its     *)
-(* coefficients of positive degree have pole order at most l^2 + l - 1, so   *)
-(* their q^-m coefficients vanish for m >= l^2 + l, and for a primitive      *)
-(* l-th root of unity c the q^-(l^2 + l) coefficient of its constant term    *)
-(* is 1. General lemmas: pole orders and leading coefficients of products    *)
-(* of Laurent series, the constant term of laurent_phiprod, and the product  *)
-(* of the -(u^b), b < l, for u of prime order l.                             *)
-(*                                                                           *)
-(* The file needs FLT/modcurve_phigencoeff.ml.                               *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 10 theorems of this file is kept.    *)
 
 needs "Library/wo.ml";;
@@ -262,9 +248,5 @@ let LAURENT_COEFF_MUL_POLEORDER_LEAD = prove
     ASM_SIMP_TAC[RING_MUL; LAURENT_COEFF_IN_CARRIER] THEN
     AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
     REWRITE_TAC[GSYM INT_OF_NUM_ADD] THEN INT_ARITH_TAC]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The leading coefficient of the constant term.                             *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_phigenlead_saved_interface;;

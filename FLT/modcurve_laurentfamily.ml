@@ -9,8 +9,8 @@
 (* h to a family of Laurent series over l that is linearly independent over  *)
 (* l, for any index set and for the index sets {i | i < n}. The proof: a     *)
 (* nonzero relation over l of the images descends to a nonzero relation over *)
-(* k (LCLF_REL, a copy of the helper LCPD_REL of modcurve_polydescent.ml,    *)
-(* from LAURENT_COEFFMAP_RING_INDEPENDENT of modcurve_laurentindep.ml).      *)
+(* k (LCLF_REL, from LAURENT_COEFFMAP_RING_INDEPENDENT of                    *)
+(* modcurve_laurentindep.ml).                                                *)
 (* ========================================================================= *)
 
 needs "Multivariate/transcendentals.ml";;

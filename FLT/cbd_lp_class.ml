@@ -19,11 +19,8 @@
 (*    with unit factorizations that differ only at v, by a spherical         *)
 (*    component fs v and its convolution with a spherical y:                 *)
 (*    conv_op k f' w = sig y * conv_op k f w.                                *)
-(*  LP_POWER_SUM_SPHERICAL_CLASS, LP_POWER_SUM_CLASS, LP_SCALAR_CLASS: the   *)
-(*    cases y = a power sum (with a                                          *)
-(*    spherical component, and with the unit and a function variable that    *)
-(*    satisfies the recursion of the power sums for an irreducible element)  *)
-(*    and y = the indicator of a scalar.                                     *)
+(*  LP_POWER_SUM_SPHERICAL_CLASS: the case y = a power sum (with a           *)
+(*    spherical component).                                                  *)
 (*                                                                           *)
 (* How. (1) Local: a function on G that is left invariant under K and an     *)
 (* eigenfunction of the indicators of the double cosets of diag(p,1) and of  *)
@@ -2631,10 +2628,10 @@ let LP_SPHERICAL_CHARACTER = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_THEN ACCEPT_TAC]);;
 
 (* ========================================================================= *)
-(* The statements.                                                           *)
+(* The statement.                                                            *)
 (* ========================================================================= *)
 
-(* The case where the member is 0: both sides of the three statements are    *)
+(* The case where the member is 0: both sides of the statement are           *)
 (* the zero function.                                                        *)
 
 (* The variables of the class data, in the order of the last clause of      *)

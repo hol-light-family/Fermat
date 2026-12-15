@@ -10,9 +10,7 @@
 (* lt_descent_star L e                                                       *)
 (*     The output expected of the two cyclic descents with the type at       *)
 (*     infinity, for a number field L and e from its Galois group to         *)
-(*     GL2(F3): lt_descent_pair L e (FLT/lthltreduction.ml) without its      *)
-(*     clause on the central character, and with the holomorphic weight one  *)
-(*     realizations of the two members (c = 1 and c = chi3) replaced by      *)
+(*     GL2(F3): for the two members (c = 1 and c = chi3),                    *)
 (*       arch_occurs_in_class_of Qr (general_siegel_domain Qr) (Nr,ar,br) P  *)
 (*     (FLT/archoccurs.ml: some complex eigensystem that agrees with         *)
 (*     (Nr,ar,br) away from a finite set has a continuous smooth cuspidal    *)
@@ -48,9 +46,6 @@ prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
 (* The output expected of the two cyclic descents with the type at infinity. *)
-(* The first two conjuncts and the clause that joins (ar,br) to (c p * a,b)  *)
-(* through lt_rat_prime are those of lt_descent_pair                         *)
-(* (FLT/lthltreduction.ml), letter for letter.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let lt_descent_star = new_definition

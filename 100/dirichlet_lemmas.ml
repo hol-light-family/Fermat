@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* Lemmas on Dirichlet characters to a multiple of the modulus that the      *)
-(* proofs of this repository use beside 100/dirichlet.ml.                    *)
+(* Lemmas on Dirichlet characters to a multiple of the modulus beside        *)
+(* 100/dirichlet.ml.                                                         *)
 (* ========================================================================= *)
 
 needs "100/dirichlet.ml";;

@@ -1,7 +1,3 @@
-(* ========================================================================= *)
-(* Tensor products of reduced algebras over a perfect field are reduced, and *)
-(* of domains over an algebraically closed field are domains (pure algebra). *)
-(* ========================================================================= *)
 (* Pruned for this repository: 2 of the 16 theorems of this file are kept.   *)
 
 needs "Algebra/nullstellensatz.ml";;

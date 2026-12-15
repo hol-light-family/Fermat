@@ -1,11 +1,6 @@
 (* ======================================================================= *)
-(* Level-one modular forms of the small weights 4, 6, 12 and 14 by their   *)
-(* first q-coefficients: a_1 = 240 a_0 in weight 4, a_1 = -504 a_0 in      *)
-(* weight 6, a cusp form of weight 12 is a_1 Delta, and weight 14 has no   *)
-(* nonzero form with a_0 = 0.                                              *)
-(* Level one inside Gamma0(N), weight-2 cusp forms of level Gamma0(1)      *)
-(* and the integral q-expansions with constant term 1 in every weight      *)
-(* 4a + 6b.                                                                *)
+(* Level one inside Gamma0(N) and the integral q-expansions with constant  *)
+(* term 1 in every weight 4a + 6b.                                         *)
 (* ======================================================================= *)
 (* Pruned for this repository: 2 of the 8 theorems of this file are kept.    *)
 
@@ -13,9 +8,7 @@ needs "FLT/mf_etaunit.ml";;
 
 (* ----------------------------------------------------------------------- *)
 (* Level one inside Gamma0(N): since Gamma0(1) = SL2(Z), a level-one form  *)
-(* is a form for every Gamma0(N) (N = 0 included), and a cusp form of      *)
-(* weight 2 and level Gamma0(1) vanishes on the upper half plane           *)
-(* (weight 2 < 12).                                                        *)
+(* is a form for every Gamma0(N) (N = 0 included).                         *)
 (* ----------------------------------------------------------------------- *)
 
 let MODULAR_FORM_LEVEL_ONE_SUBGROUP = prove

@@ -13,7 +13,7 @@
 (* and a rational coefficient is Cx r).                                      *)
 (*                                                                           *)
 (* The helpers QP_QN_RAT (a copy of the local let of                         *)
-(* GAMMA0_MOEBIUS_QCOEFF_RATIONAL in mf_frickerational.ml) and QD_ are local *)
+(* GAMMA0_MOEBIUS_QCOEFF_RATIONAL) and QD_ are local                         *)
 (* lets of the theorem. Route: Gamma(M l) lies in the group (QD_SUB), so the *)
 (* width M l coefficients of G * Delta^m are rational (QP_QN_RAT); for each  *)
 (* ring homomorphism sg of K = Q(zeta_(M l)) with                            *)

@@ -5,8 +5,6 @@
 (* Statements proved here:                                                   *)
 (*   ORB_ADELIC_COUPLED_EXISTS   the Haar measure of the twisted centralizer *)
 (*                               coupled to one of the centralizer           *)
-(*   ORB_ADELIC_EXISTS           the two orbital integrals of a norm pair    *)
-(*                               exist                                       *)
 (*   ORB_ADELIC_VANISH           the orbital integral at a non-norm vanishes *)
 (*   ORB_ADELIC_MATCHING         the twisted orbital integral is r times     *)
 (*                               the orbital integral at the norm            *)
@@ -22,12 +20,12 @@
 (* Contents. I: general lemmas. II: GL2 of the adeles by                     *)
 (* components (compact boxes, gluing). III: section functions and integrals  *)
 (* of products. IV-V: the elements, norms, components and their twists.      *)
-(* VI: transport of Haar measures, ORB_ADELIC_COUPLED_EXISTS. VII: ORB_      *)
-(* ADELIC_EXISTS. VIII: the abstract theorem ORBA_PRODUCT_ORBITAL (an        *)
+(* VI: transport of Haar measures, ORB_ADELIC_COUPLED_EXISTS. VIII: the      *)
+(* abstract theorem ORBA_PRODUCT_ORBITAL (an                                 *)
 (* orbital integral of a factorized function is a product of local ones or   *)
 (* vanishes with a local factor). IX: the lower side. X: ORB_ADELIC_VANISH.  *)
-(* XI: the upper side (semilocal components over l). XII: ORB_ADELIC_        *)
-(* MATCHING.                                                                 *)
+(* XI: the upper side (semilocal components over l). XII:                    *)
+(* ORB_ADELIC_MATCHING.                                                      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 176 of 179 theorems of this file are kept.    *)
 
@@ -218,10 +216,9 @@ let HAAR_MEASURE_ABELIAN_SUBGROUP_REAL_INTEGRAL_RIGHT_TRANSLATE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Twisted section functions: existence from a compact set of                *)
-(* representatives (the twisted twin of SECTION_FN_ON_EXISTS_LOCALLY_COMPACT *)
-(* of FLT/twistedorbital.ml), the zero function when the test function       *)
-(* vanishes on the twisted orbit, and the converse of the first: the support *)
-(* of a twisted section function is a compact set of representatives.        *)
+(* representatives, the zero function when the test function vanishes on the *)
+(* twisted orbit, and the converse of the first: the support of a twisted    *)
+(* section function is a compact set of representatives.                     *)
 (* ------------------------------------------------------------------------- *)
 
 let TWISTED_SECTION_FN_ON_EXISTS_LOCALLY_COMPACT = prove
@@ -311,8 +308,9 @@ let TWISTED_SECTION_FN_ON_IMP_SETMUL_SUPPORT = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The integrand of a twisted orbital integral is Borel measurable and       *)
-(* integrable (the hypotheses are those of IS_TWISTED_ORBITAL_INTEGRAL_ON_   *)
-(* UNIQUE, and the proof is the first half of its proof, with                *)
+(* integrable (the hypotheses are those of                                   *)
+(* IS_TWISTED_ORBITAL_INTEGRAL_ON_UNIQUE, and the proof is the first half    *)
+(* of its proof, with                                                        *)
 (* INTEGRABLE_MUL_OF_INTEGRAL_SUBGROUP_TRANSLATE_EQ_ONE).                    *)
 (* ------------------------------------------------------------------------- *)
 
@@ -2839,8 +2837,8 @@ let ORBA_ARCH_TWIST_HOMOMORPHISM = prove
     ASM_REWRITE_TAC[]]);;
 
 (* ========================================================================= *)
-(* Part VI. Haar measures of twisted centralizers by transport, and ORB_     *)
-(* ADELIC_COUPLED_EXISTS.                                                    *)
+(* Part VI. Haar measures of twisted centralizers by transport, and          *)
+(* ORB_ADELIC_COUPLED_EXISTS.                                                *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
@@ -3372,13 +3370,11 @@ let ORB_ADELIC_COUPLED_EXISTS = prove
     REWRITE_TAC[CONJUNCT2 th]));;
 
 (* ========================================================================= *)
-(* Part VII. ORB_ADELIC_EXISTS.                                              *)
+(* Part VII.                                                                 *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* Tools: commutativity passes from H1 to H2 when y^-1 H2 y = j(H1); the     *)
-(* support of a function that vanishes outside a compact set has compact     *)
-(* closure; a norm representative gives a conjugator in the form of nconj.   *)
+(* Tools: commutativity passes from H1 to H2 when y^-1 H2 y = j(H1).         *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBA_ABELIAN_TRANSFER = prove
@@ -8014,9 +8010,9 @@ let ORBA_VANISH_OF_PRODUCT =
 
 (* ------------------------------------------------------------------------- *)
 (* The indicators of the integral points match at a prime where l is         *)
-(* unramified: one prime above (INERT_UNIT_MATCHING) or several (LS_SPLIT_   *)
-(* UNIT). The generator of a cyclic group of prime order is not the          *)
-(* identity.                                                                 *)
+(* unramified: one prime above (INERT_UNIT_MATCHING) or several              *)
+(* (LS_SPLIT_UNIT). The generator of a cyclic group of prime order is not    *)
+(* the identity.                                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBA_GENERATOR_NOT_ID = prove

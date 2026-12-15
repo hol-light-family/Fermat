@@ -9,16 +9,12 @@
 (*   relations. gamma0_hecke_zc N Q k: elements of the ring of a Hecke       *)
 (*   family that are independent over Z are independent over C; it holds     *)
 (*   under the integral structure (GAMMA0_INTEGRAL_STRUCTURE_HECKE_ZC).      *)
-(*   GAMMA0_HECKE_ALGEBRA_FUNCTIONAL_FORM: under gamma0_integral_structure   *)
-(*   N 2 a Z-linear map ev from the ring to C is x |-> a(1) of x f for a     *)
-(*   cusp form f.                                                            *)
 (*                                                                           *)
 (*   Z-freeness (with the library's PID_TORSION_FREE_FREE of                 *)
 (*   Library/pidmodules.ml): the ring is torsion-free                        *)
 (*   (GAMMA0_HECKE_ALGEBRA_TORSION_FREE) and finitely generated as a         *)
 (*   Z-module (GAMMA0_HECKE_ALGEBRA_FINITELY_GENERATED), so it has a finite  *)
-(*   Z-basis (GAMMA0_HECKE_ALGEBRA_MODULE_BASIS), and an additive map to Z/m *)
-(*   lifts to a Z-linear map to Z (GAMMA0_HECKE_ALGEBRA_ZMOD_LIFT).          *)
+(*   Z-basis (GAMMA0_HECKE_ALGEBRA_MODULE_BASIS).                            *)
 (* ========================================================================= *)
 (* Pruned for this repository: 14 of the 16 theorems of this file are kept.  *)
 
@@ -886,8 +882,7 @@ let GAMMA0_HECKE_SUBRING_FUNCTIONAL_FORM = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The Hecke ring is a free Z-module of finite rank (torsion-free and        *)
-(* finitely generated over Z, with the library's PID_TORSION_FREE_FREE), so  *)
-(* an additive map to Z/m lifts to a Z-linear map to Z.                      *)
+(* finitely generated over Z, with the library's PID_TORSION_FREE_FREE).     *)
 (* ------------------------------------------------------------------------- *)
 
 let GAMMA0_HECKE_ALGEBRA_TORSION_FREE = prove

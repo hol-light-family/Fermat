@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (* Lemmas for the cotangent bound of the rung that adds the line condition   *)
-(* at a prime t other than p (FLT/ml_rt_line.ml): for a point of the         *)
+(* at a prime t other than p: for a point of the                             *)
 (* smaller ring with Frobenius trace a at t and a root alpha of X^2 - a X +  *)
 (* t over the pinned residual value z0, the cotangent space of the larger    *)
 (* ring at the point exceeds that of the smaller ring by at most the length  *)
@@ -18,16 +18,13 @@
 (* generator is therefore a linear functional on the tangent vectors that is *)
 (* killed by alpha^2 - 1, and where it vanishes the lift is unramified at t, *)
 (* a tangent vector of the smaller ring                                      *)
-(* (PID_LOCAL_LENGTH_QUOTIENT_LE_KILLED_FUNCTIONAL of FLT/ladderord.ml,      *)
-(* PROCOUPLE_COTANGENT_FUNCTION_VANISHES_INERTIA of                          *)
-(* FLT/levelbounds.ml).                                                      *)
+(* (PID_LOCAL_LENGTH_QUOTIENT_LE_KILLED_FUNCTIONAL).                         *)
 (*                                                                           *)
 (* Contents: the components of products and differences of dual numbers      *)
 (* (DUAL_NUMBERS_RING_COMPONENTS); the scalar identities of the argument     *)
 (* (ML_LINE_SHAPE_CHARPOLY, _UNIT, _KILL_UPPER, _KILL_LOWER); the module     *)
 (* form ML_MODULE_LENGTH_QUOTIENT_LE_LINE, twin of                           *)
-(* MODULE_LENGTH_QUOTIENT_LE_INERTIA_ADDITIVE; the trace at a point minus 2  *)
-(* alpha is a unit (ML_PROCOUPLE_LINE_TRACE_UNIT).                           *)
+(* MODULE_LENGTH_QUOTIENT_LE_INERTIA_ADDITIVE.                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 8 of the 9 theorems of this file are kept.    *)
 
@@ -1006,12 +1003,6 @@ let ML_MODULE_LENGTH_QUOTIENT_LE_LINE = prove
        not(can (find_term is_forall)
              (lhand(snd(strip_forall(concl th))))))) THEN
      ASM_SMT_TAC[]]));;
-
-(* ------------------------------------------------------------------------- *)
-(* The trace at the point minus 2 alpha is a unit: residually the matrix of  *)
-(* sg has the root z0 of its characteristic polynomial and determinant       *)
-(* different from z0 * z0, so its trace is not 2 z0.                         *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := ml_rt_line_bound_saved_interface;;
 type_invention_error := ml_rt_line_bound_saved_tie;;

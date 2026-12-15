@@ -1,27 +1,17 @@
 (* ========================================================================= *)
 (* General Haar theory.                                                      *)
 (*                                                                           *)
-(* HAAR_INTEGRAL_COSET_AVERAGE.                                              *)
-(* For a Haar measure m with measure_value m (group_carrier G) = &1 on       *)
-(* a compact topological group G and an open subgroup H, the left            *)
-(* cosets of H are finite in number, n = CARD of them is positive,           *)
-(* there are representatives r i (i < n), one in each coset, and the         *)
-(* integral of every complex function constant on the left cosets of H       *)
-(* is Cx(inv(&n)) times the sum of its values at the r i.                    *)
-(*                                                                           *)
 (* Helpers in themed sections: finiteness of left cosets and coset           *)
 (* representatives (COMPACT_TOPOLOGICAL_GROUP_FINITE_LEFT_COSETS,            *)
 (* LEFT_COSET_REPRESENTATIVES); vector-valued integrals                      *)
-(* (MEASURE_INTEGRAL_INDICATOR_CONST, MEASURE_INTEGRAL_EQ_ON,                *)
-(* MEASURE_INTEGRAL_FINITE_PARTITION); Haar measure of left cosets           *)
-(* (HAAR_MEASURE_LEFT_COSET).                                                *)
+(* (MEASURE_INTEGRAL_INDICATOR_CONST, MEASURE_INTEGRAL_EQ_ON); Haar measure  *)
+(* of left cosets (HAAR_MEASURE_LEFT_COSET).                                 *)
 (*                                                                           *)
 (* Needs FLT/measureproduct.ml. The real-valued                              *)
 (* MEASURE_REAL_INTEGRAL_INDICATOR_CONST after its vector twin; a fourth     *)
-(* section with topology and Haar helpers, the uniqueness theorem            *)
+(* section with topology and Haar helpers and the uniqueness theorem         *)
 (* LEFT_INVARIANT_MEASURE_HAAR_MULTIPLE (Haar measure is unique up to a      *)
-(* constant factor) and HAAR_PROD_OF_LEFT_INVARIANT (left invariant measures *)
-(* on products with a Haar factor).                                          *)
+(* constant factor).                                                         *)
 (*                                                                           *)
 (* A fifth section on the modulus haar_modulus (defined in                   *)
 (* FLT/measurespace.ml): HAAR_MODULUS_TWISTED, HAAR_MODULUS,                 *)
@@ -120,7 +110,7 @@ let LEFT_COSET_REPRESENTATIVES = prove
     DISCH_THEN(MATCH_MP_TAC o CONJUNCT2) THEN ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Integrals of indicator-type and step functions.                           *)
+(* Integrals of indicator-type functions.                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let MEASURE_INTEGRAL_INDICATOR_CONST = prove
@@ -192,8 +182,7 @@ let MEASURE_INTEGRAL_EQ_ON = prove
   ASM_REWRITE_TAC[measure_integrable; measure_integral]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Haar measure of left cosets of an open subgroup; averaging over           *)
-(* the cosets of an open subgroup of a compact group.                        *)
+(* Haar measure of left cosets of an open subgroup.                          *)
 (* ------------------------------------------------------------------------- *)
 
 let HAAR_MEASURE_LEFT_COSET = prove
@@ -256,8 +245,7 @@ let HAAR_MEASURE_LEFT_COSET = prove
   ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Uniqueness of Haar measure up to a constant factor; left invariant        *)
-(* measures on products with a Haar factor.                                  *)
+(* Uniqueness of Haar measure up to a constant factor.                       *)
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
@@ -333,7 +321,7 @@ let BOREL_IN_PREIMAGE_BOREL_CLOSED = prove
    Hausdorff source). A continuous epimorphism from a sigma
    compact locally compact Hausdorff group onto a locally compact Hausdorff
    group is an open map (by Baire category; the compact case is
-   OPEN_MAP_COMPACT_GROUP_EPIMORPHISM in FLT/twtower.ml). *)
+   OPEN_MAP_COMPACT_GROUP_EPIMORPHISM). *)
 let OPEN_MAP_SIGMA_COMPACT_GROUP_EPIMORPHISM =
   let hm_o_nbhd = prove
    (`!G (top:A topology) u.

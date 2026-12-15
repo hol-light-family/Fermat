@@ -564,8 +564,8 @@ let MG_IP_FIN_SUBSET_TORSION = prove
 (* ------------------------------------------------------------------------- *)
 (* The finite part lies in the extending part: an automorphism sg of k over  *)
 (* the rational field acts on the classes of J_0(n) through the coefficients *)
-(* by a group homomorphism (CURVE_PIC0_IMAGE_HOMOMORPHISM, FLT/              *)
-(* curvegalois.ml), so it fixes the class 0.                                 *)
+(* by a group homomorphism (CURVE_PIC0_IMAGE_HOMOMORPHISM,                   *)
+(* FLT/curvegalois.ml), so it fixes the class 0.                             *)
 (* ------------------------------------------------------------------------- *)
 
 let MG_IP_GALOIS_ID = prove

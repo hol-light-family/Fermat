@@ -1664,9 +1664,10 @@ let DIAMOND_MUL_COORD_DET_OF_SIMILITUDE_PAIRING_GEN = prove
 (* The determinant of a Frobenius element at ANY prime l other than p on the *)
 (* rational Tate module of J_H(M): if sg raises the M-th roots of unity to   *)
 (* the power u, u prime to M, then <u> * (a * d - b * c) = l in the algebra  *)
-(* of the operators. (DIAMOND_MUL_COORD_DET_EQ_OF_BASIS_RATIONAL_TATE_       *)
-(* MODULE_JH of FLT/mg_pair_det_end.ml is the case u = l of a prime l        *)
-(* that does not divide M.)                                                  *)
+(* of the operators.                                                         *)
+(* (DIAMOND_MUL_COORD_DET_EQ_OF_BASIS_RATIONAL_TATE_MODULE_JH of             *)
+(* FLT/mg_pair_det_end.ml is the case u = l of a prime l that does not       *)
+(* divide M.)                                                                *)
 (* ========================================================================= *)
 
 let DIAMOND_MUL_COORD_DET_EQ_OF_BASIS_RATIONAL_TATE_MODULE_JH_GEN = prove

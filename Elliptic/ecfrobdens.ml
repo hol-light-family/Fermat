@@ -1479,7 +1479,7 @@ let ITW_FIXED_LEVEL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Part 4b: the model y^2 = x^3 + b2 x^2 + 8 b4 x + 16 b6 (X = 4x, Y = 8y +  *)
-(* 4 A1 x + 4 A3; copies of SLN_SHIFT_COV, SLN_SHIFT_DISC and                *)
+(* 4 A1 x + 4 A3; copies of SLN_SHIFT_COV and                                *)
 (* SLN_SHIFT_POINT of ecordinary.ml), the level contradiction for an         *)
 (* inertia-fixed nonzero p-torsion point of E_1 ((p - 1) mu <= e by          *)
 (* EC_FILT_GOOD_TORSION_LEVEL, while mu is a multiple of e by                *)

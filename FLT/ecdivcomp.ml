@@ -1,39 +1,6 @@
-(* ========================================================================= *)
-(* Division polynomials of a Weierstrass curve at a root of prePsi_p, or of  *)
-(* L = prePsi_(p^k) / prePsi_(p^(k-1)): Phi_a / PsiSq_a maps such a root to  *)
-(* a root of the same polynomial.                                            *)
-(*                                                                           *)
-(* Let p be an odd prime, r a commutative ring with p * Delta a unit, x a    *)
-(* root of prePsi_p in r and a an integer prime to p. Then PsiSq_a(x) is a   *)
-(* unit (EC_PSISQ_UNIT_OF_PREPSI_ROOT) and prePsi_p(Phi_a(x) / PsiSq_a(x)) = *)
-(* 0 (EC_PREPSI_ROOT_COMP). Over an algebraically closed field this follows  *)
-(* from the points of order p (EC_PREPSI_ROOT_COMP_ALGCLOSED); in general    *)
-(* from the universal case, the localization of Z[t0,...,t4] at the powers   *)
-(* of p * Delta: there prePsi_p divides the homogenized prePsi_p(Phi_a,      *)
-(* PsiSq_a) (POLY_EVAL_HOMOGENIZE gives the dehomogenization), by a root     *)
-(* count in an algebraic closure, and evaluation maps that to r.             *)
-(*                                                                           *)
-(* For any prime p (p = 2 included) and any k, with p * Delta a unit in r, L *)
-(* in r[X] with prePsi_(p^k) = prePsi_(p^(k-1)) * L, x a root of L in r and  *)
-(* a an integer prime to p, PsiSq_a(x) is a unit and L(Phi_a(x) /            *)
-(* PsiSq_a(x)) = 0 (EC_PREPSI_POW_QUOTIENT_ROOT_COMP), by the same route:    *)
-(* algebraically closed fields (EC_PREPSI_POW_QUOTIENT_ROOT_COMP_ALGCLOSED), *)
-(* then the universal case (EC_DISC_UNIT_UNIVERSAL_DOMAIN), with             *)
-(* EC_PREPSI_HOMOMORPHIC_IMAGE and EC_PSISQ_MAP_EVAL.                        *)
-(*                                                                           *)
-(* For p an odd prime and L as above, at a root x of L in r,                 *)
-(* PsiSq_(p^(k-1))(x) is a unit and prePsi_p(Phi_(p^(k-1))(x) /              *)
-(* PsiSq_(p^(k-1))(x)) = 0 (EC_PREPSI_POW_PRIMITIVE_ROOT_COMP), by the same  *)
-(* route (algebraically closed fields first, from the points of order p^k),  *)
-(* with the helpers placed before EC_PREPSI_POW_QUOTIENT_ROOT_COMP.          *)
-(* ========================================================================= *)
 (* Pruned for this repository: 2 of the 16 theorems of this file are kept.   *)
 
 needs "FLT/ecdivdeg.ml";;
-
-(* ------------------------------------------------------------------------- *)
-(* Roots of prePsi_p under Phi_a / PsiSq_a: any commutative ring.            *)
-(* ------------------------------------------------------------------------- *)
 
   (* PsiSq commutes with a ring homomorphism at a point. *)
 let EC_PSISQ_MAP_EVAL = prove
@@ -49,11 +16,6 @@ let EC_PSISQ_MAP_EVAL = prove
       POLY_EXTEND_EVALUATE) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(fun th -> REWRITE_TAC[GSYM th]) THEN
     ASM_SIMP_TAC[EC_PSISQ_EXTEND] THEN REWRITE_TAC[poly_eval]);;
-
-
-(* ------------------------------------------------------------------------- *)
-(* Roots of L = prePsi_(p^k) / prePsi_(p^(k-1)) under Phi_a / PsiSq_a.       *)
-(* ------------------------------------------------------------------------- *)
 
 (* prePsi commutes with the coefficientwise image under a ring *)
 (* homomorphism. *)

@@ -6,10 +6,7 @@
 (* the component y |-> SND y (a p) into L_{a p}^x. IDELES_LOCAL_COORDINATES: *)
 (* the coordinates determine y, finitely many of them are nonzero, and any   *)
 (* classes at finitely many p, with 0 elsewhere, are the coordinates of some *)
-(* y. IDELES_LOCAL_COORDINATES_SUBGROUP is the same for H^n(S, I_l), S a     *)
-(* subgroup of G, with the groups S INTER D_W: it is the first theorem over  *)
-(* the fixed field l^S (NUMBER_FIELD_GALOIS_SUBGROUP_FIXED_FIELD,            *)
-(* DECOMPOSITION_GROUP_FIXED_FIELD).                                         *)
+(* y.                                                                        *)
 (*                                                                           *)
 (* Proof. Let Sl be a finite G-stable set of primes of l outside which l/k   *)
 (* is unramified. The S-ideles I_S = unit_ideles_outside l Sl are a support  *)
@@ -59,8 +56,7 @@
 (* (|G| DIV |D_{a p}|) n_p when the coordinates of y are u p ^ n_p; it takes *)
 (* the value |G| DIV |D_{a p}| (IDELE_COHOMOLOGY_LOCAL_SUM_VALUE).           *)
 (*                                                                           *)
-(* The file loads FLT/ideleclass_invariants.ml and                           *)
-(* FLT/cohomology_decomposition.ml.                                          *)
+(* The file loads FLT/cohomology_decomposition.ml.                           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 29 of the 32 theorems of this file are kept.  *)
 
@@ -3699,12 +3695,7 @@ let S_IDELES_LOCAL_COORDINATES = prove
   ASM_SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Passage to all ideles: local coordinates of H^n(G, I_l) and of            *)
-(* H^n(S, I_l) for a subgroup S. For y in H^2(G, I_l) the coordinate at sW   *)
-(* is the conjugate of the coordinate at W                                   *)
-(* (IDELE_COHOMOLOGY_COORDINATE_CONJUGATE), so two classes with equal        *)
-(* coordinates at W and trivial coordinates off the orbit of W have equal    *)
-(* coordinates everywhere (IDELE_COHOMOLOGY_COORDINATES_ORBIT_EQ).           *)
+(* Passage to all ideles: local coordinates of H^n(G, I_l).                  *)
 (* ------------------------------------------------------------------------- *)
 
 let NUMBER_FIELD_STABLE_PRIMES_UNRAMIFIED_OUTSIDE = prove

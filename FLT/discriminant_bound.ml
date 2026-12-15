@@ -63,7 +63,7 @@
 (* (QUADRATIC_FORM_COMPLETE_SQUARE) leaves the Schur complement S on s       *)
 (* DELETE a, positive definite (QUADRATIC_FORM_SCHUR_POSITIVE) with det B =  *)
 (* m det S (REAL_DET_SCHUR_COMPLEMENT); induction gives a nonzero integer y  *)
-(* for S, and rounding the a-coordinate (REAL_INT_ROUND_HALF) gives m <= m / *)
+(* for S, and rounding the a-coordinate gives m <= m /                       *)
 (* 4 + Q_S(y), so ((3 / 4) m)^(2 (n - 1)) <= (4/3)^((n - 1) (n - 2)) (det A  *)
 (* / m)^2.                                                                   *)
 (*                                                                           *)
@@ -77,8 +77,7 @@
 (* (NUMBER_FIELD_EMBEDDING_GRAM_DET, from                                    *)
 (* NUMBER_FIELD_DISCRIMINANT_EMBEDDINGS). Hermite gives a nonzero x in O     *)
 (* with Q(x)^(2 n) <= (4/3)^(n (n - 1)) d_K^2, and by AM-GM (AGM of          *)
-(* Library/agm.ml) Q(x)^n >= n^n (prod_l |e_l(x)|)^2 = n^n N(x)^2 >= n^n     *)
-(* (NUMBER_FIELD_EMBEDDINGS_AGM).                                            *)
+(* Library/agm.ml) Q(x)^n >= n^n (prod_l |e_l(x)|)^2 = n^n N(x)^2 >= n^n.    *)
 (*                                                                           *)
 (* Part (e). NUMBER_FIELD_TAME_UNRAMIFIED_OUTSIDE_THREE: with p = 3, (b)     *)
 (* gives d_K^2 <= 3^n and (d) gives n^(2 n) <= (4/3)^(n (n - 1)) 3^n, which  *)
@@ -92,8 +91,7 @@
 (* Library/ring_det.ml (free bases, coordinates, mul_matrix, algebra_trace,  *)
 (* ring_det and its multiplicativity), and through these Library/floor.ml    *)
 (* (floor) and Library/isum.ml; ANT/infinite_places.ml (the complex          *)
-(* embeddings, NUMBER_FIELD_DISCRIMINANT_EMBEDDINGS,                         *)
-(* NUMBER_FIELD_IDEAL_NORM_PRINCIPAL_EMBEDDINGS), Library/agm.ml (AGM),      *)
+(* embeddings, NUMBER_FIELD_DISCRIMINANT_EMBEDDINGS), Library/agm.ml,        *)
 (* ANT/linear_forms.ml and ANT/minkowski_theory.ml (the quadratic form       *)
 (* lemmas and COMPLEX_NORM_POW_2_VSUM_FORM).                                 *)
 (* ========================================================================= *)
@@ -109,39 +107,6 @@ needs "Library/agm.ml";;
 needs "ANT/different_exponent.ml";;
 needs "ANT/different_extension.ml";;
 needs "ANT/hermite.ml";;
-
-(* ------------------------------------------------------------------------- *)
-(* Sums over {s | s < f * e} by levels s DIV f.                              *)
-(* ------------------------------------------------------------------------- *)
-
-(* The terms of one level l of a sum over {s | s < f * e} (from              *)
-(* RING_SUM_MOD_DIV of Library/ring_det.ml).                                 *)
-
-
-(* ------------------------------------------------------------------------- *)
-(* Characteristic of quotients, lifted combinations, sums in ideals.         *)
-(* ------------------------------------------------------------------------- *)
-
-(* The coset of an integer combination of lifts b i of elements g i of r/j   *)
-(* is the combination of the g i.                                            *)
-
-(* Dropping terms in j from a sum congruent to y modulo j.                   *)
-
-
-(* ------------------------------------------------------------------------- *)
-(* A basis of r/P^e from a basis of r/P over Z/pZ and a uniformizer.         *)
-(* ------------------------------------------------------------------------- *)
-
-(* ------------------------------------------------------------------------- *)
-(* The trace of r/P^e is e times the trace of the residue field.             *)
-(* ------------------------------------------------------------------------- *)
-
-(* ------------------------------------------------------------------------- *)
-(* Tame ramification and the different.                                      *)
-(* ------------------------------------------------------------------------- *)
-
-(* If p does not divide e(P) then the different is not contained in P^e(P):  *)
-(* the exponent of P in the different is e(P) - 1 (tame ramification).       *)
 
 
 (* ------------------------------------------------------------------------- *)

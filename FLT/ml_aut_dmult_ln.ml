@@ -17,9 +17,9 @@
 (*   ML_DGOOD_BOUND  ML_DGOOD with the bound: at a prime q not dividing L    *)
 (*                   the operator T_q is a scalar a on the part, and         *)
 (*                   a^2 <> (q + 1)^2.                                       *)
-(*   ML_DQUAD_INTEGRAL  ML_DQUAD with integrality: at a prime q || L not     *)
-(*                   dividing M0, U_q^2 + q = a U_q on the part with a       *)
-(*                   integral over the integers, a^2 <> (q + 1)^2.           *)
+(*   ML_DQUAD_INTEGRAL  at a prime q || L not dividing M0, U_q^2 + q = a     *)
+(*                   U_q on the part with a integral over the integers,      *)
+(*                   a^2 <> (q + 1)^2.                                       *)
 (*   ML_DMULT_LN     Q1 a set of primes r || L with values cr r in rk. At    *)
 (*                   r | M0 let U_r be the scalar cr r on the part; at r not *)
 (*                   dividing M0 let U_r^2 + r = ar r U_r on the part, cr r  *)
@@ -68,17 +68,18 @@ let ml_aut_dmult_ln_saved_tie = !type_invention_error;;
 (* ml_aut_dmult.ml: ML_DMULT, MLDM_H1_FACTS, MLDM_C_CARRIER,                 *)
 (* MLDM_PART_STABLE; in its closure ml_aut_mult.ml (MLMU_FINAL_TAC,          *)
 (* MLMU_C_GOOD, MLMU_C_QUAD, MLMU_BOUND_TRANSFER, MLMU_INTEGRAL_TRANSFER,    *)
-(* ML_DGOOD, ML_DQUAD), ml_aut_esbasis.ml (ML_ES_DILATE_BASIS), auxlevel.ml  *)
-(* (AUXLEVEL_LEVEL_LE_TOP), cohuq.ml (COHCARRIER_HECKE_T_I_DEG_Q_EQ_SMUL),   *)
+(* ML_DGOOD), ml_aut_esbasis.ml (ML_ES_DILATE_BASIS), auxlevel.ml            *)
+(* (AUXLEVEL_LEVEL_LE_TOP), COHCARRIER_HECKE_T_I_DEG_Q_EQ_SMUL,              *)
 (* Library/vectorspaces.ml.                                                  *)
 type_invention_error := false;;
 needs "FLT/ml_aut_dmult.ml";;
 (* ml_p_refine_coh.ml (MLRC_MODULE_HOMOMORPHISM_FACTS, MLRC_ITER_INTERTWINE, *)
 (* MLRC_I_DEG_MEM_PARABOLIC_HOMS), its chain line by line as in its own      *)
-(* fresh load. In the chain: cohdescent.ml (COHCARRIER_DEGENERACY_TABLE_     *)
-(* PRIME), cohrungtside.ml (COHCARRIER_PRE_H_FULL_UNIT_GROUP), cohheckecomm  *)
-(* .ml and cohheckecommdvd.ml (COHCARRIER_I_DEG_HECKE_T_COMM_OF_COPRIME,     *)
-(* COHCARRIER_I_DEG_HECKE_T_COMM_OF_DVD).                                    *)
+(* fresh load. In the chain: cohdescent.ml                                   *)
+(* (COHCARRIER_DEGENERACY_TABLE_PRIME), cohrungtside.ml                      *)
+(* (COHCARRIER_PRE_H_FULL_UNIT_GROUP),                                       *)
+(* COHCARRIER_I_DEG_HECKE_T_COMM_OF_COPRIME and                              *)
+(* COHCARRIER_I_DEG_HECKE_T_COMM_OF_DVD.                                     *)
 type_invention_error := false;;
 needs "FLT/cohrungp.ml";;
 prioritize_int();; prioritize_num();; prioritize_real();;
@@ -91,8 +92,6 @@ prioritize_real();;
 type_invention_error := false;;
 type_invention_error := false;;
 needs "FLT/ml_p_refine_coh.ml";;
-(* cohlowertop.ml (COHCARRIER_HECKE_LOWER_EQ_HECKE_T_TOP_PRIME), cohuqtop.ml *)
-(* (COHCARRIER_HECKE_T_I_DEG_INTERCHANGE).                                   *)
 prioritize_complex();; prioritize_int();; prioritize_num();;
 prioritize_real();;
 type_invention_error := false;;
@@ -1213,7 +1212,7 @@ let MLDL_SUBMODULE_ITER_KERNEL = prove
 
 (* (DG) with the bound: at a prime q that does not divide L, T_q is a scalar *)
 (* a on the part, a^2 <> (q + 1)^2 (the bound |a_q(f0)| < q + 1 of           *)
-(* ML_ES_DILATE_BASIS along MLMU_BOUND_TRANSFER, as in ML_DQUAD).            *)
+(* ML_ES_DILATE_BASIS along MLMU_BOUND_TRANSFER).                            *)
 
 let ML_DGOOD_BOUND = prove
  (`!L (sp:num->bool) (rk:B ring) (c:num->B) M0 (f0:complex->complex)

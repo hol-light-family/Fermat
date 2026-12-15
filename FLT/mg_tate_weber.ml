@@ -4,8 +4,7 @@
 (*                                                                           *)
 (* Second file of two (after FLT/mg_tate_fourier.ml).                        *)
 (*                                                                           *)
-(* The theorems are C4_MUL_TORICPOINT_FST_DIV_C6_MEM_QEXP_FIELD_GAMMA1 and   *)
-(* EXISTS_QEXP_FIELD_GAMMAH_BOT_EQ_TORICPOINT_POW.                           *)
+(* The theorem is EXISTS_QEXP_FIELD_GAMMAH_BOT_EQ_TORICPOINT_POW.            *)
 (*                                                                           *)
 (* For a field k with an element zt of order M >= 2 and x = x(zt^s) the      *)
 (* x-coordinate of the toric point of zt^s on the Tate curve over k((q)),    *)
@@ -16,9 +15,9 @@
 (* zt^t to those of zt^t' when t' d = t mod M, d the lower right entry.      *)
 (*                                                                           *)
 (* Route. c4 = E_4 and c6 = -E_6 as images of integer series                 *)
-(* (MODULAR_TATELAURENT_C4 of FLT/modcurve_eisen4.ml; MODULAR_TATELAURENT_   *)
-(* C6 here from MODULAR_TATEPOWSER_C6 of FLT/modcurve_cuspcoeff.ml). The     *)
-(* two identities of the previous file give                                  *)
+(* (MODULAR_TATELAURENT_C4 of FLT/modcurve_eisen4.ml;                        *)
+(* MODULAR_TATELAURENT_C6 here from MODULAR_TATEPOWSER_C6 of                 *)
+(* FLT/modcurve_cuspcoeff.ml). The two identities of the previous file give  *)
 (*   c4 (1 + 12 x) / c6 = -(1/M^3) sum_c zt^(s c) (E_4 b_c / E_6),           *)
 (*   (x + 6 x^2 + 2 a4) / c4 = (1/M^5) sum_c zt^(s c) (d_c / E_4),           *)
 (* where E_4 b_c / E_6 and d_c / E_4 are ratios of forms on Gamma_1(M) with  *)
@@ -1029,7 +1028,7 @@ let WEBER_COMBINATIONS_IN_QEXP_FUNCTION_FIELD_C = prove
   ASM_SIMP_TAC[RING_INV; RING_POW; RING_OF_NUM]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Section 6. The two main statements.                                       *)
+(* Section 6. The main statement.                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let EXISTS_QEXP_FIELD_GAMMAH_BOT_EQ_TORICPOINT_POW = prove

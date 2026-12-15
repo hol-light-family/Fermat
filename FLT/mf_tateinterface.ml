@@ -669,7 +669,7 @@ let TEVAL_TATE_SERIES = prove
   ASM_SIMP_TAC[TATE_A4_QEXPANSION; TATE_A6_QEXPANSION]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The substitutions as pushforwards (tmono2 form) and their values.         *)
+(* The substitutions as pushforwards (tmono2 form).                          *)
 (* ------------------------------------------------------------------------- *)
 
 let TATE_SUBSTITUTIONS_TMONO2 = prove

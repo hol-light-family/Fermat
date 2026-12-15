@@ -1,11 +1,6 @@
 (* ========================================================================= *)
 (* Pinning of the residual Deligne-Serre representation (Langlands-Tunnell   *)
-(* replacement route): under the residual weight-one hypothesis              *)
-(* lt_residual_ds_hyp (over every algebraic closure of Q and every finite    *)
-(* field), a Hecke eigensystem matching the explicit GL2(F3)-representation  *)
-(* away from a finite set has, at every unramified good prime, Frobenius     *)
-(* trace and determinant given by the lift to Z[sqrt(-2)] up to the sign     *)
-(* character c. The helper lemmas are top-level theorems in front of it.     *)
+(* replacement route). The helper lemmas are top-level theorems.             *)
 (* ========================================================================= *)
 (* Pruned for this repository: 87 of the 93 theorems of this file are kept.  *)
 
@@ -167,8 +162,7 @@ needs "FLT/mf_weightone.ml";;
 needs "FLT/dirichletidele.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* Fourteen lemmas of the proof of LT_PINNING_OF_RESIDUAL_DS below that      *)
-(* FLT/ltcentralchar.ml uses as well.                                        *)
+(* Fourteen lemmas of the proof that FLT/ltcentralchar.ml uses as well.      *)
 (* ------------------------------------------------------------------------- *)
 
 let LT_G7_Q8 = prove
@@ -997,10 +991,9 @@ let LT_G9_UNRAM_INERTIA = prove
   ASM_SIMP_TAC[RAMIFICATION_INDEX_PRIME_SUBFIELD]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The other lemmas of the proof of LT_PINNING_OF_RESIDUAL_DS, in the order  *)
-(* of the proof. They are top-level theorems, so that variants of the proof  *)
-(* can use them (FLT/ltweightoneform.ml). The theorem itself is the          *)
-(* last one of the file.                                                     *)
+(* The other lemmas of the proof, in the order of the proof. They are        *)
+(* top-level theorems, so that variants of the proof can use them            *)
+(* (FLT/ltweightoneform.ml).                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let LT_Z24_ORDER = prove

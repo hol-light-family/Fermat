@@ -14,11 +14,7 @@
 (*     upper bounds p^(d k + c) for the F k alone;                           *)
 (*  ABELIAN_GROUP_TORSION_CARD_GE_FROM_FIXED_PRIMARY  the lower half, from   *)
 (*     lower bounds p^(d k + c) for the finite sets F k and the finiteness   *)
-(*     of the elements killed by p;                                          *)
-(*  ABELIAN_GROUP_TORSION_GROWTH_FROM_FIXED_PRIMARY_EVENTUALLY  the same     *)
-(*     with the counts known from some k0 on only (F (k0 + k) has            *)
-(*     p^(d k + c) elements), as for multiplication by 3 on the 2-power      *)
-(*     roots of unity, where F 0, F 1, F 2, .. have 2, 8, 16, .. elements.   *)
+(*     of the elements killed by p.                                          *)
 (*                                                                           *)
 (* THE STRUCTURE BEHIND IT (no counts, p any number):                        *)
 (*  ABELIAN_GROUP_FIXED_PRIMARY_ROOTS  if the elements killed by p are       *)
@@ -29,14 +25,15 @@
 (*     the elements killed by p^j lie in F (k0 + j), and F (k0 + j) lies in  *)
 (*     the elements killed by p^(e0 + j), for all j.                         *)
 (*                                                                           *)
-(* THE PROOF. The elements killed by p are finite in number (ABELIAN_GROUP_  *)
-(* TORSIONBY_FINITE_FROM_FIXED_PRIMARY), so one iterate g of f fixes them    *)
-(* all, and its p-th iterate h fixes the elements killed by p^2: if g fixes  *)
-(* x^p then y = g x / x is killed by p, so g y = y and the p-th iterate of   *)
-(* g sends x to x y^p = x (GROUP_HOMOMORPHISM_ITER_MUL_FIXED). For an        *)
-(* endomorphism h that fixes the elements killed by p^2 and an x of p-power  *)
-(* order, the p-th iterate of h fixes x if and only if h fixes x^p: if it    *)
-(* does, then by induction on the order of x also h fixes x^(p^2), so        *)
+(* THE PROOF. The elements killed by p are finite in number                  *)
+(* (ABELIAN_GROUP_TORSIONBY_FINITE_FROM_FIXED_PRIMARY), so one iterate g of  *)
+(* f fixes them all, and its p-th iterate h fixes the elements killed by     *)
+(* p^2: if g fixes x^p then y = g x / x is killed by p, so g y = y and the   *)
+(* p-th iterate of g sends x to x y^p = x                                    *)
+(* (GROUP_HOMOMORPHISM_ITER_MUL_FIXED). For an endomorphism h that fixes     *)
+(* the elements killed by p^2 and an x of p-power order, the p-th iterate    *)
+(* of h fixes x if and only if h fixes x^p: if it does, then by induction    *)
+(* on the order of x also h fixes x^(p^2), so                                *)
 (* y = h x / x is killed by p^2 and fixed by h, the p-th iterate sends x to  *)
 (* x y^p, and y^p = 1 (GROUP_HOMOMORPHISM_POW_FIXED_FROM_ITER; the converse  *)
 (* is GROUP_HOMOMORPHISM_ITER_FIXED_FROM_POW). Iterating this gives the      *)
@@ -564,12 +561,6 @@ let ABELIAN_GROUP_TORSION_GROWTH_FROM_FIXED_PRIMARY = prove
     REMOVE_THEN "up" (MP_TAC o CONJUNCT1 o SPEC `1`) THEN
     REWRITE_TAC[EXP_1];
     MESON_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The same with the counts known from some k0 on only: the set fixed by     *)
-(* the (p EXP (k0 + k))-th iterate has p^(d k + c) elements for every k.     *)
-(* (Apply the theorem to the (p EXP k0)-th iterate of f.)                    *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_torsion_growth_saved_interface;;
 type_invention_error := mg_torsion_growth_saved_tie;;

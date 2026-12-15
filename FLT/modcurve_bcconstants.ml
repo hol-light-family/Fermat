@@ -1,24 +1,3 @@
-(* ========================================================================== *)
-(* Laurent base changes of the full modular function field of X_0(n) to a     *)
-(* field l with a ring homomorphism h from Q: the constants are l, at level 1 *)
-(* the Fricke involution of level q swaps the degeneracy maps alpha and beta, *)
-(* and the degrees along beta from level n to level n * p and along the      *)
-(* degeneracy tower maps.                                                    *)
-(*                                                                            *)
-(* As in FLT/curvecurve.ml, FLT/modcurve_mazurff.ml and                      *)
-(* FLT/modcurve_heckebar.ml: that the constants are the base field is        *)
-(* curve_lspace (k,l) h frag_0 = IMAGE h (ring_carrier k); the full function *)
-(* field of level n is x0_function_field_full rational_field n, its base     *)
-(* change to l is laurent_base_change (rational_field,l) h; the Fricke       *)
-(* involution on the base change is fricke_involution_bar l h, the           *)
-(* degeneracy maps are hecke_alpha_bar and hecke_beta_bar; the equalities of *)
-(* algebra homomorphisms are stated pointwise on the carrier of the level-1  *)
-(* base change.                                                              *)
-(*                                                                            *)
-(* No general lemmas, no new definitions, overloads or infix. Numeral        *)
-(* priority: real, pinned after the needs; prioritize_real at the end, then  *)
-(* the interface is restored.                                                *)
-(* ========================================================================== *)
 (* Pruned for this repository: 1 of the 6 theorems of this file is kept.     *)
 
 needs "Library/binomial.ml";;
@@ -454,13 +433,6 @@ let FINRANK_ALONG_HECKE_BETA_BAR = prove
     ALL_TAC] THEN
   MATCH_MP_TAC X0_FUNCTION_FIELD_FULL_QEXPAND_RELFINRANK THEN
   ASM_REWRITE_TAC[]);;
-
-(* -------------------------------------------------------------------------- *)
-(* FINRANK_ALONG_TOWER_SUBST_BAR_ROOF (m = n * p * p' with p, p' distinct    *)
-(* primes, n <> 0; the substitution from F (n * p') to F m is hecke_beta_bar *)
-(* l (n * p') p): its degree is that of beta from F n to F (n * p). Proof:   *)
-(* FINRANK_ALONG_HECKE_BETA_BAR twice, and p divides n * p' iff p divides n. *)
-(* -------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

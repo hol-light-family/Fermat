@@ -27,11 +27,10 @@
 (*      f(gamma_1^3) = 0 (MLDV_EXTEND). A class of G that vanishes on H is   *)
 (*      a multiple of kappa (MLDV_KERNEL).                                   *)
 (*  (2) Hecke operators, l a prime not dividing 3 N: res T_l = T_l res and   *)
-(*      T_l tr = tr T_l and T_l T_l' = T_l' T_l are theorems                 *)
-(*      (cohheckecomm.ml, cohjdeghecke.ml, heckecomm.ml); T_l kappa =        *)
-(*      (l + 1) kappa (MLDV_HECKE_KAPPA) is the theorem on classes           *)
-(*      that vanish on a principal congruence subgroup (cohheckegamma.ml;    *)
-(*      kappa vanishes on Gamma(3 N), and l + 1 = l (l + 1) in kf). New is,  *)
+(*      T_l tr = tr T_l and T_l T_l' = T_l' T_l are theorems (heckecomm.ml); *)
+(*      T_l kappa = (l + 1) kappa (MLDV_HECKE_KAPPA) is the theorem on       *)
+(*      classes that vanish on a principal congruence subgroup (kappa        *)
+(*      vanishes on Gamma(3 N), and l + 1 = l (l + 1) in kf). New is,        *)
 (*      for the conjugation c_m f = f(gamma_m . gamma_m^-1) on Hom(H,W),     *)
 (*      T_l c_(l m) = c_m T_l (MLDV_HECKE_CONJ; naturality of the transfer   *)
 (*      and delta_l gamma_m = gamma_(l m) delta_l); c_m depends on m mod 3   *)
@@ -134,8 +133,7 @@ let NORMAL_SUBGROUP_CONJUGATION_IN = prove
 (* ------------------------------------------------------------------------- *)
 (* The transfer elements of an element x of a normal subgroup k: x fixes     *)
 (* every left coset of k, and its transfer element at a coset is the         *)
-(* conjugate of x by the chosen representative. (The existential form is     *)
-(* GROUP_TRANSFER_ELEMENT_NORMAL of FLT/cohrungp.ml.)                        *)
+(* conjugate of x by the chosen representative.                              *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_TRANSFER_ELEMENT_NORMAL_SUBGROUP = prove
@@ -653,8 +651,9 @@ let GROUP_HOMOMORPHISM_EXTEND_CYCLIC_QUOTIENT = prove
 (* THE CARRIER Hom(Gamma_0(N),W) = cohcarrier_h1 N (all units) (W,e):        *)
 (* membership, the homomorphism facts, the pointwise form of the operations, *)
 (* equality, and the pointwise form of an eigenvector equation. (The first   *)
-(* and the third are ML_A0H_IN_H1 and ML_A0H_H1_MUL_APPLY of FLT/            *)
-(* ml_a0_hecke.ml at the full group of units; that file is not loaded here.) *)
+(* and the third are ML_A0H_IN_H1 and ML_A0H_H1_MUL_APPLY of                 *)
+(* FLT/ml_a0_hecke.ml at the full group of units; that file is not           *)
+(* loaded here.)                                                             *)
 (* ========================================================================= *)
 
 let MLDV_IN_H1 = prove
@@ -1732,9 +1731,8 @@ let MLDV_H1_POW = prove
   REWRITE_TAC[FUN_EQ_THM; RESTRICTION] THEN
   GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[]);;
 
-(* kappa is Eisenstein: it vanishes on Gamma(3 N), so the theorem of        *)
-(* cohheckegamma.ml gives T_l kappa = (l + 1) kappa for the primes l not    *)
-(* dividing 3 N.                                                            *)
+(* kappa is Eisenstein: it vanishes on Gamma(3 N), so T_l kappa = (l + 1)   *)
+(* kappa for the primes l not dividing 3 N.                                 *)
 
 let MLDV_HECKE_KAPPA = prove
  (`!(kf:K ring) N l x.

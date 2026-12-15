@@ -32,11 +32,7 @@ prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
 (* lt_iota (FLT/ltgalois.ml) is an injective ring homomorphism from          *)
-(* Z[sqrt -2] to C, with lt_iota(x,0) = x. LTWA_IOTA_RING_HOMOMORPHISM is a  *)
-(* step of the proof of WEIGHT_ONE_CHI3_REALIZED_ZERO in FLT/ltcond.ml;      *)
-(* LTWA_IOTA_INJ and LTWA_IOTA_REAL are the local lemmas W1C_LT_IOTA_INJ     *)
-(* and W1C_LT_IOTA_REAL of WEIGHT_ONE_CUSP_FORM_OF_IS_CUSP_GENERAL in        *)
-(* FLT/cuspw1general.ml (copies).                                            *)
+(* Z[sqrt -2] to C, with lt_iota(x,0) = x.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let LTWA_IOTA_RING_HOMOMORPHISM = prove
@@ -97,7 +93,7 @@ let LTWA_CHI3_WEIGHT_RAT_PRIME = prove
 (* LT_DET_LIFT_CHI3 in FLT/ltcond.ml). A Frobenius element of k at a         *)
 (* valuation (v,m) over a prime p that is unramified in L restricts to the   *)
 (* Frobenius element of L at the prime m INTER O_L. This is the statement    *)
-(* of the local lemma LT_G5_FROB_RESTRICT_ALL of LT_PINNING_OF_RESIDUAL_DS   *)
+(* of the local lemma LT_G5_FROB_RESTRICT_ALL                                *)
 (* in FLT/ltresidual.ml, without the two hypotheses that follow from         *)
 (* qbar_setting and with three facts on m INTER O_L added to the             *)
 (* conclusion. The proof keeps the steps of that lemma for the restriction   *)

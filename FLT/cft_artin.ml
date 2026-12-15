@@ -1,17 +1,12 @@
 (* ========================================================================= *)
-(* Divisor-symbol Artin reciprocity for abelian extensions of number fields. *)
+(* Artin reciprocity for abelian extensions of number fields.                *)
 (*                                                                           *)
-(* A1 (NUMBER_FIELD_NORM_INDEX_ABELIAN), A2 (IDELIC_ARTIN_MAP_ABELIAN), A3   *)
-(* (IDELIC_ARTIN_RECIPROCITY_ABELIAN) and A4                                 *)
-(* (IDELIC_ARTIN_MAP_ABELIAN_FROBENIUS) pass from cyclic to abelian Galois   *)
+(* A1 (NUMBER_FIELD_NORM_INDEX_ABELIAN), A2 (IDELIC_ARTIN_MAP_ABELIAN) and   *)
+(* A3 (IDELIC_ARTIN_RECIPROCITY_ABELIAN) pass from cyclic to abelian Galois  *)
 (* groups through the cyclic quotients of a finite abelian group             *)
 (* (FINITE_ABELIAN_GROUP_CYCLIC_QUOTIENT_EXISTS and _INTERS) and the fixed   *)
 (* fields of their kernels (GALOIS_EXTENSION_ABELIAN_FIXED_FIELD,            *)
-(* FIXED_FIELD_INTER_COMPOSITUM). A5 (DIVISOR_SYMBOL_ARTIN_RECIPROCITY)      *)
-(* gives the divisor-symbol form of reciprocity for a modulus, from A3, A4   *)
-(* and ideles adjusted at 1 (IDELE_ADJUSTER_ONE_FINITE_ADELE_VALUATION); A6  *)
-(* (DIVISOR_SYMBOL_ARTIN_RECIPROCITY_24) is the form with 24 that the proof  *)
-(* uses.                                                                     *)
+(* FIXED_FIELD_INTER_COMPOSITUM).                                            *)
 (* ========================================================================= *)
 (* Pruned for this repository: 6 of the 10 theorems of this file are kept.   *)
 
@@ -146,7 +141,7 @@ let GALOIS_EXTENSION_ABELIAN_FIXED_FIELD = prove
   ASM_SIMP_TAC[group_kernel]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Section 2. The idelic Artin map of an abelian extension (A1-A4).          *)
+(* Section 2. The idelic Artin map of an abelian extension (A1-A3).          *)
 (* ------------------------------------------------------------------------- *)
 
 let NUMBER_FIELD_NORM_INDEX_ABELIAN =

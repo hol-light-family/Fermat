@@ -1,18 +1,7 @@
 (* ========================================================================= *)
-(* FLT/modcurve_sumordjbar.ml: over an algebraically closed field k with a   *)
-(* ring homomorphism h from the rationals, the zeros of jbar - j0 on the     *)
-(* base change of the full modular function field of                         *)
-(* level N have total multiplicity psi(N). As in                             *)
-(* FLT/modcurve_jbarorddich.ml: jbar is laurent_coeffmap (rational_field,k)  *)
-(* h (modular_jq rational_field) (MODULAR_JBAR), the base change is          *)
-(* modular_function_field_bar k h N, places are the w with curve_place (k,F) *)
-(* (laurent_const k) w, the order at v is curve_ord F v, the set S is FINITE *)
-(* and the sum is isum. Every place has degree 1                             *)
-(* (MODULAR_FUNCTION_FIELD_BAR_PLACE_DEGREE_ONE). Route: the zero            *)
-(* divisor of jbar - j0 (CURVE_ZERO_DIVISOR_EXISTS) has degree [F : k(jbar)] *)
-(* (CURVE_ZERO_DIVISOR_DEGREE_GEN), which is psi(N) by                       *)
-(* RELFINRANK_LAURENT_BASE_CHANGE_MODULAR_FUNCTION_FIELD_FULL and            *)
-(* X0_FUNCTION_FIELD_FULL_DEGREE_OVER_JQ_GEN. General lemma (top-level):     *)
+(* As in FLT/modcurve_jbarorddich.ml: jbar is laurent_coeffmap               *)
+(* (rational_field,k) h (modular_jq rational_field) (MODULAR_JBAR), the base *)
+(* change is modular_function_field_bar k h N. General lemma (top-level):    *)
 (* MODULAR_FUNCTION_FIELD_BAR_DEGREE_OVER_JBAR. No new definitions,          *)
 (* overloads or infixes.                                                     *)
 (* Numeral priority: num, pinned after the needs; prioritize_real at the     *)
@@ -317,10 +306,6 @@ let MODULAR_FUNCTION_FIELD_BAR_DEGREE_OVER_JBAR = prove
   MATCH_MP_TAC X0_FUNCTION_FIELD_FULL_DEGREE_OVER_JQ_GEN THEN
   EXISTS_TAC `I:real->real` THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; RING_HOMOMORPHISM_I]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The orders of jbar - j0 at its zeros sum to the Dedekind psi(N).          *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

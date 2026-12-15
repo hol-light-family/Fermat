@@ -47,10 +47,11 @@
 (*    elements are diagonal elements of GL2 of the adeles, multiplicative    *)
 (*    in the exponents (cbd_ann_fin_elt k p m n at a prime; the inclusion    *)
 (*    of the diagonal matrices of GL2(C) at a complex place).                *)
-(* 3. The ring of the shifts. 4. The kernels of the terms (cbd_ann_term_     *)
-(*    kernel and its rules). 5. The terms of the companion and their sum     *)
-(*    (cbd_ann_part_op). 6. The companion in the ring. 7. Functions modulo   *)
-(*    the unipotent group (cbd_ann_mod_unipotent) and the span.              *)
+(* 3. The ring of the shifts. 4. The kernels of the terms                    *)
+(*    (cbd_ann_term_kernel and its rules). 5. The terms of the companion and *)
+(*    their sum (cbd_ann_part_op). 6. The companion in the ring. 7.          *)
+(*    Functions modulo the unipotent group (cbd_ann_mod_unipotent) and the   *)
+(*    span.                                                                  *)
 (* 8. ANN_COMP_ANNIHILATED (interface, C1 of FLT/cbd_ann_companion.ml).      *)
 (*                                                                           *)
 (* The file uses ANN_HOROCYCLE_INVARIANT,                                    *)
@@ -904,10 +905,7 @@ let ANN_FINITE_TRANSLATION = prove
 
 (* ------------------------------------------------------------------------- *)
 (* 2b. E3: the inclusion at a complex place of the diagonal matrices of      *)
-(* GL2(C): elements of GL2 of the adeles, diagonal, multiplicative. (The     *)
-(* local lemmas h0, hc, h1, h2 are copied from the proof of                  *)
-(* ARCH_FLOW_AT_COMPLEX_ADD of FLT/archcomplex.ml, which is outside the      *)
-(* closure of this file; the bound variable g is renamed.)                   *)
+(* GL2(C): elements of GL2 of the adeles, diagonal, multiplicative.          *)
 (* ------------------------------------------------------------------------- *)
 
 let ANN_ARCH_TRANSLATION = prove

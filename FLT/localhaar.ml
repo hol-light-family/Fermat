@@ -6,8 +6,7 @@
 (* groups (group isomorphism and homeomorphism), so                          *)
 (* it has a Haar measure; hence LOCAL_HAAR and SEMILOCAL_HAAR (the           *)
 (* unconditional forms of LOCAL_HAAR_OF_EXISTENCE and                        *)
-(* SEMILOCAL_HAAR_OF_EXISTENCE of FLT/orbscalar.ml); then the orbital        *)
-(* integral of a U-bi-invariant function as a finite sum.                    *)
+(* SEMILOCAL_HAAR_OF_EXISTENCE of FLT/orbscalar.ml).                         *)
 (* ------------------------------------------------------------------------- *)
 (* Pruned for this repository: 11 of the 13 theorems of this file are kept.  *)
 

@@ -13,11 +13,8 @@
 (*    u' it is the other way round, with second residue the first residue of *)
 (*    u;                                                                     *)
 (*  - X0NQ_TUPLE_MODULAR_UNIT_PAIR_OVER_AFFINE: u and u' lie in every place  *)
-(*    of level N q whose first reduction holds j;                            *)
-(*  - X0NQ_TUPLE_MODULAR_UNIT_PAIR_PRODUCT: u u' is the constant q^12, an    *)
-(*    element of v that is not a unit of v, and as a constant function the   *)
-(*    twelfth power of the constant q.                                       *)
-(* These four rest on the existence of an Atkin-Lehner automorphism of the   *)
+(*    of level N q whose first reduction holds j.                            *)
+(* These three rest on the existence of an Atkin-Lehner automorphism of the  *)
 (* function field of X_0(N q) over the rationals for a prime q not dividing  *)
 (* N, the theorem EXISTS_IS_ATKIN_LEHNER_AUT_FULL_OF_PRIME_OF_NOT_DVD of     *)
 (* FLT/modcurve_atkinlehnerexists.ml.                                        *)
@@ -162,8 +159,7 @@ let VALUATION_LIES_OVER_NUM_POW_NONUNIT = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The inverse of the field of level n over k0 is the inverse of the Laurent *)
-(* field (MODULAR_FUNCTION_FIELD_BAR_INV of FLT/mg_x0node_width_base.ml      *)
-(* asks more).                                                               *)
+(* field.                                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULAR_FUNCTION_FIELD_BAR_INV_LAURENT = prove
@@ -450,13 +446,6 @@ let X0NQ_TUPLE_MODULAR_UNIT_PAIR_OVER_AFFINE = prove
     ASSUME_TAC(el 6 ths) THEN ASSUME_TAC(el 8 ths)) THEN
   MP_TAC(SPEC_ALL X0NQ_TUPLE_MODULAR_UNIT_PAIR) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(fun th -> ASM_REWRITE_TAC[el 11 (CONJUNCTS th)]));;
-
-(* ------------------------------------------------------------------------- *)
-(* The product of the unit and its Atkin-Lehner image is the constant q^12;  *)
-(* the image is not zero; q^12 is an element of v, not zero and not a unit   *)
-(* of v, and as a constant function it is the twelfth power of the constant  *)
-(* q.                                                                        *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_modular_unit_tuple_saved_interface;;
 type_invention_error := mg_modular_unit_tuple_saved_tie;;

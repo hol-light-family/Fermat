@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* Pic0 of a function field: classes, torsion, trivial Pic0, transport and   *)
-(* the maps of Pic0 along extensions.                                        *)
+(* Pic0 of a function field: classes, torsion, trivial Pic0 and the maps of  *)
+(* Pic0 along extensions.                                                    *)
 (*                                                                           *)
 (* Built on the files FLT/curvedivisor.ml, curvepushpull.ml,                 *)
 (* curvegalois.ml, curvetransport.ml, curveplace.ml, curvedegree.ml,         *)

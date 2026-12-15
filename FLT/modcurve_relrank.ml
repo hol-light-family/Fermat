@@ -23,7 +23,7 @@
 (* The file needs Multivariate/cauchy.ml (loaded first, so that              *)
 (* Multivariate/metric.ml loads before the complex priority set by the needs *)
 (* of Multivariate/complex_ring.ml), Library/fieldtheory.ml,                 *)
-(* Multivariate/complex_ring.ml, FLT/laurentfield.ml and work/mf_*.ml        *)
+(* Multivariate/complex_ring.ml, FLT/laurentfield.ml and FLT/mf_*.ml         *)
 (* (group, forms, level1, structure, gamma0, eigenbasis, parhoms, arith).    *)
 (* ========================================================================= *)
 

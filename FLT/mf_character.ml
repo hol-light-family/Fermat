@@ -1,15 +1,9 @@
 (* ========================================================================= *)
-(* Modular forms with character: the Sturm bound for M_k(Gamma0(N),chi),     *)
-(* diamond operators, and the decomposition of M_k(Gamma1(N)) into the       *)
-(* spaces M_k(N,chi).                                                        *)
+(* Modular forms with character: diamond operators and the decomposition of  *)
+(* M_k(Gamma1(N)) into the spaces M_k(N,chi).                                *)
 (*                                                                           *)
 (* For a Dirichlet character chi mod N, chi(d)^phi(N) = 1 for every          *)
-(* lower-right entry d of a matrix in Gamma0(N) (ZCHAR_GAMMA0_ROOT). So      *)
-(* f^phi(N) is in M_(phi(N) k)(Gamma0(N)) whenever f is in M_k(N,chi)        *)
-(* (MODULAR_FORM_CHAR_POW_PHI), and f^r vanishes to order r s at infinity if *)
-(* f vanishes to order s (QSERIES_POW_VANISH). The Sturm bound for Gamma0(N) *)
-(* then gives the same bound for M_k(N,chi) (STURM_GAMMA0_CHAR,              *)
-(* STURM_GAMMA0_CHAR_EQ).                                                    *)
+(* lower-right entry d of a matrix in Gamma0(N) (ZCHAR_GAMMA0_ROOT).         *)
 (*                                                                           *)
 (* Every unit d mod N is the lower-right entry of some gamma0d N d in        *)
 (* Gamma0(N) (GAMMA0D). Two such matrices differ by an element of Gamma1(N)  *)
@@ -35,10 +29,6 @@ let mf_character_saved_interface = !the_interface;;
 prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
-
-(* ------------------------------------------------------------------------- *)
-(* The Sturm bound for M_k(Gamma0(N), chi): f^phi(N) has trivial character.  *)
-(* ------------------------------------------------------------------------- *)
 
 let ZCHAR_NUM = prove
  (`!N chi n. ~(N = 0) /\ dirichlet_character N chi

@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* A lemma on bounds for a product and a sum under a nonarchimedean absolute *)
-(* value that the proofs of this repository use beside                       *)
-(* ANT/dedekind_absolute.ml.                                                 *)
+(* value beside ANT/dedekind_absolute.ml.                                    *)
 (* ========================================================================= *)
 
 needs "ANT/dedekind_absolute.ml";;

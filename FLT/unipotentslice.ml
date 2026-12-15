@@ -1,10 +1,8 @@
 (* ========================================================================= *)
 (* Unipotent slices of test functions. Part 1: the decay sum over a          *)
-(* fractional ideal at infinity balanced by a unit and the uniform           *)
-(* derivative bounds of a compactly supported smooth function composed with  *)
-(* a compact family of injective affine maps. Part 2: the unipotent slice x  *)
-(* |-> f(g1 u(x) g2) of a factorizable test function is an adelic pure       *)
-(* tensor, with its archimedean and finite factors. General lemmas are       *)
+(* fractional ideal at infinity balanced by a unit. Part 2: the unipotent    *)
+(* slice x |-> f(g1 u(x) g2) of a factorizable test function is an adelic    *)
+(* pure tensor, with its archimedean and finite factors. General lemmas are  *)
 (* top-level theorems.                                                       *)
 (*                                                                           *)
 (* No new definitions, overloads or infix. Numeral priority: real, pinned    *)
@@ -122,8 +120,7 @@ let unipotentslice_saved_interface = !the_interface;;
 prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
-(* Finite sets of index lists of bounded length (a top-level copy of a       *)
-(* local lemma of FLT/cinfinity.ml).                                         *)
+(* Finite sets of index lists of bounded length.                             *)
 (* ------------------------------------------------------------------------- *)
 
 let FINITE_LISTS_LENGTH_LE_ALL = prove

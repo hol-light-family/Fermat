@@ -115,9 +115,7 @@
 (* eigenforms g. The common eigenvector is found by induction on the         *)
 (* dimension, passing to an eigenspace of an endomorphism that is not a      *)
 (* scalar (MODULE_ENDOMORPHISM_EIGENVECTOR of Library/representations.ml).   *)
-(* That proof follows FLT/commoneigen.ml, and the statements about           *)
-(* functions follow FLT/mf_eigenbasis.ml, restated for integer weights       *)
-(* and for the modules of Library/modules.ml.                                *)
+(* That proof follows FLT/commoneigen.ml.                                    *)
 (* ========================================================================= *)
 
 needs "Modular/hecke_adjoint.ml";;

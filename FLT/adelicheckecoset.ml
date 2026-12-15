@@ -1,11 +1,9 @@
 (* ========================================================================= *)
-(* Local Hecke coset systems at a prime P and adelic Hecke coset systems     *)
-(* for the level-one subgroups.                                              *)
+(* Local Hecke coset systems at a prime P.                                   *)
 (*                                                                           *)
-(* The transfer HECKE_COSET_SYSTEM_PADIC_TO_ADELIC, with the general lemmas  *)
-(* it uses (Hecke coset systems under a change of the double coset           *)
-(* representative or of the representatives, uniformizer independence of     *)
-(* the local double coset, the local-to-adelic transfer).                    *)
+(* The general lemmas (Hecke coset systems under a change of the double      *)
+(* coset representative or of the representatives, uniformizer independence  *)
+(* of the local double coset).                                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 6 of the 11 theorems of this file are kept.   *)
 
@@ -89,7 +87,7 @@ let DOUBLE_COSET_MUL_RIGHT_SUBGROUP = prove
       ASM_SIMP_TAC[GSYM GROUP_MUL_ASSOC; GROUP_MUL; GROUP_INV]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* General: conversely, the identity system on IMAGE reps s gives a system   *)
+(* General: the identity system on IMAGE reps s gives a system               *)
 (* with representatives reps when reps is injective on s.                    *)
 (* ------------------------------------------------------------------------- *)
 
@@ -200,13 +198,5 @@ let LOCAL_HECKE_DOUBLE_COSET_IRREDUCIBLE = prove
     MATCH_MP_TAC FUN_IN_IMAGE THEN
     ASM_SIMP_TAC[IN_GENERAL_LINEAR_GROUP_MAT2; RING_0; RING_1; RING_MUL_RID;
                  RING_MUL_RZERO; RING_SUB_RZERO]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* A local Hecke coset system (s, reps) at P for the integral subgroup and   *)
-(* diag(u,1), u a uniformizer of O in P minus P^2, maps to an adelic Hecke   *)
-(* coset system for the level-one subgroup of n meet the finite subgroup     *)
-(* with the Hecke generator at P (any number field k, prime P, ideal n not   *)
-(* in P, uniformizer u and index set s).                                     *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := adelicheckecoset_saved_interface;;

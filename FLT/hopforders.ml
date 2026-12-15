@@ -18,10 +18,7 @@
 (*   sets (HOPF_ORDER_SUM_IN_IMAGE); an r-basis of |M| functions that is     *)
 (*   also a w-basis of all functions on M (HOPF_ORDER_FREE_BASIS).           *)
 (* - Models: the Hopf order of a finite Hopf algebra whose points are        *)
-(*   identified with M (HOPF_ORDER_OF_MODEL, HOPF_ORDER_POINTS).             *)
-(* - Maps: a homomorphism of point groups whose pull-back of functions is    *)
-(*   realized in s1 comes from a Hopf homomorphism                           *)
-(*   (HOPF_ORDER_HOMOMORPHISM).                                              *)
+(*   identified with M (HOPF_ORDER_OF_MODEL).                                *)
 (* - Closed subgroups: the restriction B|N (HOPF_ORDER_RESTRICT).            *)
 (* - Generation: finitely many equivariant integral functions that separate  *)
 (*   points, with their inverses and comultiplications in the algebra they   *)
@@ -31,13 +28,8 @@
 (*   along an equivariant homomorphism lie in one Hopf order                 *)
 (*   (HOPF_ORDER_GRAPH), and two Hopf orders on M lie in a third             *)
 (*   (HOPF_ORDER_SUP).                                                       *)
-(* - Base change and descent: for a subring O of w containing u(r), B and    *)
-(*   the O-constants generate a Hopf order over O (HOPF_ORDER_BASE_CHANGE),  *)
-(*   whose elements are the O-combinations of any family spanning B over r   *)
-(*   (HOPF_ORDER_BASE_CHANGE_COEFFICIENTS). A second Hopf order B' over r    *)
-(*   inside it lies in B when every element of O that is a fraction of r     *)
-(*   lies in u(r) (HOPF_ORDER_DESCENT; this is O INTER K = R for the         *)
-(*   fraction field K of R).                                                 *)
+(* - Base change: for a subring O of w containing u(r), B and the            *)
+(*   O-constants generate a Hopf order over O (HOPF_ORDER_BASE_CHANGE).      *)
 (* - Frobenius: the trace ideal {sum_x f(x) | f IN B} is tR with t nonzero   *)
 (*   (HOPF_ORDER_TRACE_IDEAL; it contains |M| in characteristic 0). For a in *)
 (*   the dual (sum_x a(x) g(x) IN u(r) for every g IN B) and f0 IN B, the    *)
@@ -45,12 +37,8 @@
 (*   basis and a(x y) = sum_j C(x,j) H_j(y); M need not be abelian). With    *)
 (*   delta_1 in the dual (HOPF_ORDER_DELTA_DUAL), t delta_1 lies in B        *)
 (*   (HOPF_ORDER_INTEGRAL).                                                  *)
-(* - The five lemma: for Hopf orders S SUBSET S' on M and a Galois-stable    *)
-(*   subgroup N, if S'|N = S|N and the N-invariant functions of S' lie in S, *)
-(*   then S = S' (HOPF_ORDER_FIVE_LEMMA). Averaging over N divides by t      *)
-(*   (HOPF_ORDER_AVERAGE), and f = sum_l q_l c_l, where theta IN S restricts *)
-(*   to t delta_1 on N, theta(x^-1 z) = sum_l p_l(x^-1) q_l(z), and c_l is   *)
-(*   the N-average of x |-> f(x) p_l(x^-1) divided by t.                     *)
+(* - Averaging over a Galois-stable subgroup N divides by t                  *)
+(*   (HOPF_ORDER_AVERAGE).                                                   *)
 (* - Quotients: for a Galois-stable subgroup N of an abelian M, the          *)
 (*   N-invariant functions of B form a finite r-subalgebra                   *)
 (*   (HOPF_ORDER_INVARIANTS_SUBALGEBRA) closed under the comultiplication    *)
@@ -1228,7 +1216,7 @@ let HOPF_ORDER_SUP = prove
   ASM_SMT_TAC[HOPF_ORDER_EXTENSIONAL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Base change to a larger subring of w, and descent.                        *)
+(* Base change to a larger subring of w.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let HOPF_ORDER_BASE_CHANGE = prove
@@ -2283,7 +2271,7 @@ let HOPF_ORDER_INTEGRAL = prove
       COND_CASES_TAC THEN ASM_SIMP_TAC[RING_MUL_RID; RING_MUL_RZERO]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Averaging over a subgroup, and the five lemma.                            *)
+(* Averaging over a subgroup.                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let HOPF_ORDER_AVERAGE = prove

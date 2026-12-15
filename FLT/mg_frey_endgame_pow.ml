@@ -18,7 +18,6 @@
 (*        (induction on n; _CONG_EQ, _CONG2_EQ: for a given cofactor).       *)
 (*   INT_CONG_POW_INJECTIVE_PRIME    x^k = y^k modulo a prime r with k       *)
 (*        prime to r - 1 gives x = y modulo r (INJECTIVE_EXP_MODULO).        *)
-(*   INT_POW_SUB_COFACTOR_GCD    for coprime x, y: gcd(N, x - y) divides n.  *)
 (*   For a prime exponent p:                                                 *)
 (*   INT_POW_SUB_COFACTOR_PRIME_DIVIDES    p | N iff p | x - y.              *)
 (*   INT_POW_SUB_COFACTOR_PRIME_DIVISOR    x, y coprime: a prime r other     *)
@@ -37,8 +36,6 @@
 (*        r is 1 modulo p.                                                   *)
 (*   PRIME_CONG_1_GE   a prime r that is 1 modulo an odd prime p is at       *)
 (*        least 2 p + 1.                                                     *)
-(*   INT_POW_ADD_DIVIDES_ODD, INT_POW_ADD_COFACTOR_*   the same for the      *)
-(*        cofactor of u + w in u^n + w^n, n odd (put y = -w).                *)
 (*                                                                           *)
 (* No new constant. It pins the numeral priorities after its needs lines and *)
 (* restores the interface and the type invention flag at its end.            *)
@@ -191,7 +188,7 @@ let INT_CONG_POW_INJECTIVE_PRIME = prove
     CONV_TAC INTEGER_RULE]);;
 
 (* ========================================================================= *)
-(* 3. THE COMMON DIVISORS OF THE COFACTOR AND x - y; A PRIME EXPONENT.       *)
+(* 3. A PRIME EXPONENT.                                                      *)
 (* ========================================================================= *)
 
 let INT_POW_SUB_COFACTOR_PRIME_DIVIDES = prove

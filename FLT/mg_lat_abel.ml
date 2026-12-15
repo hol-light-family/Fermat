@@ -33,8 +33,6 @@ prioritize_num();;
 (* ------------------------------------------------------------------------- *)
 
 (* The Abel-Jacobi map on divisors is a group homomorphism into C^n.         *)
-(* (A copy of the local lemma an309_ajhom of CURVE_PIC0_ISOMORPHIC_PERIOD_   *)
-(* QUOTIENT, FLT/curveabelthm.ml.)                                           *)
 let CURVE_ABEL_JACOBI_DIV_HOMOMORPHISM = prove
  (`!(l:B ring) (h:complex->B) tp src cmap cinv n b p0 (s:(B->bool)->bool).
      group_homomorphism
@@ -66,8 +64,6 @@ let CURVE_ABEL_JACOBI_DIV_HOMOMORPHISM = prove
 
 (* The divisors of degree 0 with Abel-Jacobi image in the period lattice     *)
 (* are the principal divisors (Abel's theorem and its converse).             *)
-(* (A copy of the local lemma an309_ker of CURVE_PIC0_ISOMORPHIC_PERIOD_     *)
-(* QUOTIENT, FLT/curveabelthm.ml.)                                           *)
 let CURVE_ABEL_JACOBI_DIV_KERNEL = prove
  (`!(l:B ring) (h:complex->B) (x:B) tp src cmap cinv (n:num)
    (b:num->(B->B)->bool) (p0:B->bool).
@@ -149,8 +145,6 @@ let CURVE_ABEL_JACOBI_DIV_KERNEL = prove
 
 (* Every coset of the period lattice is the image of a divisor of degree 0   *)
 (* (Jacobi inversion).                                                       *)
-(* (A copy of the local lemma an309_img of CURVE_PIC0_ISOMORPHIC_PERIOD_     *)
-(* QUOTIENT, FLT/curveabelthm.ml.)                                           *)
 let CURVE_ABEL_JACOBI_DIV_IMAGE = prove
  (`!(l:B ring) (h:complex->B) (x:B) tp src cmap cinv (n:num)
    (b:num->(B->B)->bool) (p0:B->bool).
@@ -249,9 +243,7 @@ let CURVE_ABEL_JACOBI_DIV_IMAGE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The isomorphism of the degree 0 divisor classes with C^n modulo the       *)
-(* period lattice that the Abel-Jacobi map induces (the proof is the one of  *)
-(* the local lemma an309_pic0 of CURVE_PIC0_ISOMORPHIC_PERIOD_QUOTIENT,      *)
-(* FLT/curveabelthm.ml, with the explicit isomorphism theorem).              *)
+(* period lattice that the Abel-Jacobi map induces.                          *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_PIC0_PERIOD_ISOMORPHISM = prove

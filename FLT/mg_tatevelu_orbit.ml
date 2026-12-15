@@ -12,9 +12,8 @@
 (* with the constants rho = -(sum over 1 <= j < l of w^j/(1 - w^j)^2) and    *)
 (* sigma = sum over 1 <= j < l of w^(2j)/(1 - w^j)^3 of k                    *)
 (* (MODULAR_TORICPOINT_FST_ORBIT_SUM_LEVEL,                                  *)
-(* MODULAR_TORICPOINT_SND_ORBIT_SUM_LEVEL). In characteristic 0 these are    *)
-(* MODULAR_TORICPOINT_FST_ORBIT_SUM and MODULAR_TORICPOINT_SND_ORBIT_SUM of  *)
-(* FLT/modcurve_toricorbit.ml, where rho = (l^2 - 1)/12 and                  *)
+(* MODULAR_TORICPOINT_SND_ORBIT_SUM_LEVEL). In characteristic 0              *)
+(* rho = (l^2 - 1)/12 and                                                    *)
 (* sigma = (l^2 - 1)/24. No characteristic is needed: the coefficients of    *)
 (* q^n, n >= 1, are compared by the orbit sums of powers, with               *)
 (* l binom(l,2) in the place of l^2 (l - 1)/2                                *)
@@ -53,8 +52,7 @@ let BINOM_2_SCALE = prove
     SPEC_TAC(`binom(l,2)`,`b3:num`) THEN CONV_TAC NUM_RING]);;
 
 (* The coefficients of the second coordinates: the orbit sum without a      *)
-(* division by 2. The proof of MODULAR_TORICPOINT_SND_ORBIT_COEFF of        *)
-(* FLT/modcurve_toricorbit.ml with a new last step (BINOM_2_SCALE).         *)
+(* division by 2.                                                           *)
 
 let MODULAR_TORICPOINT_SND_ORBIT_COEFF_BINOM = prove
  (`!(k:A ring) l z c m.
@@ -292,9 +290,7 @@ let MODULAR_TORICPOINT_SND_ORBIT_COEFF_BINOM = prove
   RING_TAC);;
 
 (* The orbit sum of the first coordinates at level 1 over every field: the  *)
-(* constant is minus the sum of w^j/(1 - w^j)^2 over the roots. The proof   *)
-(* of MODULAR_TORICPOINT_FST_ORBIT_SUM of FLT/modcurve_toricorbit.ml        *)
-(* with the constant term left as it is.                                    *)
+(* constant is minus the sum of w^j/(1 - w^j)^2 over the roots.             *)
 
 let MODULAR_TORICPOINT_FST_ORBIT_SUM_ROOTS = prove
  (`!(k:A ring) l z c.
@@ -415,10 +411,8 @@ let MODULAR_TORICPOINT_FST_ORBIT_SUM_ROOTS = prove
       ASM_SIMP_TAC[RING_SUM_ORBIT_DIV_ONE_SUB_POW_2] THEN
       REWRITE_TAC[ring_sub]]);;
 
-(* The orbit sum of the second coordinates at level 1 over every field:     *)
-(* the constant is the sum of w^(2j)/(1 - w^j)^3 over the roots. The proof  *)
-(* of MODULAR_TORICPOINT_SND_ORBIT_SUM of FLT/modcurve_toricorbit.ml        *)
-(* with a new last step.                                                    *)
+(* The orbit sum of the second coordinates at level 1 over every field: the *)
+(* constant is the sum of w^(2j)/(1 - w^j)^3 over the roots.                *)
 
 let MODULAR_TORICPOINT_SND_ORBIT_SUM_ROOTS = prove
  (`!(k:A ring) l z c.

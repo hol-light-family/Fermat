@@ -1,6 +1,5 @@
 (* ========================================================================== *)
-(* Tate's global Euler characteristic formula over Q, the Euler clause of    *)
-(* poitou_tate_gw_q and poitoutate's dimension count need. For p odd, S a    *)
+(* Tate's global Euler characteristic formula over Q. For p odd, S a         *)
 (* finite set of primes of Q containing (p), G_S = Gal(Q_S/Q), r a finite    *)
 (* field of characteristic p and M a finite discrete r[G_S]-module: h^0 -    *)
 (* h^1 + h^2 = dim H^0(<c>, M) - dim M, with c the complex conjugation of an *)
@@ -23,23 +22,16 @@
 (* (tatereduction's ADDITIVE_ON_GROUP_MODULES_EQ_0_CYCLIC_COINDUCED) gives d *)
 (* = 0 on every finite F_p[Gal(ff/Q)]-module inflated to G_S. Every finite   *)
 (* discrete M comes from such a level (gskummer's trivializing level);       *)
-(* restriction of scalars from r to F_p scales the defect by [r:F_p]; the    *)
-(* last form is the Euler clause of poitou_tate_gw_q at the real place <c>.  *)
+(* restriction of scalars from r to F_p scales the defect by [r:F_p].        *)
 (*                                                                            *)
 (* Exports: GALOIS_GROUP_UNRAMIFIED_OUTSIDE_EULER_DEFECT_ADDITIVE,           *)
 (* _EULER_DEFECT_COINDUCED, _EULER_DEFECT_FINITE_LEVEL, _EULER_DEFECT_ZERO   *)
-(* (in defect form) and GALOIS_GROUP_UNRAMIFIED_OUTSIDE_EULER_CHARACTERISTIC *)
-(* (its conclusion is the Euler clause of greenbergwiles.ml's                *)
-(* poitou_tate_gw_q at Gv vinf = <c>, topv vinf = the discrete topology and  *)
-(* iv vinf = res_S, beta-reduced), the pair                                  *)
-(* TRIVIAL_GALOIS_UNRAMIFIED_OUTSIDE_COHOMOLOGY_3 and _CHAR (by               *)
-(* S_UNIT_H3_NO_P_TORSION) and the finiteness of H^2,                         *)
+(* (in defect form) and                                                      *)
+(* GALOIS_GROUP_UNRAMIFIED_OUTSIDE_EULER_CHARACTERISTIC,                     *)
+(* TRIVIAL_GALOIS_UNRAMIFIED_OUTSIDE_COHOMOLOGY_3_CHAR (by                   *)
+(* S_UNIT_H3_NO_P_TORSION) and the finiteness of H^2,                        *)
 (* FINITE_GALOIS_UNRAMIFIED_OUTSIDE_COHOMOLOGY_2 and _CHAR (by                *)
 (* CFT_BRAUER_RECIPROCITY).                                                   *)
-(*                                                                            *)
-(* Notes. gsbase's GROUP_COINDUCED_INVOLUTION_INVARIANTS_DIMENSION is not    *)
-(* used in the induced case: the real place goes through the permutation     *)
-(* module instead.                                                           *)
 (* ========================================================================== *)
 (* Pruned for this repository: 30 of the 31 theorems of this file are kept.  *)
 
@@ -50,7 +42,6 @@
   GALOIS_GROUP_UNRAMIFIED_OUTSIDE_EULER_DEFECT_FINITE_LEVEL
   GALOIS_GROUP_UNRAMIFIED_OUTSIDE_EULER_DEFECT_ZERO            (defect form)
   GALOIS_GROUP_UNRAMIFIED_OUTSIDE_EULER_CHARACTERISTIC         (clause form)
-  TRIVIAL_GALOIS_UNRAMIFIED_OUTSIDE_COHOMOLOGY_3
   TRIVIAL_GALOIS_UNRAMIFIED_OUTSIDE_COHOMOLOGY_3_CHAR
   FINITE_GALOIS_UNRAMIFIED_OUTSIDE_COHOMOLOGY_2
   FINITE_GALOIS_UNRAMIFIED_OUTSIDE_COHOMOLOGY_2_CHAR *)
@@ -6433,7 +6424,7 @@ let GALOIS_GROUP_UNRAMIFIED_OUTSIDE_EULER_DEFECT_COINDUCED = prove
 (* Tate's reduction: the defect vanishes on every finite                     *)
 (* F_p[Gal(ff/Q)]-module inflated to G_S. Tate's global Euler characteristic *)
 (* over Q for any finite field of characteristic p, in defect form and in    *)
-(* the form of the Euler clause of poitou_tate_gw_q.                         *)
+(* the form of the Euler clause.                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_CONTINUOUS_EULER_DEFECT_ISOMORPHIC = prove

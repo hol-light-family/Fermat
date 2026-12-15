@@ -1,43 +1,9 @@
-(* ========================================================================= *)
-(* The holomorphy ring off a finite nonempty set nn of places, with no new   *)
-(* constant. For a curve l over an algebraically closed k, finitely          *)
-(* generated over k, the ring R of the elements of l lying in every place    *)
-(* outside nn is a Dedekind domain, each maximal ideal of R is the centre of *)
-(* exactly one place outside nn, the centre in R of each place outside nn is *)
-(* a maximal ideal, and the nonzero primes of R are maximal.                 *)
-(*                                                                           *)
-(* Route: some t lies in every place outside nn and in no place of nn (a sum *)
-(* of functions with single poles, CURVE_POLE_ONLY_AT_PERFECT;               *)
-(* CURVE_POLES_EXACTLY_EXISTS). One of least pole order at a fixed place of  *)
-(* nn is no p-th power, since a p-th root would have the same poles and a    *)
-(* smaller order, so l is separable over k(t)                                *)
-(* (FUNCTION_FIELD_SEPARATING_NOT_POWER, and CURVE_TAME_ORD_SEPARATING in    *)
-(* characteristic 0; CURVE_SEPARATING_POLES_EXACTLY), and finite over it     *)
-(* (CURVE_OVER_FINITE_TRANSCENDENTAL). As k[t] is a PID (evaluation at t),   *)
-(* its integral closure in l is a Dedekind domain with field of fractions l  *)
-(* (DEDEKIND_INTEGRAL_CLOSURE, FIELD_OF_FRACTIONS_INTEGRAL_CLOSURE). It is   *)
-(* R, since the places containing t are those outside nn                     *)
-(* (CURVE_HOLOMORPHY_INTEGRAL_CLOSURE). A maximal ideal m of R is nonzero (R *)
-(* is not l, as some place outside nn contains R:                            *)
-(* CURVE_OVER_PLACES_INFINITE), so the valuation subring dominating R at m   *)
-(* (VALUATION_SUBRING_DOMINATES) is a place containing R, hence outside nn,  *)
-(* with centre m, and two such places are equal (CURVE_PLACE_DEDEKIND_EQ).   *)
-(* The centre of a place containing R is a nonzero prime                     *)
-(* (CURVE_PLACE_DEDEKIND_CENTRE), hence maximal                              *)
-(* (CURVE_DEDEKIND_PLACE_DICTIONARY).                                        *)
-(*                                                                           *)
-(* Every hypothesis of the theorem is used.                                  *)
-(* ========================================================================= *)
 (* Pruned for this repository: 4 of the 10 theorems of this file are kept.   *)
 
 needs "FLT/curveintmodel.ml";;
 needs "FLT/curvekahler.ml";;
 needs "FLT/curveweil.ml";;
 needs "FLT/integralfinite.ml";;
-
-(* ------------------------------------------------------------------------- *)
-(* An element with poles exactly at nn, separating                           *)
-(* ------------------------------------------------------------------------- *)
 
 (* A function with its only pole at a given place p (k algebraically closed, *)
 (* l finitely generated)                                                     *)

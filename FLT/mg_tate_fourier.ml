@@ -3,8 +3,6 @@
 (* the toric point of the Tate curve over a field with a primitive M-th      *)
 (* root of unity.                                                            *)
 (*                                                                           *)
-(* The theorem is EXISTS_GAMMA1_INTEGRAL_QEXP_FOURIER_AND_TORICPOINT_EQ_SUM. *)
-(*                                                                           *)
 (* The x-coordinate of the toric point of c is the Laurent series            *)
 (*   x(c) = c/(1 - c)^2 + sum_n (sum_{d | n} d (c^d + c^-d - 2)) q^n         *)
 (* (modular_toricpoint k 1 c of FLT/modcurve_tateslots.ml), and for          *)

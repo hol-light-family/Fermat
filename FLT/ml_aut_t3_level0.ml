@@ -38,9 +38,10 @@
 (* MLREP_IN_GENS. The four lines after it add no file (the first line        *)
 (* brings them); they name the files of what the text cites directly:        *)
 (* FLT/ml_aut_defs.ml (ml_non_eisenstein, in the statement),                 *)
-(* FLT/iatwcoinv2.ml (IA_TW_COINV_HYP_DISCHARGE), FLT/iatwqold.ml            *)
-(* (IA_TW_QOLD_HYP_DISCHARGE), FLT/ml_q_iacore.ml (ML_IAC_RA79_ML_DIAM_      *)
-(* TRIV, ML_IAC_RA81_TW_EMPTY, ML_IAC_RA104_DIFF_SPAN).                      *)
+(* FLT/iatwcoinvdirect.ml (IA_TW_COINV_HYP_DISCHARGE),                       *)
+(* FLT/iatwqold.ml                                                           *)
+(* (IA_TW_QOLD_HYP_DISCHARGE), FLT/ml_q_iacore.ml                            *)
+(* (ML_IAC_RA79_ML_DIAM_TRIV, ML_IAC_RA81_TW_EMPTY, ML_IAC_RA104_DIFF_SPAN). *)
 (* ========================================================================= *)
 
 let ml_aut_t3_level0_saved_tie = !type_invention_error;;

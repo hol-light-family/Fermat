@@ -1,15 +1,3 @@
-(* ========================================================================= *)
-(* Slot places of the base-changed X0(N) function field. Over a field K with *)
-(* a root of unity z of exact order N, two embeddings iota, iota' of L =     *)
-(* laurent_base_change (Q,K) h (X0(N)) into K((q)) that fix the constants,   *)
-(* send j to j(q^N) and j(q^N) to                                            *)
-(* j((z^(b a) q)^(a a)) resp. j((z^(b' a') q)^(a' a')), and that give        *)
-(* the places w, w' of L (ord_w x * g = ord(iota x), g > 0), have w = w'     *)
-(* exactly when a = a' and b == b' mod gcd(a,N/a). Forward: orders at j      *)
-(* and j(q^N) give g = g' and a = a'; a leading-coefficient comparison at    *)
-(* j(q^N)^n - c j^m (a = e m, N/a = e n) gives z^(b' a n) = z^(b a n).       *)
-(* Converse: a q-twist by z^k carries iota to iota' on the generators.       *)
-(* ========================================================================= *)
 (* Pruned for this repository: 2 of the 6 theorems of this file are kept.    *)
 
 let modcurve_slotplace_saved_interface = !the_interface;;
@@ -254,13 +242,6 @@ let LAURENT_QTWIST_CONST = prove
   ASM_SIMP_TAC[LAURENT_COEFF_QTWIST; LAURENT_CONST] THEN
   GEN_TAC THEN COND_CASES_TAC THEN
   ASM_SIMP_TAC[RING_MUL_RZERO; GROUP_ZPOW_0; UNIT_GROUP; RING_MUL_LID]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Local copies (inner lets): lqe0_sp is LAURENT_QEXPAND_EQ_0 of             *)
-(* FLT/jonediamondaut.ml; rheq_sp is RING_HOMOMORPHISMS_EQ_ON_SUBFIELD_      *)
-(* GENERATED of FLT/jonediamondaut.ml; fhnz_sp has the content of            *)
-(* RING_HOMOMORPHISM_FIELD_INJECTIVE_STRICT of FLT/datumstrict.ml.           *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

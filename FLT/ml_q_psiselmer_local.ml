@@ -1,18 +1,14 @@
 (* ========================================================================= *)
 (* Modularity lifting at the primes q = 1 mod p, the count of generators:    *)
-(* THE LOCAL PACKAGES AT Q-BAR. The counting theorems                        *)
-(* (FLT/twtangentzero.ml, twbloc.ml) ask, at every prime v of the            *)
-(* level, a condition on the lifts of the residual representation to the     *)
-(* dual                                                                      *)
-(* numbers with five properties: closed under strict equivalence, its        *)
-(* tangent cocycles a submodule that holds the principal crossed             *)
+(* THE LOCAL PACKAGES AT Q-BAR. The counting theorems ask, at every prime v  *)
+(* of the level, a condition on the lifts of the residual representation to  *)
+(* the dual numbers with five properties: closed under strict equivalence,   *)
+(* its tangent cocycles a submodule that holds the principal crossed         *)
 (* homomorphisms and consists of continuous ones, and a bound for the        *)
 (* tangent space. This file has what is needed beside the local theorems     *)
 (* (flat, strictly ordinary, unipotent):                                     *)
 (*                                                                           *)
 (*  MLXD_PLACE_EXISTS, MLXD_H0_TRIVIAL   two general lemmas                  *)
-(*  MLXD_TAME_VANISH .. MLXD_CROSSED_VANISH   lemmas that are local to the   *)
-(*      proofs of twbloc.ml and twblocqbar.ml, restated with their proofs    *)
 (*  MLXD_KERNEL_PACKAGE     the package of the condition "open kernel"       *)
 (*  MLXD_CONST_PACKAGE      the package of "Q, the identity at s, the scalar *)
 (*      of al at f0" where rb is the identity at s and a scalar at f0 and    *)
@@ -44,11 +40,11 @@
 (* its image under the reduction of vectors. MLXD_RES_STRICT: the line of    *)
 (* the strictly ordinary structure, base changed to the residue field.       *)
 (*                                                                           *)
-(* NEEDS LINE. FLT/ml_rt_type.ml: the type bridge (ML_TYPE_FLAT, ML_         *)
-(* TYPE_FACTOR, ML_TYPE_LEVEL, STRICT_ORDINARY_CONDITION_OF_MATRIX_LINE);    *)
-(* its closure holds every file that is cited here. The file pins the        *)
-(* numeral priorities after its needs line and restores the interface at     *)
-(* its end. No new constant.                                                 *)
+(* NEEDS LINE. FLT/ml_rt_type.ml: the type bridge (ML_TYPE_FLAT,             *)
+(* ML_TYPE_FACTOR, ML_TYPE_LEVEL,                                            *)
+(* STRICT_ORDINARY_CONDITION_OF_MATRIX_LINE); its closure holds every        *)
+(* file that is cited here. The file pins the numeral priorities after       *)
+(* its needs line and restores the interface at its end. No new constant.    *)
 (* ========================================================================= *)
 
 let ml_q_psiselmer_local_saved_tie = !type_invention_error;;
@@ -174,8 +170,7 @@ let MLXD_H0_TRIVIAL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* A homomorphism into a group of exponent p that kills s kills every        *)
-(* element of the form s^j x^p w^p (the local let TWBQ_TAME of               *)
-(* twblocqbar.ml).                                                           *)
+(* element of the form s^j x^p w^p.                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_TAME_VANISH = prove
@@ -204,7 +199,7 @@ let MLXD_TAME_VANISH = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The same at an inertia group of Q-bar, for maps into the module of the    *)
-(* endomorphisms of k^2 (the local let TWBQ_TAME_QBAR of twblocqbar.ml).     *)
+(* endomorphisms of k^2.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_TAME_VANISH_QBAR = prove
@@ -269,8 +264,7 @@ let MLXD_TAME_VANISH_QBAR = prove
         SUBGROUP_GENERATED]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The identity matrix acts as the identity (the local let TWBQ_UNRAM of     *)
-(* twblocqbar.ml).                                                           *)
+(* The identity matrix acts as the identity.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_MATRIX_ACTION_ID = prove
@@ -286,8 +280,7 @@ let MLXD_MATRIX_ACTION_ID = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The tangent lift of a crossed homomorphism c is the scalar (u,0) at g,    *)
-(* where rb g is the scalar u, exactly when c g = 0 (the local let           *)
-(* TWBP_TAN_SCALAR of twbloc.ml).                                            *)
+(* where rb g is the scalar u, exactly when c g = 0.                         *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_TANGENT_LIFT_SCALAR = prove
@@ -381,7 +374,7 @@ let MLXD_TANGENT_LIFT_SCALAR = prove
 (* ------------------------------------------------------------------------- *)
 (* The tangent cocycles of a condition Q together with "the lift is the      *)
 (* identity at s and the scalar of t at f0" are the cocycles of Q that       *)
-(* vanish at s and f0 (the local let TWBP_CC_CHAR of twbloc.ml).             *)
+(* vanish at s and f0.                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_CONST_COCYCLES = prove
@@ -442,8 +435,7 @@ let MLXD_CONST_COCYCLES = prove
     EXISTS_TAC `G:E group` THEN ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* That condition is closed under strict equivalence (the local let          *)
-(* TWBP_STRICT of twbloc.ml).                                                *)
+(* That condition is closed under strict equivalence.                        *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_CONST_STRICT = prove
@@ -503,8 +495,7 @@ let MLXD_CONST_STRICT = prove
   ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The cocycles of a submodule that vanish at two elements form a            *)
-(* submodule (the local let TWBP_SUB of twbloc.ml).                          *)
+(* The cocycles of a submodule that vanish at two elements form a submodule. *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_CONST_SUBMODULE = prove
@@ -530,8 +521,7 @@ let MLXD_CONST_SUBMODULE = prove
   SIMP_TAC[GROUP_INV_ID; GROUP_MUL_LID; GROUP_ID]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The principal crossed homomorphisms vanish where rb is a scalar           *)
-(* (the local let TWBP_PRINC of twbloc.ml).                                  *)
+(* The principal crossed homomorphisms vanish where rb is a scalar.          *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_CONST_PRINCIPAL = prove
@@ -610,8 +600,8 @@ let MLXD_CONST_PRINCIPAL = prove
     ASM_SIMP_TAC[GROUP_MUL_RINV]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* If every cocycle of a set vanishes, the zero subspace of H^1 holds        *)
-(* their classes (the local let TWBP_LT of twbloc.ml).                       *)
+(* If every cocycle of a set vanishes, the zero subspace of H^1 holds their  *)
+(* classes.                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_ZERO_TANGENT =
@@ -728,8 +718,7 @@ let MLXD_ZERO_TANGENT =
 (* ------------------------------------------------------------------------- *)
 (* A continuous cocycle that vanishes at s and f0 vanishes when rb is        *)
 (* trivial on N and a scalar at f0, additive maps on N that kill s kill N,   *)
-(* and f0 with N generates a dense subgroup (the local let TWBPL_VAN of      *)
-(* twbloc.ml).                                                               *)
+(* and f0 with N generates a dense subgroup.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_CROSSED_VANISH = prove
@@ -989,8 +978,7 @@ let MLXD_KERNEL_PACKAGE = prove
 (* The package of the condition "Q, and the lift is the identity at s and    *)
 (* the scalar of al at f0", from the package of Q, when rb is the identity   *)
 (* at s and the scalar pl al at f0 and every continuous cocycle that         *)
-(* vanishes at s and f0 vanishes: the tangent space has dimension 0. (The    *)
-(* case "b" of the local lemma TWBP_H27V of twbloc.ml.)                      *)
+(* vanishes at s and f0 vanishes: the tangent space has dimension 0.         *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_CONST_PACKAGE = prove
@@ -1276,8 +1264,8 @@ let MLXD_ADJOINT_TRIVIAL = prove
 (* generator sg of the inertia group (modulo powers of the characteristic of *)
 (* k) and fr generating the decomposition group with the inertia group       *)
 (* topologically. The tangent space has dimension 0, and H^0 of the trace    *)
-(* zero endomorphisms has dimension 3. The statement is built from MLXD_     *)
-(* CONST_PACKAGE at the kernel condition.                                    *)
+(* zero endomorphisms has dimension 3. The statement is built from           *)
+(* MLXD_CONST_PACKAGE at the kernel condition.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_LOCAL_CONST =
@@ -1649,9 +1637,10 @@ let MLXD_RES_PSI = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The reduction of a representation that is strictly ordinary at p is       *)
-(* strictly ordinary over the residue field, in the words of FLT/            *)
-(* ordinary.ml, for a p-adic cyclotomic character chi with values in lb (the *)
-(* argument of ML_TYPE_STRICT of FLT/ml_rt_type.ml at the ring k).           *)
+(* strictly ordinary over the residue field, in the words of                 *)
+(* FLT/ordinary.ml, for a p-adic cyclotomic character chi with values        *)
+(* in lb (the argument of ML_TYPE_STRICT of FLT/ml_rt_type.ml at the         *)
+(* ring k).                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXD_RES_STRICT = prove

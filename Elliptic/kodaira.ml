@@ -1684,7 +1684,7 @@ let KODAIRA_DISTINCT = distinctness "kodaira";;
 let KODAIRA_INJ = injectivity "kodaira";;
 
 (* Generic facts for the case analyses over the Kodaira symbols in tate.ml, *)
-(* nftate.ml, tamagawa.ml and nftamagawa.ml.                                *)
+(* nftate.ml and nftamagawa.ml.                                             *)
 
 let TAS_FORALL_NEQ = prove
  (`!a:num. (!n. ~(a = n)) <=> F`,

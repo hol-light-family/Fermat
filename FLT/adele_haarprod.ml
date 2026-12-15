@@ -7,8 +7,8 @@
 (*     product measure along the entrywise pairing of matrices);             *)
 (*   - EXISTS_HAAR_MEASURE_GL_ADELE_OF_INFINITE_ADELE: GL_N of the adele     *)
 (*     ring of a number field has a Haar measure once GL_N of its infinite   *)
-(*     adele ring has one (the finite part is EXISTS_HAAR_MEASURE_GL_FINITE_ *)
-(*     ADELE);                                                               *)
+(*     adele ring has one (the finite part is                                *)
+(*     EXISTS_HAAR_MEASURE_GL_FINITE_ADELE);                                 *)
 (*   - EXISTS_HAAR_MEASURE_GL2_ADELE_RATIONAL: GL_2 of the adele ring of Q   *)
 (*     has a Haar measure.                                                   *)
 (* ========================================================================= *)
@@ -150,8 +150,8 @@ let EXISTS_HAAR_MEASURE_GL_ADELE_OF_INFINITE_ADELE = prove
     SECOND_COUNTABLE_INFINITE_ADELE_TOPOLOGY]);;
 
 (* ------------------------------------------------------------------------- *)
-(* GL_2 of the adele ring of Q, from EXISTS_HAAR_MEASURE_GL2_INFINITE_ADELE_ *)
-(* RATIONAL.                                                                 *)
+(* GL_2 of the adele ring of Q, from                                         *)
+(* EXISTS_HAAR_MEASURE_GL2_INFINITE_ADELE_RATIONAL.                          *)
 (* ------------------------------------------------------------------------- *)
 
 let EXISTS_HAAR_MEASURE_GL2_ADELE_RATIONAL = prove

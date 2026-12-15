@@ -1306,7 +1306,7 @@ let MODULE_BASIS_PAIR_KERNEL_DIMENSION_LE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Coset representatives of Gamma_1(M) (a top-level copy of the local lemma  *)
-(* QH497_GAMMA1_COSET_REPS of FLT/jonetorsion.ml and jonetorsion5.ml).       *)
+(* QH497_GAMMA1_COSET_REPS of FLT/jonetorsion.ml).                           *)
 (* ------------------------------------------------------------------------- *)
 
 let JFH_GAMMA1_COSET_REPS = prove
@@ -3008,11 +3008,12 @@ let MODULE_INDEPENDENT_TRIVIAL_GROUP = prove
 (* THE UPPER HALF OF THE COUNT: a finite independent set cs of elements of   *)
 (* the norm-free part nf fixed by the inertia group at (v,m) has an          *)
 (* independent subset bs of nf with 2 * CARD cs <= CARD bs. The fixed        *)
-(* elements are fixed by sg0, so cs lies in the subspace of JFH_FIXED_       *)
-(* DIMENSION; bs is a basis of nf. Where J_1(M) is the trivial group, the    *)
-(* rational Tate module is trivial (RATIONAL_TATE_MODULE_TRIVIAL_GROUP of    *)
-(* FLT/mg_lat_trivial.ml), cs is empty and bs = {} serves. (The count        *)
-(* over the Hecke algebra is proved here directly.)                          *)
+(* elements are fixed by sg0, so cs lies in the subspace of                  *)
+(* JFH_FIXED_DIMENSION; bs is a basis of nf. Where J_1(M) is the trivial     *)
+(* group, the rational Tate module is trivial                                *)
+(* (RATIONAL_TATE_MODULE_TRIVIAL_GROUP of FLT/mg_lat_trivial.ml), cs         *)
+(* is empty and bs = {} serves. (The count over the Hecke algebra is         *)
+(* proved here directly.)                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let JONE_FIXED_HALF_LE = prove

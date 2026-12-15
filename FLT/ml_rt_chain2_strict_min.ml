@@ -2,11 +2,11 @@
 (* Modularity lifting, the ladder with two kinds of rungs: THE MINIMAL LEVEL *)
 (* OF THE STRICT CHAIN on the side of the Hecke rings, for a curve that is   *)
 (* multiplicative at p and not residually modular of any SQUAREFREE level    *)
-(* prime to p (the antecedents 44 to 62 of the R = T theorem ML_RT_TOP2_     *)
-(* STRICT on universal deformation rings, whose statement is the term        *)
-(* ml_rt_top2_strict_text of FLT/ml_rt_chain2_texts.ml): the texts of        *)
-(* its clauses and the parts of its derivation. The theorem of the minimal   *)
-(* level is CHAIN3_MIN_STRICT of FLT/ml_rt_chain3_min_strict.ml.             *)
+(* prime to p (the antecedents 44 to 62 of the R = T theorem on universal    *)
+(* deformation rings, whose statement is the term ml_rt_top2_strict_text of  *)
+(* FLT/ml_rt_chain2_texts.ml): the texts of its clauses and the parts of its *)
+(* derivation. The theorem of the minimal level is CHAIN3_MIN_STRICT of      *)
+(* FLT/ml_rt_chain3_min_strict.ml.                                           *)
 (*                                                                           *)
 (* THE LEVEL is N0 * p, N0 squarefree and prime to p. Above it the levels of *)
 (* the strict chain carry the CUT of their module by the operator of the     *)
@@ -22,12 +22,6 @@
 (*                      module of a squarefree level prime to p at a system  *)
 (*                      with the traces of the p-torsion is zero.            *)
 (*                                                                           *)
-(* HOW THE PROOFS GO. MLC4_NOLOW_MODULE is MLJS_NOLOW_MODULE of FLT/         *)
-(* ml_rt_chain_strict.ml with "squarefree" in the place of "no cube of a     *)
-(* prime divides": that proof reads its clause on cubes once, to show that   *)
-(* the level itself is one of the levels of the hypothesis on the curve, and *)
-(* it is repeated here word for word.                                        *)
-(*                                                                           *)
 (* No constant is defined. The file pins the numeral priorities after its    *)
 (* needs lines and restores the interface of the parser and the flag         *)
 (* type_invention_error at its end.                                          *)
@@ -35,11 +29,11 @@
 
 (* Loading. The first line brings the strict chain: MLJS_EC_TRACES,          *)
 (* mljt_nolow_module_tm, mljt_a_labels, the tools of the chain files         *)
-(* (MLJD_LABELS_TAC, mljd_var, the builders of the minimal level), ML_AUT_   *)
-(* EIGEN, ML_AUT_NE, ML_AUT_DICT_DOWN, ML_RM_EXC, MLDICT_THETA_INT_INL,      *)
-(* MLJP_CORNER_SP and the constants ml_h1_eigen, ml_non_                     *)
-(* eisenstein, ml_res_modular, ia_theta_frob. It stands first, so that every *)
-(* file of its closure is read as in its own load.                           *)
+(* (MLJD_LABELS_TAC, mljd_var, the builders of the minimal level),           *)
+(* ML_AUT_EIGEN, ML_AUT_NE, ML_AUT_DICT_DOWN, ML_RM_EXC,                     *)
+(* MLDICT_THETA_INT_INL, MLJP_CORNER_SP and the constants ml_h1_eigen,       *)
+(* ml_non_eisenstein, ml_res_modular, ia_theta_frob. It stands first, so     *)
+(* that every file of its closure is read as in its own load.                *)
 
 let ml_rt_chain2_strict_min_saved_tie = !type_invention_error;;
 type_invention_error := false;;
@@ -69,9 +63,9 @@ needs "FLT/ml_rt_numcrit_le.ml";;
 (* ML_CUT_EMPTY: with no inserted prime the cut is the whole module.         *)
 type_invention_error := false;;
 needs "FLT/ml_aut_cut_sep.ml";;
-(* ml_rt_top2_strict_text: the statement of the R = T theorem ML_RT_TOP2_    *)
-(* STRICT on universal deformation rings; its antecedents 44 to 62 are the   *)
-(* clauses of the minimal level.                                             *)
+(* ml_rt_top2_strict_text: the statement of the R = T theorem on universal   *)
+(* deformation rings; its antecedents 44 to 62 are the clauses of the        *)
+(* minimal level.                                                            *)
 type_invention_error := false;;
 needs "FLT/ml_rt_chain2_texts.ml";;
 
@@ -113,12 +107,11 @@ else ();;
 (* of r (the p-torsion of the curve) at the Frobenius elements outside sp,   *)
 (* and spx a finite set that holds sp, p and the bad primes of the curve.    *)
 (* Then the module of the level Lv at the set sp localized at th is zero.    *)
-(* The proof is that of MLJS_NOLOW_MODULE: an eigenvector for th             *)
-(* (ML_AUT_EIGEN) is one for an integer system that is the system of the     *)
-(* curve outside spx (MLJS_EC_TRACES), so an eigenform of level Lv is        *)
-(* congruent to it (ML_AUT_DICT_DOWN) and the curve is residually modular of *)
-(* level Lv (ML_RM_EXC, with the exceptional set spx): Lv is squarefree and  *)
-(* prime to p.                                                               *)
+(* The proof: an eigenvector for th (ML_AUT_EIGEN) is one for an integer     *)
+(* system that is the system of the curve outside spx (MLJS_EC_TRACES), so   *)
+(* an eigenform of level Lv is congruent to it (ML_AUT_DICT_DOWN) and the    *)
+(* curve is residually modular of level Lv (ML_RM_EXC, with the exceptional  *)
+(* set spx): Lv is squarefree and prime to p.                                *)
 (* ------------------------------------------------------------------------- *)
 
 let MLC4_NOLOW_MODULE = prove
@@ -393,9 +386,9 @@ if not(forall2 aconv (map (fun i -> el i mlc4_datum) [0; 1; 3; 4; 5])
                      (map (fun i -> el i mlcw_hyps) (53--57)))
 then failwith "ml_rt_chain2_strict_min: the datum" else ();;
 
-(* The antecedents of ML_RT_TOP2_STRICT at the types of the cut (the rings   *)
-(* of both chains are rings of cosets), with O for its ring l; a term of the *)
-(* R = T theorem at the letters of the cut of the index ni.                  *)
+(* The antecedents of ml_rt_top2_strict_text at the types of the cut (the    *)
+(* rings of both chains are rings of cosets), with O for its ring l; a term  *)
+(* of the R = T theorem at the letters of the cut of the index ni.           *)
 
 let mlc4_top_ants =
   let tm = inst [mlc4_tyz,`:T`; mlc4_tyz,`:Z`; mlc4_tyx,`:X`;
@@ -463,10 +456,11 @@ let mlc4_min_hyps =
   mlc4_setify(mlc4_min_frame @ mlct_phyps @ mlc4_datum @ mlc4_min_extra);;
 
 (* ========================================================================= *)
-(* Section 4. THE PARTS OF THE DERIVATION (FLT/                              *)
-(* ml_rt_chain3_min_strict.ml puts them together), by rules: every cited     *)
-(* theorem is specialized at the letters by the names of its variables and   *)
-(* its antecedents are found, up to alpha, in a pool of theorems.            *)
+(* Section 4. THE PARTS OF THE DERIVATION                                    *)
+(* (FLT/ml_rt_chain3_min_strict.ml puts them together), by rules:            *)
+(* every cited theorem is specialized at the letters by the names of its     *)
+(* variables and its antecedents are found, up to alpha, in a pool of        *)
+(* theorems.                                                                 *)
 (* ========================================================================= *)
 
 (* A theorem by a tactic that may use theorems with hypotheses: the result   *)
@@ -550,8 +544,8 @@ let mlc4_min_forms (vars:term list) (pool:thm list) (lv:thm list)
 (* and on it the action through TA is the action through Th (clause 7 of     *)
 (* ML_CUT_RING): psi is an isomorphism onto (AG, the action through TA)      *)
 (* (psi_cut), and the trace of the representation over TA at a Frobenius     *)
-(* element acts through psi as the Hecke operator (p3_cut: RING_MATRIX_      *)
-(* TRACE_MAP along sA). tm19, tm20 = the two clauses, as terms.              *)
+(* element acts through psi as the Hecke operator (p3_cut:                   *)
+(* RING_MATRIX_TRACE_MAP along sA). tm19, tm20 = the two clauses, as terms.  *)
 
 let mlc4_min_psi (vars:term list) (pool:thm list) (rg:thm list)
                  (hom:thm) (sth:thm) (hth:thm) (cs_ex:thm)

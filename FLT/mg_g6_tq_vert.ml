@@ -1,21 +1,19 @@
 (* ========================================================================= *)
 (* The other valuations of the field of the Hecke correspondence at q over   *)
-(* the Gauss valuation of X_1(M), q exactly once in M (the statement         *)
-(* G6_T_L2 of the interface of ML_G6).                                       *)
+(* the Gauss valuation of X_1(M), q exactly once in M.                       *)
 (*                                                                           *)
 (* F is the field of X_1(M) over a base (k,w) at q, F' the field of the      *)
 (* group Gamma_1(M) INTER Gamma_0(M q), w0 and wa their Gauss rings. Let vw  *)
-(* be a valuation ring of F' with vw INTER F = w0 and vw <> wa. Its          *)
-(* preimage v2 under the stretch z(t) -> z(t^q) is a valuation ring of F     *)
-(* over w, it is vertical (every polynomial in j over w with a unit          *)
-(* coefficient is a unit of v2), and it is not w0.                           *)
+(* be a valuation ring of F' with vw INTER F = w0 and vw <> wa. Its preimage *)
+(* v2 under the stretch z(t) -> z(t^q) is a valuation ring of F over w and   *)
+(* it is vertical (every polynomial in j over w with a unit coefficient is a *)
+(* unit of v2).                                                              *)
 (*                                                                           *)
 (* The point: for q | M the function j(t^q) lies in F itself (it has level   *)
 (* q). So for a polynomial p over w with a unit coefficient, p(j)(t^q) =     *)
 (* p(j(t^q)) lies in F; p(j) is a unit of w0, so p(j)(t^q) is a unit of wa   *)
 (* (FLT/mg_g6_tq_gauss.ml), hence of wa INTER F = w0 = vw INTER F. The       *)
-(* modular equation is not used. That v2 is not w0 is the uniqueness of the  *)
-(* Gauss ring along the stretch (G6T_GAUSS_UNIQUE).                          *)
+(* modular equation is not used.                                             *)
 (*                                                                           *)
 (* The texts are read under prioritize_num with type_invention_error on;     *)
 (* the interface is restored at the end.                                     *)
@@ -360,12 +358,6 @@ let G6T_VERTICAL_ALONG_BETA = prove
     `pj:((1->num)->A)#((1->num)->A)->bool`] G6T_STRETCH_UNIT_IN_FIELD) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   REWRITE_TAC[IN_ELIM_THM] THEN ASM_SIMP_TAC[RING_INV]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The statement G6_T_L2 of the interface: the valuation rings of the field  *)
-(* of the correspondence over the Gauss ring of F, other than its own Gauss  *)
-(* ring, are vertical along the stretch and not the Gauss ring of F.         *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_g6_tq_vert_saved_interface;;
 type_invention_error := mg_g6_tq_vert_saved_tie;;

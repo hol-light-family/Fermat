@@ -40,11 +40,12 @@
 (* ML_DSCALAR, the diamonds are the identity) at values that reduce to       *)
 (* thetabar, so it lies in the span of the corner (MLCRP_EIGENCLASS_IN_SPAN, *)
 (* MLCRE_EIGENSPACE_IN_CORNER). (B), (F): Th acts on C through e; the rank   *)
-(* statements MODULE_DIMENSION_POINT_MULTIPLICITY and MODULE_POINT_          *)
-(* MULTIPLICITY_FAITHFUL, in the form of the modules of classes (MLCM_RANK_  *)
-(* H1), at the points of Th (GAMMA0_HECKE_LOCAL_ALGEBRA_POINTS) with (M) at  *)
-(* every point; the result is carried back to Mo along e (MLCM_DIMENSION_    *)
-(* TRANSPORT). (C): (B) at the two levels and MLRSQ_MODULAR_LEVEL_SQ.        *)
+(* statements MODULE_DIMENSION_POINT_MULTIPLICITY and                        *)
+(* MODULE_POINT_MULTIPLICITY_FAITHFUL, in the form of the modules of classes *)
+(* (MLCM_RANK_H1), at the points of Th (GAMMA0_HECKE_LOCAL_ALGEBRA_POINTS)   *)
+(* with (M) at every point; the result is carried back to Mo along e         *)
+(* (MLCM_DIMENSION_TRANSPORT). (C): (B) at the two levels and                *)
+(* MLRSQ_MODULAR_LEVEL_SQ.                                                   *)
 (*                                                                           *)
 (* Section 1: general lemmas. Section 2: the setting. Section 3: (M).        *)
 (* Section 4: (B), (F). Section 5: (C).                                      *)
@@ -67,8 +68,8 @@ prioritize_complex();; prioritize_int();;
 prioritize_real();; prioritize_num();;
 needs "FLT/ml_aut_cornerhecke.ml";;
 (* ml_aut_classcoeff.ml: MLCRP_EIGENCLASS_IN_SPAN, MLCRP_H1_PRODUCT_FORMS,   *)
-(* MLCRP_BASIS_TRANSPORT, MLCRP_SPAN_ENDOMORPHISM, MLCRP_PARABOLIC_COEFF_    *)
-(* MAP, MLCRP_TRIVIAL_MODULE_DIMENSION.                                      *)
+(* MLCRP_BASIS_TRANSPORT, MLCRP_SPAN_ENDOMORPHISM,                           *)
+(* MLCRP_PARABOLIC_COEFF_MAP, MLCRP_TRIVIAL_MODULE_DIMENSION.                *)
 type_invention_error := false;;
 prioritize_int();; prioritize_real();;
 prioritize_complex();; prioritize_num();;
@@ -84,8 +85,8 @@ type_invention_error := false;;
 prioritize_complex();; prioritize_int();;
 prioritize_real();; prioritize_num();;
 needs "FLT/ml_aut_rungsq.ml";;
-(* ml_p_pointrank.ml: MODULE_DIMENSION_POINT_MULTIPLICITY, MODULE_POINT_     *)
-(* MULTIPLICITY_FAITHFUL, MLPR_KERNEL_PART_SUBMODULE.                        *)
+(* ml_p_pointrank.ml: MODULE_DIMENSION_POINT_MULTIPLICITY,                   *)
+(* MODULE_POINT_MULTIPLICITY_FAITHFUL, MLPR_KERNEL_PART_SUBMODULE.           *)
 type_invention_error := false;;
 prioritize_complex();; prioritize_int();;
 prioritize_real();; prioritize_num();;
@@ -185,8 +186,7 @@ let MLCM_USE (labs:string list) (f:thm list -> tactic) : tactic =
 (* ------------------------------------------------------------------------- *)
 (* The count behind the multiplicity 2: M0 divides N and every prime that    *)
 (* divides N exactly once divides M0. Then 1 is the only divisor of N DIV M0 *)
-(* that no prime q with q^2 | N divides. (The twin at a level N r is         *)
-(* MLCRP_COUNT of FLT/ml_aut_classcoeff.ml.)                                 *)
+(* that no prime q with q^2 | N divides.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let MLCM_COUNT_ONE = prove
@@ -402,13 +402,13 @@ let MLCM_CAST = prove
   REWRITE_TAC[FUN_EQ_THM; cohcarrier_coeff_map; o_DEF]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The rank statements MODULE_DIMENSION_POINT_MULTIPLICITY and MODULE_POINT_ *)
-(* MULTIPLICITY_FAITHFUL of FLT/ml_p_pointrank.ml in the form of the         *)
-(* modules of classes: gm = Gamma_H(M), the submodule sm inside H^1(M,H;O),  *)
-(* ANY action ac of the algebra Tr on sm, the operators thf i l module       *)
-(* endomorphisms of H^1 over the point fields. The forms of H^1 inside the   *)
-(* product module are MLCRP_H1_PRODUCT_FORMS; the operator of l restricts to *)
-(* the span of the classes of sm by MLCRP_SPAN_ENDOMORPHISM.                 *)
+(* The rank statements MODULE_DIMENSION_POINT_MULTIPLICITY and               *)
+(* MODULE_POINT_MULTIPLICITY_FAITHFUL of FLT/ml_p_pointrank.ml in the        *)
+(* form of the modules of classes: gm = Gamma_H(M), the submodule sm inside  *)
+(* H^1(M,H;O), ANY action ac of the algebra Tr on sm, the operators thf i l  *)
+(* module endomorphisms of H^1 over the point fields. The forms of H^1       *)
+(* inside the product module are MLCRP_H1_PRODUCT_FORMS; the operator of l   *)
+(* restricts to the span of the classes of sm by MLCRP_SPAN_ENDOMORPHISM.    *)
 (* ------------------------------------------------------------------------- *)
 
 let mlcm_rank_h1_tm =
@@ -1937,10 +1937,10 @@ let MLCM_SETUP_TAC : tactic =
 (* dividing N (MLPT_POINT_NEWFORM); over Fr the part of the system on which  *)
 (* the U_q with q^2 | N vanish has a basis of 2 (MLCM_PART_BASIS; (L3) gives *)
 (* the count); it is the set of the statement: a class of the set is         *)
-(* parabolic (MLCM_SPAN_PARABOLIC) and killed by those U_q (ML_T1_CORNER_UQ_ *)
-(* AT_POINT); a class of the part is an eigenclass of every generator at     *)
-(* values that reduce to thetabar, so it lies in the span of the corner      *)
-(* (MLCRP_EIGENCLASS_IN_SPAN, MLCRE_EIGENSPACE_IN_CORNER).                   *)
+(* parabolic (MLCM_SPAN_PARABOLIC) and killed by those U_q                   *)
+(* (ML_T1_CORNER_UQ_AT_POINT); a class of the part is an eigenclass of every *)
+(* generator at values that reduce to thetabar, so it lies in the span of    *)
+(* the corner (MLCRP_EIGENCLASS_IN_SPAN, MLCRE_EIGENSPACE_IN_CORNER).        *)
 (* ========================================================================= *)
 
 (* The hypotheses, the setting, the facts of the point, the statement on the *)
@@ -2318,11 +2318,11 @@ let ML_T1_CORNER_MULT = MLCM_PROVE
 (* Section 4. THE RANK CLAUSES AND THE FAITHFUL ACTION (ML_T1_CORNER_RANK,   *)
 (* ML_T1_CORNER_FAITHFUL). Th acts on the corner C through e: ac a y =       *)
 (* e (eT a (ei y)), ei the inverse of e. MLCM_RANK_H1 at sm = C, this        *)
-(* action, the T_l (l outside sp), the points of Th (GAMMA0_HECKE_LOCAL_     *)
-(* ALGEBRA_POINTS) with their fraction rings and dm = 2 (the multiplicity    *)
-(* ML_T1_CORNER_MULT at every point) gives: rank C = 2 rank Th, the part of  *)
-(* C killed by the kernel of an O-point has rank 2, and Th acts faithfully   *)
-(* on C. Everything is carried back to Mo along e.                           *)
+(* action, the T_l (l outside sp), the points of Th                          *)
+(* (GAMMA0_HECKE_LOCAL_ALGEBRA_POINTS) with their fraction rings and dm = 2  *)
+(* (the multiplicity ML_T1_CORNER_MULT at every point) gives: rank C = 2     *)
+(* rank Th, the part of C killed by the kernel of an O-point has rank 2,     *)
+(* and Th acts faithfully on C. Everything is carried back to Mo along e.    *)
 (* ========================================================================= *)
 
 (* A set lemma for the generators of Th.                                     *)
@@ -2548,9 +2548,9 @@ let ML_T1_CORNER_FAITHFUL = MLCM_PROVE
 
 (* ------------------------------------------------------------------------- *)
 (* (B) The rank clauses. First part: the rank 2 at the point piT, the part E *)
-(* of Mo killed by the kernel of piT as a submodule (MLPR_KERNEL_PART_       *)
-(* SUBMODULE), e as a homomorphism into H^1, and the dimension of the image  *)
-(* of E (MLCM_DIMENSION_TRANSPORT).                                          *)
+(* of Mo killed by the kernel of piT as a submodule                          *)
+(* (MLPR_KERNEL_PART_SUBMODULE), e as a homomorphism into H^1, and the       *)
+(* dimension of the image of E (MLCM_DIMENSION_TRANSPORT).                   *)
 (* ------------------------------------------------------------------------- *)
 
 let mlcm_b_tac_1 : tactic =

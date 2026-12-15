@@ -24,11 +24,6 @@
 (*      Q is a finite set of primes q = 1 mod p^n with (q) not in S at which *)
 (*      r is unramified and the image of every Frobenius element has two     *)
 (*      distinct eigenvalues in k                                            *)
-(*                                                                           *)
-(* The definition and the theorems are those of FLT/twtower.ml, with         *)
-(* the same names, statements and proofs, where they stand among the         *)
-(* deformation rings of a tower of levels; here they need the files on the   *)
-(* extensions unramified outside a set of primes only.                       *)
 (* ========================================================================= *)
 
 let qbarunram_reps_saved_tie = !type_invention_error;;

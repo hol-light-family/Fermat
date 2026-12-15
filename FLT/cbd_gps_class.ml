@@ -1921,8 +1921,8 @@ let GPSC_SIEGEL_UNIT_DET = prove
 (* A member of a class space on which fa acts by a nonzero scalar is         *)
 (* bounded by a constant times the power md / 2 of the idele norm of the     *)
 (* determinant, on all of GL2 of the adeles: the sup bound on a Siegel       *)
-(* union that covers modulo GL2(k) and the centre (CENTRE_CUT_SIEGEL_SET_    *)
-(* FINITE_COVER of the tree), and the invariances.                           *)
+(* union that covers modulo GL2(k) and the centre                            *)
+(* (CENTRE_CUT_SIEGEL_SET_FINITE_COVER of the tree), and the invariances.    *)
 
 let GPSC_CLASS_MODULUS_BOUND = prove
  (`!(k:A ring) alpha beta s0 xc md lev s ev chi cht fa

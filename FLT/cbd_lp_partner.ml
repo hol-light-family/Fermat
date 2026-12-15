@@ -19,13 +19,6 @@
 (*    degree of Q0.                                                          *)
 (*  ANN_LOWER_PARTNER_FIN  the same for the finite pieces                    *)
 (*    cbd_comp_fin of the companion at all primes above v at once.           *)
-(*  LP_PARTNER_EXISTS  every spherical function of the                       *)
-(*    fibre ring has a partner.                                              *)
-(* TOWARDS LP_PARTNER_CONV (proved in FLT/cbd_lp_conv.ml):                   *)
-(* CBDLP2_PARTNER_CONV_INERT (the statement at an inert prime: the given     *)
-(* partners are b of the functions, and b is multiplicative) and             *)
-(* CBDLP2_PARTNER_CONV_SPLIT_TENSOR (at a split prime for two fibre          *)
-(* tensors); the split case for sums of fibre tensors is in that file.       *)
 (* NOT HERE: LP_PARTNER_UNIQUE (FLT/cbd_lp_unique.ml).                       *)
 (*                                                                           *)
 (* HOW. Split primes: LS_SPLIT_SPHERICAL gives the partner of a fibre        *)
@@ -46,15 +39,12 @@
 (* h a at the primes above v are that of a at v (CBDLP2_FIBRE_VALUATION),    *)
 (* the pieces are products over the j-th composition, and                    *)
 (* CBDLP2_PARTNER_FIN_SPLIT, _INERT treat any list.                          *)
-(* LP_PARTNER_EXISTS: inert b x; split: a finite sum of fibre tensors        *)
-(* (LP_SEMILOCAL_SPHERICAL_SUM) and LS_SPLIT_PARTNER_ADD.                    *)
 (*                                                                           *)
 (* THEOREMS OF OTHER FILES (needs lines below):                              *)
 (* LS_SPLIT_SPHERICAL, LS_SPLIT_UNIT (cbd_split_corollaries.ml), with its    *)
 (* lemma S2B_SEMILOCAL_INTEGRAL_SET_SUBGROUP;                                *)
-(* LS_SPLIT_PARTNER_ADD (cbd_split_section.ml); LP_SPLIT_TRANSPORT,          *)
-(* LP_INERT_POWER_SUM_BASE_CHANGE, LP_FIBRE_TENSOR_CONVOLUTION,              *)
-(* LP_SEMILOCAL_SPHERICAL_SUM (cbd_lp_transport.ml); LP_PARTNER_UNIQUE       *)
+(* LP_SPLIT_TRANSPORT, LP_INERT_POWER_SUM_BASE_CHANGE,                       *)
+(* LP_FIBRE_TENSOR_CONVOLUTION (cbd_lp_transport.ml); LP_PARTNER_UNIQUE      *)
 (* (cbd_lp_unique.ml), with its lemma CBDLP2U_CYCLIC_EXTENSION_NOT_ID; and   *)
 (* the files splitfibre.ml, cbd_ann_finite.ml, cbd_inert_matching.ml,        *)
 (* cbd_lp_pullback.ml (the general lemmas).                                  *)
@@ -1717,11 +1707,6 @@ let ANN_LOWER_PARTNER_FIN = prove
     REWRITE_TAC[MULT_CLAUSES] THEN
     MATCH_MP_TAC CBDLP2_PARTNER_FIN_SPLIT THEN
     ASM_SIMP_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Towards LP_PARTNER_CONV: the partner of a convolution at an inert prime,  *)
-(* and of a convolution of two fibre tensors at a split prime.               *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := cbd_lp_partner_saved_interface;;
 type_invention_error := cbd_lp_partner_saved_tie;;

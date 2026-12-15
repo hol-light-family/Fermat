@@ -2,8 +2,7 @@
 (* The period lattice of the weight 2 cusp forms on Gamma_0(N) (the Z-span *)
 (* of the period functionals f |-> eperiod f A, A IN congruence_subgroup_0 *)
 (* N, taken as functionals on the cusp forms) is stable under every Hecke  *)
-(* generator (hecke n 2 with coprime(n,N), uop p 2 with p divides N), so   *)
-(* under T_l and U_l at every prime l.                                     *)
+(* generator (hecke n 2 with coprime(n,N), uop p 2 with p divides N).      *)
 (* ======================================================================= *)
 (* Pruned for this repository: 5 of the 6 theorems of this file are kept.    *)
 

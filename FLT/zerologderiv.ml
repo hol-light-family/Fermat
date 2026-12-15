@@ -11,7 +11,6 @@ needs "Multivariate/realanalysis.ml";;
 needs "FLT/complexaux.ml";;
 needs "FLT/complexorders.ml";;
 
-(* Counterpart in entireorder.ml: ENTIRE_NOT_EVENTUALLY_ZERO.                *)
 let HOLOMORPHIC_CONNECTED_NOT_EVENTUALLY_ZERO = prove
  (`!(f:complex->complex) (s:complex->bool) (c:complex) (b:complex).
         f holomorphic_on s /\ open s /\ connected s /\ c IN s /\

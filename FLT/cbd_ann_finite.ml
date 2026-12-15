@@ -17,23 +17,13 @@
 (* The statements proved here:                                               *)
 (*  ANN_PLACE_DATUM        the completion at v as a plain datum of           *)
 (*                         FLT/localgl2.ml, with local_haar.                 *)
-(*  ANN_SATAKE_ACTION      the integral of y(g) psi(t g) over G_v is the     *)
-(*                         sum over (m,n) of CT y (m,n) psi(t d(m,n)), for   *)
-(*                         y spherical, psi left invariant under n(z) and    *)
-(*                         right invariant under U_v, t diagonal.            *)
-(*  ANN_SATAKE_ADELIC      the same on GL2 of the adeles: the integral of    *)
+(*  ANN_SATAKE_ADELIC      on GL2 of the adeles: the integral of             *)
 (*                         hf(g) psi(y E_v(g)) is the sum of                 *)
 (*                         CT hf (m,n) psi(E_v(d(m,n)) y).                   *)
-(*  ANN_POWER_SUM_CLAUSES, ANN_POWER_SUM_SPHERICAL, ANN_POWER_SUM_UNIQUE,    *)
-(*  ANN_POWER_SUM_CT       the power sums: the three clauses, they are       *)
-(*                         spherical, the clauses determine them for any     *)
-(*                         irreducible element, and for 1 <= n the constant  *)
-(*                         term of the n-th one is q^n at (n,0), 1 at (0,n). *)
-(*  ANN_LEVEL_INVARIANT    a function that is left invariant under n(t) and  *)
-(*                         right invariant under a level is left invariant   *)
-(*                         under the finite elements whose component at      *)
-(*                         every prime is 1 or (for a outside the prime)     *)
-(*                         diag(a,1), a an element of an annihilator.        *)
+(*  ANN_POWER_SUM_CLAUSES, ANN_POWER_SUM_SPHERICAL, ANN_POWER_SUM_UNIQUE     *)
+(*                         the power sums: the three clauses, they are       *)
+(*                         spherical, and the clauses determine them for any *)
+(*                         irreducible element.                              *)
 (* NOT proved here: ANN_SATAKE_KERNEL, ANN_POWER_SUM_KERNEL,                 *)
 (* ANN_HOROCYCLE_PRINCIPAL. PART 6 has two building blocks for them:         *)
 (*  CBDANN2_HOROCYCLE_UNIPOTENT   the kernel cbd_horocycle k f x y of ANY    *)
@@ -50,7 +40,7 @@
 (* these cosets (from MEASURE_INTEGRAL_INDICATOR_CONST and the invariance of *)
 (* the measure, FLT/haarmeasure.ml); as a corollary the Haar integral        *)
 (* of f1(y) f2(y^-1 x) is the coset sum hecke_convolution. PART 2: the       *)
-(* place. PART 3: ANN_SATAKE_ACTION by regrouping the left cosets of U_v     *)
+(* place. PART 3: regrouping the left cosets of U_v                          *)
 (* according to their Iwasawa type (GL2_SATAKE_IWASAWA_EXISTS, _UNIQUE of    *)
 (* FLT/localgl2.ml). PART 4: the power sums, with the Satake map of          *)
 (* GL2_EXISTS_HECKE_SATAKE_ALGHOM. PART 5: GL2 of the adeles (components,    *)
@@ -59,10 +49,7 @@
 (* invariance of the Haar integral over the adeles; the Iwasawa              *)
 (* decomposition ADELE_GL2_IWASAWA and the normality of the principal level  *)
 (* in the maximal compact group, ADELIC_PRINCIPAL_LEVEL_CONJ_MAXIMAL_COMPACT *)
-(* of FLT/adelicprincipalunit.ml), and ANN_LEVEL_INVARIANT: its element      *)
-(* d is diag((1,x),1) with x a unit of the finite adeles whose components    *)
-(* are 1 or those of a; x and x^-1 are integral and congruent to 1 modulo    *)
-(* mi, so d lies in the principal level of mi (6c, 6d).                      *)
+(* of FLT/adelicprincipalunit.ml).                                           *)
 (*                                                                           *)
 (* type_invention_error is switched off before every needs line and on for   *)
 (* the text of this file; the entry value is put back at the end. The file   *)
@@ -2464,8 +2451,8 @@ let CBDANN2_HOROCYCLE_UNIPOTENT = prove
 (* under every DIAGONAL element d of that principal level: y = b c with b    *)
 (* upper triangular and c in the maximal compact group (ADELE_GL2_IWASAWA),  *)
 (* d b = n(t) b d, and c^-1 d c is again in the principal level              *)
-(* (ADELIC_PRINCIPAL_LEVEL_CONJ_MAXIMAL_COMPACT). This is the common core    *)
-(* of ANN_LEVEL_INVARIANT and of the finite part of ANN_HOROCYCLE_PRINCIPAL. *)
+(* (ADELIC_PRINCIPAL_LEVEL_CONJ_MAXIMAL_COMPACT). This is the core of the    *)
+(* finite part of ANN_HOROCYCLE_PRINCIPAL.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDANN2_GL_INV = prove
@@ -2681,9 +2668,8 @@ let CBDANN2_DIAGONAL_PRINCIPAL_INVARIANT = prove
   USE_THEN "h3" MATCH_MP_TAC THEN CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* 6c. Finite adeles by their components: extensionality, integrality, and   *)
-(* the diagonal elements of the finite level one group (the general form of  *)
-(* FINITE_LEVEL_ONE_DIAG_UNIT of FLT/adeliclevelrat.ml).                     *)
+(* 6c. Finite adeles by their components: integrality and the diagonal       *)
+(* elements of the finite level one group.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDANN2_IN_INTEGRAL_FINITE_ADELES = prove
@@ -2875,8 +2861,8 @@ let CBDANN2_LOCAL_COMPONENT_FACTS = prove
     ASM_REWRITE_TAC[RING_OF_INTEGERS]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* 6d. The elements of ANN_LEVEL_INVARIANT: they are diag((1,x),1) with x a  *)
-(* unit of the finite adeles as in 6c, and lie in the principal level.       *)
+(* 6d. The elements diag((1,x),1) with x a unit of the finite adeles as in   *)
+(* 6c lie in the principal level.                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDANN2_SND_MAT2 = prove

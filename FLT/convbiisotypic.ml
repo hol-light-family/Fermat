@@ -2607,9 +2607,4 @@ let ARCH_FACTOR_TYPE_SUBMODULE_AT_INV_LTYPE = prove
   STRIP_TAC THEN MATCH_MP_TAC GROUP_INVERSE_RTYPE_SPAN_LTYPE THEN
   ASM_SIMP_TAC[ARCH_INF_GL_INCL_AT_IN_GL]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The arch-factor type submodule is in the right-translation type           *)
-(* span.                                                                     *)
-(* ------------------------------------------------------------------------- *)
-
 the_interface := convbiisotypic_saved_interface;;

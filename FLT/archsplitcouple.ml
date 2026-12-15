@@ -1,14 +1,13 @@
 (* ========================================================================= *)
-(* Split matching at the archimedean places, part 2: Haar weights, the       *)
-(* coupling of the Theta model and the transport of test factors.            *)
+(* Split matching at the archimedean places, part 2: Haar weights and the    *)
+(* coupling of the Theta model.                                              *)
 (*                                                                           *)
 (* Haar weights on the centralizer and on the twisted stabilizer             *)
 (* (SPM_ARCH_CENTRALIZER_WEIGHTS, SPM_ARCH_TWISTED_STAB_WEIGHTS), the Haar   *)
 (* measure of the Theta torus and the coupling of the Theta model with the   *)
 (* norm map (SPM_ARCH_THETA_TORUS_HAAR, SPM_ARCH_THETA_COUPLING,             *)
-(* SPM_ARCH_NORM_GAMMA, SPM_HAAR_CENTRALIZER_CARRIER), and the transport of  *)
-(* archimedean test factors through the tuple map PSI (SPM_PSI_THETA_MATRIX, *)
-(* SPM_ARCH_TEST_FACTOR_TRANSPORT, SPM_THETA_PSI_TUPLE).                     *)
+(* SPM_ARCH_NORM_GAMMA, SPM_HAAR_CENTRALIZER_CARRIER), and the tuple map PSI *)
+(* (SPM_PSI_THETA_MATRIX, SPM_THETA_PSI_TUPLE).                              *)
 (*                                                                           *)
 (* These are inputs of the split matching at the archimedean places, which   *)
 (* is not done here; its statement and the assembly follow in a later file.  *)
@@ -1690,9 +1689,8 @@ let SPM_HAAR_CENTRALIZER_CARRIER = prove
   REWRITE_TAC[group_centralizer; IN_SING; EXTENSION; IN_ELIM_THM] THEN
   ASM_SMT_TAC[]);;
 
-(* the index J g (the j <= SUC n with g = e_j(g o h)) and the *)
-(* restriction R g = g o h of an embedding g of l: the hypothesis of         *)
-(* SPM_PSI_LIN for the explicit inverse of Theta.                            *)
+(* the index J g (the j <= SUC n with g = e_j(g o h)) and the restriction R *)
+(* g = g o h of an embedding g of l. *)
 let SPM_PSI_INDEX = prove
  (`!(k:A ring) (l:B ring) (h:A->B) (iota:B->(A->complex)->complex) sg n.
      number_field k /\ number_field l /\

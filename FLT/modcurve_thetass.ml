@@ -10,10 +10,6 @@
 (* Delta product identity of modcurve_deltajq.ml and a count of the          *)
 (* supersingular set fix X^6 = Y^6, and X = Y follows from equal orders and  *)
 (* lowest coefficients because 6 is a unit in k.                             *)
-(* A consequence: if S is monic and separable of degree m with S(0), S(1728) *)
-(* nonzero and e4 <= 1, and theta(jq)^((q-1)/2) S(jq) = (-1)^((q-1)/2)       *)
-(* jq^(4m+e4+2e6) (jq - 1728)^(3m+e4+e6), then the supersingular             *)
-(* j-invariants are the roots of X^e4 (X - 1728)^e6 S.                       *)
 (* ========================================================================= *)
 (* Pruned for this repository: 3 of the 4 theorems of this file are kept.    *)
 

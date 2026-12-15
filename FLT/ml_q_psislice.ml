@@ -552,10 +552,7 @@ let MLXC_QBAR_FROBENIUS_INERTIA_DENSE = prove
 (* elements of an ideal J1 and the n-fold multiples of its elements lie in   *)
 (* an ideal Kd, the n-th power of a matrix that is 1 modulo J1 is 1 modulo   *)
 (* Kd; so the p^N-th power of a matrix that is 1 modulo J is 1 modulo        *)
-(* J^(N+1) when p lies in J. These are the statements and the proofs of two  *)
-(* local lemmas of FLT/galrepinertia.ml (inside the proof of                 *)
-(* GALOIS_REP_ADIC_WILD_INERTIA_TRIVIAL_OF_RESIDUAL_UNIPOTENT), which cannot *)
-(* be cited from there.                                                      *)
+(* J^(N+1) when p lies in J.                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let rec MLXC_IDEAL_TAC g =
@@ -836,8 +833,7 @@ let MLXC_MAT2_QUADRATIC_TRACE = prove
 
 (* Powers of a matrix of size 2 with trace 1 + xz and determinant xz (the    *)
 (* characteristic polynomial (X - 1)(X - xz)): m^n = 1 + s (m - 1) with s    *)
-(* the sum of the xz^i, i < n (MLXC_MAT2_PSI_POW; the proof of               *)
-(* SLICE_SIGMA_POW of FLT/scalarslice.ml for any such matrix). So            *)
+(* the sum of the xz^i, i < n (MLXC_MAT2_PSI_POW). So                        *)
 (* m^n = 1 when that sum is 0 (MLXC_MAT2_PSI_POW_EQ_1), as for a root of     *)
 (* unity xz <> 1 of order dividing n in an integral domain                   *)
 (* (MLXC_GEOM_SUM_ROOT_OF_UNITY), also after a ring homomorphism             *)
@@ -3716,13 +3712,13 @@ let MLXC_LEVEL_ARITH = prove
       ASM_SIMP_TAC[]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* 4.2 The texts of the statement ML_IAX_SLICE of FLT/                       *)
-(* ml_q_psislice_top.ml (binders, antecedent, conclusion: the OCaml strings  *)
-(* mlxc_slice_binders, mlxc_slice_ant, mlxc_slice_concl, which that file     *)
-(* uses for its statement), and MLXC_SLICE_COND: its conclusion from its     *)
-(* antecedent and two facts on the Hecke ring TP of the psi-quotient: the    *)
-(* constants c |-> pco c are a ring homomorphism r -> TP, and the diamonds   *)
-(* at Tp are the scalars psi.                                                *)
+(* 4.2 The texts of the statement ML_IAX_SLICE of                            *)
+(* FLT/ml_q_psislice_top.ml (binders, antecedent, conclusion: the            *)
+(* OCaml strings mlxc_slice_binders, mlxc_slice_ant, mlxc_slice_concl,       *)
+(* which that file uses for its statement), and MLXC_SLICE_COND: its         *)
+(* conclusion from its antecedent and two facts on the Hecke ring TP of the  *)
+(* psi-quotient: the constants c |-> pco c are a ring homomorphism r -> TP,  *)
+(* and the diamonds at Tp are the scalars psi.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let mlxc_slice_binders =

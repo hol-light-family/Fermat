@@ -12,11 +12,9 @@
 (* {y in a2 | some j^e y in il} on the second chart is a bundle.             *)
 (*                                                                           *)
 (* Main theorems: LIFT_POINT_IDEAL_BUNDLE (the bundle, with its four sets    *)
-(* written out), LIFT_GOOD_IDEAL_CHARTS (on lift_charts, the point given by  *)
-(* lift_good_point), LIFT_GOOD_IDEAL (on a lift_datum, the conditions on     *)
-(* the point written out) and LIFT_GOOD_IDEAL_MIRROR (a point of the         *)
-(* second chart). No completed or localized ring is formed: the local ring   *)
-(* at x is the set lift_point_local of fractions inside the field f.         *)
+(* written out) and LIFT_GOOD_IDEAL_CHARTS (on lift_charts, the point given  *)
+(* by lift_good_point). No completed or localized ring is formed: the local  *)
+(* ring at x is the set lift_point_local of fractions inside the field f.    *)
 (*                                                                           *)
 (* Not covered: one point only (the bundle of a divisor with several points  *)
 (* is a product of these, which is not formed here); no trivialization of    *)
@@ -3098,12 +3096,6 @@ let LIFT_GOOD_IDEAL_CHARTS = prove
    [REWRITE_TAC[SUBSET; lift_point_ideal; IN_ELIM_THM] THEN SIMP_TAC[];
     REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN SIMP_TAC[];
     REWRITE_TAC[lift_point_ideal; IN_ELIM_THM] THEN MESON_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The ideal of a good point on a datum, with the conditions on the point    *)
-(* written out (r is local with maximal ideal (pu); x = (p,z) at x; z is     *)
-(* regular modulo pu at x), and the mirror for a point of the second chart.  *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_lift_bundle5_saved_interface;;
 type_invention_error := mg_lift_bundle5_saved_tie;;

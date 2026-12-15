@@ -46,20 +46,16 @@ needs "FLT/mg_x0model_defs.ml";;
 type_invention_error := false;;
 needs "FLT/mg_x0model_strict_lib.ml";;
 needs "FLT/mg_x0model_chartbase.ml";;
-(* Priorities and flag as mg_fibremodel_pifin_coeffred.ml set them here. *)
 let mg_x0model_assembly_saved_tie_1 = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/fibremodelpifin_state.ml";;
-(* Priorities and flag as mg_fibremodel_pifin_coeffred.ml set them here. *)
 type_invention_error := mg_x0model_assembly_saved_tie_1;;
 prioritize_real();;
 prioritize_num();;
 needs "FLT/modcurve_valltonefin_state.ml";;
-(* Priorities and flag as mg_x0bar_value_maximal_inf.ml set them here. *)
 let mg_x0model_assembly_saved_tie_2 = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/modcurve_valltoneinf.ml";;
-(* Priorities and flag as mg_x0bar_value_maximal_inf.ml set them here. *)
 type_invention_error := mg_x0model_assembly_saved_tie_2;;
 needs "FLT/mg_x0model_galois_state.ml";;
 needs "FLT/fibremodelpiinf_state.ml";;
@@ -72,14 +68,12 @@ prioritize_real();;
 needs "Library/agm.ml";;
 needs "FLT/modcurve_spplaceord_state.ml";;
 type_invention_error := false;;
-(* Priorities and flag as mg_x0model_spdiv.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_complex();;
 prioritize_int();;
 prioritize_real();;
 prioritize_num();;
 needs "FLT/modffbarc.ml";;
-(* Priorities and flag as mg_x0model_spdiv.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_int();;
 prioritize_complex();;
@@ -140,7 +134,6 @@ prioritize_int();;
 prioritize_num();;
 prioritize_complex();;
 needs "Library/agm.ml";;
-(* Priorities and flag as in mg_x0node_jring_base.ml and 1 more file. *)
 type_invention_error := false;;
 prioritize_complex();;
 prioritize_int();;
@@ -940,8 +933,7 @@ let M4_COEFFMAP_FULL_IMAGE_TAC =
     EXISTS_TAC `d:num` THEN ASM_REWRITE_TAC[]];;
 
 (* The coefficient map of a homomorphism of fields maps the full function    *)
-(* field of level n to the full function field (the extension form is        *)
-(* X0_FULL_COEFFMAP_EXTENSION of FLT/jzerofrobsqfix.ml).                     *)
+(* field of level n to the full function field.                              *)
 let X0_FUNCTION_FIELD_FULL_COEFFMAP_HOMOMORPHISM = prove
  (`!(k:A ring) (k':B ring) (h:A->B) n.
         field k /\ field k' /\ ring_homomorphism(k,k') h

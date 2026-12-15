@@ -1,33 +1,3 @@
-(* ========================================================================== *)
-(* The rest of the Jacobian J_H(M) layer (the torsion and Tate Galois        *)
-(* representations, the Tate action of endomorphisms, jacobian_xh_c) and the *)
-(* J_H operators (diamond automorphisms and operators, the generator         *)
-(* operators on cohcarrier_gens and their Tate action, the Hecke-diamond     *)
-(* inputs), twins of the J_1 definitions of FLT/jonehecke.ml and             *)
-(* FLT/jonetatecomm.ml over the J_H definitions of FLT/xhhecke.ml.           *)
-(*                                                                            *)
-(* Theorems proved here:                                                     *)
-(*   IS_DIAMOND_AUT_H_BAR_DIAMOND_AUT_H_BAR                                   *)
-(*   DIAMOND_AUT_H_BAR_OF_NOT                                                 *)
-(*   DIAMOND_H_BAR_APPLY                                                      *)
-(*   DIAMOND_H_BAR_OF_NOT                                                     *)
-(*   GEN_OP_H_T                                                               *)
-(*   GEN_OP_H_U                                                               *)
-(*   GEN_OP_H_DIA                                                             *)
-(*   JACOBIAN_XH_TORSION_GALOIS_REP_APPLY                                     *)
-(*   JACOBIAN_XH_COE_TORSION_GALOIS_REP_APPLY                                 *)
-(*   JACOBIAN_XH_TATE_GALOIS_REP_APPLY_COE                                    *)
-(*   JACOBIAN_XH_TATE_END_APPLY_COE                                           *)
-(*   TATE_GEN_OP_H_APPLY_COE                                                  *)
-(*   HECKE_DIAMOND_INPUTS_H_ALL_HECKE_INPUTS_H_ALONG                          *)
-(*   HECKE_DIAMOND_INPUTS_H_ALL_IS_DIAMOND_AUT_H_BAR                          *)
-(*                                                                            *)
-(* Definitions (each in its own box below):                                  *)
-(* jacobian_xh_torsion_galois_rep, jacobian_xh_tate_galois_rep,              *)
-(* jacobian_xh_tate_end, jacobian_xh_c, is_diamond_aut_h_bar,                *)
-(* diamond_aut_h_bar, diamond_h_bar, gen_op_h, tate_gen_op_h,                *)
-(* hecke_diamond_inputs_h_all.                                               *)
-(* ========================================================================== *)
 (* Pruned for this repository: 3 of the 14 theorems of this file are kept.   *)
 
 needs "Library/binomial.ml";;
@@ -251,7 +221,7 @@ prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
 (* jacobian_xh_c: the degree-zero Picard group of xh_function_field_c k M H  *)
-(* over k (twin of jone_c).                                                  *)
+(* over k.                                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let jacobian_xh_c = new_definition
@@ -373,9 +343,5 @@ let HECKE_DIAMOND_INPUTS_H_ALL_HECKE_INPUTS_H_ALONG = prove
         hecke_diamond_inputs_h_all k h M H /\ prime l
         ==> hecke_inputs_h_along k h M H l`,
   SIMP_TAC[hecke_diamond_inputs_h_all]);;
-
-(* ------------------------------------------------------------------------- *)
-(* HECKE_DIAMOND_INPUTS_H_ALL_IS_DIAMOND_AUT_H_BAR.                          *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := xhoperators_saved_interface;;

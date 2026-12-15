@@ -22,7 +22,7 @@
 (* killed by p (FINITE_GROUP_CONTINUOUS_COHOMOLOGY_1_EXPONENT). For a        *)
 (* continuous residual representation over a finite field of characteristic  *)
 (* p, ad rho-bar is such a module, and H^1 of it is the tangent space        *)
-(* D(k[eps]) (DEFORMATIONS_DUAL_NUMBERS), whose finiteness is Schlessinger's *)
+(* D(k[eps]), whose finiteness is Schlessinger's                             *)
 (* (H3).                                                                     *)
 (* ========================================================================= *)
 

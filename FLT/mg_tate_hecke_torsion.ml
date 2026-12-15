@@ -1,18 +1,11 @@
 (* ========================================================================= *)
-(* The action of a ring on the Tate module of a module, and its p-power      *)
-(* torsion.                                                                  *)
+(* The action of a ring on the Tate module of a module.                      *)
 (*                                                                           *)
 (* Let (G,e) be a module over a ring r (of the type of hecke_alg, the type   *)
 (* at which tate_hecke_rep is defined), p a number, t an element of r.       *)
 (*                                                                           *)
 (*  - tate_hecke_rep e t, the componentwise action of t, carries the Tate    *)
 (*    module of G at p into itself (TATE_HECKE_REP_IN_TATE_MODULE).          *)
-(*  - If every element of G has a p-th root and t acts as zero on the Tate   *)
-(*    module, then t kills every element of G that is killed by a power of   *)
-(*    p (TATE_HECKE_REP_ZERO_KILLS_TORSION): such an element is a component  *)
-(*    of an element of the Tate module (TATE_MODULE_LIFT). This is the       *)
-(*    converse, on the torsion, of: an element that kills G acts as zero on  *)
-(*    the Tate module.                                                       *)
 (*  - General lemmas: an element of a group                                  *)
 (*    that is killed by a power of a prime p and by a number m other than    *)
 (*    zero is killed by p^m; the same for an integer c other than zero,      *)
@@ -98,11 +91,6 @@ let TATE_HECKE_REP_IN_TATE_MODULE = prove
     ASM_SIMP_TAC[MATCH_MP MODULE_SMUL th;
                  GSYM(MATCH_MP MODULE_SMUL_POW th);
                  MATCH_MP MODULE_SMUL_ID th]));;
-
-(* ------------------------------------------------------------------------- *)
-(* If every element of G has a p-th root and t acts as zero on the Tate      *)
-(* module of G at p, then t kills the elements of G killed by a power of p.  *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_tate_hecke_torsion_saved_interface;;
 type_invention_error := mg_tate_hecke_torsion_saved_tie;;

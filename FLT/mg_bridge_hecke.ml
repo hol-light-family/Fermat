@@ -316,12 +316,5 @@ let CB1_DIAMOND_UNITS = prove
       ==> diamond_h_bar k h N {x:int | coprime(x,&N)} d c = c`,
   SIMP_TAC[DIAMOND_H_BAR_UNITS]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The Hecke and diamond operators of J_H(M) for the subgroup H of all units *)
-(* are those of J_0(M). The three antecedents on the inputs and on the       *)
-(* fields are theorems (CB1_J0_INPUTS, HECKE_DIAMOND_INPUTS_H_ALL,           *)
-(* CB1_XH_UNITS_BAR) and are not used.                                       *)
-(* ------------------------------------------------------------------------- *)
-
 the_interface := mg_bridge_hecke_saved_interface;;
 type_invention_error := mg_bridge_hecke_saved_tie;;

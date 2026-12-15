@@ -46,8 +46,8 @@ let ml_rt_top_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 (* MODULARITY_LIFTING_MINIMAL_LEVEL; in its closure ml_lift_type,
    ml_hecke_datum, ml_ci_over,
-   ml_rt_universal, ml_tw_datum (FLT/ml_rt_defs.ml), tw_set
-   (FLT/twtower.ml), mlxb_label_conjuncts (FLT/tracelifts.ml),
+   ml_rt_universal, ml_tw_datum (FLT/ml_rt_defs.ml), tw_set,
+   mlxb_label_conjuncts (FLT/tracelifts.ml),
    IS_FROBENIUS_AT_EXISTS, IS_FROBENIUS_AT_RING_OF_INTEGERS,
    GALOIS_REP_EQUIV_REFL (FLT/galrep.ml), RESIDUE_MAP_EPIMORPHIC_IMAGE
    (FLT/artinlocal.ml) *)

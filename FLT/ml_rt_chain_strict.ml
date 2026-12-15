@@ -2,8 +2,8 @@
 (* Modularity lifting: THE STRICT CHAIN of inserted primes on the side of    *)
 (* the Hecke rings, for a curve that is multiplicative at p and not          *)
 (* residually modular of a level prime to p: the lemmas, terms and tactics   *)
-(* that the chains with two kinds of rungs read (FLT/                        *)
-(* ml_rt_chain2_strict_data.ml and the files above it).                      *)
+(* that the chains with two kinds of rungs read                              *)
+(* (FLT/ml_rt_chain2_strict_data.ml and the files above it).                 *)
 (*                                                                           *)
 (* THE CHAIN (FLT/ml_rt_chain_rungs.ml). Inserted primes qi 0, ..,           *)
 (* qi (ni - 1); levels NI ix for ix <= ni with NI ni = N0 * p the minimal    *)
@@ -30,15 +30,12 @@
 (* (MLJS_RHO_STRICT_LEVEL, Section 2). (2) The clause on the level at t = p  *)
 (* of every level: ML_T1_LEVEL_L3_AT_P, from the same. (3) The clause on the *)
 (* newforms of the Taylor-Wiles levels: ML_IA_PN of                          *)
-(* FLT/ml_aut_newat.ml, whose hypothesis "the module of the level N0 at      *)
-(* the system of the minimal level is zero" is MLJS_NOLOW_MODULE (Section    *)
-(* 1). The base (Section 5, MLJS_BASE_NEWFORM): the newform of the eigenform *)
-(* of the frame has level exactly N0 * p. Sections 3, 4, 6, 8 and 9 hold     *)
-(* terms, tactics and tools around these statements. The theorems on the     *)
-(* strict chain itself are those of the chain with two kinds of rungs        *)
-(* (FLT/ml_rt_chain2_strict_rungs.ml, ml_rt_chain3_strict.ml). No            *)
-(* constant is defined. The file pins the numeral priorities after its needs *)
-(* lines and restores the interface of the parser and the flag               *)
+(* FLT/ml_aut_newat.ml. Sections 3, 4, 6 and 9 hold terms, tactics and tools *)
+(* around these statements. The theorems on the strict chain itself are      *)
+(* those of the chain with two kinds of rungs                                *)
+(* (FLT/ml_rt_chain2_strict_rungs.ml, ml_rt_chain3_strict.ml). No constant   *)
+(* is defined. The file pins the numeral priorities after its needs lines    *)
+(* and restores the interface of the parser and the flag                     *)
 (* type_invention_error at its end.                                          *)
 (* ========================================================================= *)
 (* Pruned for this repository: 5 of the 8 theorems of this file are kept.    *)
@@ -88,11 +85,9 @@ prioritize_real();; prioritize_complex();;
 type_invention_error := false;;
 needs "FLT/ml_rt_chain_data.ml";;
 (* ml_rt_chain_flat.ml:
-   mljf_tie_tpl, mljf_tie_at, mljf_chain_tie_tm, mljf_tie_derive,
    mljf_chooses; in its closure the builder and the derivation of the
    rungs, the frame texts, MLJR_LEVELS_FRAME, MLJR_MIN_LEVEL_P,
-   MLJR_RESIDUE_TTL, MLJR_RESIDUAL_TRACES (ml_rt_chain_rungs.ml),
-   ML_RUNG_SQ_TSIDE_STRICT (ml_aut_rungsq_tside_step.ml), the tools
+   MLJR_RESIDUE_TTL, MLJR_RESIDUAL_TRACES (ml_rt_chain_rungs.ml), the tools
    mlrsqt_var, mlrsqt_spec, mlrsqt_use, mlrsqt_mp, mlrsqt_from_pool
    (ml_aut_rungsq_tside.ml), ML_T1_LEVEL_L3 (ml_aut_cornersign.ml). *)
 prioritize_int();; prioritize_real();;
@@ -319,13 +314,7 @@ let MLJS_LEVEL_SYSTEM_EC =
 (* has the traces of r (the p-torsion of the curve) at the Frobenius         *)
 (* elements outside sp, and spx a finite set that holds sp, p and the bad    *)
 (* primes of the curve. Then the module of the level Lv at the set sp        *)
-(* localized at th is zero. Otherwise it has an eigenvector for th           *)
-(* (ML_AUT_EIGEN of FLT/ml_aut_lift.ml); th has integer values at the        *)
-(* primes outside sp (MLJS_EC_TRACES), the a_l of the curve outside spx; so  *)
-(* an eigenform of level Lv is congruent to an integer system that is the    *)
-(* system of the curve outside spx (ML_AUT_DICT_DOWN of FLT/                 *)
-(* ml_aut_dict.ml), and the curve is residually modular of level Lv          *)
-(* (ML_RM_EXC of FLT/ml_frame_resrep.ml, with the exceptional set spx).      *)
+(* localized at th is zero.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let mljt_nolow_module_tm =
@@ -362,11 +351,11 @@ let mljt_a_labels = map (fun i -> "a" ^ string_of_int i) (1--20);;
 (* Section 2. The representation over the Hecke ring of a level that lam     *)
 (* divides exactly once.                                                     *)
 (*                                                                           *)
-(* MLJS_RHO_STRICT_LEVEL: the conclusion of ML_T1_RHO_STRICT_NEWP (FLT/      *)
-(* ml_aut_rhostrict.ml: the nine clauses, strictly ordinary at lam) from the *)
-(* hypotheses in the form of MLJD_RHO_PRIME_TO_LAM of FLT/                   *)
-(* ml_rt_chain_data.ml, with "lam divides N exactly once" for "lam does not  *)
-(* divide N".                                                                *)
+(* MLJS_RHO_STRICT_LEVEL: the conclusion of ML_T1_RHO_STRICT_NEWP            *)
+(* (FLT/ml_aut_rhostrict.ml: the nine clauses, strictly ordinary at          *)
+(* lam) from the hypotheses in the form of MLJD_RHO_PRIME_TO_LAM of          *)
+(* FLT/ml_rt_chain_data.ml, with "lam divides N exactly once" for "lam       *)
+(* does not divide N".                                                       *)
 (* First among the hypotheses: "every newform of a point of the local Hecke  *)
 (* algebra is new at lam". The complex conjugation, the roots of unity and   *)
 (* the inertia element are found as there.                                   *)
@@ -467,9 +456,8 @@ let MLJS_RHO_STRICT_LEVEL = prove
       ASM_REWRITE_TAC[] THEN NO_TAC];
     DISCH_THEN ACCEPT_TAC]);;
 
-(* The same in the letters of a chain (qb, l, k, r, p);                      *)
-(* the nine clauses of the representation of a level; the theorem at the     *)
-(* level of the index ix of a chain.                                         *)
+(* The same in the letters of a chain (qb, l, k, r, p); the nine clauses of  *)
+(* the representation of a level.                                            *)
 
 let mljt_rho_level_th =
   mljd_in_letters MLJS_RHO_STRICT_LEVEL
@@ -486,18 +474,17 @@ else ();;
 (* ========================================================================= *)
 (* Section 3. Terms of the strict chain: the names of the variables and the  *)
 (* hypotheses of the frame of the lift for a curve multiplicative at p that  *)
-(* is not residually modular of a level prime to p, the variables of the     *)
-(* DATA of a chain with the minimal level N0 * p.                            *)
+(* is not residually modular of a level prime to p.                          *)
 (* ========================================================================= *)
 
 (* The names of the variables of the frame among those of the R = T theorem  *)
 (* of the strict family (chi after d); the minimal level; the hypotheses of  *)
 (* the frame that are not antecedents of that theorem: the curve and the     *)
 (* coefficient ring                                                          *)
-(* as for the lift of a curve multiplicative at p (FLT/                      *)
-(* ml_rt_chain_rungs.ml) with the level N0 * p in the place of N0, and: the  *)
-(* curve is not residually modular of a level prime to p without cubes, and  *)
-(* is residually modular of level N0 * p.                                    *)
+(* as for the lift of a curve multiplicative at p                            *)
+(* (FLT/ml_rt_chain_rungs.ml) with the level N0 * p in the place of          *)
+(* N0, and: the curve is not residually modular of a level prime to p        *)
+(* without cubes, and is residually modular of level N0 * p.                 *)
 
 let mljt_names =
   let rec ins l =
@@ -523,22 +510,22 @@ and mljt_post =
 (* The antecedent of ML_T1_RHO on the representations at the points of the   *)
 (* Hecke algebra of (N, sp), for all N and sp with FINITE sp, p IN sp and    *)
 (* the primes of N in sp, is mljd_es0b of FLT/ml_rt_chain_data.ml: a         *)
-(* theorem under the setting (mlrep_closed_from of FLT/                      *)
-(* ml_aut_repchi.ml); every use of it at a pair is by MLJD_INPUT_AT_TAC of   *)
-(* that file.                                                                *)
+(* theorem under the setting (mlrep_closed_from of                           *)
+(* FLT/ml_aut_repchi.ml); every use of it at a pair is by                    *)
+(* MLJD_INPUT_AT_TAC of that file.                                           *)
 
 (* ========================================================================= *)
 (* Section 4. Terms and tactics for the data of a strict chain over a        *)
 (* newform of the minimal level N0 * p (the twin of                          *)
 (* MLJD_CHAIN_DATA_OF_NEWFORM of FLT/ml_rt_chain_data.ml for the levels      *)
-(* that p divides exactly once): the hypotheses, the objects of a level, the *)
-(* first steps of a proof. What differs from that file: the representation   *)
-(* of a level is that of MLJS_RHO_STRICT_LEVEL, where "every newform of a    *)
-(* point is new at p" is MLSGP_POINT_LEVEL of FLT/ml_aut_cornersignp.ml      *)
-(* and its hypothesis "no congruent newform of a level prime to p" is        *)
-(* ML_T1_NOLOW_OF_RM at the level NI ix; and two more facts on the system of *)
-(* the minimal level at the set Smin: its localized module of the level N0 * *)
-(* p is not zero and that of the level N0 is zero (mljt_x1, mljt_x2).        *)
+(* that p divides exactly once): the hypotheses. What differs from that      *)
+(* file: the representation of a level is that of MLJS_RHO_STRICT_LEVEL,     *)
+(* where "every newform of a point is new at p" is MLSGP_POINT_LEVEL of      *)
+(* FLT/ml_aut_cornersignp.ml and its hypothesis "no congruent newform of a   *)
+(* level prime to p" is ML_T1_NOLOW_OF_RM at the level NI ix; and two more   *)
+(* facts on the system of the minimal level at the set Smin: its localized   *)
+(* module of the level N0 * p is not zero and that of the level N0 is zero   *)
+(* (mljt_x1, mljt_x2).                                                       *)
 (* ========================================================================= *)
 
 let mljt_x1 =
@@ -617,15 +604,7 @@ let MLJT_XT4_TAC : tactic =
 
 (* ========================================================================= *)
 (* Section 5. The base: the newform of the minimal level N0 * p, the twin of *)
-(* MLJD_BASE_NEWFORM of FLT/ml_rt_chain_data.ml. The frame gives an          *)
-(* eigenform f0 of a level M0 dividing N0 * p with a monomorphism iota of    *)
-(* its coefficients into l, congruent to the curve at the good primes. Its   *)
-(* newform f1 has a level M1 dividing M0; as there, r is unramified at the   *)
-(* primes other than p that do not divide M1 (MLJD_POINT_RESIDUAL), so the   *)
-(* primes of N0 divide M1. And p divides M1: otherwise f1 is a newform of a  *)
-(* level prime to p dividing N0 * p whose coefficients iota carries to the   *)
-(* system of the curve outside the set of the chain, against                 *)
-(* ML_T1_NOLOW_OF_RM at the point l of l itself. So M1 = N0 * p.             *)
+(* MLJD_BASE_NEWFORM of FLT/ml_rt_chain_data.ml.                             *)
 (* ========================================================================= *)
 
 let mljt_base_labels = map (fun i -> "b" ^ string_of_int i) (1--27);;
@@ -635,9 +614,10 @@ let mljt_base_concl =
   let fs = freesl cs in
   list_mk_exists([mljd_var fs "f1"; mljd_var fs "e1"],list_mk_conj cs);;
 
-(* The four facts on the level N0 * p (MLJR_MIN_LEVEL_P of FLT/              *)
-(* ml_rt_chain_rungs.ml at the two descriptions of the frame); the bad       *)
-(* primes of the curve are in the set of the chain (MLJS_BAD_IN_SP).         *)
+(* The four facts on the level N0 * p (MLJR_MIN_LEVEL_P of                   *)
+(* FLT/ml_rt_chain_rungs.ml at the two descriptions of the                   *)
+(* frame); the bad primes of the curve are in the set of the chain           *)
+(* (MLJS_BAD_IN_SP).                                                         *)
 
 let mljt_min_level_p =
   BETA_RULE(ISPECL [`N0:num`; `p:num`; `Smin:num->bool`; mljr_unr]
@@ -647,11 +627,11 @@ and mljt_bad_in_sp =
    [`Smin:num->bool`; `qi:num->num`; `ni:num`; `p:num`; mljr_unr;
     `\q:num. ec_good_prime_for (A1,A2,A3,A4,A6) q`] MLJS_BAD_IN_SP);;
 
-(* Three clauses of "l is a point of itself" (labels of the proof below: b7  *)
-(* the residue map, b10 complete, b2 the residue field is finite, ih iota on *)
-(* the coefficients outside Smin): l is complete with a finite residue       *)
-(* field; the identity reflects units; iota is a homomorphism on the         *)
-(* coefficients outside the set of the chain.                                *)
+(* Three clauses of "l is a point of itself" (labels: b7 the residue map,    *)
+(* b10 complete, b2 the residue field is finite, ih iota on the coefficients *)
+(* outside Smin): l is complete with a finite residue field; the identity    *)
+(* reflects units; iota is a homomorphism on the coefficients outside the    *)
+(* set of the chain.                                                         *)
 
 let MLJT_POINT_L_TAC : tactic =
   FIRST
@@ -691,8 +671,7 @@ let mljt_first_halves (ths:thm list) =
 
 (* ========================================================================= *)
 (* Section 9. Tools of the assembly of a chain: witnesses for a list of      *)
-(* existential quantifiers; a statement at given variables with its inputs   *)
-(* assumed; the first occurrences in a list of terms.                        *)
+(* existential quantifiers.                                                  *)
 (* ========================================================================= *)
 
 (* |- ?vs. body from th = |- body at the witnesses ws. *)

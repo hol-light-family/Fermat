@@ -43,9 +43,8 @@ new_type_abbrev("mgd_lc",
   `:((1->num)->complex)#((1->num)->complex)->bool`);;
 
 (* ------------------------------------------------------------------------- *)
-(* The coefficient map on a power series and on a subfield (the lemmas       *)
-(* LAURENT_COEFFMAP_EMBED of FLT/modcurve_cuspmap.ml and                     *)
-(* LAURENT_COEFFMAP_IN_LAURENT_BASE_CHANGE of FLT/modcurve_galoisslot.ml).   *)
+(* The coefficient map on a power series and on a subfield (the lemma        *)
+(* LAURENT_COEFFMAP_EMBED of FLT/modcurve_cuspmap.ml).                       *)
 (* ------------------------------------------------------------------------- *)
 
 let LAURENT_COEFFMAP_EMBED_POWSER = prove

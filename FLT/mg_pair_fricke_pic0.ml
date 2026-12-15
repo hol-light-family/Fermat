@@ -18,8 +18,7 @@
 (* (FRICKE_PIC0_FROBENIUS), since such an element raises the M-th roots of   *)
 (* unity to the power l. An algebraically closed field that is algebraic     *)
 (* over the rationals embeds into the complex numbers                        *)
-(* (ALGEBRAIC_CLOSURE_RATIONAL_COMPLEX_EMBEDDING), so the Fricke             *)
-(* automorphism exists with these two laws (FRICKE_AUT_XH_PIC0).             *)
+(* (ALGEBRAIC_CLOSURE_RATIONAL_COMPLEX_EMBEDDING).                           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 6 of the 7 theorems of this file are kept.    *)
 
@@ -226,12 +225,6 @@ let FRICKE_PIC0_FROBENIUS = prove
       `l:num`; `M:num`; `sg:B->B`; `z:B`]
      IS_FROBENIUS_AT_ROOT_OF_UNITY_NOT_DIVIDES) THEN
     ASM_REWRITE_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The Fricke automorphism of the function field of X_H(M) over k with its   *)
-(* slash property, and on the Jacobian its involution and its law for the    *)
-(* Frobenius elements.                                                       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_pair_fricke_pic0_saved_interface;;
 type_invention_error := mg_pair_fricke_pic0_saved_tie;;

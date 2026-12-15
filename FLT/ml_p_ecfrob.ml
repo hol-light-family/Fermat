@@ -16,9 +16,9 @@
 (*   EC_GALOIS_REP_FROBENIUS_QUOTIENT   p odd, good, p not | a_p: a          *)
 (*     Frobenius element at (v,m) acts by a_p modulo any line of kf^2 with   *)
 (*     inertia trivial on the quotient                                       *)
-(*   EC_GALOIS_REP_SUPERSINGULAR_NO_UNRAMIFIED_QUOTIENT, _NO_INERTIA_FIXED   *)
+(*   EC_GALOIS_REP_SUPERSINGULAR_NO_UNRAMIFIED_QUOTIENT                      *)
 (*     p odd, good, p | a_p: no line of kf^2 has inertia trivial on the      *)
-(*     quotient, and inertia fixes no nonzero vector of kf^2                 *)
+(*     quotient                                                              *)
 (*   EC_NO_INERTIA_FIXED_TORSION_GALOIS_REP   ec_no_inertia_fixed_torsion    *)
 (*     in matrix form over kf                                                *)
 (*   ML_ATP_GOOD   p odd, good, a line as above on whose quotient a          *)
@@ -184,8 +184,7 @@ let RING_VECTOR_LINE_COLUMN_2_SUB_1_TRACE_DET = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Over an integral domain an eigenvalue of a 2 x 2 matrix is a root of      *)
-(* X^2 - (tr m) X + det m, and a matrix with a nonzero fixed vector has      *)
-(* tr m = 1 + det m.                                                         *)
+(* X^2 - (tr m) X + det m.                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let MLEF_ALG_EIGEN = prove
@@ -1824,7 +1823,7 @@ let EC_GALOIS_REP_FROBENIUS_QUOTIENT = prove
   USE_THEN "iner" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
 
 (* ========================================================================= *)
-(* THE SUPERSINGULAR CASE: NO UNRAMIFIED QUOTIENT, NO FIXED VECTOR           *)
+(* THE SUPERSINGULAR CASE: NO UNRAMIFIED QUOTIENT                            *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)

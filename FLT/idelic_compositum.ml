@@ -98,16 +98,11 @@
 (* unramified at P the symbol is the Frobenius power Frob_w^v(c), with v(c)  *)
 (* the valuation of c in K_P (IDELIC_ARTIN_MAP_LOCAL_UNRAMIFIED_CYCLIC,      *)
 (* FINITE_ADELE_VALUATION_LOCAL_IDELE). Let Nn be the kernel on D_W of the   *)
-(* restriction to e. Then Nn is normal in D_W, phi generates D_W/Nn          *)
-(* (DECOMPOSITION_GROUP_RESTRICTION_EMBEDDING,                               *)
-(* RESTRICTED_DECOMPOSITION_FROBENIUS_POWERS, GROUP_KERNEL_RIGHT_COSET_EQ,   *)
-(* DECOMPOSITION_GROUP_RESTRICTION_KERNEL_FROBENIUS), and art(x_P(c)) lies   *)
-(* in phi^v(c) Nn (IDELIC_ARTIN_MAP_LOCAL_FROBENIUS_COSET_COMPOSITUM). Local *)
-(* norms from an intermediate field T are sent into Gal(N/T)                 *)
-(* (IDELIC_NORM_LOCAL_IDELE: the idelic norm of a one-place idele is the     *)
-(* one-place idele of the local norm; IDELIC_ARTIN_MAP_LOCAL_NORM_SUBFIELD). *)
-(* These are the global sides of the hypotheses on f, Nn and fi of the local *)
-(* reciprocity input.                                                        *)
+(* restriction to e. Local norms from an intermediate field T are sent into  *)
+(* Gal(N/T) (IDELIC_NORM_LOCAL_IDELE: the idelic norm of a one-place idele   *)
+(* is the one-place idele of the local norm;                                 *)
+(* IDELIC_ARTIN_MAP_LOCAL_NORM_SUBFIELD). These are the global sides of the  *)
+(* hypotheses on f, Nn and fi of the local reciprocity input.                *)
 (*                                                                           *)
 (* The file loads FLT/ideleclass_fundamental.ml,                             *)
 (* which loads FLT/idelic_reciprocity.ml, and FLT/zsigmondy.ml.              *)
@@ -5743,8 +5738,7 @@ let IDELIC_ARTIN_MAP_LOCAL_UNRAMIFIED_CYCLIC = prove
   REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Decomposition groups under restriction, the kernel of the restriction to  *)
-(* the cyclic layer, and the local symbol modulo that kernel.                *)
+(* Decomposition groups under restriction.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let DECOMPOSITION_GROUP_RESTRICTION_EMBEDDING = prove

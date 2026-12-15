@@ -11,7 +11,7 @@
 (* RESTRICTION {w | curve_place (k,l) h w} (\w. x)) (ring_carrier l).        *)
 (*                                                                           *)
 (* The first part develops everything written out, with the ring and the     *)
-(* module named by equations r = ..., m = ... (the twelve theorems the       *)
+(* module named by equations r = ..., m = ... (the six theorems the          *)
 (* constant forms restate are named NAME_EXPLICIT). The second states the    *)
 (* API and the theorems through the constants: A(D) is a submodule,          *)
 (* monotone, meeting the constant families in L(D), and every repartition    *)
@@ -324,7 +324,6 @@ let CURVE_ADELE_BDD_MONO_EXPLICIT = prove
   REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `w:B->bool`)) THEN ASM_REWRITE_TAC[] THEN
   MESON_TAC[INT_ARITH `!x y z:int. y <= z /\ &0 <= x + y ==> &0 <= x + z`]);;
 
-(* Written-out form of CURVE_ADELE_BDD_DIAGONAL:                             *)
 (* A(D) meets the constant families in the image of L(D)                     *)
 let CURVE_ADELE_BDD_DIAGONAL_EXPLICIT = prove
  (`!k l (h:A->B) r d.
@@ -357,7 +356,6 @@ let CURVE_ADELE_BDD_DIAGONAL_EXPLICIT = prove
     SIMP_TAC[RESTRICTION; IN_ELIM_THM] THEN MESON_TAC[];
     REWRITE_TAC[curve_lspace; SUBSET; IN_ELIM_THM] THEN SIMP_TAC[]]);;
 
-(* Written-out form of CURVE_ADELE_BDD_EXISTS:                               *)
 (* Every repartition lies in some A(D) with D >= D0                          *)
 let CURVE_ADELE_BDD_EXISTS_EXPLICIT = prove
  (`!k l (h:A->B) r a d0.
@@ -977,7 +975,6 @@ let CURVE_ADELE_BDD_STEP = prove
   ASM_SIMP_TAC[MODULE_QUOTIENT_MODULE; MODULE_ALGEBRA_MODULE;
                FIELD_EXTENSION_IMP_HOMOMORPHISM]);;
 
-(* Written-out form of CURVE_ADELE_BDD_QUOTIENT_DIMENSION:                   *)
 (* dim A(D2)/A(D1) = deg D2 - deg D1 for D1 <= D2 (Stichtenoth 1.5.2(a))     *)
 let CURVE_ADELE_BDD_QUOTIENT_DIMENSION_EXPLICIT = prove
  (`!k l (h:A->B) r m d1 d2.
@@ -1649,7 +1646,6 @@ let CURVE_REPARTITION_DIAGONAL_MODULE_HOMOMORPHISM = prove
 (* (A(D2)+K)/(A(D1)+K), A = A(D0) + K, Riemann's theorem (1.5.2(b)-1.5.4)    *)
 (* ------------------------------------------------------------------------- *)
 
-(* Written-out form of CURVE_ADELE_PRINCIPAL_QUOTIENT_DIMENSION:             *)
 (* dim (A(D2) + K)/(A(D1) + K) = (deg D2 - ell D2) - (deg D1 - ell D1) for   *)
 (* D1 <= D2 (Stichtenoth 1.5.2(b))                                           *)
 let CURVE_ADELE_PRINCIPAL_QUOTIENT_DIMENSION_EXPLICIT = prove

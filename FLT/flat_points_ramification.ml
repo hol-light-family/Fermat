@@ -9612,9 +9612,5 @@ let FLAT_POINTS_KUMMER_LEVEL = prove
     FLAT_POINTS_KUMMER_LEVEL_TAME) THEN
   ASM_REWRITE_TAC[ARITH_RULE `(n - 1) - 1 = n - 2`]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The valuation of such a y lies in the value group of the tame field.      *)
-(* ------------------------------------------------------------------------- *)
-
 the_interface := flat_points_ramification_saved_interface;;
 type_invention_error := flat_points_ramification_saved_tie;;

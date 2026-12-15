@@ -1,14 +1,3 @@
-(* ========================================================================= *)
-(* Unit roots of the Hecke polynomial at a point of the Gamma0(N) Hecke      *)
-(* algebra: if alpha is a root of X^2 - rho(T_p) X + p in an integral        *)
-(* domain of characteristic 0, p prime, p not dividing N, then alpha^2 <> 1. *)
-(*                                                                           *)
-(* From alpha^2 = 1 the relation gives                                       *)
-(* rho(T_p) alpha = 1 + p, hence rho(T_p)^2 = (1 + p)^2, against             *)
-(* GAMMA0_HECKE_ALGEBRA_POINT_T_SQ_NE_ONE_ADD_SQ. The carrier hypothesis     *)
-(* alpha IN ring_carrier l is needed for the ring algebra; it follows from   *)
-(* ring_unit l alpha at the use RUNG_DELTA_IDEAL_UNIT_ROOT (rungalg.ml).     *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 4 theorems of this file is kept.     *)
 
 needs "FLT/mf_eigenbound.ml";;

@@ -8,7 +8,9 @@
 (* modules, from the Cayley-Hamilton theorem for modules; integral           *)
 (* extensions; quotients and localizations; integrality over an ideal, the   *)
 (* minimal polynomial over an integrally closed domain and going down (A-M   *)
-(* 5.14-5.16).                                                               *)
+(* 5.14-5.16); Gauss's lemma for integrally closed domains; the degree of a  *)
+(* Kronecker extension; traces of integral elements; clearing denominators   *)
+(* over the fraction field; functional pairings of finite free algebras.     *)
 (* ========================================================================= *)
 
 needs "Library/linear_algebra.ml";;

@@ -7,8 +7,7 @@
 (*   RING_OF_INT_FRAC_OPS, RAT_LOCALIZED_AT_HOM_EXISTS   fractions of        *)
 (*       integers with unit denominators, and the homomorphism from the      *)
 (*       integers localized at a prime l to a ring in which the integers     *)
-(*       prime to l are units (the local lemmas l951_frac_ops, l951_zl_hom   *)
-(*       of FLT/twochartconnected.ml).                                       *)
+(*       prime to l are units.                                               *)
 (*   MODULAR_JQ_INT_RATIO   j as a ratio of integer series.                  *)
 (*   FINITE_AND_FINRANK_ADJOIN_JQ_QEXP_FIELD_LE_INDEX   the main statement   *)
 (*       over every field: characteristic zero by base change from the       *)
@@ -43,9 +42,6 @@ needs "FLT/dvrcharpolyslope.ml";;
 needs "FLT/modcurve_jinvadjoin.ml";;
 
 let mg_ffk_index_saved_interface = !the_interface;;
-
-(* The two local lemmas of FLT/twochartconnected.ml, read under the          *)
-(* numeral priorities of that file.                                          *)
 
 prioritize_complex();; prioritize_int();; prioritize_real();;
 prioritize_num();;

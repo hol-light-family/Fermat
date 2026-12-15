@@ -16,9 +16,9 @@
 (*   3 n0 <= deg(GD), 2 n1 <= deg(GD)   (ORD_GE_THREE_TWO_X1X0: a zero of j  *)
 (*       or of j - 1728 lies over a place of the field of Gamma_1(N), where  *)
 (*       the orders are 3 and 2);                                            *)
-(*   index(+-G1) <= (q - 1) deg(GD)   (INDEX_SUP_NEG_GAMMAH_LE_FINRANK_      *)
-(*       ADJOIN_JQ, the lower bound of the degree for every group Gamma_H,   *)
-(*       and X1X0_SUP_NEG_COSETS_CARD_LE);                                   *)
+(*   index(+-G1) <= (q - 1) deg(GD)                                          *)
+(*       (INDEX_SUP_NEG_GAMMAH_LE_FINRANK_ADJOIN_JQ, the lower bound of the  *)
+(*       degree for every group Gamma_H, and X1X0_SUP_NEG_COSETS_CARD_LE);   *)
 (*   (q - 1) dc(GD) <= dc(G1)                 (X1X0_DOUBLE_COSETS_CARD_LE).  *)
 (* ========================================================================= *)
 

@@ -13,12 +13,12 @@
 (* same kind (DIAMOND_AUT_H_BAR_SUBRING_SPAN): for one q-expansion p of a    *)
 (* form f, <d> (p / pE) = p1 / (M^a pE) with p1 the q-expansion of           *)
 (* M^a f|gm, and M is a unit of v. As <d> has an inverse of the same kind,   *)
-(* it keeps the reduction nonzero (DIAMOND_AUT_H_BAR_SUBRING_SPAN_           *)
-(* PRIMITIVE): if the reduction of <d> (ys / pE) = ys' / pE were zero, ys'   *)
-(* would be a constant of the maximal ideal times an element of the v-span,  *)
-(* and so would ys. Every nonzero element of the field is a constant times   *)
-(* a quotient of two such series with nonzero reductions                     *)
-(* (QEXP_FIELD_DIAMOND_INTEGRAL_FRAC_FORM).                                  *)
+(* it keeps the reduction nonzero                                            *)
+(* (DIAMOND_AUT_H_BAR_SUBRING_SPAN_PRIMITIVE): if the reduction of <d> (ys   *)
+(* / pE) = ys' / pE were zero, ys' would be a constant of the maximal ideal  *)
+(* times an element of the v-span, and so would ys. Every nonzero element    *)
+(* of the field is a constant times a quotient of two such series with       *)
+(* nonzero reductions (QEXP_FIELD_DIAMOND_INTEGRAL_FRAC_FORM).               *)
 (* ========================================================================= *)
 
 let mg_red_gen_saved_tie = !type_invention_error;;

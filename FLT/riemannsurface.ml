@@ -1,12 +1,6 @@
 (* ========================================================================= *)
 (* Complex charted spaces and complex manifolds with charts indexed by       *)
-(* points:                                                                   *)
-(* partial homeomorphisms, chart transitions, meromorphic functions and      *)
-(* their orders read in the charts, Liouville's theorem, the constancy of    *)
-(* functions without poles on a compact connected complex manifold, the      *)
-(* linear dependence of more than deg D + 1 functions with poles bounded by  *)
-(* D, paths, and the sheets of a covering map. There are 14 API theorems;    *)
-(* the other 17 theorems are their helpers.                                  *)
+(* points: partial homeomorphisms, chart transitions and paths.              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 11 of the 30 theorems of this file are kept.  *)
 

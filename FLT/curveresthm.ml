@@ -17,10 +17,7 @@
 (* (RATFUNC_RESIDUES_SUM_ZERO) ends it. No completions, Tate residues or     *)
 (* Cartier operator.                                                         *)
 (*                                                                           *)
-(* The theorems: CURVE_RESIDUE_THEOREM_K, RATFUNC_RESIDUE_THEOREM_K,         *)
-(* CURVE_RESIDUE_THEOREM_OF_K, CURVE_RESIDUE_THEOREM; then coordinate        *)
-(* independence (CURVE_RESIDUE_COORDINATE_INDEPENDENT), the                  *)
-(* polar-differential sum and the fibre-values theorem.                      *)
+(* The theorems: the polar-differential sum and the fibre-values theorem.    *)
 (*                                                                           *)
 (* The residue theorem is written out with curve_residue_sum (k,l) h R om    *)
 (* (\w. f), the diagonal adele of f being \w. f. Some hypotheses are kept    *)
@@ -3159,7 +3156,7 @@ let RING_SUM_SUPERSET_EQ = prove
     MATCH_MP_TAC RING_SUM_EQ THEN ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The residue theorems                                                      *)
+(* The residue theorem                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 (* The residue sum of om at the diagonal f is the family sum of f om for     *)

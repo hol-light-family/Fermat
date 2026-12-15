@@ -3,8 +3,7 @@
 (* dividing N there is an Atkin-Lehner automorphism of                       *)
 (* x0_function_field_full rational_field (N * p): an element of its Galois   *)
 (* group over the constants swapping j(q^d) and j(q^(d * p)) for every       *)
-(* divisor d of N; its base change to modular_function_field_bar l h         *)
-(* (N * p). Route: the full field of level N * p is F(N)(j(q^p))             *)
+(* divisor d of N. Route: the full field of level N * p is F(N)(j(q^p))      *)
 (* (FULL_EQ_ADJOIN_FULL_DIV_PRIME) with minimal polynomial Phi_p(j, X) over  *)
 (* F(N) (JQN_PRIME_MINPOLY_OF_NOT_MEM with                                   *)
 (* JQN_PRIME_NOT_MEM_X0_FUNCTION_FIELD_FULL), so the substitution q -> q^p   *)
@@ -1166,10 +1165,6 @@ let EXISTS_IS_ATKIN_LEHNER_AUT_FULL_OF_PRIME_OF_NOT_DVD = prove
       MESON_TAC[DIVIDES_MUL2; DIVIDES_REFL; DIVIDES_LMUL; DIVIDES_RMUL];
       ALL_TAC] THEN
     ASM_SIMP_TAC[] THEN USE_THEN "H2" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* w is base_change_aut of atkin_lehner_involution_full N0 p.                *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

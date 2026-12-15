@@ -16,18 +16,16 @@ needs "ANT/prime_split.ml";;
 needs "FLT/integralfinite.ml";;
 needs "FLT/dedekindnorm.ml";;
 
-(* O is inside L by a ring monomorphism h from O into L, the                 *)
-(* fraction field L of R is stated as ring_carrier (subfield_generated L R)  *)
-(* = ring_carrier L, and the valuation subring at P is written inline as the *)
-(* localization {a / b | a, b in R, b not in P} inside L, as in              *)
-(* valuationtr.ml. The residue fields are given as subfields K0 and K of one *)
-(* field Om (K0 the image of O, K the image of W under red), and the inertia *)
-(* degree is compared with the degree of K over K0. Proof: P is the          *)
-(* contraction of the maximal ideal of W (prime, over m, nonzero), W is the  *)
-(* localization by the uniqueness lemma of valuationtr.ml, R / P maps onto K *)
-(* since every b in R outside P is invertible modulo P, and the tower law    *)
-(* with RESIDUE_DEGREE_QUOTIENT_RING gives the degree (local copies of the   *)
-(* valuationtr.ml lemmas).                                                   *)
+(* O is inside L by a ring monomorphism h from O into L, the fraction field  *)
+(* L of R is stated as ring_carrier (subfield_generated L R) = ring_carrier  *)
+(* L, and the valuation subring at P is written inline as the localization   *)
+(* {a / b | a, b in R, b not in P} inside L. The residue fields are given as *)
+(* subfields K0 and K of one field Om (K0 the image of O, K the image of W   *)
+(* under red), and the inertia degree is compared with the degree of K over  *)
+(* K0. Proof: P is the contraction of the maximal ideal of W (prime, over m, *)
+(* nonzero), W is the localization by the uniqueness lemma, R / P maps onto  *)
+(* K since every b in R outside P is invertible modulo P, and the tower law  *)
+(* with RESIDUE_DEGREE_QUOTIENT_RING gives the degree.                       *)
 let DVR_VALUATION_SUBRING_EQ_AT_PRIME_AND_INERTIA_DEG_EQ_FINRANK =
     let l_ff = prove
      (`!(E:B ring) (R:B->bool).

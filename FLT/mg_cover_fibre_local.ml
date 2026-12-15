@@ -1736,9 +1736,9 @@ let RING_SUM_NUMSEG_ENDS = prove
 (* A coordinate of the fibre of y: z integral with a residue of order 1 at   *)
 (* y, regular on the fibre with values in the maximal ideal of v. For a      *)
 (* place Q of the fibre, z - z(Q) is integral with the residue of z, has a   *)
-(* simple zero at Q and no other zero or pole on the fibre (COMPONENT_CHART_ *)
-(* FIBRE_COORDINATE of FLT/mg_cover_sp.ml, with the orders in one            *)
-(* formula).                                                                 *)
+(* simple zero at Q and no other zero or pole on the fibre                   *)
+(* (COMPONENT_CHART_FIBRE_COORDINATE of FLT/mg_cover_sp.ml, with the         *)
+(* orders in one formula).                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let COMPONENT_CHART_FIBRE_COORDINATE_ORD = prove
@@ -2924,8 +2924,9 @@ let COMPONENT_CHART_FIBRE_POLAR_PART_PRIME = prove
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* It is nonarchimedean, so the ultrametric laws NONARCHIMEDEAN_ABSOLUTE_    *)
-(* VALUE_ADD_LE, _SUB_LE, _ADD_STRICT_GEN, _SUB_STRICT apply.                *)
+(* It is nonarchimedean, so the ultrametric laws                             *)
+(* NONARCHIMEDEAN_ABSOLUTE_VALUE_ADD_LE, _SUB_LE,                            *)
+(* _SUB_STRICT apply.                                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let ABSOLUTE_VALUE_UNIT_BALL_NONARCHIMEDEAN = prove

@@ -24,12 +24,6 @@
 (*      coset representatives of the upper and of the lower group at a prime *)
 (*  cohcarrier_fricke_mat, cohcarrier_fricke_h1                              *)
 (*      the Fricke matrix and the map it induces on functions                *)
-(*                                                                           *)
-(* Most of the lemmas stand as local lemmas in the proofs of                 *)
-(* FLT/cohjdeghecke.ml, cohuqtop.ml, cohcornersq.ml, cohleveldiamond.ml      *)
-(* and cohfricke.ml, or at top level in cohlowersym.ml, cohheckecomm.ml,     *)
-(* cohdegtable.ml, cohuq.ml, cohdiamondcomm.ml, cohatkinlehnerexplicit.ml    *)
-(* and cohcarriercomp.ml, with the same statements and proofs.               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 44 of the 67 theorems of this file are kept.  *)
 
@@ -566,8 +560,7 @@ let COHCARRIER_CONJ_LOWER_HOMOMORPHISM_GAMMA0 = prove
                COHCARRIER_CONJ_LOWER_MUL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* conj_upper l on Gamma_H(M) INTER Gamma^0(l): it keeps membership in       *)
-(* Gamma_H'(M), and conj_upper 1 is the identity.                            *)
+(* conj_upper 1 is the identity.                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let COHCARRIER_CONJ_UPPER_1 = prove
@@ -577,13 +570,11 @@ let COHCARRIER_CONJ_UPPER_1 = prove
   REWRITE_TAC[COHCARRIER_CONJ_LOWER_1; I_THM; INT_DIVIDES_1; ARITH_EQ]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The image K of Gamma_H'(M') under conj_lower d: its matrices; conj_upper  *)
-(* l keeps K on Gamma_H(M) INTER Gamma^0(l) for a prime l away from the      *)
-(* level; the maps conj_upper commute, without any side condition;           *)
-(* conj_upper l meets every left coset of K in Gamma_H(M) when l is prime to *)
-(* M' / (M d) and either prime to d or a divisor of M (the difference of g   *)
-(* and the element found is [1 + s d r, s d; r, 1] with M' / d dividing r);  *)
-(* conj_upper d maps K INTER Gamma^0(l) to Gamma_H'(M') INTER Gamma^0(l).    *)
+(* The image K of Gamma_H'(M') under conj_lower d: its matrices; the maps    *)
+(* conj_upper commute, without any side condition; conj_upper l meets every  *)
+(* left coset of K in Gamma_H(M) when l is prime to M' / (M d) and either    *)
+(* prime to d or a divisor of M (the difference of g and the element found   *)
+(* is [1 + s d r, s d; r, 1] with M' / d dividing r).                        *)
 (* ------------------------------------------------------------------------- *)
 
 let COHCARRIER_IOTA_RANGE_MAT2 = prove

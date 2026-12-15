@@ -46,8 +46,8 @@
 (*                               FLT/mg_ribet_lib.ml)                        *)
 (* Before every needs line but the first the numeral priorities are set so   *)
 (* that each file is read as in a fresh load of the cited line that brings   *)
-(* it; six lines stand for the order only (curvepic0.ml, curvegluedpic0.ml,  *)
-(* ribbon.ml, ecnotions.ml, mfnotions.ml, mg_ribet_defs.ml).                 *)
+(* it; five lines stand for the order only (curvepic0.ml, curvegluedpic0.ml, *)
+(* ribbon.ml, ecnotions.ml, mfnotions.ml).                                   *)
 (* ========================================================================= *)
 
 let mg_ribet_jzero_saved_tie = !type_invention_error;;

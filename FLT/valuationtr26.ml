@@ -1,9 +1,3 @@
-(* ========================================================================= *)
-(* Valuation subrings, continued: conjugacy of the extensions of a valuation *)
-(* in finite and infinite Galois extensions, uniqueness of a Galois-stable   *)
-(* one in an algebraic closure, and the pullback of a valuation subring of   *)
-(* an algebraic closure of Q along an embedding.                             *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 6 theorems of this file is kept.     *)
 
 type_invention_error := false;;

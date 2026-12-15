@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* Lemmas on the Frobenius elements of a Galois number field at the primes   *)
-(* over a rational prime that the proofs of this repository use beside       *)
-(* ANT/frobenius_congruence.ml.                                              *)
+(* over a rational prime beside ANT/frobenius_congruence.ml.                 *)
 (* ========================================================================= *)
 
 needs "ANT/frobenius_congruence.ml";;

@@ -1,7 +1,6 @@
 (* ========================================================================= *)
-(* Transport of places, orders, degrees, divisors, L-spaces, principal       *)
-(* divisors and the index of speciality along a ring isomorphism of          *)
-(* function fields.                                                          *)
+(* Transport of places, orders, degrees, divisors and the index of           *)
+(* speciality along a ring isomorphism of function fields.                   *)
 (*                                                                           *)
 (* For ring isomorphisms e : k -> k' and u : l -> l' with u o h = h' o e on  *)
 (* k, v |-> IMAGE u v is a bijection of the places of l over k with those of *)
@@ -9,8 +8,7 @@
 (* curve_ord l v x) and place degrees (CURVE_PLACE_TRANSPORT; the            *)
 (* two-ring forms of curvegalois.ml's lemmas for automorphisms). Over the    *)
 (* same k (e the identity), divisors move by frag_extend (\v. frag_of        *)
-(* (IMAGE u v)), keeping degrees, the dimensions of the L-spaces and         *)
-(* principality (CURVE_DIVISOR_TRANSPORT); the repartitions, A(D) and the    *)
+(* (IMAGE u v)); the repartitions, A(D) and the                              *)
 (* constant families correspond, so the index of speciality is transported   *)
 (* for every divisor (CURVE_SPECIALITY_INDEX_TRANSPORT_GEN), in particular   *)
 (* the index at 0 (CURVE_SPECIALITY_INDEX_TRANSPORT).                        *)
@@ -377,7 +375,7 @@ let CURVE_PLACE_TRANSPORT = prove
     MAP_EVERY EXISTS_TAC [`e:A->C`; `u':D->B`] THEN ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Divisors, degrees, L-spaces and principal divisors                        *)
+(* Divisors                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 (* Quantifying over the places of l' through a bijection of places           *)
@@ -390,7 +388,7 @@ let CURVE_FORALL_PLACE_TRANSPORT = prove
              (!v. curve_place (k,l) h v ==> P(IMAGE u v)))`,
   MESON_TAC[]);;
 
-(* Its multiplicity at the image place                                       *)
+(* The multiplicity of the transported divisor at the image place            *)
 let CURVE_DIVISOR_TRANSPORT_APPLY = prove
  (`!k l (h:A->B) (u:B->C) d v.
         (!v v'. curve_place (k,l) h v /\ curve_place (k,l) h v' /\

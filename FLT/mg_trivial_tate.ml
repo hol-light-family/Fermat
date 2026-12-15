@@ -8,20 +8,19 @@
 (* submodule of it has one. The rational Hecke algebra of a trivial group is *)
 (* the trivial ring, so that it has no ring homomorphism into a field.       *)
 (*                                                                           *)
-(* Consequently the rank two statement of the rational Tate module           *)
+(* A family of rank two statements of the rational Tate module               *)
 (* (rational_rank_two_cyclotomic_of: a basis {b0,b1} with b0, b1 distinct    *)
-(* over the rational Hecke algebra) fails for a trivial group; a family of   *)
-(* such statements needs the antecedent ~(trivial_group (jzero k h M)), and  *)
-(* the theorems of this file give that antecedent from a plane in a base     *)
-(* change of the Tate module (BASE_CHANGE_MODULE_SUBMODULE_BASIS_NONTRIVIAL  *)
-(* with TRIVIAL_GROUP_TATE_MODULE) and from a ring homomorphism of the       *)
-(* rational Hecke algebra into a field                                       *)
-(* (RATIONAL_HECKE_ALGEBRA_POINT_NONTRIVIAL).                                *)
+(* over the rational Hecke algebra) needs the antecedent                     *)
+(* ~(trivial_group (jzero k h M)), and the theorems of this file give that   *)
+(* antecedent from a plane in a base change of the Tate module               *)
+(* (BASE_CHANGE_MODULE_SUBMODULE_BASIS_NONTRIVIAL with                       *)
+(* TRIVIAL_GROUP_TATE_MODULE) and from a ring homomorphism of the rational   *)
+(* Hecke algebra into a field (RATIONAL_HECKE_ALGEBRA_POINT_NONTRIVIAL).     *)
 (*                                                                           *)
 (* 1. Bases in a module whose group is trivial,                              *)
 (*    submodules of a base change.                                           *)
 (* 2. The Tate module and the rational Tate module of a trivial group.       *)
-(* 3. The rank two statement and the rational Hecke algebra.                 *)
+(* 3. The rational Hecke algebra.                                            *)
 (*                                                                           *)
 (* No new definitions. Numeral priority: num, pinned after the needs; the    *)
 (* interface is restored at the end.                                         *)
@@ -63,8 +62,8 @@ prioritize_num();;
 type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
-(* 1. A module with a basis that has two distinct elements (or at least two  *)
-(* elements) is not carried by a trivial group.                              *)
+(* 1. A module with a basis that has at least two elements is not carried by *)
+(* a trivial group.                                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULE_BASIS_HAS_SIZE_IMP_NONTRIVIAL_GROUP = prove
@@ -157,7 +156,7 @@ let TATE_MODULE_BASE_CHANGE_PLANE_NONTRIVIAL = prove
   REWRITE_TAC[FST; CONTRAPOS_THM; TRIVIAL_GROUP_TATE_MODULE]);;
 
 (* ------------------------------------------------------------------------- *)
-(* 3. The rank two statement and the rational Hecke algebra.                 *)
+(* 3. The rational Hecke algebra.                                            *)
 (* ------------------------------------------------------------------------- *)
 
 (* The rational Hecke algebra of a trivial group is the trivial ring: its    *)

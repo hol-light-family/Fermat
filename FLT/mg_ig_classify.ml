@@ -11,8 +11,9 @@
 (* of X_1(M) over kf, and fb has degree p^2 - 1 over the field of X_1(M)     *)
 (* over lz (VALUATION_SUBRING_EQ_OR_EQ_COMAP_X1_MUL).                        *)
 (*                                                                           *)
-(* The count is VERTICAL_VALUATIONS_X1_OF_DEGREES (FLT/                      *)
-(* mg_ig_valcount.ml) with d = the degree of the field of X_1(M) over kf(j). *)
+(* The count is VERTICAL_VALUATIONS_X1_OF_DEGREES                            *)
+(* (FLT/mg_ig_valcount.ml) with d = the degree of the field of X_1(M)        *)
+(* over kf(j).                                                               *)
 (* Its two bounds: [fb : lz(j)] <= (p^2 - 1) d by the two degree statements  *)
 (* of the level M (X1_MUL_DEGREE_UPPER); (p - 1) d <= [res W0 : kf(j)]       *)
 (* because the residue field of W0 is the field of X_1(M p) over kf          *)
@@ -152,8 +153,8 @@ let QEXP_FIELD_DEGREE_TOWER_JQ = prove
   ASM_REWRITE_TAC[]);;
 
 (* The residue field of the Gauss ring of the field of X_1(L) over lz is the
-   field of X_1(L) over kf (both inclusions are in FLT/
-   mg_ig_gaussres.ml). *)
+   field of X_1(L) over kf (both inclusions are in
+   FLT/mg_ig_gaussres.ml). *)
 let X1_GAUSS_RESIDUE_IMAGE_LEVEL = prove
  (`!p L (lz:B ring) (h:real->B) zt wa (kf:C ring) (pr:B->C).
         cyclotomic_dvr_setting p (lz,h) zt wa /\

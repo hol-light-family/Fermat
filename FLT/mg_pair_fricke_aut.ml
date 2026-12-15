@@ -2185,11 +2185,5 @@ let FRICKE_AUT_XH = prove
                 (((1->num)->B)#((1->num)->B)->bool)` THEN
   ASM_REWRITE_TAC[]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The two main statements. In the first the slash has no determinant factor *)
-(* (as in QCOEFF_FRICKE_SLASH_QBAR_CONJ, of which it is the form for an      *)
-(* algebraic closure k of the rationals with its Galois group).              *)
-(* ------------------------------------------------------------------------- *)
-
 the_interface := mg_pair_fricke_aut_saved_interface;;
 type_invention_error := mg_pair_fricke_aut_saved_tie;;

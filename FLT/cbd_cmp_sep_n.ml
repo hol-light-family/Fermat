@@ -32,7 +32,7 @@
 (*                                                                           *)
 (* In the order of the file:                                                 *)
 (*  - general lemmas: unconditional sums over sets of pairs and sum types    *)
-(*    (USUMMABLE_SQRT_MUL, USUMS_SIGMA, USUMS_INL_INR, USUMS_SIGMA_FINITE),  *)
+(*    (USUMS_SIGMA, USUMS_INL_INR, USUMS_SIGMA_FINITE),                      *)
 (*    SEP_EXP for two families and for blocks (SEP_EXP_INL_INR,              *)
 (*    SEP_EXP_BLOCKS), traces on subspaces of functions (TRACE_ON_EQ,        *)
 (*    TRACE_ON_ZERO, TRACE_ON_COMPOSE_SYM);                                  *)
@@ -3865,12 +3865,11 @@ let CMPN_PAIR_FACTS = prove
   REWRITE_TAC[cbd_primes_above] THEN SET_TAC[]);;
 
 (* From the theorems ths of the hypotheses of CMP_SEP_N (the nine on the     *)
-(* fields and the nine on the pairs, in that order): cmpn_comp ths, the      *)
-(* hypotheses of CMP_LOWER_TERMS for the first pair as one theorem;          *)
-(* cmpn_comp12 ths, the same with the companion statement of the pair of the *)
-(* level units (the hypothesis of CMPN_UNITS_COMP and CMPN_PAIR_FACTS);      *)
-(* cmpn_comp2 ths, the hypotheses of CMP_LOWER_TERMS for the pair of the     *)
-(* level units.                                                              *)
+(* fields and the nine on the pairs, in that order): cmpn_comp12 ths, the    *)
+(* hypotheses of CMP_LOWER_TERMS for the first pair as one theorem with the  *)
+(* companion statement of the pair of the level units (the hypothesis of     *)
+(* CMPN_UNITS_COMP and CMPN_PAIR_FACTS); cmpn_comp2 ths, the hypotheses of   *)
+(* CMP_LOWER_TERMS for the pair of the level units.                          *)
 
 let cmpn_comp_list (ths:thm list) =
   map (fun i -> el i ths) [0; 6; 7; 8; 9; 10; 11; 12; 13];;

@@ -55,7 +55,6 @@ prioritize_complex();; prioritize_int();;
 prioritize_real();; prioritize_num();;
 needs "FLT/curvekummergenus.ml";;
 needs "FLT/binomialirred.ml";;
-(* Priorities and flag as the file kummerpowroot.ml set them at this place. *)
 type_invention_error := true;;
 prioritize_int();; prioritize_complex();;
 prioritize_real();; prioritize_num();;
@@ -110,11 +109,6 @@ type_invention_error := true;;
 let mg_red_tors_saved_interface = !the_interface;;
 prioritize_int();; prioritize_real();; prioritize_complex();;
 prioritize_num();;
-
-(* ------------------------------------------------------------------------- *)
-(* The prime case, for the q-expansion field of G over k (which is the base  *)
-(* change of the rational one), with the two inputs as hypotheses.           *)
-(* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
 (* A homomorphism that is injective on the elements of prime order q,        *)

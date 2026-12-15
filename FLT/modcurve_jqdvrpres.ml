@@ -272,9 +272,7 @@ let LAURENT_EMBED_MONOMIAL_EQ_T_POW = prove
 (* residue field: x = modular_jnum, y = q, and x = modular_jnum(q^p), y =    *)
 (* q^p (MODULAR_JQ_MUL_LAURENT_T, LAURENT_EMBED_MONOMIAL_EQ_T_POW,           *)
 (* MODULAR_JQ_COEFFEMB, MODULAR_JQ_COEFFMAP_QEXPAND,                         *)
-(* MODULAR_JQ_QEXPAND_CHAR). The local lemma laurent_qexpand_embed_powser is *)
-(* a local copy of LAURENT_QEXPAND_EMBED_POWSER (FLT/modcurve_tateindep.ml,  *)
-(* outside this closure).                                                    *)
+(* MODULAR_JQ_QEXPAND_CHAR).                                                 *)
 (* -------------------------------------------------------------------------- *)
 let EXISTS_POWSER_COEFFEMB_JQ_MUL_EQ_AND_DIV_EQ_JQ_MOD_C_AND_QEXPAND =
   let laurent_qexpand_embed_powser = prove

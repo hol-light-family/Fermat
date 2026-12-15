@@ -4,7 +4,7 @@
 (* for rational functions): basic properties, finiteness of bounded height  *)
 (* and the integer Gauss lemma H(z1) H(z2) <= 2 max |w_i| for the roots of  *)
 (* w0 Z^2 + w1 Z + w2. The field rational_field and its basic theorems are  *)
-(* in Library/fieldtheory.ml.                                               *)
+(* in Library/rational_field.ml.                                            *)
 (* ========================================================================= *)
 
 (* The common needs lines of the files on elliptic curves, and the priority  *)

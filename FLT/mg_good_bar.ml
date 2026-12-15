@@ -29,7 +29,7 @@
 (*                                                                           *)
 (* The last theorems are the statements on the genus and on the reduction    *)
 (* inputs of Gamma_H(M) at l with the degree bound in characteristic l as an *)
-(* antecedent, and without it for l >= 5.                                    *)
+(* antecedent.                                                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 9 of the 14 theorems of this file are kept.   *)
 
@@ -678,9 +678,8 @@ let GENUS_BAR_LE_GENUS_RESIDUE_FIELD_OF_DEGREE_BOUND = prove
 (* ------------------------------------------------------------------------- *)
 (* The genus of the field of Gamma_H(M) over the algebraic closure of Q is   *)
 (* at most the genus over every algebraically closed field of characteristic *)
-(* l, and so the two are equal, given the degree bound over the              *)
-(* algebraically closed fields of characteristic l (on the type of the       *)
-(* residue fields).                                                          *)
+(* l, given the degree bound over the algebraically closed fields of         *)
+(* characteristic l (on the type of the residue fields).                     *)
 (* ------------------------------------------------------------------------- *)
 
 let GENUS_XH_FUNCTION_FIELD_BAR_LE_OF_DEGREE_BOUND = prove
@@ -878,10 +877,6 @@ let EXISTS_TRANSCENDENTAL_AND_REDUCTION_INPUTS_OF_DEGREE_BOUND =
   REWRITE_TAC[xh_function_field; xh_function_field_c] THEN
   MATCH_MP_TAC GENUS_BAR_LE_GENUS_RESIDUE_FIELD_OF_DEGREE_BOUND THEN
   EXISTS_TAC `l:num` THEN ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The four theorems for l >= 5, where the degree bound is proved.           *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_good_bar_saved_interface;;
 type_invention_error := mg_good_bar_saved_tie;;

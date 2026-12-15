@@ -1087,8 +1087,8 @@ let MLSHP_GSET_SHAPIRO = prove
                   CONJUNCT2 SUBGROUP_GENERATED]);;
 
 (* ========================================================================= *)
-(* 4. TORUS SETS: Shapiro's lemma with its map (the twin of                  *)
-(* MLSHAP_TORUS_SHAPIRO for any modulus m prime to N and any torus set).     *)
+(* 4. TORUS SETS: Shapiro's lemma with its map (for any modulus m prime to N *)
+(* and any torus set).                                                       *)
 (* ========================================================================= *)
 
 (* If the stabilizer of x0 in GL2(Z/m) has elements of every determinant,    *)

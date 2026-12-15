@@ -5,13 +5,11 @@
 (* c) = h(t c); an automorphism of l over k is the pair (s,I). The pair acts *)
 (* on places by IMAGE s (CURVE_PLACE_IMAGE), preserving ord, degree and      *)
 (* evaluation (CURVE_ORD_IMAGE, CURVE_PLACE_DEGREE_IMAGE, CURVE_EVAL_IMAGE); *)
-(* on divisors by frag_extend (frag_of o IMAGE s), a group automorphism      *)
+(* on divisors by frag_extend (frag_of o IMAGE s),                           *)
 (* preserving degree and principal divisors; and on Pic0 by the image of     *)
 (* cosets (CURVE_PIC0_IMAGE, CURVE_PIC0_IMAGE_COSET). curve_semilinear_group *)
 (* (k,l) h is a subgroup of the product of the symmetric groups              *)
-(* (CURVE_SEMILINEAR_GROUP); it acts on places, divisors and each Pic0[n]    *)
-(* (CURVE_PIC0_TORSION_REPRESENTATION) and contains the Galois group of l    *)
-(* over k as the pairs (s,I) (CURVE_SEMILINEAR_GROUP_GALOIS). Restriction    *)
+(* (CURVE_SEMILINEAR_GROUP); it acts on places and divisors. Restriction     *)
 (* along a map j is the comap {x | x IN ring_carrier l /\ j x IN w}          *)
 (* (CURVE_PLACE_RESTRICT_IMAGE, CURVE_PLACE_RESTRICT_GALOIS).                *)
 (* ========================================================================= *)
@@ -496,7 +494,7 @@ let CURVE_PLACE_RESTRICT_GALOIS = prove
                  `w:C->bool`] CURVE_PLACE_RESTRICT_IMAGE) THEN
   ASM_REWRITE_TAC[RING_AUTOMORPHISM_I; I_THM; IMAGE_I]);;
 
-(* At g . f (the form with the inverse of g is CURVE_ORD_SEMILINEAR_ALONG)  *)
+(* At g . f                                                                 *)
 let CURVE_ORD_IMAGE_ALONG = prove
  (`!k l l' (h':A->C) (j:B->C) s s' w x.
         ring_homomorphism(l,l') j /\

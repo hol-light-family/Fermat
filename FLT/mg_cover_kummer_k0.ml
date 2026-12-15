@@ -13,8 +13,6 @@
 (* the group G_f of the local layer f acts on it through the automorphisms   *)
 (* of the function field over it (CURVE_COVER_K0_KUMMER_LAYER_ACTION: the    *)
 (* map on divisor classes is a homomorphism). Hence                          *)
-(*  - the points of K0 fixed by G_f have p^t q^((p - 1) t) classes modulo    *)
-(*    p-th powers of such points, q = p^f (CURVE_COVER_K0_LAYER_INDEX);      *)
 (*  - for every t-tuple bt of elements of k whose p-th powers are units of   *)
 (*    the layer there is a point w of K0 with w^p fixed by G_f whose Kummer  *)
 (*    character has the coordinates s |-> s (bt j) / bt j, in the            *)
@@ -30,13 +28,12 @@
 
 let mg_cover_kummer_k0_saved_tie = !type_invention_error;;
 (* The needs lines. The first is read as in a fresh load of that file. The   *)
-(* two calls after it put the files of the third line that are still to be   *)
-(* read into the numeral priorities of a fresh load of that line             *)
-(* (FLT/curvelaplacian.ml: complex on top; the files after it: num on        *)
+(* two calls after it put the files of the second line that are still to be  *)
+(* read into the numeral priorities of a fresh load of that line (num on     *)
 (* top). The last line brings FLT/mg_cover_k0_levels.ml too. The three       *)
-(* lines before it name the first files that a fresh load of it reads        *)
-(* beyond the lines above, and the call puts the files after them into the   *)
-(* numeral priorities of that load (num on top).                             *)
+(* lines before it name the first files that a fresh load of it reads beyond *)
+(* the lines above, and the call puts the files after them into the numeral  *)
+(* priorities of that load (num on top).                                     *)
 type_invention_error := false;;
 needs "FLT/mg_cover_kummer_trace.ml";;
 prioritize_complex();;
@@ -130,10 +127,10 @@ let KUMMER_COVER_SPEC tms th =
   let n = length vs - length tms in
   SPECL tms (SPECL (fst(chop_list n vs)) th);;
 
-(* Three of the theorems from here on rest on theorems of FLT/               *)
-(* mg_cover_k0_levels.ml and FLT/mg_cover_div.ml. They are proved with       *)
-(* a variant of prove without its test on the hypotheses of the result       *)
-(* (they have none).                                                         *)
+(* Three of the theorems from here on rest on theorems of                    *)
+(* FLT/mg_cover_k0_levels.ml and FLT/mg_cover_div.ml. They are               *)
+(* proved with a variant of prove without its test on the hypotheses of the  *)
+(* result (they have none).                                                  *)
 
 let mg_cover_kummer_k0_prove(t,tac) =
   let th = TAC_PROOF(([],t),tac) in

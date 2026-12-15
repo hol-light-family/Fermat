@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* Lemmas on iterates of functions that commute or agree on a set that the   *)
-(* proofs of this repository use beside Library/iter.ml.                     *)
+(* Lemmas on iterates of functions that commute or agree on a set beside     *)
+(* Library/iter.ml.                                                          *)
 (* ========================================================================= *)
 
 needs "Library/iter.ml";;

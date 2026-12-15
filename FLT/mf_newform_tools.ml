@@ -652,8 +652,7 @@ let PET_SLASH_SL2Z = prove
   ASM_SIMP_TAC[FRACTIONAL_LINEAR_IN_UPPER_HALFPLANE; SL2Z_DET_POS]);;
 
 (* ------------------------------------------------------------------------- *)
-(* 1 / Im(z)^2 is integrable on the fundamental domain: substitute x + i/t   *)
-(* on a bounded box.                                                         *)
+(* 1 / Im(z)^2 is integrable on the fundamental domain.                      *)
 (* ------------------------------------------------------------------------- *)
 
 let PETBOUND_SLASH = prove
@@ -3364,10 +3363,6 @@ let GAMMA0_ADJ = prove
    [UNDISCH_TAC `a * d - b * c:int = &1` THEN INT_ARITH_TAC;
     UNDISCH_TAC `(&N:int) divides c` THEN CONV_TAC INTEGER_RULE]);;
 
-(* ------------------------------------------------------------------------- *)
-(* T_p at level N: the decomposition and the transfer to Psi.                *)
-(* ------------------------------------------------------------------------- *)
-
 let VSUM_CROSS_FST_SND = prove
  (`!s t (f:A->B->real^N).
         FINITE s /\ FINITE t
@@ -3666,10 +3661,6 @@ let UOP_UPMATS_SUM = prove
    [REWRITE_TAC[FINITE_NUMSEG_LT; MAT2_EQ; INT_OF_NUM_EQ] THEN MESON_TAC[];
     DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[o_DEF]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* The same statements with the level written as N and N DIV q.              *)
-(* ------------------------------------------------------------------------- *)
-
 let DIV_MUL_EQ = prove
  (`!N q. q divides N ==> N = (N DIV q) * q`,
   MESON_TAC[DIVIDES_DIV_MULT]);;
@@ -3894,10 +3885,6 @@ let HECKECOEFF_COPRIME = prove
       CONV_TAC NUMBER_RULE;
       DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[DIVIDES_1]];
     REWRITE_TAC[VSUM_SING; DIV_1; COMPLEX_POW_ONE; COMPLEX_MUL_LID]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* W_q commutes with T_n for (n,N) = 1, and W_q^2 = q I modulo Gamma0(N).    *)
-(* ------------------------------------------------------------------------- *)
 
 let GAMMA0_IN_SL2Z = prove
  (`!N A. A IN congruence_subgroup_0 N ==> A IN group_carrier modular_group`,
@@ -4578,7 +4565,7 @@ let FINITE_ALFAM = prove
     MP_TAC(SPECL [`N:num`; `M:num`] DIVISOR_NZ) THEN ASM_SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Characters on Gamma0(N): norm 1, trivial on Gamma(N).                     *)
+(* Characters on Gamma0(N): norm 1.                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let ZCHAR_GAMMA0_NORM = prove

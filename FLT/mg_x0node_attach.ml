@@ -1,60 +1,23 @@
-(* ========================================================================= *)
-(* The model of X_0(N q) at a prime q not dividing N: the supersingular      *)
-(* places of the residue curve under the square of Frobenius on places, and  *)
-(* the attachment of an annulus over a supersingular place w to the two      *)
-(* charts.                                                                   *)
-(*                                                                           *)
-(* A prolongation tuple (redbar,iota,(w1,r1),(w2,r2)) over a residue field   *)
-(* (kr,res) of the valuation ring v has its two residue maps in              *)
-(* x0_function_field_full kr N; iota carries them to x0_function_field k N.  *)
-(* As the reduction red is onto k, iota is onto, so (w1, iota o r1) and      *)
-(* (w2, iota o r2) are regular prolongations with residue field              *)
-(* (x0_function_field k N, laurent_const k o red): the two charts            *)
-(* (X0NQ_TUPLE_REGULAR_PROLONGATION). The first and the second reduction of  *)
-(* a place of level N q are places of x0_function_field k N                  *)
-(* (X0NQ_REDUCE_FST_PLACE, X0NQ_REDUCE_SND_PLACE); these three are theorems  *)
-(* of FLT/mg_x0node_base3.ml. A supersingular place is                       *)
-(* fixed by the square of Frobenius on places                                *)
-(* (X0NQ_FROB_SQ_FIXES_SS_PLACES_GEOM), so a place over it is of neither     *)
-(* strict type (X0NQ_NOT_STRICT_OF_REDUCE_FST_SS).                           *)
-(*                                                                           *)
-(* The attachment: for two regular prolongations (wa,ra), (wb,rb) of v with  *)
-(* one residue field and an annulus (dom,t,q) whose parameter t lies in wa   *)
-(* with residue of order 1 at a place x of the residue field, the annulus    *)
-(* is attached to a chart of (wa,ra) at x as soon as the functions of wa     *)
-(* and wb regular on dom have values in v there, and a function of wa and    *)
-(* wb regular on dom with rb-residue 0 has ra-residue of positive order at   *)
-(* x (CURVE_ANNULUS_ATTACHED_OF_PROLONGATION_PAIR). For a model the first    *)
-(* is the value integrality law and the second the regularity law at the     *)
-(* node pair (w, Frobenius w); this gives the two attachment statements      *)
-(* (X0NQ_ANNULUS_ATTACHED_FST, X0NQ_ANNULUS_ATTACHED_SND).                   *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 12 theorems of this file is kept.    *)
 
 let mg_x0node_attach_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/mg_x0ss_cards.ml";;
 type_invention_error := false;;
-(* Priorities and flag as mg_x0node_uvmodel.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_complex();;
 prioritize_int();;
 prioritize_num();;
 prioritize_real();;
 needs "Algebra/cohenmacaulay.ml";;
-(* Priorities and flag as mg_x0node_uvmodel.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_complex();;
 prioritize_int();;
 prioritize_real();;
 prioritize_num();;
-(* Priorities and flag as mg_x0node_uvmodel.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as mg_x0node_uvmodel.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as mg_x0node_uvmodel.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as mg_x0node_uvmodel.ml set them at this place. *)
 type_invention_error := false;;
 prioritize_complex();;
 prioritize_int();;
@@ -173,7 +136,7 @@ type_invention_error := true;;
 let mg_x0node_attach_saved_interface = !the_interface;;
 prioritize_num();;
 (* ------------------------------------------------------------------------- *)
-(* The two reductions of a place of level N q; supersingular places          *)
+(* Supersingular places                                                      *)
 (* ------------------------------------------------------------------------- *)
 
 (* A supersingular place is fixed by the square of the Frobenius map on      *)

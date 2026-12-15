@@ -41,26 +41,13 @@
 (* LOCAL_EXTENSION_ARTIN_MAP_UNIQUE, at the completion of the cyclotomic     *)
 (* enlargement l(z) of CYCLOTOMIC_ENLARGEMENT_SETUP), and the Artin map of a *)
 (* cyclic extension of local fields is given by carry classes                *)
-(* (LOCAL_EXTENSION_ARTIN_MAP_CARRY). The lemmas of the proof of (3) in      *)
-(* FLT/ideleclass_cyclic.ml, by a Frobenius congruence at the                *)
-(* enlargement and a comparison of carry classes in the tower                *)
-(* (LOCAL_RECIPROCITY_HYPOTHESES_COMPOSITUM, LOCAL_CARRY_CLASS_EXPONENT and  *)
-(* what they read), are kept in the file.                                    *)
+(* (LOCAL_EXTENSION_ARTIN_MAP_CARRY).                                        *)
 (*                                                                           *)
 (* The local theory enters as theorems: the existence and the structure of   *)
 (* the local fundamental classes (LOCAL_FUNDAMENTAL_CLASS_EXISTS,            *)
 (* LOCAL_FUNDAMENTAL_CLASS_STRUCTURE), their description by the fundamental  *)
 (* class of the extension of the completions (LOCU_BRIDGE), and the Artin    *)
 (* map of an extension of local fields (ANT/local_extension_reciprocity.ml). *)
-(*                                                                           *)
-(* The theorems are those of FLT/ideleclass_cyclic.ml, with the same         *)
-(* proofs but for part (3). That file states its four main theorems with the *)
-(* local statements carried as antecedents; here these four have no such     *)
-(* antecedents and new names                                                 *)
-(* (IDELE_CLASS_INVARIANT_CYCLIC_OF_LOCAL_SUM_ZERO,                          *)
-(* IDELE_CLASS_INVARIANT_CYCLIC_OF_ARTIN_MAP, IDELE_CARRY_LOCAL_RECIPROCITY, *)
-(* IDELE_CLASS_INVARIANT_CYCLIC); the other theorems are restated under      *)
-(* their names.                                                              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 12 of the 25 theorems of this file are kept.  *)
 
@@ -98,7 +85,7 @@ prioritize_num();;
 type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
-(* Cyclic groups: invariants of an epimorphism, powers and carry classes.    *)
+(* Cyclic groups: invariants of an epimorphism and powers.                   *)
 (* ------------------------------------------------------------------------- *)
 
 let INTEGER_MOD_GROUP_SUBGROUP_INDICES = prove
@@ -345,7 +332,7 @@ let CYCLIC_SUBGROUP_POWER_GENERATOR = prove
   ONCE_REWRITE_TAC[MULT_SYM] THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Decomposition groups, Frobenius elements and completions in towers.       *)
+(* Decomposition groups and Frobenius elements.                              *)
 (* ------------------------------------------------------------------------- *)
 
 let NUMBER_FIELD_DECOMPOSITION_GROUP_CARD_ABOVE = prove
@@ -3353,8 +3340,7 @@ let IDELE_CLASS_INVARIANT_CYCLIC_OF_ARTIN_MAP = prove
   ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Local reciprocity for the carry classes: the coordinate of a carry class, *)
-(* an unramified cyclotomic enlargement, the exponent comparison.            *)
+(* Local reciprocity for the carry classes: the coordinate of a carry class. *)
 (* ------------------------------------------------------------------------- *)
 
 let IDELE_COHOMOLOGY_CARRY_COORDINATE = prove

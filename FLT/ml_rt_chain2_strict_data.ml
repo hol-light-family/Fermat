@@ -27,12 +27,11 @@
 (*  MLSD_BASE_NEWFORM      the newform of the eigenform of the frame has     *)
 (*                         level exactly N0 * p.                             *)
 (*                                                                           *)
-(* HOW THE PROOF GOES. MLSD_BASE_NEWFORM is the proof of MLJS_BASE_NEWFORM   *)
-(* of FLT/ml_rt_chain_strict.ml: the level M1 of the newform divides N0      *)
-(* * p and holds the primes of N0, where r is ramified; p divides M1, since  *)
-(* a newform of a level prime to p that divides the squarefree level N0 * p  *)
-(* cannot carry the system of the curve (ML_T1_NOLOW_OF_RM_SQF, the          *)
-(* statement on squarefree levels, at the coefficient ring as a point of     *)
+(* HOW THE PROOF GOES. MLSD_BASE_NEWFORM: the level M1 of the newform        *)
+(* divides N0 * p and holds the primes of N0, where r is ramified; p divides *)
+(* M1, since a newform of a level prime to p that divides the squarefree     *)
+(* level N0 * p cannot carry the system of the curve (ML_T1_NOLOW_OF_RM_SQF, *)
+(* the statement on squarefree levels, at the coefficient ring as a point of *)
 (* itself).                                                                  *)
 (*                                                                           *)
 (* No constant is defined. The file pins the numeral priorities after its    *)
@@ -42,9 +41,9 @@
 (* Pruned for this repository: 4 of the 5 theorems of this file are kept.    *)
 
 (* Loading. The first line brings the strict chain of the first ladder: the  *)
-(* frame texts (mljr_curve_mult, mljr_link, mljr_smin, mljr_ring, mljt_      *)
-(* names), the texts of a chain (mljd_nf_hyp, mljd_es0b, mljt_base_concl,    *)
-(* mljt_base_labels), mljs_cls, MLJD_POINT_RESIDUAL,                         *)
+(* frame texts (mljr_curve_mult, mljr_link, mljr_smin, mljr_ring,            *)
+(* mljt_names), the texts of a chain (mljd_nf_hyp, mljd_es0b,                *)
+(* mljt_base_concl, mljt_base_labels), mljs_cls, MLJD_POINT_RESIDUAL,        *)
 (* ML_T1_LEVEL_L3_AT_P and the tools mlrsqt_var, mljd_var, mljd_in_letters,  *)
 (* MLJD_LABELS_TAC, MLJD_INPUT_AT_TAC, MLJT_POINT_L_TAC. It stands first, so *)
 (* that every file of its closure is read as in its own load.                *)
@@ -92,9 +91,8 @@ prioritize_int();; prioritize_real();;
 prioritize_complex();; prioritize_num();;
 type_invention_error := false;;
 needs "FLT/ml_aut_rhostrict_cut.ml";;
-(* ml_rt_top2_strict_text: the statement of the R = T theorem ML_RT_TOP2_    *)
-(* STRICT on universal deformation rings; its antecedents 1 to 43 and 64 to  *)
-(* 67 are in the frame.                                                      *)
+(* ml_rt_top2_strict_text: the statement of the R = T theorem on universal   *)
+(* deformation rings; its antecedents 1 to 43 and 64 to 67 are in the frame. *)
 type_invention_error := false;;
 needs "FLT/ml_rt_chain2_texts.ml";;
 
@@ -423,10 +421,10 @@ let mlsd_letters =
 (* THE FRAME: the hypotheses of the lift for a curve multiplicative at p     *)
 (* that is not residually modular of any squarefree level prime to p and is  *)
 (* residually modular of level N0 * p; the antecedents 1 to 43 and 64 to 67  *)
-(* of the R = T theorem ML_RT_TOP2_STRICT (at the types of the cut, O for    *)
-(* its coefficient ring l); the link of r with the p-torsion; Smin; the two  *)
-(* chains; the coefficient ring. Its variables: those of the R = T theorem   *)
-(* that belong to the frame, then N0 and the coefficients of the curve.      *)
+(* of the R = T theorem (at the types of the cut, O for its coefficient ring *)
+(* l); the link of r with the p-torsion; Smin; the two chains; the           *)
+(* coefficient ring. Its variables: those of the R = T theorem that belong   *)
+(* to the frame, then N0 and the coefficients of the curve.                  *)
 (* ------------------------------------------------------------------------- *)
 
 let mlsd_o = `O:R ring`;;
@@ -486,19 +484,17 @@ then failwith "ml_rt_chain2_strict_data: the six clauses of the datum"
 else ();;
 
 (* ========================================================================= *)
-(* Section 3. THE BASE: the newform of the minimal level N0 * p, the twin of *)
-(* MLJS_BASE_NEWFORM of FLT/ml_rt_chain_strict.ml for a curve that is        *)
-(* not residually modular of any SQUAREFREE level prime to p. The hypotheses *)
-(* are those of that theorem (the clauses of the frame that its proof reads, *)
-(* in the letters of the first ladder: l the coefficient ring, one chain qi  *)
-(* of the bad primes with unramified p-torsion) with the hypothesis on       *)
-(* squarefree levels in the place of the one on levels without cubes; the    *)
-(* conclusion is the same: a normalized newform f1 of level N0 * p with a    *)
+(* Section 3. THE BASE: the newform of the minimal level N0 * p for a curve  *)
+(* that is not residually modular of any SQUAREFREE level prime to p. The    *)
+(* hypotheses are the clauses of the frame that its proof reads, in the      *)
+(* letters of the first ladder: l the coefficient ring, one chain qi of the  *)
+(* bad primes with unramified p-torsion, with the hypothesis on squarefree   *)
+(* levels; the conclusion: a normalized newform f1 of level N0 * p with a    *)
 (* homomorphism of its coefficients outside Smin into l whose residues are   *)
 (* the traces of r at the Frobenius elements outside Smin and the a_q of the *)
-(* curve outside Smin and the chain. The proof is the proof of that theorem; *)
-(* its step "p divides the level M1 of the newform" reads ML_T1_NOLOW_OF_    *)
-(* RM_SQF at the level N0 * p, which is squarefree.                          *)
+(* curve outside Smin and the chain.                                         *)
+(* The step "p divides the level M1 of the newform" reads                    *)
+(* ML_T1_NOLOW_OF_RM_SQF at the level N0 * p, which is squarefree.           *)
 (* ========================================================================= *)
 
 let mlsd_base_hyp =

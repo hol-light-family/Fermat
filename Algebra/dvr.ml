@@ -13,10 +13,6 @@
 (* (DVR_POLY_QUOTIENT_FRACTION_FIELD). Over a complete DVR with finite       *)
 (* residue field, two such extensions of the same degree are isomorphic as   *)
 (* r-algebras (DVR_POLY_QUOTIENT_UNRAMIFIED_UNIQUE).                         *)
-(*                                                                           *)
-(* The general DVR material (the integral closure of a complete DVR in a     *)
-(* finite separable extension of its fraction field) is in                   *)
-(* FLT/dvrextension.ml.                                                      *)
 (* ========================================================================= *)
 
 needs "Library/finite_fields.ml";;

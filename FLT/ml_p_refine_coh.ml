@@ -1,16 +1,11 @@
 (* ========================================================================= *)
-(* REFINE, the second antecedent of the rung at p (COHCARRIER_RUNG_AT_P,     *)
-(* FLT/cohrungp.ml): LEMMAS ON H^1 (modularity lifting, at p).               *)
+(* REFINE, the second antecedent of the rung at p: LEMMAS ON H^1 (modularity *)
+(* lifting, at p).                                                           *)
 (*                                                                           *)
 (* The text REFINE asks, for the corner cs of level N r (r the auxiliary     *)
 (* prime) with its ring cr0, for a part S1 of H^1 of level (N r) p with a    *)
 (* Hecke action and a list of clauses. This file holds lemmas on H^1 alone   *)
 (* (no Galois representation, no newform) for the objects of that text.      *)
-(*                                                                           *)
-(* Notation. lam = the maximal ideal of O; Wp M H = the image in             *)
-(* H^1(Gamma_H(M),O) of the parabolic classes of Gamma_0(M); atp = the unit  *)
-(* root of X^2 - tp X + p in the corner ring cr0; i_1, i_p, j_1, j_p the     *)
-(* degeneracy maps.                                                          *)
 (*                                                                           *)
 (* The lemmas. (1) For a family of commuting operators on a finitely         *)
 (* generated module over a complete local ring and a system of residues, the *)
@@ -18,21 +13,16 @@
 (* they generate, if it is not zero (MLRC_COMMUTING_FAMILY_CORNER, from the  *)
 (* idempotent splittings iharasplit.ml, iharacornergen.ml,                   *)
 (* iharacornerpow.ml). (2) Topological nilpotence is carried along maps      *)
-(* that intertwine the operators (MLRC_NILPOTENT_TRANSPORT). (3) Wp is the   *)
-(* set of parabolic classes fixed by the diamonds (cohleveldiamond.ml), so   *)
-(* the degeneracy maps and the Hecke operators keep it. (4) The combined     *)
-(* leg iota = i_1 atp - i_p does not kill an eigenvector, because alpha^2    *)
-(* <> 1 (cohheckemf.ml).                                                     *)
+(* that intertwine the operators (MLRC_NILPOTENT_TRANSPORT).                 *)
 (*                                                                           *)
 (* The needs lines with a theorem that the file cites from each:             *)
-(* cohleveldiamond.ml (COHCARRIER_I_DEG_ONE_IMAGE_PARABOLIC_HOMS),           *)
-(* cohheckemf.ml (GAMMA0_PARABOLIC_EIGENVECTOR_UNIT_ROOT_SQ_NE_1_DVR),       *)
-(* iharacornergen.ml (IHARA_MEM_CORNER_OF_POW_SUB_SMUL_IN_IDEAL_POW),        *)
-(* heckedatamlprod.ml (QH_LOCAL_FINITE_QUADRATIC_HENSEL), localrings.ml      *)
+(* cohrungp.ml, cohheckemf.ml, iharacornergen.ml                             *)
+(* (IHARA_MEM_CORNER_OF_POW_SUB_SMUL_IN_IDEAL_POW), heckedatamlprod.ml       *)
+(* (QH_LOCAL_FINITE_QUADRATIC_HENSEL), localrings.ml                         *)
 (* (FINITE_ALGEBRA_LOCAL_IMAGE_MAXIMAL_SUBSET), mf_genuslb.ml                *)
-(* (GAMMA0_GENUS_FORMULA_LE_DIM_S2), cohatkinlehner.ml                       *)
-(* (COHCARRIER_EXISTS_GAMMA0_LIFT_DVD). No theorem of cohrungp.ml or of      *)
-(* cohjdeghecke.ml is cited by name.                                         *)
+(* (GAMMA0_GENUS_FORMULA_LE_DIM_S2), cohatkinlehner_card.ml                  *)
+(* (COHCARRIER_EXISTS_GAMMA0_LIFT_DVD; in its closure                        *)
+(* COHCARRIER_I_DEG_ONE_IMAGE_PARABOLIC_HOMS).                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 17 of the 35 theorems of this file are kept.  *)
 
@@ -512,9 +502,7 @@ let MLRC_QUADRATIC_UNIT_ROOT = prove
     ASM_REWRITE_TAC[IN_SING]]);;
 
 (* ========================================================================= *)
-(* Section 2. The image Wp of the parabolic classes of Gamma_0(M) in         *)
-(* H^1(Gamma_H(M),V), and the maps that keep it. (General lemmas on the      *)
-(* carrier of FLT/cohcarrier.ml.)                                            *)
+(* Section 2. General lemmas on the carrier of FLT/cohcarrier.ml.            *)
 (* ========================================================================= *)
 
 let MLRC_SUBMODULE_SUBSET = prove
@@ -611,8 +599,7 @@ let MLRC_I_DEG_MEM_PARABOLIC_HOMS = prove
     ASM_REWRITE_TAC[]]);;
 
 (* ========================================================================= *)
-(* Section 3. Corners of an idempotent, and a corner ring that is            *)
-(* isomorphic to a local Hecke algebra.                                      *)
+(* Section 3. Corners of an idempotent.                                      *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
@@ -648,12 +635,8 @@ let MLRC_CORNER_ACTION = prove
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [ASM_SMT_TAC[]; EXISTS_TAC `(a:M->M) w` THEN ASM_REWRITE_TAC[]]);;
 
-(* ========================================================================= *)
-(* Section 6. The combined leg does not kill an eigenvector.                 *)
-(* ========================================================================= *)
-
 (* ------------------------------------------------------------------------- *)
-(* What a module homomorphism does, in one statement; values of H^1.         *)
+(* What a module homomorphism does, in one statement.                        *)
 (* ------------------------------------------------------------------------- *)
 
 let MLRC_MODULE_HOMOMORPHISM_FACTS = prove

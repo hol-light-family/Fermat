@@ -16,10 +16,10 @@
 (* and an endomorphism of gr that is given on tr by an integer matrix acts   *)
 (* on them by that matrix (REAL_TORUS_TATE_OPERATOR). With period data for  *)
 (* the matrices the rational Tate module of gr then has a basis of two       *)
-(* elements over the algebra of the operators: RATIONAL_TATE_MODULE_RANK_    *)
-(* TWO_OF_REAL_TORUS (through the form RATIONAL_TATE_MODULE_RANK_TWO_OF_     *)
-(* PERIODS_FAMILY of the theorem with period data, for a family of Tate      *)
-(* vectors).                                                                 *)
+(* elements over the algebra of the operators:                               *)
+(* RATIONAL_TATE_MODULE_RANK_TWO_OF_REAL_TORUS (through the form             *)
+(* RATIONAL_TATE_MODULE_RANK_TWO_OF_PERIODS_FAMILY of the theorem with       *)
+(* period data, for a family of Tate vectors).                               *)
 (* ========================================================================= *)
 
 let mg_lat_torus_saved_tie = !type_invention_error;;

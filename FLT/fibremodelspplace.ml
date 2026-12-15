@@ -1,18 +1,3 @@
-(* ========================================================================= *)
-(* The specialization place of a fibre model.                                *)
-(* Let kb be an algebraically closed field algebraic over the rationals,     *)
-(* A a valuation subring of kb with a reduction red onto the field k, and    *)
-(* (bfin,binf,pifin,piinf) a fibre model of the modular function field L     *)
-(* of level N over kb. For a curve place w of L over kb, the specialization  *)
-(* place modular_fibremodel_spplace ... w of the function field over k is    *)
-(* a curve place whose nonunits on pifin bfin (when jbar - a is a nonunit    *)
-(* at w for some a in A) or on piinf binf (otherwise) are the images of the  *)
-(* centre of w: the existence of such places (over the centres of            *)
-(* FLT/fibremodelcentre.ml, by a general lemma on places over a prime        *)
-(* ideal) and the specification of the chosen place, then the j-line         *)
-(* statement: if jbar - a has positive order at w then jq - red a has        *)
-(* positive order at the specialized place.                                  *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 5 theorems of this file is kept.     *)
 
 let fibremodelspplace_saved_interface = !the_interface;;
@@ -272,10 +257,5 @@ let CURVE_PLACE_OVER_PRIME_IDEAL_EXISTS = prove
       FIRST_X_ASSUM(fun th -> GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [SYM th])
       THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN ASM_SIMP_TAC[RING_INV]];
     ASM SET_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The j-line statement: if jbar - a has positive order at w, then jq - red  *)
-(* a has positive order at the specialized place.                            *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := fibremodelspplace_saved_interface;;

@@ -1,23 +1,10 @@
 (* ========================================================================= *)
-(* Monic Laurent series of a given order, and the sharp unit series.         *)
-(*                                                                           *)
-(* is_monic_of_order k f m: f is a nonzero element of k((q)) of order m      *)
-(* whose coefficient of q^m is 1. For l <> 0 the sharp unit series of level  *)
-(* l of FLT/modcurve_unitseries.ml is monic of order -K with                 *)
-(* K = (l - 1) DIV sharp_index l                                             *)
-(* (IS_MONIC_OF_ORDER_SHARP_UNIT_SERIES): it is q^(-K) * P / P(q^l) with P a *)
-(* power series of constant term 1 (a power of the Dedekind eta unit).       *)
-(*                                                                           *)
 (* General lemmas: the coefficient of z * w at ord z + ord w is the product  *)
-(* of the leading coefficients (LAURENT_COEFF_MUL_ORD), the order from the   *)
-(* coefficients (LRE_ORD_UNIQUE), the coefficients of a shifted power        *)
-(* series over Q (LAURENT_OF_RATIONAL_SHIFT), the constant terms of powers   *)
-(* of power series (RPOWSER_POW_COEFF_0) and of the Dedekind eta unit        *)
-(* (DEDEKIND_ETA_UNIT_0), and the order and leading coefficient of the sharp *)
-(* unit series (SHARP_UNIT_SERIES_ORD_COEFF).                                *)
+(* of the leading coefficients (LAURENT_COEFF_MUL_ORD), and the constant     *)
+(* terms of powers of power series (RPOWSER_POW_COEFF_0) and of the Dedekind *)
+(* eta unit (DEDEKIND_ETA_UNIT_0).                                           *)
 (*                                                                           *)
-(* One new constant: is_monic_of_order. The file needs                       *)
-(* FLT/modcurve_unitseries.ml.                                               *)
+(* The file needs FLT/modcurve_unitseries.ml.                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 3 of the 6 theorems of this file are kept.    *)
 
@@ -294,9 +281,5 @@ let LAURENT_COEFF_MUL_ORD = prove
   SUBGOAL_THEN `a <= (a + b) + &n:int` ASSUME_TAC THENL
    [ASM_INT_ARITH_TAC; ALL_TAC] THEN
   ASM_SIMP_TAC[RING_MUL; LAURENT_COEFF_IN_CARRIER]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Monic Laurent series and the sharp unit series.                           *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_sharpmonic_saved_interface;;

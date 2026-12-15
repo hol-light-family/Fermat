@@ -14,21 +14,12 @@
 (* CURVE_KAHLER_RIEMANN_ROCH: ell d - ell(c - d) = deg d + 1 - g for every   *)
 (* divisor d, deg c = 2g - 2 and ell c = g.                                  *)
 (*                                                                           *)
-(* The theorems: CURVE_RIEMANN_ROCH_OF_RESIDUE_THEOREM_K and                 *)
-(* CURVE_RIEMANN_ROCH_ALGCLOSED with its _CURVE and _TRANSCENDENTAL forms;   *)
-(* the degree and ell of a canonical divisor from Riemann-Roch (any field)   *)
-(* and over an algebraically closed k; CURVE_GENUS_FORMULA_EQ; the dimension *)
-(* of the regular differentials; a differential with simple poles exactly at *)
-(* two given places. The comparison theorems                                 *)
-(* CURVE_WEIL_KAEHLER_IN_WEIL_SPACE (perfect k, the residue theorem as a     *)
-(* hypothesis) and CURVE_WEIL_KAEHLER_NONZERO_MAXIMAL (k algebraically       *)
-(* closed). Also CURVE_WEIL_KAEHLER_SPACE_LE_CANONICAL (k algebraically      *)
-(* closed).                                                                  *)
+(* The theorems: CURVE_RIEMANN_ROCH_ALGCLOSED_CURVE; the degree of a         *)
+(* canonical divisor from Riemann-Roch (any field); the dimension of the     *)
+(* regular differentials.                                                    *)
 (*                                                                           *)
 (* ell d is module_dimension k of the k-span of curve_lspace (k,l) h d; the  *)
-(* genus is curve_genus (k,l) h except in CURVE_GENUS_FORMULA_EQ, which is   *)
-(* about the formula: there the genus is written out, (deg of the divisor of *)
-(* a chosen nonzero om + 2) DIV 2, and 0 when Omega is 0. Some hypotheses    *)
+(* genus is curve_genus (k,l) h. Some hypotheses                             *)
 (* are kept where the proofs do not need them.                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 25 of the 39 theorems of this file are kept.  *)
@@ -776,7 +767,7 @@ let CURVE_KAHLER_NONZERO_EXISTS = prove
   ASM_SIMP_TAC[KAHLER_D_IN_CARRIER]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The Riemann-Roch theorems                                                 *)
+(* The Riemann-Roch theorem                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_RIEMANN_ROCH_ALGCLOSED_CURVE = prove
@@ -827,7 +818,7 @@ let CURVE_RIEMANN_ROCH_ALGCLOSED_CURVE = prove
   MAP_EVERY EXISTS_TAC [`x:B`; `om:(B->B)->bool`] THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Degree and dimension of a canonical divisor                               *)
+(* Degree of a canonical divisor                                             *)
 (* ------------------------------------------------------------------------- *)
 
 (* Any field: RR and curve_lspace (k,l) h frag_0 = IMAGE h (ring_carrier k)  *)

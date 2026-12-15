@@ -21,11 +21,6 @@
 (* (qcoefficient of W r s = wptors_coeff N r s), QZETA_HOM_RULES,            *)
 (* QZETA_IN_RULES and QZETA_HOM_VSUM (closure of K and ring homomorphisms on *)
 (* K).                                                                       *)
-(*                                                                           *)
-(* The theorem is WEIERSTRASSP_TORSION_QEXPANSION_PACKAGE (the conjunction   *)
-(* of (1), (2), (3), (4) and (5)-(7): q-expansions are qcoefficient (&N) on  *)
-(* the upper half plane, the Galois action is a ring homomorphism on K       *)
-(* fixing nothing but given on zeta).                                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 11 of the 12 theorems of this file are kept.  *)
 

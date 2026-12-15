@@ -1,5 +1,5 @@
 (* ========================================================================= *)
-(* REFINE, the second antecedent of the rung at p (COHCARRIER_RUNG_AT_P), at *)
+(* REFINE, the second antecedent of the rung at p, at                        *)
 (* the instance of the anemic Hecke algebras of the levels N and N * p0:     *)
 (* lemmas for the statement that a class of the image Wp (N * r) H0 of the   *)
 (* parabolic classes of Gamma_0(N * r) on which the operators T_l - [c_l]    *)
@@ -26,8 +26,7 @@
 (* (MLRR_SIGN_UNIQUE, MLRR_NEWFORM_SIGN_EQ). Section 3: a ring with an       *)
 (* idempotent splitting acting on a module of classes (MLRR_SPLITTING_UNIT,  *)
 (* MLRR_SPAN_KERNEL_TRANSFER). Section 4: the classes of a level L in a      *)
-(* corner of the Hecke ring (MLRR_WP_STABLE, MLRR_TOML_NONZERO,              *)
-(* MLRR_CORNER_TRANSFER, MLRR_WP_FIELD, MLRR_I_DEG_ONE_EIGEN).               *)
+(* corner of the Hecke ring (MLRR_CORNER_TRANSFER).                          *)
 (*                                                                           *)
 (* The representations at the points of the Hecke algebras are a theorem:    *)
 (* MG_ES0_OF_G1_LEVEL of FLT/mg_es0_of_g1.ml. The                            *)
@@ -42,9 +41,8 @@
 (* MLPT_RESIDUE_MAP_EMBEDDING); ml_aut_point.ml (MLPT_POINT_OF_NEWFORM);     *)
 (* ml_aut_lift.ml (the lemmas MLLIFT_COEFF_MAP_ on the change of             *)
 (* coefficients); ml_aut_raisecomb.ml (MLRCOMB_OP_SUBALGEBRA_INDUCT,         *)
-(* _APPLY); mg_g5_ordq.ml (MG_G5_ORDQ_SELF); mg_es0_of_g1.ml (MG_ES0_OF_G1_  *)
-(* LEVEL). No theorem of                                                     *)
-(* cohcarriereigen.ml or of ml_aut_mult.ml is cited by name.                 *)
+(* _APPLY); mg_g5_ordq.ml (MG_G5_ORDQ_SELF); mg_es0_of_g1.ml                 *)
+(* (MG_ES0_OF_G1_LEVEL). No theorem of ml_aut_mult.ml is cited by name.      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 24 of the 31 theorems of this file are kept.  *)
 
@@ -82,7 +80,7 @@ prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
 type_invention_error := false;;
-(* MLRC_WP_SUBMODULE, MLRC_WP_HECKE_T, MLRC_PARABOLIC_HOMS_ALT *)
+(* MLRC_PARABOLIC_HOMS_ALT *)
 needs "FLT/ml_p_refine_coh.ml";;
 (* priorities for the next line: real, num, complex, int *)
 prioritize_int();;
@@ -130,7 +128,6 @@ prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
 type_invention_error := false;;
-(* COHCARRIER_HECKEDATA_EXISTS_EIGENVECTOR_H1_OF_TOML_NE_ZERO *)
 needs "FLT/cohbasechange.ml";;
 (* priorities for the next line: real, num, int, complex *)
 prioritize_complex();;

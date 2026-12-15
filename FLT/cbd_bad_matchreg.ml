@@ -2681,8 +2681,8 @@ let CBDA_TWIST_SOLVE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* If the norm of d is conjugate in GL2(rl) to the norm of a, then d is a    *)
-(* sigma-conjugate of a (TWISTED_NORM_SIGMA_CONJ, TWISTED_NORM_EQ_SIGMA_     *)
-(* CONJ).                                                                    *)
+(* sigma-conjugate of a (TWISTED_NORM_SIGMA_CONJ,                            *)
+(* TWISTED_NORM_EQ_SIGMA_CONJ).                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDA_NORM_CONJ_SIGMA_CONJ = prove

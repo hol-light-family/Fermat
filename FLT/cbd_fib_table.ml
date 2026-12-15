@@ -10,9 +10,9 @@
 (*                         it                                                *)
 (*   FIBC_CASIMIR_TRANSPORT                                                  *)
 (*                         the transport identity of the left Casimir        *)
-(*                         operator: the hypothesis that FIBA_TABLE_MODULO_  *)
-(*                         TRANSPORT of FLT/cbd_fib_conjugate.ml leaves      *)
-(*                         open                                              *)
+(*                         operator: the hypothesis that                     *)
+(*                         FIBA_TABLE_MODULO_TRANSPORT of                    *)
+(*                         FLT/cbd_fib_conjugate.ml leaves open              *)
 (*                                                                           *)
 (* Method. M is the transport of the 2 x 2 matrices over the infinite adeles *)
 (* by sgi. It is multiplicative, maps GL2 to itself, and for an infinite     *)
@@ -38,8 +38,8 @@
 (* The operators are unfolded with a variable for the left derivative (its   *)
 (* defining equation as a hypothesis: FIBC_LEFT_CASIMIR_REAL, _COMPLEX,      *)
 (* _BAR_COMPLEX), and the combinations of the                                *)
-(* iterated left derivatives are compared by lemmas of pure logic (FIBC_     *)
-(* COMBINATION_REAL, _COMPLEX, _BAR).                                        *)
+(* iterated left derivatives are compared by lemmas of pure logic            *)
+(* (FIBC_COMBINATION_REAL, _COMPLEX, _BAR).                                  *)
 (*                                                                           *)
 (* Needs FLT/cbd_fib_conjugate.ml (FIRST:                                    *)
 (* its needs lines load the closure in the one order that                    *)
@@ -145,10 +145,7 @@ let FIBC_GUARDED_CONG = prove
 (* ========================================================================= *)
 (* The inclusion of a complex matrix at an infinite place, on the infinite   *)
 (* adeles (arch_inf_gl_incl_at): the matrices of the curves of the Casimir   *)
-(* operators lie in GL2 of the infinite adeles. FIBC_INCL_GLU_C is a copy,   *)
-(* under a name of this file, of SPM_K3_INCL_GLU_C of                        *)
-(* FLT/archsplitcpxdirs.ml (a file outside the needs lines of this           *)
-(* file).                                                                    *)
+(* operators lie in GL2 of the infinite adeles.                              *)
 (* ========================================================================= *)
 
 let FIBC_INCL_GLU_C = prove
@@ -226,8 +223,9 @@ let FIBC_INCL_GLU_C = prove
       CONV_TAC COMPLEX_FIELD) THEN
   CONV_TAC COMPLEX_FIELD);;
 
-(* The three curves at a real place (SPM_K3_RMAT_GL of FLT/                  *)
-(* archsplitorbit.ml: real matrices of determinant 1, at any place).         *)
+(* The three curves at a real place (SPM_K3_RMAT_GL of                       *)
+(* FLT/archsplitorbit.ml: real matrices of determinant 1, at                 *)
+(* any place).                                                               *)
 
 let FIBC_CURVES_IN_GL_REAL = prove
  (`!(k:A ring) (w:A->real) t.
@@ -1341,8 +1339,9 @@ let FIBC_CASIMIR_TRANSPORT = prove
 (* ========================================================================= *)
 (* FIB_CONJUGATE_TABLE: the conjugate of a cuspidal table                    *)
 (* by a field automorphism is cuspidal, and the spherical clause and the     *)
-(* Casimir clause pass to it. From FIBA_TABLE_MODULO_TRANSPORT of FLT/       *)
-(* cbd_fib_conjugate.ml and the transport identity FIBC_CASIMIR_TRANSPORT.   *)
+(* Casimir clause pass to it. From FIBA_TABLE_MODULO_TRANSPORT of            *)
+(* FLT/cbd_fib_conjugate.ml and the transport identity                       *)
+(* FIBC_CASIMIR_TRANSPORT.                                                   *)
 (* ========================================================================= *)
 
 let FIB_CONJUGATE_TABLE = prove

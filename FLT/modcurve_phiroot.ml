@@ -1,8 +1,4 @@
 (* ========================================================================= *)
-(* Roots of the modular polynomial at homomorphic images: for                *)
-(* a ring homomorphism u from the base change L(X_0(N)) of the full          *)
-(* modular function field to a ring A, u(jbar_N) is a root of                *)
-(* Phi(u(jbar), Y).                                                          *)
 (* No new definitions, overloads or infix. Numeral priority: num, pinned     *)
 (* after the needs; prioritize_real at the end, then the interface is        *)
 (* restored.                                                                 *)
@@ -305,12 +301,6 @@ let LAURENT_ZPOLY2_SUBFIELD_HOMOMORPHIC_IMAGE = prove
          (ring_pow (laurent_field(l:B ring)) y a)`) THEN
   ANTS_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
   DISCH_THEN(fun th -> REWRITE_TAC[th]) THEN ASM_SIMP_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* MODULAR_PHI_ROOT_HOMOMORPHIC_IMAGE_JBAR: for u from the base change       *)
-(* of the full modular function field of level N to A, u(jbar_N) is a        *)
-(* root of Phi(u(jbar), Y) for the data (c, m) of Phi.                       *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

@@ -2,8 +2,7 @@
 (* Langlands-Tunnell: SPHERICAL.                                             *)
 (* The scalar by which the companion of an element a acts on the class of a  *)
 (* cuspidal spherical table, and its nonvanishing: the statements            *)
-(* ANN_ACCEPTED_WITNESS, ANN_WAVE_CASIMIR_SCALAR, ANN_COMP_SCALAR_VALUE and  *)
-(* ANN_COMP_NONZERO.                                                         *)
+(* ANN_WAVE_CASIMIR_SCALAR, ANN_COMP_SCALAR_VALUE and ANN_COMP_NONZERO.      *)
 (*                                                                           *)
 (* ANN_WAVE_CASIMIR_SCALAR. For a table ((nt,ea,eb),chi,chv) with a class    *)
 (* space that is not zero, chv fa * u gx is the integral of u(gx * y) * fa y *)
@@ -46,8 +45,7 @@
 (* roots -th, th = gam * R > 0: (1 + th)^(2^n) (1a, with                     *)
 (* COMPLEX_ORBIT_NORM_NEWTON of FLT/cbd_ann_algebra.ml and                   *)
 (* RING_NEWTON_RECURSION_COMPOSITIONS of FLT/cbd_ann_companion.ml).          *)
-(* ANN_COMP_NONZERO follows; ANN_ACCEPTED_WITNESS is the definition of       *)
-(* cbd_table_spherical unfolded.                                             *)
+(* ANN_COMP_NONZERO follows.                                                 *)
 (*                                                                           *)
 (* 1. General lemmas. 2. The character of a class space on pure              *)
 (* tensors. 3. The local theorem on GL2(C). 4.                               *)
@@ -4076,8 +4074,7 @@ let ANN_WAVE_CASIMIR_SCALAR = prove
     MATCH_ACCEPT_TAC COMPLEX_ADD_SYM]);;
 
 (* ========================================================================= *)
-(* 5. THE VALUE OF THE SCALAR: ANN_COMP_SCALAR_VALUE, ANN_COMP_NONZERO,      *)
-(* ANN_ACCEPTED_WITNESS.                                                     *)
+(* 5. THE VALUE OF THE SCALAR: ANN_COMP_SCALAR_VALUE, ANN_COMP_NONZERO.      *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
@@ -4777,8 +4774,7 @@ let ANN_COMP_SCALAR_VALUE = prove
   ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* 5h. The scalar of the companion is not zero; the witness of a             *)
-(* spherical table.                                                          *)
+(* 5h. The scalar of the companion is not zero.                              *)
 (* ------------------------------------------------------------------------- *)
 
 let ANN_COMP_NONZERO = prove

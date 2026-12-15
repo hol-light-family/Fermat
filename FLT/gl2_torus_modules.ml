@@ -8,7 +8,7 @@
 (* algebraically closed field of characteristic 0 and G = GL2(f).            *)
 (*                                                                           *)
 (*   - General lemmas (no GL2): sums over a finite group                     *)
-(*     (RING_SUM_GROUP_TRANSLATE, RING_SUM_GROUP_INV, RING_SUM_IMAGE_FIBRES, *)
+(*     (RING_SUM_GROUP_TRANSLATE, RING_SUM_IMAGE_FIBRES,                     *)
 (*     RING_SUM_SHIFT_SQUARE); characters of a finite commutative group:     *)
 (*     orthogonality (GROUP_CHARACTER_SUM_ORTHOGONAL), a simple module is a  *)
 (*     character (ABELIAN_GROUP_IRREDUCIBLE_MODULE_CHARACTER), the character *)

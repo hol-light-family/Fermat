@@ -15,8 +15,7 @@
 (* and QBAR_CYCLOTOMIC_INERTIA_EPIMORPHISM (localfield_l2g.ml). Two later    *)
 (* sections extend the surjectivity on inertia to prime-power levels and     *)
 (* give inertia elements with nontrivial image under a representation whose  *)
-(* determinant is cyclotomic, or under a nontrivial function of the          *)
-(* cyclotomic character.                                                     *)
+(* determinant is cyclotomic.                                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 7 of the 9 theorems of this file are kept.    *)
 
@@ -84,10 +83,7 @@ let QBAR_CYCLOTOMIC_CHARACTER_DECOMPOSITION_INERTIA = prove
 (* has cyclotomic character c modulo p^n and acts on the p^n-th roots of     *)
 (* unity as x |-> x^c (QBAR_INERTIA_ROOTS_OF_UNITY_PRIME_POWER; the two      *)
 (* forms of the inertia group agree by                                       *)
-(* ALGEBRAIC_VALUATION_SUBRING_DECOMPOSITION_INERTIA). In particular some g  *)
-(* in that inertia group acts on the p^2-th roots of unity as x |-> x^c,     *)
-(* where c = p + 1 is not 1 modulo p^2                                       *)
-(* (QBAR_INERTIA_EXISTS_ROOT_OF_UNITY_POW_NE_1).                             *)
+(* ALGEBRAIC_VALUATION_SUBRING_DECOMPOSITION_INERTIA).                       *)
 (* ------------------------------------------------------------------------- *)
 
 let PRIME_IDEAL_ROOT_OF_UNITY_PRIME_POWER = prove
@@ -583,10 +579,7 @@ let QBAR_INERTIA_ROOTS_OF_UNITY_PRIME_POWER = prove
 (* J). If a is local and p is nonzero in a, some inertia element has r(g) <> *)
 (* 1 (GALOIS_REP_DET_CYCLOTOMIC_INERTIA_NE_1): for p = 2 take g acting on    *)
 (* the 4th roots of unity as x |-> x^3, where r(g) = 1 would give -2 = 4 t   *)
-(* and so 2 (1 + 2 t) = 0 with 1 + 2 t a unit. A map chi from (Z/q^n)^x to a *)
-(* group that is not constantly the identity is not the identity at the      *)
-(* cyclotomic character modulo q^n of some inertia element at a place over q *)
-(* (QBAR_CYCLOTOMIC_INERTIA_CHARACTER_NE_1).                                 *)
+(* and so 2 (1 + 2 t) = 0 with 1 + 2 t a unit.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let GALOIS_REP_DET_CYCLOTOMIC_RESIDUAL_INERTIA_NE_1 = prove

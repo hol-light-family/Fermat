@@ -11,12 +11,6 @@
 (* a monomorphism of modules onto the invariants of Gal(l'/l), compatible    *)
 (* with pi (IDELE_CLASS_BASECHANGE_MAP), and it sends the class of an idele  *)
 (* to the class of its transport (IDELE_CLASS_BASECHANGE_MAP_COSET).         *)
-(*                                                                           *)
-(* The three theorems are those of FLT/ideleclass_basechange.ml,             *)
-(* restated with the same names and proofs (that file goes on to the base    *)
-(* change of invariant systems), with the lemma                              *)
-(* GALOIS_GROUP_RESTRICTION_EMBEDDING_ONTO of FLT/ideleclass_pgroup.ml       *)
-(* that the first of them reads.                                             *)
 (* ========================================================================= *)
 
 let idele_class_basechange_maps_saved_tie = !type_invention_error;;

@@ -44,10 +44,11 @@
 (* ML_T1_NOLOW_OF_RM on ML_RM_EXC of FLT/ml_frame_resrep.ml.                 *)
 (*                                                                           *)
 (* HOW THE PROOFS GO.                                                        *)
-(*  (1) The datum: HECKE_LOCAL_ALGEBRA_GALOIS_REP_DATUM_ODD, HECKE_LOCAL_    *)
-(*      ALGEBRA_DATUM_DET_CYCLOTOMIC, HECKE_LOCAL_ALGEBRA_DATUM_UNIPOTENT_   *)
-(*      ON_INERTIA_AT at HA and the family of the T_p; HA has a finite basis *)
-(*      over the integers and is reduced.                                    *)
+(*  (1) The datum: HECKE_LOCAL_ALGEBRA_GALOIS_REP_DATUM_ODD,                 *)
+(*      HECKE_LOCAL_ALGEBRA_DATUM_DET_CYCLOTOMIC,                            *)
+(*      HECKE_LOCAL_ALGEBRA_DATUM_UNIPOTENT_ON_INERTIA_AT at HA and the      *)
+(*      family of the T_p; HA has a finite basis over the integers and is    *)
+(*      reduced.                                                             *)
 (*  (2) Strictness: Th has finitely many jointly injective points into       *)
 (*      complete discrete valuation rings; each is a local homomorphism,     *)
 (*      its residual representation is a base change of rbar, and it         *)
@@ -103,8 +104,8 @@ prioritize_complex();; prioritize_int();;
 prioritize_real();; prioritize_num();;
 type_invention_error := false;;
 needs "100/perfect.ml";;
-(* ml_aut_dict.ml: ML_AUT_NE, ML_AUT_DICT_DOWN; it brings FLT/
-   ml_aut_modular_defs.ml (the constant ml_res_modular). *)
+(* ml_aut_dict.ml: ML_AUT_NE, ML_AUT_DICT_DOWN; it brings
+   FLT/ml_aut_modular_defs.ml (the constant ml_res_modular). *)
 prioritize_complex();; prioritize_int();;
 prioritize_num();; prioritize_real();;
 type_invention_error := false;;
@@ -112,21 +113,19 @@ needs "FLT/ml_aut_dict.ml";;
 (* ml_aut_lift.ml: (no file) ML_AUT_EIGEN. *)
 type_invention_error := false;;
 needs "FLT/ml_aut_lift.ml";;
-(* ml_aut_t1b.ml: ML_T1_RHO_STRICT, MLT1B_POINT_NEWFORM, MLT1B_HA_BASIS_
-   REDUCED; it brings FLT/ml_aut_t1.ml (ML_T1_RHO, mlt1_ttl, MLT1_TTL,
-   MLT1_TTL_CARRIER) and the datum files (datumodd.ml,
+(* ml_aut_t1b.ml: ML_T1_RHO_STRICT, MLT1B_POINT_NEWFORM,
+   MLT1B_HA_BASIS_REDUCED; it brings FLT/ml_aut_t1.ml (ML_T1_RHO,
+   mlt1_ttl, MLT1_TTL, MLT1_TTL_CARRIER) and the datum files (datumodd.ml,
    datumlocal.ml, datumfrob.ml, datumcond.ml, datumflat.ml, datumord.ml). *)
 prioritize_complex();; prioritize_int();;
 prioritize_real();; prioritize_num();;
 type_invention_error := false;;
 needs "FLT/ml_aut_t1b.ml";;
-(* cohleveldiamond.ml: (order) a file of the closure of FLT/
-   ml_rt_chain_base.ml. *)
 prioritize_complex();; prioritize_int();;
 prioritize_num();; prioritize_real();;
 type_invention_error := false;;
-(* ml_p_refine_coh.ml: (order) a file of the closure of FLT/
-   ml_rt_chain_base.ml. *)
+(* ml_p_refine_coh.ml: (order) a file of the closure of
+   FLT/ml_rt_chain_base.ml. *)
 prioritize_int();; prioritize_num();;
 prioritize_real();; prioritize_complex();;
 type_invention_error := false;;
@@ -538,9 +537,10 @@ let MLJS_RHO_DATUM = prove
 (* and determinants, cyclotomic determinant) is strictly ordinary at lam     *)
 (* when lam divides N exactly once and every newform of a point is new at    *)
 (* lam: ML_ATP_SPLIT_STRICT of FLT/ml_p_split.ml at the                      *)
-(* points of GAMMA0_HECKE_LOCAL_ALGEBRA_POINTS (FLT/ml_p_refine_             *)
-(* trace.ml). At a point: it maps the maximal ideal into the maximal ideal   *)
-(* (MLPT_LOCAL_HOMOMORPHISM_IMAGE_MAXIMAL of FLT/ml_p_points.ml);            *)
+(* points of GAMMA0_HECKE_LOCAL_ALGEBRA_POINTS                               *)
+(* (FLT/ml_p_refine_trace.ml). At a point: it maps the maximal ideal         *)
+(* into the maximal ideal (MLPT_LOCAL_HOMOMORPHISM_IMAGE_MAXIMAL of          *)
+(* FLT/ml_p_points.ml);                                                      *)
 (* its residual representation is absolutely irreducible (the base change    *)
 (* of rbar); its newform is that of MLT1B_POINT_NEWFORM, new at lam.         *)
 (* ------------------------------------------------------------------------- *)

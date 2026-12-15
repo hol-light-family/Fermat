@@ -3,18 +3,17 @@
 (* EXCHANGES THE TWO CHARTS OF THE COVERING.                                 *)
 (*                                                                           *)
 (* The covering of the places of the function field of X_0(N q) by two       *)
-(* charts and annuli (X0NQ_COVERING_EXPLICIT of FLT/                         *)
-(* mg_x0model_cover.ml: the charts are the two prolongations of a            *)
-(* prolongation tuple, their domains are the places of strict first or       *)
-(* second kind together with the sets x0nq_fixed_dom_fst, _snd, the place    *)
-(* maps are the two reductions, the nodes are the supersingular places,      *)
-(* enumerated by xs, and the crossing e joins xs e with its image under      *)
-(* Frobenius) has the Atkin-Lehner involution w = atkin_lehner_bar k0 hq N q *)
-(* as an automorphism that SWAPS the charts (curve_cover_automorphism of     *)
-(* FLT/mg_cover_group_defs.ml with the flag T), over the identity of         *)
-(* the constants, with the identity as both residue maps, and with the map   *)
-(* pe of the crossings given by Frobenius: xs (pe e) is the image of xs e    *)
-(* under Frobenius (X0NQ_COVERING_ATKIN_LEHNER_SWAP).                        *)
+(* charts and annuli (the charts are the two prolongations of a prolongation *)
+(* tuple, their domains are the places of strict first or second kind        *)
+(* together with the sets x0nq_fixed_dom_fst, _snd, the place maps are the   *)
+(* two reductions, the nodes are the supersingular places, enumerated by xs, *)
+(* and the crossing e joins xs e with its image under Frobenius) has the     *)
+(* Atkin-Lehner involution w = atkin_lehner_bar k0 hq N q as an automorphism *)
+(* that SWAPS the charts (curve_cover_automorphism of                        *)
+(* FLT/mg_cover_group_defs.ml with the flag T), over the identity of the     *)
+(* constants, with the identity as both residue maps, and with the map pe of *)
+(* the crossings given by Frobenius: xs (pe e) is the image of xs e under    *)
+(* Frobenius.                                                                *)
 (*                                                                           *)
 (* How the proof goes.                                                       *)
 (*  - w is an automorphism of the function field over the constants, the     *)
@@ -84,12 +83,9 @@ prioritize_num();;
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* A power of a nonunit of a valuation subring is a nonunit: with p in v     *)
-(* and 1/p not in v, the power p^n, n > 0, lies in v, is not 0, and its      *)
-(* inverse is not in v. (VALUATION_SUBRING_NONUNIT_POW of FLT/               *)
-(* valkronecker.ml, a file that this one does not need, has the statement    *)
-(* for the elements of the maximal ideal; this is the form for an element    *)
-(* that is not 0.)                                                           *)
+(* A power of a nonunit of a valuation subring is a nonunit: with p in v and *)
+(* 1/p not in v, the power p^n, n > 0, lies in v, is not 0, and its inverse  *)
+(* is not in v.                                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let VALUATION_SUBRING_NONZERO_NONUNIT_POW = prove
@@ -1288,13 +1284,13 @@ let X0NQ_SWAP_FIXED_DOM_SND = prove
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* For a covering of X_0(N q) of the shape of X0NQ_COVERING_EXPLICIT (the    *)
-(* charts of a prolongation tuple, the explicit domains, the two reductions  *)
-(* as place maps, the supersingular places enumerated by xs with their       *)
-(* Frobenius images as the second nodes, the annulus e the set of the        *)
-(* places over xs e): the Atkin-Lehner involution is an automorphism of the  *)
-(* covering that swaps the charts, with the identity residue maps and the    *)
-(* Frobenius permutation pe of the crossings.                                *)
+(* For a covering of X_0(N q) (the charts of a prolongation tuple, the       *)
+(* explicit domains, the two reductions as place maps, the supersingular     *)
+(* places enumerated by xs with their Frobenius images as the second nodes,  *)
+(* the annulus e the set of the places over xs e): the Atkin-Lehner          *)
+(* involution is an automorphism of the covering that swaps the charts, with *)
+(* the identity residue maps and the Frobenius permutation pe of the         *)
+(* crossings.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let X0NQ_SWAP_AUTOMORPHISM = prove
@@ -1563,13 +1559,6 @@ let X0NQ_SWAP_AUTOMORPHISM = prove
        X0NQ_SWAP_FIXED_DOM_SND) THEN
       ASM_REWRITE_TAC[SUBSET_UNION]];
     ASM_SIMP_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* X_0(N q) at a prime q not dividing N: the covering by two charts of       *)
-(* X0NQ_COVERING_EXPLICIT, and with it the Atkin-Lehner involution as an     *)
-(* automorphism of the covering that swaps the charts, with the identity     *)
-(* residue maps and the Frobenius permutation of the crossings.              *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_x0model_swap_saved_interface;;
 type_invention_error := mg_x0model_swap_saved_tie;;

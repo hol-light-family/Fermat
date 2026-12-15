@@ -1,7 +1,6 @@
 (* ========================================================================= *)
-(* Lemmas for the rung at p of the cohomology carrier. 14 helper lemmas, in  *)
-(* dependency order; MODULE_BASIS_SCALAR_CONG copies a local of              *)
-(* FLT/cohrungtside.ml.                                                      *)
+(* Lemmas for the rung at p of the cohomology carrier. 4 helper lemmas, in   *)
+(* dependency order.                                                         *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 14 theorems of this file are kept.   *)
 
@@ -126,7 +125,6 @@ prove
   MP_TAC(SPECL [`ring_char(kf:B ring)`; `p:num`; `n:num`] zq47_charlem) THEN
   ASM_REWRITE_TAC[] THEN MESON_TAC[]);;
 
-(* Copy of t4_bstr, a local lemma in FLT/cohrungtside.ml. *)
 let MODULE_BASIS_SCALAR_CONG = prove
  (`!(l:R ring) (G:M group) so so' (b:M->bool).
         module l (G,so) /\

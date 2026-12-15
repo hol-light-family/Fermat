@@ -1,10 +1,5 @@
 (* ========================================================================= *)
-(* The addition theorem for wp and the group law. The map z |-> (wp z, wpd   *)
-(* z) is a group isomorphism from C/L onto the points of y^2 = 4 x^3 - g_2 x *)
-(* - g_3, where L = lattice t, NONE is the point at infinity, and the points *)
-(* carry the chord-tangent law. As a corollary, the chord-tangent law is a   *)
-(* commutative group on every complex curve y^2 = 4 x^3 - a x - b with a^3 - *)
-(* 27 b^2 <> 0.                                                              *)
+(* The addition theorem for wp, where L = lattice t.                         *)
 (*                                                                           *)
 (* The second derivative. Differentiating the ODE gives wpd (2 wpd' - 12     *)
 (* wp^2 + g_2) = 0. Off the half-periods wpd is nonzero                      *)
@@ -26,20 +21,6 @@
 (* for z, w, z + w, z - w not in L. Differentiating it in z gives            *)
 (* WPD_ADDITION:                                                             *)
 (*   wpd(z+w) = m (wp z - wp(z+w)) - wpd z, with m the chord slope.          *)
-(* As w -> z the slope tends to wp''/wp' (WP_CHORD_SLOPE_LIM). This gives    *)
-(* the doubling formulas WP_DOUBLING and WPD_DOUBLING.                       *)
-(*                                                                           *)
-(* The group law. wpcurve_add (a,b) is the chord-tangent sum on              *)
-(* (complex#complex)option. The slope is (12 x^2 - a)/(2 y) for the tangent, *)
-(* and NONE is returned when x1 = x2 and y1 = -y2. Put wpmap t z = NONE on L *)
-(* and SOME(wp z, wpd z) otherwise. Then WPMAP_ADD says wpmap(z + w) =       *)
-(* wpcurve_add (g_2,g_3) (wpmap z) (wpmap w). wpmap maps onto the curve      *)
-(* points wpcurve_point (WPMAP_ONTO), and wpmap z = wpmap w iff z - w is in  *)
-(* L (WPMAP_EQ). Together these give TORUS_ELLIPTIC_CURVE_ISO, and the group *)
-(* axioms are inherited from (C,+) (WEIERSTRASS_GROUP_LAW). The scaling      *)
-(* (x,y) |-> (mu^2 x, mu^3 y) commutes with wpcurve_add (WPCURVE_ADD_SCALE). *)
-(* Since every nonsingular (a,b) is (mu^4 g_2, mu^6 g_3)                     *)
-(* (ELLIPTIC_CURVE_UNIFORMIZATION), this gives ELLIPTIC_CURVE_GROUP_LAW.     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 16 of the 35 theorems of this file are kept.  *)
 
@@ -648,7 +629,4 @@ let WPD_ADDITION = prove
   UNDISCH_TAC `~(wp t z = wp t w)` THEN
   CONV_TAC COMPLEX_FIELD);;
 
-(* ------------------------------------------------------------------------- *)
-(* Summary: wpmap induces an isomorphism of groups C/L --> E(C).             *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_ecgroup_saved_interface;;

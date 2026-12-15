@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* A lemma on the Galois group of a Galois extension of prime degree that    *)
-(* the proofs of this repository use beside Library/galois.ml.               *)
+(* A lemma on the Galois group of a Galois extension of prime degree beside  *)
+(* Library/galois.ml.                                                        *)
 (* ========================================================================= *)
 
 needs "Library/galois.ml";;

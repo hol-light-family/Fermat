@@ -1083,8 +1083,7 @@ let ARCH_INF_GL_INCL_AT_COMPONENT = prove
 (* The inclusion at an infinite place maps arch_row_isometry0 k w into       *)
 (* adelic GL2 (weaker than SPM_K3_INCL_RGL_C of archsplitrealconj.ml,        *)
 (* which is not in the needs closure). Local let: the 2x2 determinant        *)
-(* formula over complex_ring,                                                *)
-(* a copy of the theorem of archseedc4.ml (not in the closure).              *)
+(* formula over complex_ring.                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let ARCH_ROW_ISOMETRY0_INCL_IN_GL =
@@ -1542,11 +1541,5 @@ let ARCH_PLACE_CONJ_INVARIANT = prove
   MATCH_MP_TAC CONJ_INVARIANT_SUBGROUP_GENERATED THEN
   REWRITE_TAC[UNIONS_IMAGE; IN_ELIM_THM; IN_IMAGE] THEN
   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* For P and Q invariant under conjugation by the place images, the          *)
-(* convolution kernels of (P,Q) and (Q,P) agree (Haar measure, second        *)
-(* countable topology and right invariance as hypotheses).                   *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := convantiinvol_saved_interface;;

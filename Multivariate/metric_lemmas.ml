@@ -1,7 +1,7 @@
 (* ========================================================================= *)
 (* Lemmas on topological spaces: paths, images of compact sets, final        *)
-(* topologies, chains of irreducible closed sets and closures of points that *)
-(* the proofs of this repository use beside Multivariate/metric.ml.          *)
+(* topologies, chains of irreducible closed sets and closures of points      *)
+(* beside Multivariate/metric.ml.                                            *)
 (* ========================================================================= *)
 
 needs "Multivariate/metric.ml";;

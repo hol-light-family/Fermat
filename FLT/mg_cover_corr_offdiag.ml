@@ -468,10 +468,8 @@ let CURVE_COVER_CORRESPONDENCE_COMPONENT_OFFDIAG = prove
 
 (* ------------------------------------------------------------------------- *)
 (* ON THE CLASSES FIXED BY A SET ig OF MAPS, with the two clauses of         *)
-(* CURVE_COVER_FIXED_CLASS_TAU (for the inertia subgroup of a group acting   *)
-(* on the lower covering they are CURVE_COVER_GROUP_DESCENT and              *)
-(* CURVE_COVER_GROUP_ORBITS): a fixed class has a fixed divisor of degree 0, *)
-(* and the logarithmic sums of a fixed divisor on the annuli are integral    *)
+(* CURVE_COVER_FIXED_CLASS_TAU: a fixed class has a fixed divisor of degree  *)
+(* 0, and the logarithmic sums of a fixed divisor on the annuli are integral *)
 (* multiples of log abv pv. Then a class x of Pic0 fixed by ig contains a    *)
 (* divisor of degree 0 with integral tau, the image of x under the           *)
 (* correspondence is the class of the image of any of its divisors, and      *)

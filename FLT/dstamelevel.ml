@@ -12,11 +12,12 @@
 (* level q with trivial inertia (DIRICHLET_CHARACTER_NONPRINCIPAL_EXISTS,    *)
 (* RESIDUAL_LIFT_UNRAMIFIED_PRIME_EXISTS) gives a pair of L-series with a    *)
 (* functional equation on both sides (DS_EQ_OF_EULER_PRODUCT_FE_RAT_LEVEL    *)
-(* of FLT/dseulerfe.ml for the form, RESIDUAL_GL2_F3_TWISTED_ARTIN_          *)
-(* LSERIES_FE of FLT/artinltwist.ml for the Galois side); comparing the      *)
-(* Euler factors prime by prime (DS_TWIST_TRANSFER_AT_PRIME, with            *)
-(* ARTIN_EULER_FACTOR_DEGREE and ARTIN_EULER_FACTOR_UNIT_ROOTS) gives the    *)
-(* three clauses. Every general step is a top-level theorem.                 *)
+(* of FLT/dseulerfe.ml for the form,                                         *)
+(* RESIDUAL_GL2_F3_TWISTED_ARTIN_LSERIES_FE of FLT/artinltwist.ml for the    *)
+(* Galois side); comparing the Euler factors prime by prime                  *)
+(* (DS_TWIST_TRANSFER_AT_PRIME, with ARTIN_EULER_FACTOR_DEGREE and           *)
+(* ARTIN_EULER_FACTOR_UNIT_ROOTS) gives the three clauses. Every general     *)
+(* step is a top-level theorem.                                              *)
 (* ========================================================================= *)
 
 needs "Multivariate/misc.ml";;

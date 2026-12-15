@@ -462,9 +462,10 @@ let CURVE_ZERO_ORDER_LE_OF_GALOIS_EMBEDDING = prove
 (* The q-expansion function field of a group above Gamma_1(M) over an        *)
 (* algebraically closed field k of characteristic 0 is a curve over k, with  *)
 (* j transcendental and the field finite over k(j) (QEXP_FIELD_CURVE_FACTS:  *)
-(* the finiteness from JONE_ES_EXISTS_TRANSCENDENTAL_FINITE_DIMENSIONAL_     *)
-(* LAURENT_BASE_CHANGE of FLT/jonetorsion.ml and FUNCTION_FIELD_FINITE_      *)
-(* TRANSCENDENTAL of FLT/curveresidue.ml).                                   *)
+(* the finiteness from                                                       *)
+(* JONE_ES_EXISTS_TRANSCENDENTAL_FINITE_DIMENSIONAL_LAURENT_BASE_CHANGE of   *)
+(* FLT/jonetorsion.ml and FUNCTION_FIELD_FINITE_TRANSCENDENTAL of            *)
+(* FLT/curveresidue.ml).                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let QEXP_FIELD_JQ_TRANSCENDENTAL = prove
@@ -697,8 +698,8 @@ let QEXP_FIELD_ORD_J_SUB_BOUNDS = prove
     ASM_SMT_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The theorems: over the complex numbers and over an algebraically closed   *)
-(* field that is algebraic over the rationals.                               *)
+(* The theorem: over an algebraically closed field that is algebraic over    *)
+(* the rationals.                                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let ORD_J_LE_THREE_TWO_ONE_LBC_QEXP_FIELD = prove

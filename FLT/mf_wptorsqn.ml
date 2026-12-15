@@ -51,7 +51,7 @@ prioritize_complex();;
 (* ------------------------------------------------------------------------- *)
 (* The N-torsion points z = (r t + s)/N with 0 <= r, s < N not both 0        *)
 (* satisfy |Im z| < Im t and lie off the lattice (TORSION_POINT_IM_LT,       *)
-(* TORSION_POINT_NOT_IN_LATTICE, from the proof of WP_TORSION_QEXPANSION).   *)
+(* TORSION_POINT_NOT_IN_LATTICE).                                            *)
 (* For |Im z| < Im t off the lattice, wp t z / (2 pi i)^2 - 1/12 - u/(1-u)^2 *)
 (* is the unordered sum of the Lambert double series sum_(m,j>=1) j (u^j +   *)
 (* u^-j - 2) q^(m j) (WP_LAMBERT_USUM; its rows are WP_QEXPANSION_TERM). An  *)

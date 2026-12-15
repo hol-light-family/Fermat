@@ -1,47 +1,3 @@
-(* ========================================================================= *)
-(* The Eisenstein space, part 2: constant terms at the cusps. Let N >= 1,    *)
-(* chi a Dirichlet character mod N and k >= 3. A weight is a function F on   *)
-(* Z^2 that is periodic mod N in both variables (latper), and its lattice    *)
-(* sum is                                                                    *)
-(*   L_F(z) = sum_{(m,n)} F(m,n) (m z + n)^-k     (latsum).                  *)
-(* For F the indicator of a residue class this is the series G_k^v of level  *)
-(* Gamma(N). Every lattice sum is in M_k(Gamma(N))                           *)
-(* (LATSUM_MODULAR_FORM_GAMMAN), and it is in M_k(N,chi) when                *)
-(* F(x A^-1) = chi(d_A) F(x) for all A in Gamma0(N)                          *)
-(* (LATSUM_MODULAR_FORM_CHAR). Every f in M_k(N,chi) is such a lattice sum   *)
-(* plus a cusp form (EISENSTEIN_PLUS_CUSP,                                   *)
-(* MODULAR_FORM_CHAR_EISENSTEIN_CUSP), with a weight computed from the       *)
-(* constant terms of f at all the cusps. Identifying these lattice sums with *)
-(* the dilates of eischar is left to a later file.                           *)
-(*                                                                           *)
-(* Lattice sums. Row vectors act on the right (rowmul), and L_F | A = L_G    *)
-(* with G(x) = F(x A^-1) (SLASH_LATSUM). The rows are evaluated by residues  *)
-(* mod N and the Lipschitz formula, and a Lambert regrouping with bounded    *)
-(* coefficients (LAMBERT_SERIES_GEN) gives the q_N-expansion                 *)
-(* (LATSUM_QEXPANSION), with q_N = exp(2 pi i z/N),                          *)
-(*   a(0) = sum_{n in Z} F(0,n) n^-k,                                        *)
-(*   a(n) = C_k N^-k sum_{d | n} J(n/d,d) d^(k-1)   (n >= 1),                *)
-(* where C_k = (-2 pi i)^k/(k-1)! and J(m,l) is the finite Fourier transform *)
-(* in the second variable of F(m,s) + (-1)^k F(-m,-s). So the constant term  *)
-(* of L_F | A for A = (a b; c d) is the sum over n of F(-n c, n a) n^-k      *)
-(* (LATSUM_SLASH_QCOEFF_0).                                                  *)
-(*                                                                           *)
-(* Constant terms. For f in M_k(N,chi) and A in SL2(Z), cuspterm is the      *)
-(* constant term of the q_N-expansion of f | A. It depends only on the first *)
-(* column of A mod N (CUSPTERM_COLUMN): if the first columns agree, then     *)
-(* A = C B T^x with C in Gamma(N) (GAMMAN_COLUMN), so f | A is a translate   *)
-(* of f | B. Also cuspterm(-A) = (-1)^k cuspterm(A), and                     *)
-(* cuspterm(A B) = chi(d_A) cuspterm(B) for A in Gamma0(N). So cuspval, the  *)
-(* constant term at any A whose inverse has bottom row w mod N (invrow), is  *)
-(* a periodic function of w with the same parity and equivariance            *)
-(* (CUSPVAL_CONG, CUSPVAL_NEG, CUSPVAL_GAMMA0).                              *)
-(*                                                                           *)
-(* Moebius inversion. The weight is                                          *)
-(*   cuspweight(w) = 1/2 sum_{m >= 1} mu(m) m^-k cuspval(m w),               *)
-(* and the sum over n in Z of cuspweight(n w) n^-k is cuspval(w)             *)
-(* (CUSPWEIGHT_SUM), by MOBIUS_SERIES_INVERSION and the parity of cuspval.   *)
-(* Hence f - L_F has constant term 0 at every cusp.                          *)
-(* ========================================================================= *)
 (* Pruned for this repository: 5 of the 61 theorems of this file are kept.   *)
 
 needs "FLT/mf_eisspace.ml";;
@@ -51,7 +7,7 @@ prioritize_real();;
 prioritize_complex();;
 
 (* ------------------------------------------------------------------------- *)
-(* Lattice sums with a weight that is periodic mod N, and their slashes.     *)
+(* Lattice sums with a weight.                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let latsum = new_definition
@@ -75,8 +31,7 @@ let ROWMUL_ADJ = prove
   POP_ASSUM MP_TAC THEN CONV_TAC INT_RING);;
 
 (* ------------------------------------------------------------------------- *)
-(* The q_N-expansion of a lattice sum with a periodic weight: rows by        *)
-(* residues mod N and Lipschitz, and a Lambert regrouping.                   *)
+(* A Lambert regrouping.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let dsiggen = new_definition
@@ -168,11 +123,6 @@ let NORM_QNOME_LT = prove
   MP_TAC(SPECL [`&N`; `z:complex`] QNOME_IN_BALL) THEN
   ASM_REWRITE_TAC[IN_BALL_CX0; REAL_OF_NUM_LT] THEN
   DISCH_THEN MATCH_MP_TAC THEN ASM_ARITH_TAC);;
-
-(* ------------------------------------------------------------------------- *)
-(* Every modular form of weight k >= 3 with character is a lattice sum with  *)
-(* a periodic, equivariant weight plus a cusp form.                          *)
-(* ------------------------------------------------------------------------- *)
 
 let SLASH_SUB = prove
  (`!k A f g. modular_slash (&k) A (\z. f z - g z) =

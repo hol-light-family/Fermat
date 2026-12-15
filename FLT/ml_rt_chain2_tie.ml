@@ -47,20 +47,20 @@
 let ml_rt_chain2_tie_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 (* mlc3_tie_tm, mlc3_witnesses, mlc3_via, mlc3_beta; in its                  *)
-(* closure the terms and rules of the line chain (FLT/                       *)
-(* ml_rt_chain2_data.ml, ml_rt_chain2_rungs.ml), mlc3_level, mlc3_point,     *)
-(* MLC3_POINT_STEP (FLT/ml_rt_chain2_point.ml), MLJR_LEVELS_FRAME            *)
-(* (FLT/ml_rt_chain_rungs.ml), MLJD_LEVEL_DIVIDES, MLJD_DOWN_INDUCT          *)
-(* (FLT/ml_rt_chain_data.ml), MLT1B_POINT_NEWFORM, MLT1B_POINT_CLAUSES       *)
-(* (FLT/ml_aut_t1b.ml), MLRLNT_IMAGE_ANNIHILATOR, MLRLNT_MATRIX_MAP_MAP      *)
-(* (FLT/ml_aut_rungln_tside.ml).                                             *)
+(* closure the terms and rules of the line chain                             *)
+(* (FLT/ml_rt_chain2_data.ml, ml_rt_chain2_rungs.ml), mlc3_level,            *)
+(* mlc3_point, MLC3_POINT_STEP (FLT/ml_rt_chain2_point.ml),                  *)
+(* MLJR_LEVELS_FRAME (FLT/ml_rt_chain_rungs.ml), MLJD_LEVEL_DIVIDES,         *)
+(* MLJD_DOWN_INDUCT (FLT/ml_rt_chain_data.ml), MLT1B_POINT_NEWFORM,          *)
+(* MLT1B_POINT_CLAUSES (FLT/ml_aut_t1b.ml), MLRLNT_IMAGE_ANNIHILATOR,        *)
+(* MLRLNT_MATRIX_MAP_MAP (FLT/ml_aut_rungln_tside.ml).                       *)
 needs "FLT/ml_rt_chain2_flat.ml";;
 type_invention_error := false;;
 (* MLC3_POINT_RESIDUE.                                                       *)
 needs "FLT/mg_point_residue.ml";;
 type_invention_error := false;;
-(* ML_XI_TIE_LEVEL; in its closure MLXT_NPRODUCT_LEVEL (FLT/                 *)
-(* ml_aut_xi_tw.ml).                                                         *)
+(* ML_XI_TIE_LEVEL; in its closure MLXT_NPRODUCT_LEVEL                       *)
+(* (FLT/ml_aut_xi_tw.ml).                                                    *)
 needs "FLT/ml_aut_xi_tie.ml";;
 
 let ml_rt_chain2_tie_saved_interface = !the_interface;;
@@ -961,11 +961,12 @@ let mlc5_tie_hyps (hy0:term list) (ml,lfn,lev0) (nths,nfs) (p2:thm list)
 
 (* THE TIE AT THE LEVEL 0. landed = the frame of the chain of inserted       *)
 (* primes, f2 and dths the conjuncts of the frame and of the DATA at the     *)
-(* letters evs. The second point is chosen under the name piTi; MLC5_TIE_    *)
-(* PUSH is taken at the letters of the level 0 and INs = {qi j | j < ni};    *)
-(* its hypotheses are conjuncts of the DATA at the index 0, the clauses of   *)
-(* the second point, the four of mlc5_tie_hyps, and the hypothesis of the    *)
-(* tie (the top module has a finite basis over ThL 0), which is assumed.     *)
+(* letters evs. The second point is chosen under the name piTi;              *)
+(* MLC5_TIE_PUSH is taken at the letters of the level 0 and INs = {qi j |    *)
+(* j < ni}; its hypotheses are conjuncts of the DATA at the index 0, the     *)
+(* clauses of the second point, the four of mlc5_tie_hyps, and the           *)
+(* hypothesis of the tie (the top module has a finite basis over ThL 0),     *)
+(* which is assumed.                                                         *)
 (* Result: the tie at the level 0 (for every point x a newform with seven    *)
 (* clauses), the assumed hypothesis, the second point, the newform of the    *)
 (* minimal level, and seven facts for the arithmetic of the level.           *)

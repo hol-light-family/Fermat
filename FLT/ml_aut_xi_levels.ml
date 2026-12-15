@@ -11,8 +11,6 @@
 (*                                                                           *)
 (*   ML_XI_PARABOLIC           the operator maps the parabolic homomorphisms *)
 (*                             of Gamma_0(N m^2) to themselves               *)
-(*   ML_XI_RESTRICT_PARABOLIC  the image of f is parabolic iff the class of  *)
-(*                             f is one of mlshr_parabolic_classes           *)
 (*   ML_XI_IDEG, ML_XI_JDEG    the operator passes i_d and j_d between the   *)
 (*                             levels N m^2 and (N e) m^2, d a divisor of e, *)
 (*                             m prime to N e                                *)
@@ -124,9 +122,9 @@ let MLXL_OP_CROSSED = prove
 (* ========================================================================= *)
 (* 2. THE PARABOLIC CLASSES. The image of a crossed homomorphism f under the *)
 (* map of Shapiro's lemma is a parabolic homomorphism of Gamma_0(N m^2) iff  *)
-(* f is principal on every element of trace +-2 (the class of f is one of    *)
-(* mlshr_parabolic_classes); hence the operator of an endomorphism of the    *)
-(* coefficients maps the parabolic homomorphisms to themselves.              *)
+(* f is principal on every element of trace +-2; hence the operator of an    *)
+(* endomorphism of the coefficients maps the parabolic homomorphisms to      *)
+(* themselves.                                                               *)
 (* ========================================================================= *)
 
 let MLXL_RESTRICT_PARABOLIC_CROSSED = prove

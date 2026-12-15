@@ -1,34 +1,21 @@
 (* ========================================================================= *)
-(* Periodization on the real line (stage (a) of the route to Poisson         *)
-(* summation on the line by periodization). The decay class: f:real->complex *)
-(* with norm(f y) <= C * inv((1 + abs y) pow 2) for all y.                   *)
-(* LINE_SHIFT_DECAY_LE: for abs x <= 1/2 and an integer n, the weight        *)
-(* inv((1 + abs(x + n)) pow 2) is at most 4 times inv((1 + abs n) pow 2).    *)
+(* Periodization on the real line. The decay class: f:real->complex with     *)
+(* norm(f y) <= C * inv((1 + abs y) pow 2) for all y.                        *)
 (* USUMMABLE_INT_DECAY2: the weights inv((1 + abs n) pow 2) are summable     *)
-(* over the integers, in the sense of family_summable of Multivariate/       *)
-(* family_sums.ml (fibres of n -> abs n and the zeta(2) comparison).         *)
+(* over the integers, in the sense of family_summable of                     *)
+(* Multivariate/family_sums.ml (fibres of n -> abs n and the zeta(2)         *)
+(* comparison).                                                              *)
 (* LINE_PERIODIZATION_USUMMABLE: for f in the decay class the integer        *)
 (* translates f(x + n) are summable over n, so that the periodization        *)
 (* F(x) = family_sum (:int) (\n. f(x + n)) is defined (comparison with the   *)
 (* weights, as 1 + abs n <= (1 + abs x) * (1 + abs(x + n))).                 *)
-(* LINE_PERIODIZATION_CONTINUOUS: if f is also continuous then so is F (the  *)
-(* tail of the weights off a finite set bounds the tails of the translates   *)
-(* uniformly for abs(y - x) <= 1).                                           *)
-(* LINE_PERIODIZATION_PERIODIC: F(x + 1) = F(x), by reindexing n -> n + 1.   *)
-(* 100/fourier.ml (for the Fourier-series stage of the route) is loaded      *)
-(* under real priority inside the saved-interface wrapper.                   *)
+(* 100/fourier.ml is loaded under real priority inside the saved-interface   *)
+(* wrapper.                                                                  *)
 (* PERIODIC_FEJER_CESARO_ZERO_REAL, PERIODIC_FEJER_CESARO_ZERO: for g        *)
 (* continuous and 1-periodic, the Cesaro means of the symmetric partial sums *)
 (* of its Fourier series at 0 (Fejer means) tend to g(0); a real form        *)
 (* (cosine sums) and a complex form (the coefficients are integrals over     *)
 (* [-1/2,1/2], the symmetric sums are taken through zfold).                  *)
-(* LINE_PERIODIZATION_FOURIER_COEFF: for f continuous in the decay class the *)
-(* k-th Fourier coefficient of F over [-1/2,1/2] is the Fourier transform    *)
-(* of f at k: the sums over abs n <= N integrate to the integral over        *)
-(* [-(N + 1/2),N + 1/2]; dominated convergence on both sides.                *)
-(* POISSON_SUMMATION_LINE: if moreover the values of the Fourier transform   *)
-(* of f at the integers are summable, then so are the values f(n), and the   *)
-(* two sums agree (Fejer at 0 for F, Cesaro means of a convergent sequence). *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 9 theorems of this file are kept.    *)
 
@@ -42,7 +29,7 @@ needs "100/fourier.ml";;
 prioritize_complex();;
 
 (* ------------------------------------------------------------------------- *)
-(* Integer weights and their shifts.                                         *)
+(* Integer weights.                                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let USUMMABLE_INT_DECAY2 = prove
@@ -461,9 +448,5 @@ let PERIODIC_FEJER_CESARO_ZERO =
       MP_TAC(ISPEC `\x:real. Im((g:real->complex) x)`
         PERIODIC_FEJER_CESARO_ZERO_REAL)] THEN
     ASM_SIMP_TAC[A2H_RE_IM_LIM]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Fourier coefficients of the periodization; Poisson summation.             *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := linepoisson_saved_interface;;

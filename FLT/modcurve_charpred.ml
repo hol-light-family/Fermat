@@ -2,8 +2,8 @@
 (* Reduction of q-expansions modulo a residue map.                           *)
 (* For a field l, a subring v of l and a ring homomorphism red from v to a   *)
 (* field k: the Laurent series over l with all coefficients in v, the        *)
-(* kernel of the coefficientwise reduction on a subring R of them, the       *)
-(* localization of R at that kernel inside the Laurent field, the reduction  *)
+(* localization of a subring R of them at the kernel of the coefficientwise  *)
+(* reduction inside the Laurent field, the reduction                         *)
 (* of a fraction r/s as red r / red s, and the modular ring generated over   *)
 (* v by j(q) and j(q^N) with its localization and reduction                  *)
 (* map. The subring v is given with v subring_of l; the homomorphism red is  *)
@@ -374,7 +374,7 @@ let LAURENT_INTEGRAL_COEFFS = new_definition
          !n. laurent_coeff l n x IN v}`;;
 
 (* The Laurent series f with f * s = r for some r, s in R, s outside the     *)
-(* kernel.                                                                   *)
+(* kernel of the coefficientwise reduction.                                  *)
 let LAURENT_LOCALIZED_AT_KER = new_definition
  `laurent_localized_at_ker (l:B ring,k:C ring) (red:B->C)
     (R:(((1->num)->B)#((1->num)->B)->bool)->bool) =
@@ -493,8 +493,7 @@ let LAURENT_COEFFMAP_INTEGRAL = prove
     REWRITE_TAC[SUBRING_GENERATED]]);;
 
 (* A ring homomorphism on a subring X of r commutes with finite sums of      *)
-(* elements of X (as RING_HOMOMORPHISM_SUBRING_GENERATED_SUM of              *)
-(* FLT/curvegluedsurjw1.ml, whose closure is not needed here).               *)
+(* elements of X.                                                            *)
 let RING_HOMOMORPHISM_SUBRING_SUM = prove
  (`!(r:A ring) (r':C ring) (f:A->C) X (S:K->bool) (g:K->A).
      X subring_of r /\ ring_homomorphism(subring_generated r X,r') f /\

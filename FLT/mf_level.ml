@@ -1,13 +1,12 @@
 (* ========================================================================= *)
-(* Modular forms on Gamma0(N): level raising, the Fricke involution, the     *)
+(* Modular forms on Gamma0(N): level raising, the                            *)
 (* Hecke operators T_n for (n,N) = 1 and U_p for p | N, and E_2 at level N.  *)
 (*                                                                           *)
 (* Slashing by an integer matrix X of positive determinant preserves         *)
 (* boundedness at every cusp, since X A = h R with h in SL2(Z) and R a       *)
 (* Hermite form (SLASH_AT_INFINITY_ALL). If X conjugates G' into G then f in *)
 (* M_k(G) gives f|X in M_k(G') (MODULAR_FORM_SLASH_CONJ). Hence f(Mz) is in  *)
-(* M_k(Gamma0(NM)) (MODULAR_FORM_LEVEL_RAISE), and f|[0 -1; N 0] gives the   *)
-(* Fricke involution of M_k(Gamma0(N)) (MODULAR_FORM_FRICKE).                *)
+(* M_k(Gamma0(NM)) (MODULAR_FORM_LEVEL_RAISE).                               *)
 (*                                                                           *)
 (* When (n,N) = 1 the right action on Hermite forms has its cofactors in     *)
 (* Gamma0(N) (HACT_GAMMA0), so T_n preserves M_k(Gamma0(N)) and              *)
@@ -20,8 +19,7 @@
 (* E_2 transforms as e2(Az) = j(A,z)^2 e2(z) - (6i/pi) c j(A,z) for every A  *)
 (* in SL2(Z) (E2_TRANSFORM, by induction over the generators S and T), so    *)
 (* e2level N z = E_2(z) - N E_2(Nz) is in M_2(Gamma0(N))                     *)
-(* (E2LEVEL_MODULAR_FORM). With the Sturm bound, it spans M_2(Gamma0(2)) and *)
-(* M_2(Gamma0(3)) (MODULAR_FORM_WEIGHT_TWO_GAMMA0_23).                       *)
+(* (E2LEVEL_MODULAR_FORM).                                                   *)
 (* ========================================================================= *)
 (* Pruned for this repository: 44 of the 62 theorems of this file are kept.  *)
 
@@ -170,7 +168,7 @@ let MODULAR_FORM_SLASH_CONJ = prove
       SLASH_AT_INFINITY_ALL) THEN ASM_SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Level raising f(z) |-> f(M z), and the Fricke involution.                 *)
+(* Level raising f(z) |-> f(M z).                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let SLASH_DILATE = prove
@@ -1034,7 +1032,4 @@ let E2LEVEL_MODULAR_FORM = prove
       SLASH_AT_INFINITY_ALL) THEN
     ASM_SIMP_TAC[E2_SLASH_BOUNDED]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* M_2(Gamma0(2)) and M_2(Gamma0(3)) are one-dimensional.                    *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_level_saved_interface;;

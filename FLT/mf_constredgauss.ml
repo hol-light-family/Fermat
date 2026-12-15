@@ -1,8 +1,5 @@
 (* ========================================================================= *)
-(* Constant reduction at full level: Laurent series of xh_function_field_bar *)
-(* with coefficients in a number field, and a rescaling with a unit          *)
-(* coefficient over a valuation subring lying over a prime p.                *)
-(* The library needs come first, then the work files.                        *)
+(* The library needs come first, then the files of FLT/.                     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 3 of the 9 theorems of this file are kept.    *)
 
@@ -20,8 +17,7 @@ let mf_constredgauss_saved_interface = !the_interface;;
 prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
-(* General lemmas: coefficient fields of Laurent series, the DVR of a number *)
-(* subfield                                                                  *)
+(* General lemmas                                                            *)
 (* ------------------------------------------------------------------------- *)
 
 (* A ring homomorphism from Q into a field of characteristic 0 maps the      *)
@@ -152,9 +148,5 @@ let LAURENT_COEFF_CONST_MUL = prove
        THEN
       INT_ARITH_TAC; ALL_TAC] THEN
     DISCH_THEN SUBST1_TAC THEN ASM_SIMP_TAC[RING_MUL_RZERO]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The rescaling with a unit coefficient                                     *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mf_constredgauss_saved_interface;;

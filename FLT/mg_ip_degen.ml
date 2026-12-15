@@ -15,20 +15,14 @@
 (*   alpha_* (U_p y) = T_p (alpha_* y) - beta_* y                            *)
 (*                                                                           *)
 (* (DEGENERACY_PUSHFORWARD_PAIR_ZERO_HECKE_OPERATOR_BAR_SELF), T_p the       *)
-(* Hecke operator of the level N. With both formulas a class x of J_0(N p)   *)
-(* with U_p (U_p x) = x has                                                  *)
-(*                                                                           *)
-(*   T_p (T_p a) = (p + 1)^2 a,   (p + 1) b = p T_p a                        *)
-(*                                                                           *)
-(* for its push forwards a, b (DEGENERACY_PUSHFORWARD_PAIR_HECKE_SQUARE_     *)
-(* EIGEN): the first is the equation whose solutions of p-power order are    *)
-(* bounded on J_0(N).                                                        *)
+(* Hecke operator of the level N.                                            *)
 (*                                                                           *)
 (* How the proof goes. On divisors, U D + w D = beta^* (alpha_* D) with the  *)
-(* Atkin-Lehner involution w of the level N p (HECKE_DIV_BAR_SELF_ADD_       *)
-(* ATKIN_LEHNER_SMUL of FLT/mg_jzero_atkin_lehner.ml). Push this             *)
-(* forward along alpha: alpha_* beta^* is the Hecke correspondence of the    *)
-(* level N by its definition, and alpha_* (w D) = beta_* D because           *)
+(* Atkin-Lehner involution w of the level N p                                *)
+(* (HECKE_DIV_BAR_SELF_ADD_ATKIN_LEHNER_SMUL of                              *)
+(* FLT/mg_jzero_atkin_lehner.ml). Push this forward along alpha:             *)
+(* alpha_* beta^* is the Hecke correspondence of the level N by its          *)
+(* definition, and alpha_* (w D) = beta_* D because                          *)
 (* w o beta = alpha on the functions of the level N                          *)
 (* (CURVE_DIVISOR_PUSHFORWARD_AUTOMORPHISM_IMAGE below). The classes are     *)
 (* handled as in the proof of the second push forward.                       *)
@@ -559,10 +553,6 @@ let HECKE_OPERATOR_ALONG_HOMOMORPHISM = prove
   ASM_REWRITE_TAC[hecke_operator_along] THEN
   MATCH_MP_TAC HECKE_PIC0_BAR_HOMOMORPHISM THEN ASM_REWRITE_TAC[]);;
 
-(* ========================================================================= *)
-(* A CLASS FIXED BY THE SQUARE OF U_p.                                       *)
-(* ========================================================================= *)
-
 (* ------------------------------------------------------------------------- *)
 (* The relations between the two push forwards a = alpha_*, b = beta_* and   *)
 (* the Hecke operators U_p of the level N0 p and T_p of the level N0, in     *)
@@ -655,11 +645,6 @@ let DEGENERACY_PUSHFORWARD_PAIR_HECKE_RELATIONS = prove
       `y:((((1->num)->B)#((1->num)->B)->bool)->bool)frag->bool`]
      DEGENERACY_PUSHFORWARD_PAIR_ONE_HECKE_OPERATOR_BAR_SELF) THEN
     ASM_REWRITE_TAC[GROUP_NPOW]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* If U_p (U_p x) = x then the push forwards a = alpha_* x, b = beta_* x     *)
-(* satisfy T_p (T_p a) = (p + 1)^2 a and (p + 1) b = p T_p a.                *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_ip_degen_saved_interface;;
 type_invention_error := mg_ip_degen_saved_tie;;

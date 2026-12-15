@@ -11,12 +11,8 @@
 (*  - X0NQ_POLE_PLACE_TRACE: the trace on L of a place W of F at which j     *)
 (*    has a pole is one of the two cusps, and the orders at W of the         *)
 (*    functions of L are e times their orders at the trace, e > 0;           *)
-(*  - X0NQ_POLE_PLACE_LAURENT_ORD: so they are e times the q-expansion       *)
-(*    orders, or e times the q-expansion orders of the images under the      *)
-(*    Fricke involution of level q;                                          *)
-(*  - X0_PRIME_LEVEL_CUSP_ORDS, X0NQ_POLE_PLACE_ORDS: the orders of j, of    *)
-(*    j(q^q) and of U at the two cusps and at such a place W: e times        *)
-(*    (-1, -q, 1 - q) or e times (-q, -1, q - 1);                            *)
+(*  - X0_PRIME_LEVEL_CUSP_ORDS: the orders of j, of j(q^q) and of U at the   *)
+(*    two cusps: (-1, -q, 1 - q) or (-q, -1, q - 1);                         *)
 (*  - X0NQ_CUSP_UNIT, X0NQ_CUSP_UNIT_ORD: the function U j / j(q^q) (the     *)
 (*    cube of E_4(z) / E_4(q z)) lies in L, and it and q^12 divided by it    *)
 (*    have order zero at every place of F at which j has a pole and at       *)
@@ -228,7 +224,7 @@ let X0NQ_POLE_PLACE_TRACE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The modular unit Delta(z) / Delta(q z), j and j(q^q) at the two cusps of  *)
-(* level q and at the places of level N q over them.                         *)
+(* level q.                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 (* The three functions lie in the field of level q, are not zero, and have   *)

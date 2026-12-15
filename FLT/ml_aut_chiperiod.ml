@@ -1,10 +1,10 @@
 (* ========================================================================= *)
 (* Periods of cusp forms of weight 2 on subgroups of SL2(Z): the period map  *)
-(* as a class of H^1, its behaviour under restriction, conjugation and       *)
-(* transfer, traces of forms, and the equivariance of the period map of the  *)
-(* forms on Gamma_H(L) for the Hecke operators T_l, U_q and the diamond      *)
-(* operators (modularity lifting, the automorphic side; Lemmas F5, F7 and    *)
-(* F8, the last one for forms ON Gamma_H(L)).                                *)
+(* as a class of H^1, its behaviour under conjugation and transfer, and the  *)
+(* equivariance of the period map of the forms on Gamma_H(L) for the Hecke   *)
+(* operators T_l, U_q and the diamond operators (modularity lifting, the     *)
+(* automorphic side; Lemmas F5 and F8, the last one for forms ON             *)
+(* Gamma_H(L)).                                                              *)
 (*                                                                           *)
 (* One constant is defined:                                                  *)
 (*                                                                           *)
@@ -22,25 +22,15 @@
 (*   MLCHP_PERIOD_HOM_PARABOLIC   (F5 P1) for a subgroup G of SL2(Z) and a   *)
 (*     cusp form f of weight 2 on G, ml_period_hom G f is a parabolic        *)
 (*     homomorphism of G (from PERIOD_MAP_OF_IN_PARABOLIC_HOMS).             *)
-(*   MLCHP_PERIOD_HOM_RESTRICT    (F5 P2) restriction.                       *)
 (*   MLCHP_PERIOD_SLASH_GEN, MLCHP_PERIOD_SLASH   (F5 P3) if h y = x h for   *)
 (*     an integer matrix h of positive determinant, the period of            *)
-(*     det(h) f|h along y is the period of f along x;                        *)
-(*     MLCHP_PERIOD_HOM_SLASH is the same for the period maps.               *)
-(*   MLCHP_PERIOD_HOM_TRANSFER    (F5 P4) the transfer from G' to G of the   *)
-(*     period map of f is the period map of the trace of f (the sum of the   *)
-(*     f|t over representatives t of the cosets G' t in G).                  *)
-(*   MLCHP_TRACE_LEVEL_CUSP_FORMS_CHARACTER, MLCHP_PERIOD_HOM_TRACE_LEVEL    *)
-(*     (F7) the trace from level L v to L (v dividing L) with the            *)
-(*     representatives (1 0; L j 1), j < v.                                  *)
+(*     det(h) f|h along y is the period of f along x.                        *)
 (*   MLCHP_PERIOD_HOM_HECKE_T, MLCHP_PERIOD_HOM_HECKE_U,                     *)
 (*   MLCHP_PERIOD_HOM_DIAMOND     (F8) for a cusp form f of weight 2 on      *)
 (*     Gamma_H(L): ES(T_l f) = T_l ES(f) for a prime l not dividing L,       *)
 (*     ES(U_q f) = U_q ES(f) for every q dividing L, ES(<d> f) = <d> ES(f).  *)
 (*     MLCHP_PERIOD_HOM_HECKE_GEN is the common form for an index m such     *)
 (*     that the matrices of determinant m behind T_m are one double coset.   *)
-(*     A cusp form on Gamma_H(L) is a cusp form on Gamma_1(L) that the       *)
-(*     diamond operators <d>, d in H, fix (MLCHP_CUSP_FORMS_GAMMA_H).        *)
 (*                                                                           *)
 (* The proofs. One analytic lemma (MLCHP_EPERIOD_COSET_SUM): if the matrices *)
 (* M k (k in a finite set) of positive determinant are permuted by right     *)
@@ -55,8 +45,7 @@
 (* m times the trace of f|diag(1,m), and that trace is T_m f by the          *)
 (* library's HECKE_OPERATOR_LEVEL_REPRESENTATIVES with the representatives   *)
 (* t^-1 diag(1,m) t (MLCHP_HECKE_OPERATOR_LEVEL_TRACE). The diamonds are P3  *)
-(* with a matrix of Gamma_0(L). F7 is P4 and the library's                   *)
-(* CUSP_FORMS_CHARACTER_TRACE.                                               *)
+(* with a matrix of Gamma_0(L).                                              *)
 (*                                                                           *)
 (* The needs lines, each with what the file takes from it:                   *)
 (*                                                                           *)
@@ -69,7 +58,6 @@
 (*                                  cohcarrier_h1, cohcarrier_hecke_t,       *)
 (*                                  COHCARRIER_HECKE_T_APPLY,                *)
 (*                                  COHCARRIER_DIAMOND_EQ_RAW                *)
-(*   FLT/cohlowersym.ml        LEFT_COSETS_REPRESENTATIVE                    *)
 (*   FLT/cohparabolic.ml       period_parabolic_homs,                        *)
 (*                                  RING_MATRIX_TRACE_INTEGER_MAT2           *)
 (*   FLT/mf_modular_bridge.ml  the bridge between FLT's forms and            *)
@@ -486,10 +474,6 @@ let ml_period_hom = new_definition
         RESTRICTION G (eperiod f)`;;
 
 (* ------------------------------------------------------------------------- *)
-(* The period of a sum of slashes, in the library's notions.                 *)
-(* ------------------------------------------------------------------------- *)
-
-(* ------------------------------------------------------------------------- *)
 (* Conjugation (Lemma F5 (P3)): if h y = x h for an integer matrix h of      *)
 (* positive determinant and x fixes f, the period of det(h) f|h along y is   *)
 (* the period of f along x (the slash operator has no determinant factor).   *)
@@ -541,7 +525,6 @@ let MLCHP_PERIOD_SLASH = prove
 (* of SL2(Z) is a parabolic homomorphism of G (period_parabolic_homs of      *)
 (* FLT/cohparabolic.ml). This is PERIOD_MAP_OF_IN_PARABOLIC_HOMS             *)
 (* (FLT/cohperiodmap.ml) carried to the library's matrices and forms.        *)
-(* (P2): restriction to a subset.                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let MLCHP_PERIOD_HOM_PARABOLIC = prove
@@ -864,9 +847,7 @@ let MLCHP_PERIOD_HOM_IN_H1 = prove
   REWRITE_TAC[period_parabolic_homs; IN_ELIM_THM] THEN SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* A cusp form on Gamma_H(L) is a cusp form on Gamma_1(L) that the diamond   *)
-(* operators <d>, d in H, fix (the corrected hypothesis of Lemma F8). Forms  *)
-(* with a character that is trivial on H are forms on Gamma_H(L).            *)
+(* Forms with a character that is trivial on H are forms on Gamma_H(L).      *)
 (* ------------------------------------------------------------------------- *)
 
 let MLCHP_CUSP_FORMS_CHARACTER_GAMMA_H = prove
@@ -2067,13 +2048,6 @@ let MLCHP_PERIOD_HOM_DIAMOND_CHARACTER = prove
      EPERIOD_LINEAR) THEN
     ANTS_TAC THENL [ASM_SIMP_TAC[]; DISCH_THEN SUBST1_TAC] THEN
     REWRITE_TAC[COMPLEX_MUL_LZERO; COMPLEX_ADD_RID]]);;
-
-(* ========================================================================= *)
-(* Lemma F7: the trace of forms from level L v to level L, v dividing L.     *)
-(* The matrices n_j = (1 0; L j 1), j < v, represent the right cosets of     *)
-(* Gamma_0(L v) in Gamma_0(L), and those of G INTER Gamma_0(L v) in G for    *)
-(* every group G between Gamma_1(L) and Gamma_0(L).                          *)
-(* ========================================================================= *)
 
 the_interface := ml_aut_chiperiod_saved_interface;;
 type_invention_error := ml_aut_chiperiod_saved_tie;;

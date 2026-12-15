@@ -14,13 +14,14 @@
 (* is built by induction on the degree of the denominator                    *)
 (* (RATFUNC_NEW_PLACES_SPAN_INDUCT).                                         *)
 (*                                                                           *)
-(* Elements integral at the new places (CURVE_BASE_CHANGE_NEW_INTEGRAL_      *)
-(* SPAN): with t separating and y primitive, the powers of j y form a basis  *)
-(* of l' over k'(j t) (CURVE_BASE_CHANGE_FREE_BASIS_IMAGE); at a place u of  *)
-(* k'(j t) containing k(j t), every place of l' over u is new, so the traces *)
-(* of z times the basis are integral (CURVE_TRACE_INTEGRAL), and the         *)
-(* discriminant, the image of that of l over k(t), is a unit there: the      *)
-(* coordinates of z are integral at u (CURVE_BASE_CHANGE_COORD_IN_PLACE,     *)
+(* Elements integral at the new places                                       *)
+(* (CURVE_BASE_CHANGE_NEW_INTEGRAL_SPAN): with t separating and y primitive, *)
+(* the powers of j y form a basis of l' over k'(j t)                         *)
+(* (CURVE_BASE_CHANGE_FREE_BASIS_IMAGE); at a place u of k'(j t) containing  *)
+(* k(j t), every place of l' over u is new, so the traces of z times the     *)
+(* basis are integral (CURVE_TRACE_INTEGRAL), and the discriminant, the      *)
+(* image of that of l over k(t), is a unit there: the coordinates of z are   *)
+(* integral at u (CURVE_BASE_CHANGE_COORD_IN_PLACE,                          *)
 (* BASIS_DISCRIMINANT_TIMES_COORD) and lie in the k'-span of k(j t).         *)
 (*                                                                           *)
 (* L-spaces: an element of L'(lp_* d) is integral at the new places, hence   *)
@@ -1478,7 +1479,7 @@ let CURVE_BASE_CHANGE_SPAN_REINDEX = prove
   CONV_TAC(TOP_DEPTH_CONV GEN_BETA_CONV) THEN REWRITE_TAC[NUMPAIR_DEST]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Elements integral at the new places: the theorems                         *)
+(* Elements integral at the new places: the theorem                          *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_BASE_CHANGE_NEW_INTEGRAL_SPAN = prove

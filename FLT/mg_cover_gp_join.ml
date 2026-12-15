@@ -36,15 +36,14 @@
 
 let mg_cover_gp_join_saved_tie = !type_invention_error;;
 (* The needs lines. The first is read as in a fresh load of that file. Then  *)
-(* come FLT/mg_loc_field.ml, FLT/mg_cover_div.ml, Elliptic/                  *)
-(* ecgalq.ml (GALOIS_GROUP_RATIONAL), FLT/mf_ssdiamond.ml                    *)
+(* come FLT/mg_loc_field.ml, FLT/mg_cover_div.ml,                            *)
+(* Elliptic/ecgalq.ml (GALOIS_GROUP_RATIONAL), FLT/mf_ssdiamond.ml           *)
 (* (LAURENT_COEFFMAP_COMPOSE) and FLT/mg_cover_gp_plus.ml: the calls         *)
 (* before each put the files that it still reads into the numeral priorities *)
-(* of a fresh load of that line. Four lines stand for the order only         *)
-(* (FLT/localfield_topology.ml, localfield_qbarp.ml, localfield_             *)
-(* cyclo.ml before the second line; FLT/curvedissect.ml before the           *)
-(* third): they name the first files that a fresh load of the line after     *)
-(* them reads beyond the lines above.                                        *)
+(* of a fresh load of that line. Three lines stand for the order only        *)
+(* (FLT/localfield_topology.ml, localfield_qbarp.ml,                         *)
+(* localfield_cyclo.ml before the second line): they name the first files    *)
+(* that a fresh load of the line after them reads beyond the lines above.    *)
 type_invention_error := false;;
 needs "FLT/mg_ip_defs.ml";;
 prioritize_real();;

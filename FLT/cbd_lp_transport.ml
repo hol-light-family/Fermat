@@ -11,7 +11,7 @@
 (* (the product of the L_q, q above v), G_E = GL2(E), U_E =                  *)
 (* semilocal_integral_set (k,l) h v, T = cbd_fibre_tensor (k,l) h v.         *)
 (*                                                                           *)
-(* The four statements:                                                      *)
+(* The three statements:                                                     *)
 (*  LP_SPLIT_TRANSPORT   at a prime v with more than one prime above it in   *)
 (*     a cyclic extension of prime degree, for q above v: the map of GL2     *)
 (*     induced by adic_completion_field_hom .. h v q is a group isomorphism  *)
@@ -26,8 +26,6 @@
 (*  LP_FIBRE_TENSOR_CONVOLUTION   the fibre tensor of spherical functions is *)
 (*     spherical for (G_E,U_E), and the fibre tensor of convolutions is the  *)
 (*     convolution of the fibre tensors.                                     *)
-(*  LP_SEMILOCAL_SPHERICAL_SUM   a spherical function of (G_E,U_E) is a      *)
-(*     finite sum of fibre tensors of spherical functions.                   *)
 (*                                                                           *)
 (* Method. The pullback of Hecke functions, indicators and convolutions      *)
 (* along a group isomorphism is in FLT/cbd_lp_pullback.ml.                   *)
@@ -41,8 +39,7 @@
 (* along a group isomorphism; the image of the sequence under a map b that   *)
 (* is additive, multiplicative and linear. PART 3: the Hecke algebra of a    *)
 (* finite product of groups (tensors are Hecke functions, indicators of      *)
-(* double cosets are tensors of indicators) and the decomposition of a Hecke *)
-(* function into indicators of double cosets.                                *)
+(* double cosets are tensors of indicators).                                 *)
 (* PART 4: the pair of completions at q above v (the completion maps of the  *)
 (* rings and of the fields, the valuation, irreducible elements and residue  *)
 (* fields; the completion map of the rings is an isomorphism if that of the  *)
@@ -53,7 +50,7 @@
 (* SEMILOCAL_INTEGRAL_SET_PRODUCT): the fibre tensor is the pullback of the  *)
 (* tensor on the product group;                                              *)
 (* LP_FIBRE_TENSOR_CONVOLUTION (both convolutions as Haar integrals,         *)
-(* SEMILOCAL_HAAR_INTEGRAL_CPRODUCT); LP_SEMILOCAL_SPHERICAL_SUM.            *)
+(* SEMILOCAL_HAAR_INTEGRAL_CPRODUCT).                                        *)
 (* PART 7: LP_INERT_POWER_SUM_BASE_CHANGE.                                   *)
 (*                                                                           *)
 (* The file needs FLT/cbd_ann_finite.ml,                                     *)
@@ -2482,15 +2479,7 @@ let CBDLP2T_FIBRE_INDICATOR = prove
   MATCH_MP_TAC CPRODUCT_EQ THEN X_GEN_TAC `q:B->bool` THEN DISCH_TAC THEN
   ASM_REWRITE_TAC[RESTRICTION]);;
 
-(* ------------------------------------------------------------------------- *)
-(* LP_SEMILOCAL_SPHERICAL_SUM. A spherical function of the fibre ring is a   *)
-(* finite sum of multiples of indicators of double cosets                    *)
-(* (HECKE_FUNCTIONS_VSUM_INDICATORS), each of which is a fibre tensor of     *)
-(* indicators; the coefficient is put into the factor at one prime q0 above  *)
-(* v (there is one: NUMBER_FIELD_PRIME_IDEALS_ABOVE).                        *)
-(* ------------------------------------------------------------------------- *)
-
-(* So the indicators of the double cosets of the fibre group are spherical.  *)
+(* The indicators of the double cosets of the fibre group are spherical.     *)
 
 let CBDLP2T_FIBRE_INDICATOR_SPHERICAL = prove
  (`!(k:A ring) (l:B ring) (h:A->B) (v:A->bool) z.

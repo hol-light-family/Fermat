@@ -1,15 +1,3 @@
-(* ========================================================================= *)
-(* Hecke correspondence on the cuspidal divisor of X_0 and the Eisenstein    *)
-(* kernel of J_0. Four theorems and three definitions. F n =                 *)
-(* modular_function_field_bar k h n (FLT/jzerohecke.ml); hecke_div_bar k h   *)
-(* n l (FLT/modcurve_heckediv.ml) is the pushforward along hecke_alpha_bar   *)
-(* of the pullback along hecke_beta_bar. There are no cusp constants, so the *)
-(* two cuspidal-divisor theorems are stated for ANY two places c0, cinf of F *)
-(* n with the fiber data (the divisor is (c0) - (cinf)), and the class c of  *)
-(* cuspidal_class_survives is a parameter tied to the cusps by the           *)
-(* hypothesis c = class of (c0) - (cinf). The file needs FLT/jzerohecke.ml   *)
-(* and FLT/modcurve_heckediv.ml.                                             *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 7 theorems of this file is kept.     *)
 
 needs "Multivariate/transcendentals.ml";;
@@ -245,11 +233,5 @@ let CURVE_CORRESPONDENCE_FRAG_OF_FIBER_SPLIT = prove
   ASM_SIMP_TAC[ITERATE_UNION; MONOIDAL_FRAG_ADD] THEN
   BINOP_TAC THEN MATCH_MP_TAC ITERATE_FRAG_CMUL_OF THEN
   ASM_SIMP_TAC[INT_OF_NUM_MUL]);;
-
-(* ------------------------------------------------------------------------- *)
-(* If the class c of (c0) - (cinf) is killed by eisenstein_ideal p, the      *)
-(* disjointness above holds and c is not 0, then the cuspidal class          *)
-(* survives. There are no primality or small-prime hypotheses.               *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := jzerocuspdiv_saved_interface;;

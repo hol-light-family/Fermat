@@ -14,10 +14,6 @@
 (*   EXISTS_SUM_SMUL_EQ_SMUL_ATKIN_LEHNER_SLASH                              *)
 (*       (f|_k gm)(p z) is a Q(zeta_p)-linear combination of forms on        *)
 (*       Gamma_1(M p) with integral q-expansions                             *)
-(*   EXISTS_ODD_INTEGRAL_QEXP_ATKINLEHNERSLASH_MEM_ADJOIN_EXP and its three  *)
-(*       special cases: for 3 <= M p a form of odd weight on Gamma_1(M p)    *)
-(*       with an integral q-expansion, not zero, whose slash has its         *)
-(*       coefficients in Q(zeta_p).                                          *)
 (*                                                                           *)
 (* The odd weights, by one argument for all M and p: take a prime L larger   *)
 (* than M p + 2 and the form ew of weight one on Gamma_1(L) with integer     *)
@@ -30,8 +26,7 @@
 (* (f ew|am)(p z) = (f|gm)(p z) ew(p z) lie in Q(zeta_p); those of ew(p z)   *)
 (* are integers and the constant one is L - 2, not zero; a division of       *)
 (* power series (CAUCHY_PRODUCT_QUOTIENT_IN) gives the coefficients of       *)
-(* (f|gm)(p z). The forms of odd weight with rational slash are then the     *)
-(* forms of weight one of FLT/mg_ig_w1form.ml themselves.                    *)
+(* (f|gm)(p z).                                                              *)
 (*                                                                           *)
 (* The first section holds general lemmas.                                   *)
 (* ========================================================================= *)
@@ -637,11 +632,6 @@ let EXISTS_SUM_SMUL_EQ_SMUL_ATKIN_LEHNER_SLASH = prove
    [`&1:int`; `n:num`; `cf:num->complex`; `fs:num->complex->complex`;
     `rs:num->(1->num)->int`] THEN
   ASM_REWRITE_TAC[int_of_num_th; COMPLEX_MUL_LID; INT_OF_NUM_EQ; ARITH_EQ]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Forms of odd weight whose slash has its coefficients in Q(zeta_p): the    *)
-(* integral forms of weight one.                                             *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_ig_alslash_saved_interface;;
 type_invention_error := mg_ig_alslash_saved_tie;;

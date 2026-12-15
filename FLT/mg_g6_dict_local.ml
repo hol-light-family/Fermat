@@ -13,9 +13,10 @@
 (* d of the function field over K_r whose lift to c is equivalent to the     *)
 (* lift of a divisor of the class) is fixed by the inertia group of the      *)
 (* place of em. Proof: an element sg of the inertia group is induced by an   *)
-(* automorphism t of c over Q_q (LOCAL_GALOIS_TO_GLOBAL_DECOMPOSITION_       *)
-(* SURJECTIVE); sg fixes the roots of unity of order prime to q              *)
-(* (VALUATION_INERTIA_GROUP_ROOT_OF_UNITY), so t fixes those of c and        *)
+(* automorphism t of c over Q_q                                              *)
+(* (LOCAL_GALOIS_TO_GLOBAL_DECOMPOSITION_SURJECTIVE); sg fixes the roots of  *)
+(* unity of order prime to q (VALUATION_INERTIA_GROUP_ROOT_OF_UNITY), so t   *)
+(* fixes those of c and                                                      *)
 (* hence K_r; the coefficient map of t then fixes the lift of d and carries  *)
 (* the lift of a divisor e to the lift of the image of e under sg; so the    *)
 (* lift of sg e - e is principal over c, and principal divisors descend      *)
@@ -764,8 +765,8 @@ let G6D_PIC0_CLASS_MEMBER = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Principal divisors descend from the function field of X_1(M) over c to    *)
-(* the one over k, for algebraically closed k and c: CURVE_BASE_CHANGE_      *)
-(* PRINCIPAL_DESCENT_GEN with the extension data above.                      *)
+(* the one over k, for algebraically closed k and c:                         *)
+(* CURVE_BASE_CHANGE_PRINCIPAL_DESCENT_GEN with the extension data above.    *)
 (* ------------------------------------------------------------------------- *)
 
 let G6D_X1_PRINCIPAL_DESCENT = prove

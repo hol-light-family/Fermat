@@ -138,8 +138,9 @@ let X0NQ_COVER_SP_TORSION_INJECTIVE = prove
 (* identity and the substitution on the residue curve; over the base and on  *)
 (* the residue curve principal divisors are pushed forward and the           *)
 (* fundamental identity holds; the degrees are q + 1 = q + 1. (The local     *)
-(* lemma mfb is MODULAR_FUNCTION_FIELD_BAR_FIELD_EXTENSION of FLT/           *)
-(* jzerocusp.ml with its proof: that file is not among the files read here.) *)
+(* lemma mfb is MODULAR_FUNCTION_FIELD_BAR_FIELD_EXTENSION of                *)
+(* FLT/jzerocusp.ml with its proof: that file is not among the files         *)
+(* read here.)                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let X0NQ_HECKE_ATQ_MUL_SWAP_SP = prove

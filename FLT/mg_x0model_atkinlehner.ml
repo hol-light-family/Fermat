@@ -20,8 +20,7 @@
 (*   residue maps correspond;                                                *)
 (* - X0NQ_ATKIN_LEHNER_REDUCE_SWAP: the reductions and the strict kinds of   *)
 (*   the image of a place;                                                   *)
-(* - X0NQ_DIVISOR_LAW_FST_ONE_SIDED_OF_SND,                                  *)
-(*   X0NQ_DIVISOR_LAW_SND_ONE_SIDED_OF_FST: the one-sided divisor law of a   *)
+(* - X0NQ_DIVISOR_LAW_FST_ONE_SIDED_OF_SND: the one-sided divisor law of a   *)
 (*   tuple at the places that are not fixed by the square of Frobenius,      *)
 (*   carried from one side to the other.                                     *)
 (* ========================================================================= *)
@@ -722,7 +721,7 @@ let X0NQ_ATKIN_LEHNER_REDUCE_SWAP = prove
     MATCH_ACCEPT_TAC EQ_SYM_EQ]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The one-sided divisor laws carried from one side to the other             *)
+(* The one-sided divisor law carried from one side to the other              *)
 (* ------------------------------------------------------------------------- *)
 
 (* Where the involution exchanges the two maps of the level N: if the        *)

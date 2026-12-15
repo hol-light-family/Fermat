@@ -1,9 +1,7 @@
 (* ========================================================================== *)
-(* Generation of the function field of X0(N) by all j(q^d), d dividing N,     *)
-(* over Q: for N nonzero every j(q^d) with d dividing N lies in the field     *)
-(* x0_function_field rational_field N = Q(j, j(q^N)); and the relative degree *)
-(* of the full fields along N p^a -> N p^(a+1) for a prime p (p + 1 for a = 0 *)
-(* when j(q^p) is not in the smaller field, p otherwise). No new constants.   *)
+(* Generation of the function field of X0(N) by all j(q^d), d dividing N,    *)
+(* over Q: for N nonzero every j(q^d) with d dividing N lies in the field    *)
+(* x0_function_field rational_field N = Q(j, j(q^N)). No new constants.      *)
 (* ========================================================================== *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 
@@ -229,14 +227,5 @@ let X0_FUNCTION_FIELD_GENERATION = prove
   DISCH_THEN SUBST_ALL_TAC THEN
   RULE_ASSUM_TAC(REWRITE_RULE[NUMBER_RULE `0 divides n <=> n = 0`]) THEN
   ASM_MESON_TAC[]);;
-
-(* -------------------------------------------------------------------------- *)
-(* RELFINRANK_FULL_EQ_MUL: for p prime and j(q^(p^(a+1))) not in the full    *)
-(* field of level M p^a, the full field of level M p^(a+1) has degree p + 1   *)
-(* (a = 0) or p (a > 0) over it: the tower law with                           *)
-(* X0_FUNCTION_FIELD_FULL_DEGREE_OVER_JQ and DEDEKIND_PSI_MUL_PRIME (for      *)
-(* a = 0 the hypothesis rules out p dividing M by                             *)
-(* X0_FULL_QEXPAND_MODULAR_JQ).                                              *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := modcurve_x0gen_saved_interface;;

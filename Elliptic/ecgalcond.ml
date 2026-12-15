@@ -22,8 +22,8 @@
 (*   EC_TATE_REP_CHARPOLY_FROBENIUS_BASE_CHANGE)                             *)
 (*                                                                           *)
 (* FLT/galrepcond.ml loads flatrep.ml, flatcond.ml and finflat.ml;           *)
-(* finflat.ml uses V as a variable, so the constants V, Z, PI and FV of      *)
-(* arithlib.ml are hidden while they load, if they exist, and                *)
+(* finflat.ml uses V as a variable, so the constants V, Z, PI and FV are     *)
+(* hidden while they load, if they exist, and                                *)
 (* type_invention_error is off; both are restored.                           *)
 (* ========================================================================= *)
 

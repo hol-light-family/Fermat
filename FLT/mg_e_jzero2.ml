@@ -503,8 +503,9 @@ let TATE_MODULE_MAP_CONGRUENCE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* An element of the Galois group acts on jzero k h n by a group             *)
-(* homomorphism (the step of SMUL_COMM_CLASS_JZERO_OF_HECKE_OPERATORS_       *)
-(* COMMUTE_BAR, FLT/jzerohecke.ml, as a statement of its own).               *)
+(* homomorphism (the step of                                                 *)
+(* SMUL_COMM_CLASS_JZERO_OF_HECKE_OPERATORS_COMMUTE_BAR,                     *)
+(* FLT/jzerohecke.ml, as a statement of its own).                            *)
 (* ------------------------------------------------------------------------- *)
 
 let JZERO_GALOIS_GROUP_HOMOMORPHISM = prove

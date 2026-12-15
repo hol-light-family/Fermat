@@ -1,6 +1,4 @@
 (* ========================================================================= *)
-(* Places of the modular function field over an algebraically closed         *)
-(* field: the j-dichotomy.                                                   *)
 (* VALUATION_SUBRING_MONIC_ROOT_MEM: a root in l of a monic polynomial with  *)
 (* coefficients in a valuation subring w of l lies in w (integrality,        *)
 (* VALUATION_SUBRING_INTEGRAL_ELEMENT).                                      *)
@@ -8,19 +6,9 @@
 (* of degree n in a (c n b = 1 if b = 0, else 0; c a b = 0 for a > n), x in  *)
 (* w and y a root of sum_a (sum_b c a b x^b) y^a, y is in w.                 *)
 (* CURVE_EVAL_ZPOLY2: at a place of degree one the evaluation map takes the  *)
-(* integer bivariate expression Phi(x, y) to Phi(ev x, ev y) (CURVE_EVAL_    *)
-(* RING_SUM, CURVE_EVAL_MUL, CURVE_EVAL_POW and CURVE_EVAL_CONST).           *)
-(* MODULAR_JBAR_SUB_ORD_LE_ZERO_OR_EXISTS_ORD_POS: for k algebraically       *)
-(* closed with h from Q, a valuation subring A of k, modular polynomial      *)
-(* data c, m of level N <> 0 and a place W of modular_function_field_bar     *)
-(* k h N, either ord_W(J - a) <= 0 for every a in A, or ord_W(J - a) > 0     *)
-(* and ord_W(JN - aN) > 0 for some a, aN in A, where J and JN are the images *)
-(* of j and j(q^N). Proof: if J is not in W the first case holds; else J     *)
-(* has a residue c in k (degree one); if c is not in A the first case holds  *)
-(* (CURVE_ORD_POS_CONST); if c is in A then JN is in W (a root of the monic  *)
-(* Phi(J, Y)), its residue cN is a root of Phi(c, Y) (CURVE_EVAL_ZPOLY2),    *)
-(* so cN is in A (integrality over A), and J - c, JN - cN are nonzero        *)
-(* (j is transcendental; q-expansion is injective).                          *)
+(* integer bivariate expression Phi(x, y) to Phi(ev x, ev y)                 *)
+(* (CURVE_EVAL_RING_SUM, CURVE_EVAL_MUL, CURVE_EVAL_POW and                  *)
+(* CURVE_EVAL_CONST).                                                        *)
 (* The file needs FLT/modcurve_ffbar.ml and FLT/modcurve_jqnsep.ml. No       *)
 (* new constants.                                                            *)
 (* ========================================================================= *)
@@ -399,9 +387,5 @@ let CURVE_EVAL_ZPOLY2 = prove
   MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `b:num` THEN DISCH_TAC THEN
   REWRITE_TAC[] THEN
   ASM_SIMP_TAC[CURVE_EVAL_MUL; CURVE_EVAL_POW; IN_SUBRING_POW]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The j-dichotomy at places of the modular function field.                  *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_jbarorddich_saved_interface;;

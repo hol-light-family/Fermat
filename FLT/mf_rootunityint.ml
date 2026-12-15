@@ -8,8 +8,7 @@
 (*                                                                           *)
 (*   intpolyfun, INTPOLYFUN_EQ, INTPOLYFUN_MONOMIAL, INTPOLYFUN_CONST,       *)
 (*   INTPOLYFUN_POW, INTPOLYFUN_ADD, INTPOLYFUN_NEG, INTPOLYFUN_SUB,         *)
-(*   INTPOLYFUN_VSUM, INTPOLYFUN_MUL_MONOMIAL, INTPOLYFUN_MUL and            *)
-(*   INTPOLYFUN_CPRODUCT.                                                    *)
+(*   INTPOLYFUN_VSUM, INTPOLYFUN_MUL_MONOMIAL and INTPOLYFUN_MUL.            *)
 (*                                                                           *)
 (*   ROOT_UNITY_ZETA_POW, ROOT_UNITY_ZETA_POW_EQ, ROOT_UNITY_ZETA_POW_D,     *)
 (*   COMPLEX_POW_ROOT_UNITY_MOD, VSUM_POW_ROOT_UNITY_RESIDUES,               *)
@@ -75,7 +74,7 @@ let INTPOLYFUN_POW = prove
 (* ------------------------------------------------------------------------- *)
 (* Closure under sums (over the union of the exponent sets), negation,       *)
 (* differences and finite sums; products (a monomial times g first, then a   *)
-(* finite sum of those) and finite products.                                 *)
+(* finite sum of those).                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let INTPOLYFUN_ADD = prove

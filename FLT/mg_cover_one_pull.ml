@@ -25,10 +25,11 @@
 (*     back at a place whose reduction is not below a node of the upper      *)
 (*     chart (the law of FLT/mg_cover_corr.ml asks that nodes restrict       *)
 (*     to nodes).                                                            *)
-(*  CURVE_CHART_MOVE_REDUCTION, CURVE_CHART_CLASS_AVOID, CURVE_CHART_KERNEL_ *)
-(*     CLASS_AVOID  (one chart) every class of Pic0 of l0 holds a divisor    *)
-(*     none of whose places reduces into a given finite set b, with any      *)
-(*     prescribed reduction e1 in the class of its reduction (e1 off b);     *)
+(*  CURVE_CHART_MOVE_REDUCTION, CURVE_CHART_CLASS_AVOID,                     *)
+(*     CURVE_CHART_KERNEL_CLASS_AVOID  (one chart) every class of Pic0 of l0 *)
+(*     holds a divisor none of whose places reduces into a given finite set  *)
+(*     b, with any prescribed reduction e1 in the class of its reduction (e1 *)
+(*     off b);                                                               *)
 (*     for a class with trivial specialization: with the reduction 0.        *)
 (*  CURVE_COVER_CHART_PULLBACK_REDUCTION  for a divisor d of l0 none of      *)
 (*     whose places reduces into b: the pull back of d has its support in    *)
@@ -88,8 +89,8 @@ prioritize_num();;
 
 (* ------------------------------------------------------------------------- *)
 (* The carrier of a free abelian group is closed under the operations of     *)
-(* formal sums (FREE_ABELIAN_SUBGROUP_FRAG_CLOSED of FLT/                    *)
-(* curvedivisorfilter.ml at the whole group).                                *)
+(* formal sums (FREE_ABELIAN_SUBGROUP_FRAG_CLOSED of                         *)
+(* FLT/curvedivisorfilter.ml at the whole group).                            *)
 (* ------------------------------------------------------------------------- *)
 
 let FREE_ABELIAN_GROUP_FRAG_CLOSED = prove
@@ -543,9 +544,9 @@ let CURVE_CHART_REDUCTION_LIFT_SUPPORT = prove
 (* ------------------------------------------------------------------------- *)
 (* General position off a finite set b of places of the residue curve: g =   *)
 (* genus places u in general position, none in b, a place lf y of l over     *)
-(* every y of u, and the divisor ez of these lifts (CURVE_CHART_GENERAL_     *)
-(* POSITION_DIVISOR of FLT/mg_cover_one.ml with b in the place of one        *)
-(* place; the same proof).                                                   *)
+(* every y of u, and the divisor ez of these lifts                           *)
+(* (CURVE_CHART_GENERAL_POSITION_DIVISOR of FLT/mg_cover_one.ml with         *)
+(* b in the place of one place; the same proof).                             *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_CHART_GENERAL_POSITION_AVOID = prove
@@ -1685,8 +1686,9 @@ let CURVE_COVER_CHART_PULLBACK_GOOD_PAIR = prove
 (* trivial, the specialization of the pull back of y is the neutral element  *)
 (* of the glued Pic0 of the residue curve of l: the class of the triple      *)
 (* (0,0,1), that is the node unit of the constant 1 (y holds a divisor with  *)
-(* the reduction 0 none of whose places reduces below a node: CURVE_CHART_   *)
-(* KERNEL_CLASS_AVOID; its pull back has the gluing datum of the divisor 0). *)
+(* the reduction 0 none of whose places reduces below a node:                *)
+(* CURVE_CHART_KERNEL_CLASS_AVOID; its pull back has the gluing datum of the *)
+(* divisor 0).                                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_COVER_CHART_PULLBACK_KERNEL = prove
@@ -1814,11 +1816,11 @@ let CURVE_COVER_CHART_PULLBACK_KERNEL = prove
 (* charts (residue maps ph1, ph2 and ps1, ps2). A good class x of l whose    *)
 (* specialization has the trivial pair is sent by "push forward along al,    *)
 (* pull back along be" to a good class with TRIVIAL specialization: the      *)
-(* push forward has trivial specialization (CURVE_COVER_CHART_PUSHFORWARD_   *)
-(* TORIC of FLT/mg_cover_one_push.ml), and the pull back of such a           *)
-(* class specializes to the neutral element (CURVE_COVER_CHART_PULLBACK_     *)
-(* KERNEL). For the two degeneracy maps of a modular curve this is the       *)
-(* operator U_q + w_q on the toric part.                                     *)
+(* push forward has trivial specialization                                   *)
+(* (CURVE_COVER_CHART_PUSHFORWARD_TORIC of FLT/mg_cover_one_push.ml),        *)
+(* and the pull back of such a class specializes to the neutral element      *)
+(* (CURVE_COVER_CHART_PULLBACK_KERNEL). For the two degeneracy maps of a     *)
+(* modular curve this is the operator U_q + w_q on the toric part.           *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_COVER_CHART_PUSH_PULL_TORIC = prove

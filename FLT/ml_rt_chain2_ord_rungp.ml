@@ -31,8 +31,9 @@
 (* traces of r and the residues of the eigenform are written at the system   *)
 (* of NL 0, which is the system of the junction outside the set of primes.   *)
 (* The hypotheses of the rung at p beyond the two levels: the frame (p is in *)
-(* Smin, r is ordinary at p), the arithmetic of NL 0 (MLC3_LINE_FRAME_       *)
-(* PRIMES, MLC3_LINE_FRAME_ONCE), the primes tl i at the level NL 0 * p.     *)
+(* Smin, r is ordinary at p), the arithmetic of NL 0                         *)
+(* (MLC3_LINE_FRAME_PRIMES, MLC3_LINE_FRAME_ONCE), the primes tl i at the    *)
+(* level NL 0 * p.                                                           *)
 (*                                                                           *)
 (* No constant is defined. The file pins the numeral priorities after its    *)
 (* needs lines and restores the interface of the parser and the flag         *)
@@ -42,9 +43,10 @@
 let ml_rt_chain2_ord_rungp_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 (* mlc5_ord_vars, mlc5_ord_frame; in its closure the terms                   *)
-(* and rules of the line chain, mljd_ord_frame (FLT/                         *)
-(* ml_rt_chain_data.ml), MLC3_LINE_IN_LT, MLC3_LINE_FRAME_PRIMES,            *)
-(* MLC3_LINE_FRAME_ONCE (FLT/ml_rt_chain2_linerungs.ml).                     *)
+(* and rules of the line chain, mljd_ord_frame                               *)
+(* (FLT/ml_rt_chain_data.ml), MLC3_LINE_IN_LT,                               *)
+(* MLC3_LINE_FRAME_PRIMES, MLC3_LINE_FRAME_ONCE                              *)
+(* (FLT/ml_rt_chain2_linerungs.ml).                                          *)
 needs "FLT/ml_rt_chain2_ord.ml";;
 type_invention_error := false;;
 (* mlc5_top_levels.                                                          *)

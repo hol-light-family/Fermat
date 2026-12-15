@@ -581,7 +581,6 @@ let ADDITIVE_CHARACTER_LEVEL_STANDARD_LOCAL_CHARACTER_RATIONAL =
                    REAL_ARITH `&2 <= (x:real) ==> &0 < x`] THEN
       ASM_REAL_ARITH_TAC;
       REAL_ARITH_TAC]) in
-  (* local copies: FLT/principalseries_span.ml *)
   let PS_QP1 = prove
    (`!(K:A ring) r p k nv.
        number_field K /\ r = ring_of_integers K /\

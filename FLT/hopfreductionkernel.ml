@@ -203,8 +203,6 @@ prioritize_num();;
 (* subfields, algebraic closures of the same prime characteristic, ring      *)
 (* homomorphism counts, and the residue reduction of Hopf points (a          *)
 (* homomorphism, surjective, inertia-invariant on the kernel cosets).        *)
-(* TENSOR_RING_MAP_INJECTIVE_OF_FLAT_LEFT is the top-level form of the       *)
-(* local let TENSOR_RING_MAP_INJECTIVE_FLAT_LEFT of FLT/subalgflat.ml.       *)
 (* ------------------------------------------------------------------------- *)
 
 let FINITE_ALGEBRA_POINT_IN_VALUATION_SUBRING = prove

@@ -483,10 +483,10 @@ let TATE_MODULE_COMPONENTWISE_HOMOMORPHISM = prove
 (* 2a. The eigenplane for a module (tg,sm) over the p-adic integers with an  *)
 (* injective homomorphism ev into the base change of the period lattice of   *)
 (* Gamma0(M) whose image holds p^m times that base change, and operators opt *)
-(* that ev carries to those of the lattice: NEWFORM_EIGENPLANE_OF_PERIOD_    *)
-(* EQUIV for the base change of the lattice itself, then the transport along *)
-(* ev (PERIOD_ISOGENY_EIGENPLANE_TRANSPORT of                                *)
-(* FLT/mg_jzero_period_exchange.ml).                                         *)
+(* that ev carries to those of the lattice:                                  *)
+(* NEWFORM_EIGENPLANE_OF_PERIOD_EQUIV for the base change of the lattice     *)
+(* itself, then the transport along ev (PERIOD_ISOGENY_EIGENPLANE_TRANSPORT  *)
+(* of FLT/mg_jzero_period_exchange.ml).                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let NEWFORM_EIGENPLANE_OF_PERIOD_ISOGENY = prove

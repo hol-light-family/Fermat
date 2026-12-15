@@ -4,17 +4,16 @@
 (* it without real place (Langlands-Tunnell).                                *)
 (*                                                                           *)
 (* The main statements of this file:                                         *)
-(*   CR_ARCH_INCL_REAL, CR_ARCH_INCL_COMPLEX   GL2(R) and GL2(C) are GL2 of  *)
-(*     the infinite adeles of k and of l, as topological groups, through     *)
-(*     arch_inf_gl_incl_at and the evaluation at infinite_place_embedding;   *)
-(*   CR_ARCH_TEST_FACTOR_COMPLEX, .._COMPLEX_INV, CR_ARCH_TEST_FACTOR_REAL   *)
+(*   CR_ARCH_INCL_REAL   GL2(R) is GL2 of the infinite adeles of k, as a     *)
+(*     topological group, through arch_inf_gl_incl_at and the evaluation at  *)
+(*     infinite_place_embedding;                                             *)
+(*   CR_ARCH_TEST_FACTOR_COMPLEX                                             *)
 (*     archimedean test factors correspond to smooth compactly supported     *)
-(*     functions on GL2(C) and GL2(R) (and arch_bi_invariant to U(2));       *)
+(*     functions on GL2(C) (and arch_bi_invariant to U(2));                  *)
 (*   CR_ARCH_BASE_CHANGE   for the maps cbd_real_arch_bc k l v w kap m and   *)
 (*     some kap > 0: linearity, test factors, K-types (weight 0 for m = 0,   *)
 (*     weight -1 for m = 1), are_matching_arch for the sum, the left Casimir *)
-(*     operators (all shifts), convolution;                                  *)
-(*   CR_ARCH_MATCH_C_OVER_R   the main statement.                            *)
+(*     operators (all shifts), convolution.                                  *)
 (*                                                                           *)
 (* Route. (E1) With one infinite place the complex embeddings are {e0},      *)
 (* resp. {e1, cnj o e1}; the infinite adele ring is the real, resp. the      *)
@@ -54,7 +53,7 @@
 (* begin with CR_ARCH_, all other names of this file with CR_ADELIC_.        *)
 (*                                                                           *)
 (* Loading: cbd_real_defs.ml (the common block of the files on the place C   *)
-(* over R, archpwone.ml last), three further files of the tree, then these   *)
+(* over R), three further files of the tree, then these                      *)
 (* files; cbd_real_matching.ml comes last because it loads the chain of      *)
 (* twistedsum.ml. The loads run with type_invention_error off; the value on  *)
 (* entry is put back before the text of this file.                           *)
@@ -721,8 +720,8 @@ let CR_ARCH_INF_GL_INCL_AT_COMPLEX = prove
   ASM_REWRITE_TAC[FORALL_IN_INSERT; NOT_IN_EMPTY]);;
 
 (* ------------------------------------------------------------------------- *)
-(* E1: GL2(R) and GL2(C) are GL2 of the infinite adeles of a field with one  *)
-(* real, resp. one complex place, as topological groups.                     *)
+(* E1: GL2(R) is GL2 of the infinite adeles of a field with one real place,  *)
+(* as a topological group.                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let CR_ARCH_INCL_REAL = prove
@@ -7848,9 +7847,5 @@ let CR_ARCH_BASE_CHANGE = prove
     `psia:((B->complex)->complex)^2^2->complex`]
    CR_ARCH_BC_CONVOLUTION) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SIMP_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The main statement.                                                       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := cbd_real_adelic_saved_interface;;

@@ -6,18 +6,13 @@
 (* extends pl. A point of a over l is a ring homomorphism y of a to l with   *)
 (* y (h c) = c.                                                              *)
 (*                                                                           *)
-(* MAIN STATEMENTS.                                                          *)
+(* MAIN STATEMENT.                                                           *)
 (*  MLC3_POINT_RESIDUE: pl (y t) = pa t for every t of a.                    *)
-(*  MLC3_IMAGE_POINT_RESIDUE: the same for a point x of an epimorphic image  *)
-(*    b of a whose residue map pb is induced by pa: pl (x z) = pb z. (For    *)
-(*    the Hecke rings of modularity lifting: a point of the image ring of a  *)
-(*    local Hecke algebra reduces to its residue map.)                       *)
 (*                                                                           *)
-(* How the proofs go. For t in a take c in l with the residue of t; then     *)
+(* How the proof goes. For t in a take c in l with the residue of t; then    *)
 (* u = t - h c is no unit of a. If y u were a unit of l with inverse d, then *)
 (* 1 - u * h d would be a unit of a (its residue is that of 1) that y maps   *)
-(* to 0, which is no unit. So y u has residue 0, and y t = y u + c. For an   *)
-(* image b: x o f is a point of a (MLRLNT_POINT_REDUCTION).                  *)
+(* to 0, which is no unit. So y u has residue 0, and y t = y u + c.          *)
 (*                                                                           *)
 (* No constant is defined. The file pins the numeral priorities after its    *)
 (* needs line and restores the interface of the parser and the flag          *)
@@ -27,8 +22,9 @@
 
 let mg_point_residue_saved_tie = !type_invention_error;;
 type_invention_error := false;;
-(* MLRLNT_POINT_REDUCTION; in its closure MLRLN_HOM_IN (FLT/                 *)
-(* ml_aut_rungln.ml), RESIDUE_MAP_UNIT (FLT/artinlocal.ml).                  *)
+(* MLRLNT_POINT_REDUCTION; in its closure MLRLN_HOM_IN                       *)
+(* (FLT/ml_aut_rungln.ml), RESIDUE_MAP_UNIT                                  *)
+(* (FLT/artinlocal.ml).                                                      *)
 needs "FLT/ml_aut_rungln_tside.ml";;
 
 let mg_point_residue_saved_interface = !the_interface;;

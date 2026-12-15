@@ -261,8 +261,9 @@ let CBDM_TWISTED_CENTRALIZER_FORMS = prove
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CBDM_TWISTED_FIX_FORMS THEN
   ASM_REWRITE_TAC[]);;
 
-(* Uniqueness of twisted orbital integrals (IS_TWISTED_ORBITAL_INTEGRAL_ON_  *)
-(* UNIQUE) with the twisted centralizer in the form of are_matching_on.      *)
+(* Uniqueness of twisted orbital integrals                                   *)
+(* (IS_TWISTED_ORBITAL_INTEGRAL_ON_UNIQUE) with the twisted centralizer in   *)
+(* the form of are_matching_on.                                              *)
 
 let CBDM_TWISTED_ORBITAL_INTEGRAL_UNIQUE = prove
  (`!(G:A group) (top:A topology) (s:A->A) (d:A) (mu:A measure_space)

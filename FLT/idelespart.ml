@@ -1,10 +1,9 @@
 (* ========================================================================= *)
 (* The s-part of an idele and the s-part measure of the ideles.              *)
 (*                                                                           *)
-(* The definitions idele_part_at and s_part_measure and the two main         *)
-(* statements on them: positivity on open sets around an idele that is       *)
-(* trivial outside s, and invariance under right multiplication by such an   *)
-(* idele.                                                                    *)
+(* The definitions idele_part_at and s_part_measure and the main statement   *)
+(* on them: positivity on open sets around an idele that is trivial outside  *)
+(* s.                                                                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 12 of the 15 theorems of this file are kept.  *)
 
@@ -634,10 +633,5 @@ let UNIT_IDELES_OUTSIDE_IN_MEASURE_SETS = prove
   REWRITE_TAC[haar_measure; radon_measure] THEN REPEAT STRIP_TAC THEN
   FIRST_X_ASSUM MATCH_MP_TAC THEN MATCH_MP_TAC OPEN_IMP_BOREL_IN THEN
   ASM_SIMP_TAC[OPEN_IN_UNIT_IDELES_OUTSIDE]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Right multiplication by a unit u with components 1 outside s preserves    *)
-(* the s-part measure.                                                       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := idelespart_saved_interface;;

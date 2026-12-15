@@ -13,8 +13,7 @@
 (*                                                                           *)
 (* The predicate greenberg_wiles_bound_q states it with "<=" for "=" (and    *)
 (* the finiteness of the cohomology in degrees 0, 1 and 2): this is what a   *)
-(* count of generators reads. The textbook predicate poitou_tate_gw_q of     *)
-(* FLT/greenbergwiles.ml implies it (POITOU_TATE_GW_Q_IMP_BOUND).            *)
+(* count of generators reads.                                                *)
 (*                                                                           *)
 (* The inequality needs much less than the equality. For every family L of   *)
 (* local conditions the annihilators Lsd v of the L v under local duality    *)
@@ -53,10 +52,8 @@
 (* predicate in the same setting:                                            *)
 (* GALOIS_GROUP_UNRAMIFIED_OUTSIDE_COHOMOLOGY_FINITE.                        *)
 (*                                                                           *)
-(* POITOU_TATE_GW_Q_GLOBAL_PACKAGE (finiteness of H^i(G,M) and H^i(G,Ms),    *)
-(* i <= 2, and Tate's Euler characteristic) is restated from                 *)
-(* FLT/gsm4.ml with its proof, so that this file needs                       *)
-(* FLT/gsselmer.ml only.                                                     *)
+(* POITOU_TATE_GW_Q_GLOBAL_PACKAGE: finiteness of H^i(G,M) and H^i(G,Ms), i  *)
+(* <= 2, and Tate's Euler characteristic.                                    *)
 (*                                                                           *)
 (* The definition theorem of greenberg_wiles_bound_q binds its variables in  *)
 (* an order of its own: unfold it by rewriting, not by specialization.       *)
@@ -75,8 +72,8 @@ prioritize_num();;
 type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
-(* The predicate: the arguments of poitou_tate_gw_q, its finiteness clause,  *)
-(* and the formula of Greenberg and Wiles as an inequality.                  *)
+(* The predicate: its finiteness clause and the formula of Greenberg and     *)
+(* Wiles as an inequality.                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let greenberg_wiles_bound_q = new_definition
@@ -304,8 +301,6 @@ let MODULE_DIMENSION_PREIMAGE_PAIRING_LE = prove
     DISCH_THEN(MP_TAC o CONJUNCT2) THEN ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
-(* PERFECT_PAIRING_SELMER_COUNT of FLT/poitoutate.ml with a part of its      *)
-(* hypotheses: no perfectness.                                               *)
 (* Local spaces Xv v, Yv v with pairings pa v : Xv v -> (Yv v)^dual, the     *)
 (* pairing th of the products, th y x = sum over v of pa v (x v) (y v),      *)
 (* global spaces Hm, Hd with local maps al v, be v whose images pair to 0,   *)
@@ -620,8 +615,7 @@ let PAIRING_SELMER_DIMENSION_LE = prove
 (* ------------------------------------------------------------------------- *)
 (* Finiteness and the Euler characteristic of G_S: H^i(G_S,M) and            *)
 (* H^i(G_S,Ms) are finite for i <= 2, and Tate's global Euler                *)
-(* characteristic holds. Statement and proof as in FLT/gsm4.ml,              *)
-(* restated here so that this file does not need it.                         *)
+(* characteristic holds.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let POITOU_TATE_GW_Q_GLOBAL_PACKAGE = prove
@@ -849,8 +843,7 @@ let CARRIER_SUBGROUP_GENERATED_INVOLUTION = prove
       ASM_REWRITE_TAC[SING_SUBSET; EMPTY_SUBSET; IN_SING; NOT_IN_EMPTY]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Local finiteness without the local Euler characteristic, with the proof   *)
-(* of QBAR_DECOMPOSITION_GROUP_EULER_CHARACTERISTIC of FLT/gslocal.ml:       *)
+(* Local finiteness without the local Euler characteristic:                  *)
 (* the cohomology of a decomposition group with values in a finite module    *)
 (* over a finite field is finite in degrees 0, 1 and 2, for every residue    *)
 (* characteristic (PADIC_GALOIS_COHOMOLOGY_FINITE of                         *)

@@ -1,12 +1,8 @@
 (* ========================================================================== *)
-(* Commutation of the Hecke operators on jzero k h n, the degree-zero Picard  *)
-(* group of the function field F n = modular_function_field_bar k h n of      *)
-(* X_0(n): under the exchange property at                                    *)
-(* the roof F(n p) -> F(n p p') <- F(n p') the Hecke operators along the      *)
-(* primes p and p' commute; with the general lemma that the Hecke map on      *)
-(* degree-zero classes is a group homomorphism.                               *)
-(* Theorem:                                                                  *)
-(*   HECKE_OPERATOR_BAR_COMM_OF_HECKE_EXCHANGE_AT                            *)
+(* The Hecke operators on jzero k h n, the degree-zero Picard group of the   *)
+(* function field F n = modular_function_field_bar k h n of X_0(n): the      *)
+(* general lemma that the Hecke map on degree-zero classes is a group        *)
+(* homomorphism.                                                             *)
 (* ========================================================================== *)
 
 needs "ANT/algmisc.ml";;
@@ -176,7 +172,6 @@ needs "Multivariate/transcendentals.ml";;
 needs "Library/ringtheory.ml";;
 needs "Library/fieldtheory.ml";;
 needs "ANT/integral.ml";;
-(* Priorities and flag as modcurve_heckeexchange.ml set them at this place. *)
 type_invention_error := false;;
 needs "Library/agm.ml";;
 needs "FLT/curvepushpull.ml";;
@@ -185,7 +180,6 @@ needs "FLT/modcurve_phi.ml";;
 needs "FLT/jzerocusp.ml";;
 needs "FLT/modcurve_heckefinite.ml";;
 needs "FLT/jonehecke_opcomm.ml";;
-(* Priorities and flag as modcurve_heckeexchange.ml set them at this place. *)
 type_invention_error := true;;
 needs "FLT/jzerohecke.ml";;
 needs "FLT/curvepic0.ml";;
@@ -221,15 +215,5 @@ let HECKE_PIC0_BAR_HOMOMORPHISM = prove
   REWRITE_TAC[jzero] THEN MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
   REWRITE_TAC[FUN_EQ_THM; hecke_pic0_bar; hecke_div_bar;
               modular_function_field_bar]);;
-
-(* -------------------------------------------------------------------------- *)
-(* HECKE_OPERATOR_BAR_COMM_OF_HECKE_EXCHANGE_AT: with the exchanges at (p,    *)
-(* p') and (p', p) at the roof m = n p p' the Hecke operators along the       *)
-(* primes p and p' commute on jzero k h n. If the inputs along p or p' fail,  *)
-(* that operator is the zero map; otherwise CURVE_PIC0_CORRESPONDENCE_COMM    *)
-(* with the divisor-level commutation                                         *)
-(* HECKE_DIV_BAR_COMM_OF_HECKE_EXCHANGE_AT, whose finiteness and integrality  *)
-(* inputs come from FLT/modcurve_heckesubst.ml. Here k is any field.         *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := jzerohecke_opcomm_saved_interface;;

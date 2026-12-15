@@ -1,16 +1,3 @@
-(* ========================================================================= *)
-(* Idempotent towers from a finite quotient: for a ring r with r/(l) finite  *)
-(* and a maximal ideal p containing l, the local idempotent of p modulo (l), *)
-(* lifted through the powers of (l) and transported along a ring             *)
-(* homomorphism with dense image. General lemmas: stabilization of ideal     *)
-(* powers and finite representatives modulo an ideal with finite quotient;   *)
-(* local idempotents at a maximal ideal; lifting of idempotents through the  *)
-(* powers of a principal ideal.                                              *)
-(*                                                                           *)
-(* No new definitions, overloads or infix. Numeral priority: num, pinned     *)
-(* after the needs; real at the end; the interface is restored at the        *)
-(* end.                                                                      *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 5 theorems of this file is kept.     *)
 
 needs "ANT/ideal_arith.ml";;
@@ -55,15 +42,6 @@ let FINITE_QUOTIENT_REPRESENTATIVES = prove
       MP_TAC(ISPECL [`r:A ring`; `i:A->bool`; `x:A`; `z:A`] RING_COSET_EQ) THEN
       ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
       DISCH_THEN(SUBST1_TAC o SYM) THEN ASM_REWRITE_TAC[]]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* FINITE_QUOTIENT_MAXIMAL_IDEMPOTENT_TOWER: for a ring r with r/(l) finite, *)
-(* a maximal ideal p containing l and a ring                                 *)
-(* homomorphism h from s to r whose image is dense modulo every (l^m), there *)
-(* is a sequence e in s with h(e m) idempotent modulo (l^m), h(e (m + 1))    *)
-(* congruent to h(e m) modulo (l^m), 1 - h(e m) in p, h(e m) in every other  *)
-(* maximal ideal containing l, and h(e m) p^N inside (l^m) for some N.       *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 

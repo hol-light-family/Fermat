@@ -12,24 +12,21 @@
 (*   repartitions (dual_module of curve_adele_space) vanishing on A(D) and   *)
 (*   on the constant families RESTRICTION {w | curve_place (k,l) h w} (\w.   *)
 (*   x).                                                                     *)
-(* The 23 theorems whose statements contain the two definitions written out  *)
-(* are named NAME_EXPLICIT, and the same names state them through the        *)
-(* constants in the last two sections, with CURVE_GENUS_TRANSPORT            *)
+(* The 19 theorems whose statements contain the two definitions written out  *)
+(* are named NAME_EXPLICIT, and the same names state seven of them through   *)
+(* the constants in the last two sections, with CURVE_GENUS_TRANSPORT        *)
 (* (curvetransport.ml's CURVE_SPECIALITY_INDEX_TRANSPORT is its written-out  *)
 (* form) and bridges to the genus of curvegenus.ml:                          *)
-(* CURVE_GENUS_SPECIALITY_REACHED, _REACHED, _CURVE, _RATFUNC (k(x) has      *)
-(* genus 0 over any field) and _RIEMANN_ROCH (with the divisor W of a        *)
-(* nonzero Weil differential: RR, deg W = 2g - 2, ell W = g).                *)
+(* CURVE_GENUS_SPECIALITY_REACHED, _REACHED, _CURVE, _RATFUNC                *)
+(* (k(x) has genus 0 over any field) and _RIEMANN_ROCH (with the divisor W   *)
+(* of a nonzero Weil differential: RR, deg W = 2g - 2, ell W = g).           *)
 (*                                                                           *)
-(* Omega(D) is the annihilator of A(D) + K (CURVE_WEIL_SPACE_ANNIHILATOR),   *)
-(* so it is the dual of A/(A(D) + K): finite once the genus is reached, of   *)
-(* dimension i(D) (CURVE_WEIL_SPACE_FINITE, _DIMENSION; in any dimension     *)
-(* with the finrank convention, CURVE_SPECIALITY_INDEX_WEIL_SPACE), antitone *)
-(* in D, and a module over l: x om (om after multiplication by x on the      *)
-(* repartitions) is in Omega(D + (x)) (CURVE_WEIL_SPACE_SMUL) and faithful.  *)
-(* A repartition annihilated by Omega(D - T) is in A(D - T) + K              *)
-(* (CURVE_WEIL_APPROXIMATION, by a separating linear form,                   *)
-(* DUAL_MODULE_SEPARATION).                                                  *)
+(* Omega(D) is the annihilator of A(D) + K, so it is the dual of A/(A(D) +   *)
+(* K): finite once the genus is reached, of dimension i(D)                   *)
+(* (CURVE_WEIL_SPACE_DIMENSION; in any dimension with the finrank            *)
+(* convention), antitone in D, and a module over l: x om (om after           *)
+(* multiplication by x on the repartitions) is in Omega(D + (x)) and         *)
+(* faithful.                                                                 *)
 (*                                                                           *)
 (* Rank one (CURVE_WEIL_RANK_ONE, Stichtenoth 1.5.9): two nonzero Weil       *)
 (* differentials differ by a unique function. A nonzero om has a largest     *)
@@ -37,17 +34,11 @@
 (* an isomorphism L(W - D) -> Omega(D), so i(D) = ell(W - D)                 *)
 (* (CURVE_SPECIALITY_INDEX_WEIL_DIVISOR), and Riemann-Roch holds with kc = W *)
 (* and g = curve_genus (CURVE_RIEMANN_ROCH_EXISTS, CURVE_RR_GENUS_ALGCLOSED, *)
-(* CURVE_GENUS_RIEMANN_ROCH); g is unique (CURVE_RR_GENUS_UNIQUE), and       *)
-(* ell(D) = deg D + 1 - g in degree >= 2g - 1                                *)
-(* (CURVE_ELL_LARGE_DEGREE_ALGCLOSED). The genus theorems: strong            *)
-(* approximation (CURVE_STRONG_APPROXIMATION), exact values with the L(D)    *)
-(* conditions on a set s of places (CURVE_LSPACE_ON_EXACT_VALUE), a function *)
-(* with a pole at one place only (CURVE_POLE_ONLY_AT_PERFECT), the multiples *)
-(* of a pole divisor (CURVE_ELL_POLE_MULTIPLES_ALGCLOSED), Riemann's         *)
-(* inequality for curves of finite type (CURVE_RIEMANN_INEQUALITY_EXISTS),   *)
-(* k(x) has genus 0 and Riemann-Roch with -2 infinity over any k             *)
-(* (RATFUNC_GENUS_ZERO, CURVE_GENUS_RATFUNC, RATFUNC_RIEMANN_ROCH), and two  *)
-(* section theorems under Riemann-Roch.                                      *)
+(* CURVE_GENUS_RIEMANN_ROCH); g is unique, and ell(D) = deg D + 1 - g in     *)
+(* degree >= 2g - 1 (CURVE_ELL_LARGE_DEGREE_ALGCLOSED). The genus theorems:  *)
+(* strong approximation (CURVE_STRONG_APPROXIMATION), a function with a pole *)
+(* at one place only (CURVE_POLE_ONLY_AT_PERFECT), the multiples of a pole   *)
+(* divisor, and k(x) has genus 0 over any k (CURVE_GENUS_RATFUNC).           *)
 (*                                                                           *)
 (* x om is RESTRICTION (group_carrier(FST(curve_adele_space (k,l) h))) (\a.  *)
 (* om(RESTRICTION {w | curve_place (k,l) h w} (\w. ring_mul l x (a w)))); om *)
@@ -85,7 +76,7 @@ let curve_weil_space = new_definition
                       ring_0 k)}`;;
 
 (* ------------------------------------------------------------------------- *)
-(* Linear algebra over a field: annihilators and separation                  *)
+(* Linear algebra over a field: annihilators                                 *)
 (* ------------------------------------------------------------------------- *)
 
 (* A linear form vanishes on the span of s iff it vanishes on s              *)
@@ -464,7 +455,6 @@ let CURVE_REPARTITION_SMUL_HOMOMORPHISM = prove
 (* The Weil space as an annihilator                                          *)
 (* ------------------------------------------------------------------------- *)
 
-(* Written-out form of CURVE_WEIL_SPACE_ANNIHILATOR:                         *)
 (* The Weil space of d is the annihilator of the span of A(d) and the        *)
 (* constant families                                                         *)
 let CURVE_WEIL_SPACE_ANNIHILATOR_EXPLICIT = prove
@@ -514,7 +504,6 @@ let CURVE_WEIL_SPACE_ANNIHILATOR_EXPLICIT = prove
   REWRITE_TAC[IN_UNION; IN_IMAGE] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[SUBSET]) THEN ASM_SMT_TAC[]);;
 
-(* Written-out form of CURVE_WEIL_SPACE_QUOTIENT:                            *)
 (* Omega(d) is the dual of A/(A(d) + K): finitely generated of dimension     *)
 (* i(d) when that quotient is                                                *)
 let CURVE_WEIL_SPACE_QUOTIENT_EXPLICIT = prove
@@ -618,7 +607,6 @@ let CURVE_WEIL_SPACE_SUBMODULE_EXPLICIT = prove
     MODULE_SPAN_SUBSET) THEN
   ASM_SIMP_TAC[PAIR; CURVE_ADELE_SPACE_MODULE]);;
 
-(* Written-out form of CURVE_WEIL_SPACE_ANTITONE:                            *)
 (* Antitone in the divisor                                                   *)
 let CURVE_WEIL_SPACE_ANTITONE_EXPLICIT = prove
  (`!k l (h:A->B) d e.
@@ -647,7 +635,6 @@ let CURVE_WEIL_SPACE_ANTITONE_EXPLICIT = prove
     MATCH_MP CURVE_ADELE_BDD_MONO) THEN
   REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN ASM_SMT_TAC[]);;
 
-(* Written-out form of CURVE_WEIL_SPACE_SMUL:                                *)
 (* Multiplication by x maps Omega(d) into Omega(d + (x))                     *)
 let CURVE_WEIL_SPACE_SMUL_EXPLICIT = prove
  (`!k l (h:A->B) x dx d om.
@@ -810,7 +797,6 @@ let CURVE_WEIL_SPACE_SMUL_FAITHFUL = prove
   ASM_SIMP_TAC[RING_MUL_ASSOC; RING_INV; RING_MUL_RINV; RING_MUL_LID;
                FIELD_UNIT]);;
 
-(* Written-out form of CURVE_WEIL_SPACE_FINITE                               *)
 let CURVE_WEIL_SPACE_FINITE_EXPLICIT = prove
  (`!k l (h:A->B) g d0 d.
         field_extension (k,l) h /\ curve_over (k,l) h /\
@@ -1558,7 +1544,6 @@ let CURVE_ADELE_MUL_HOMOMORPHISM = prove
 (* The index of speciality as the dimension of the Weil space                *)
 (* ------------------------------------------------------------------------- *)
 
-(* Written-out form of CURVE_SPECIALITY_INDEX_WEIL_SPACE:                    *)
 (* Omega(D) is the annihilator of A(D) + K                                   *)
 (* i(D) is the dimension of Omega(D) (finrank convention), in general        *)
 let CURVE_SPECIALITY_INDEX_WEIL_SPACE_EXPLICIT = prove
@@ -1879,7 +1864,6 @@ let CURVE_WEIL_SMUL_INJECTIVE = prove
   DISCH_THEN(MP_TAC o C AP_THM `a:(B->bool)->B`) THEN
   ASM_SIMP_TAC[RESTRICTION; DUAL_MODULE_APPLY]);;
 
-(* Written-out form of CURVE_WEIL_SMUL_LSPACE:                               *)
 (* x om is in Omega(D) for om in Omega(E) and x in L(E - D)                  *)
 let CURVE_WEIL_SMUL_LSPACE_EXPLICIT = prove
  (`!k l (h:A->B) om e d x.
@@ -1966,7 +1950,6 @@ let CURVE_WEIL_SMUL_LSPACE_EXPLICIT = prove
 (* The divisor of a Weil differential                                        *)
 (* ------------------------------------------------------------------------- *)
 
-(* Written-out form of CURVE_WEIL_DOUBLE_DIMENSION:                          *)
 (* If mu is not a multiple of om: ell(E1 - D) + ell(E2 - D) <= dim Omega(D)  *)
 let CURVE_WEIL_DOUBLE_DIMENSION_EXPLICIT = prove
  (`!k l (h:A->B) om mu ea eb d.
@@ -2302,7 +2285,6 @@ let CURVE_WEIL_DOUBLE_DIMENSION_EXPLICIT = prove
       ASM_SIMP_TAC[CURVE_WEIL_SMUL_MUL; RING_INV; RING_NEG] THEN
       ASM_SIMP_TAC[FIELD_MUL_RINV; CURVE_WEIL_SMUL_1]]);;
 
-(* Written-out form of CURVE_WEIL_SPACE_MAX:                                 *)
 (* om in Omega(E1) and Omega(E2) is in Omega(max(E1,E2))                     *)
 let CURVE_WEIL_SPACE_MAX_EXPLICIT = prove
  (`!k l (h:A->B) om ea eb e.
@@ -2439,7 +2421,6 @@ let CURVE_WEIL_SPACE_MAX_EXPLICIT = prove
     ALL_TAC] THEN
   MATCH_MP_TAC RING_ADD_LZERO THEN REWRITE_TAC[RING_0]);;
 
-(* Written-out form of CURVE_WEIL_DEGREE_BOUND:                              *)
 (* A nonzero om in Omega(E) forces deg E < deg D0 + g                        *)
 let CURVE_WEIL_DEGREE_BOUND_EXPLICIT = prove
  (`!k l (h:A->B) g d0 om e.
@@ -3535,7 +3516,6 @@ let CURVE_RIEMANN_ROCH_EXISTS = prove
     CURVE_SPECIALITY_INDEX_REACHED) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o CONJUNCT2) THEN INT_ARITH_TAC);;
 
-(* Written-out form of CURVE_RR_GENUS_UNIQUE                                 *)
 let CURVE_RR_GENUS_UNIQUE_EXPLICIT = prove
  (`!k l (h:A->B) kc g.
         perfect_field k /\ finitely_generated_extension (k,l) h /\
@@ -4110,7 +4090,6 @@ let CURVE_POLE_ONLY_AT_PERFECT = prove
     MAP_EVERY EXISTS_TAC [`k:A ring`; `l:B ring`; `h:A->B`] THEN
     ASM_SIMP_TAC[]]);;
 
-(* Written-out form of CURVE_ELL_POLE_MULTIPLES_ALGCLOSED                    *)
 let CURVE_ELL_POLE_MULTIPLES_ALGCLOSED_EXPLICIT = prove
  (`!k l (h:A->B) x b.
         algebraically_closed_field k /\ field_extension (k,l) h /\
@@ -4566,10 +4545,6 @@ let RATFUNC_LSPACE_DIMENSION = prove
   EXISTS_TAC `ratfunc_place_infty (k:A ring)` THEN
   ASM_SIMP_TAC[CURVE_PLACE_RATFUNC_PLACE_INFTY; RATFUNC_PLACE_DEGREE_INFTY;
                RATFUNC_FIELD_EXTENSION]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Sections of L(D) under Riemann-Roch                                       *)
-(* ------------------------------------------------------------------------- *)
 
 (* Written-out form of CURVE_RR_GENUS_ALGCLOSED:                             *)
 (* Riemann-Roch with the genus i(0), and the constants, over an              *)

@@ -13,9 +13,8 @@
 (* VALUATION_SUBRING_FUNDAMENTAL_IDENTITY), the sum of e deg w is [l':l] deg *)
 (* v (CURVE_FUNDAMENTAL_IDENTITY_DEGREE), the places over v correspond to    *)
 (* the maximal ideals of the integral closure, a Dedekind domain             *)
-(* (CURVE_PLACE_CENTRE, _CENTRE_EXISTS, _CENTRE_INJ), and e, f and ord are   *)
-(* those of the centre (CURVE_RAMIFICATION_INDEX_CENTRE,                     *)
-(* CURVE_INERTIA_DEGREE_CENTRE, CURVE_ORD_CENTRE). For a Galois extension    *)
+(* (CURVE_PLACE_CENTRE, _CENTRE_EXISTS, _CENTRE_INJ), and ord is that of the *)
+(* centre (CURVE_ORD_CENTRE). For a Galois extension                         *)
 (* the Galois group is transitive on the places over v                       *)
 (* (CURVE_PLACE_GALOIS_TRANSITIVE), so they share e and f.                   *)
 (* ========================================================================= *)
@@ -797,7 +796,7 @@ let CURVE_PLACE_CENTRE_INJ = prove
    [ASM_REWRITE_TAC[IN_ELIM_THM]; DISCH_THEN(fun th -> REWRITE_TAC[th])]);;
 
 (* ------------------------------------------------------------------------- *)
-(* e, f and ord at the centre.                                               *)
+(* ord at the centre.                                                        *)
 (* ------------------------------------------------------------------------- *)
 
 (* w is the ring of the valuation of the integral closure at the centre      *)

@@ -1,10 +1,3 @@
-(* ========================================================================= *)
-(* Point counts of Hopf algebras over Z: for a commutative Hopf algebra s    *)
-(* over Z that is torsion-free, finitely generated and integral over Z up to *)
-(* integer multiples, if every point in an algebraically closed field of     *)
-(* characteristic zero is killed by 2^m, then for every field k the k-points *)
-(* form a finite group of order a power of 2.                                *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 9 theorems of this file is kept.     *)
 
 needs "Library/integer.ml";;
@@ -51,10 +44,5 @@ let RATIONAL_FIELD_HOMOMORPHISM_CHAR_0_EXISTS = prove
     FIRST_ASSUM(MP_TAC o SPEC `n:int` o
       MATCH_MP RING_HOMOMORPHISM_RING_OF_INT) THEN
     ASM_REWRITE_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Elements killed by all points in an algebraically closed                  *)
-(* field of characteristic zero are nilpotent.                               *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := hopfpointcount_saved_interface;;

@@ -8,11 +8,10 @@
 (* subfield_generated real_ring {}.                                          *)
 (*                                                                           *)
 (* PART 1, GENERAL LEMMAS.                                                   *)
-(*   GALOIS_GROUP_ISOMORPHIC_BASE, EXTENSION_ISOMORPHIC_BASE,                *)
-(*     RESIDUE_DEGREE_ISOMORPHIC_BASE: the                                   *)
-(*     Galois group, the degree, finiteness, the Galois property and the     *)
-(*     residue degree of (k',l) (h o j) for an isomorphism j of k' onto k    *)
-(*     are those of (k,l) h (from the library's _EQ_IMAGE theorems)          *)
+(*   GALOIS_GROUP_ISOMORPHIC_BASE, EXTENSION_ISOMORPHIC_BASE: the Galois     *)
+(*     group, the degree, finiteness and the Galois property of (k',l)       *)
+(*     (h o j) for an isomorphism j of k' onto k are those of (k,l) h (from  *)
+(*     the library's _EQ_IMAGE theorems)                                     *)
 (*   PRIME_SUBFIELD_RATIONAL_ISOMORPHISM: the                                *)
 (*     rationals map isomorphically onto the prime subfield of a field of    *)
 (*     characteristic 0                                                      *)
@@ -27,7 +26,7 @@
 (*     the square of an element of determinant 2 of GL2(Z/3) lies in the     *)
 (*     quaternion group                                                      *)
 (*                                                                           *)
-(* PART 2, GENERAL STATEMENTS OF FLT.                                        *)
+(* PART 2, GENERAL STATEMENTS.                                               *)
 (*   ARCH_ALGEBRA_EMBEDDING_EXISTS: a ring homomorphism of l                 *)
 (*     into the infinite adeles of k over k exists when k has no real place  *)
 (*   HECKE_CHARACTER_TRANSPORT_UNIFORMIZER,                                  *)
@@ -394,7 +393,7 @@ let GL2_MOD_3_DET_2_SQUARE_QUATERNION = prove
   RING_MAT2_MOD_3_TAC);;
 
 (* ========================================================================= *)
-(* PART 2. GENERAL STATEMENTS OF FLT.                                        *)
+(* PART 2. GENERAL STATEMENTS.                                               *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)

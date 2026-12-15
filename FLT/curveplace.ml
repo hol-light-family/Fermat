@@ -4,8 +4,7 @@
 (*                                                                           *)
 (* For fields k, l and h : k -> l, a place of l over k is a set w with       *)
 (* curve_place (k,l) h w: a valuation subring of l containing h(k), not      *)
-(* all of l, and a DVR (for such a subring that is the same as a PID,        *)
-(* CURVE_PLACE_PID). Its valuation curve_ord l w x is &0 at ring_0 l and     *)
+(* all of l, and a DVR. Its valuation curve_ord l w x is &0 at ring_0 l and  *)
 (* elsewhere dedekind_valuation of the DVR at its maximal ideal              *)
 (* (CURVE_ORD_DEDEKIND_VALUATION gives it at any maximal ideal).             *)
 (*                                                                           *)
@@ -17,10 +16,6 @@
 (*   (CURVE_ORD_SURJECTIVE, CURVE_ORD_EQ_1, CURVE_ORD_UNIT_MUL_POW);         *)
 (* - constants and elements algebraic over k have ord 0 (CURVE_ORD_CONST;    *)
 (*   CURVE_ORD_ALGEBRAIC);                                                   *)
-(* - for a set of Z-valued valuations of l, trivial on k, with residue       *)
-(*   fields k, finitely many poles of each element and the elements with     *)
-(*   no pole the constants: each nonconstant f is transcendental over k      *)
-(*   and l is finite over k(f) (CURVE_VALUATIONS_TRANSCENDENTAL_FINITE);     *)
 (* - a Z-valued valuation with the same valuation ring and a value 1 is      *)
 (*   ord (CURVE_ORD_UNIQUE); distinct places are incomparable                *)
 (*   (CURVE_PLACE_SUBSET_EQ);                                                *)
@@ -33,7 +28,7 @@
 (* - the places of a Dedekind ring at its nonzero primes, their ord, and     *)
 (*   the centre of a place containing the ring (CURVE_PLACE_DEDEKIND;        *)
 (*   CURVE_ORD_DEDEKIND;                                                     *)
-(*   CURVE_PLACE_DEDEKIND_CENTRE; CURVE_PLACE_DEDEKIND_EQ);                  *)
+(*   CURVE_PLACE_DEDEKIND_CENTRE);                                           *)
 (* - the place of an order map (CURVE_PLACE_ORDER_MAP);                      *)
 (* - for finitely many pairwise incomparable valuation subrings w i of a     *)
 (*   field and a i IN w i, some z in every w i with z - a i a nonunit of     *)
@@ -51,8 +46,7 @@ needs "FLT/valuationext.ml";;
 (* ------------------------------------------------------------------------- *)
 
 (* A valuation subring of l containing h(k), not all of l, and a DVR (PID,   *)
-(* local, not a field), which for such a subring is the same as a PID        *)
-(* (CURVE_PLACE_PID).                                                        *)
+(* local, not a field).                                                      *)
 let curve_place = new_definition
  `curve_place (k:A ring,l:B ring) (h:A->B) (w:B->bool) <=>
         valuation_subring l w /\

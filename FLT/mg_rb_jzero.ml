@@ -253,9 +253,7 @@ let QBAR_SETTING_RATIONAL_FACTS = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The classes of J_0(N) killed by n are finitely many, by                   *)
-(* CURVE_PIC0_TORSION_FINITE for the function field of X_0(N) over k (as in  *)
-(* the proof of JZERO_EXISTS_FINITE_DIMENSIONAL_SMUL_EQ_SELF_OF_TORSION of   *)
-(* FLT/jzerotorsionfixed.ml).                                                *)
+(* CURVE_PIC0_TORSION_FINITE for the function field of X_0(N) over k.        *)
 (* ------------------------------------------------------------------------- *)
 
 let JZERO_TORSION_FINITE = prove
@@ -340,9 +338,9 @@ let JZERO_GALOIS_GROUP_MODULE = prove
 (* ------------------------------------------------------------------------- *)
 (* The torsion of J_0(N) at a set m of elements of hecke_alg that holds p is *)
 (* fixed by the automorphisms of k that fix a finite Galois subfield: the    *)
-(* torsion is finite, so MTORSION_GALOIS_REP_JZERO_FINITE_LEVEL (FLT/        *)
-(* jzeromtorsionlevel.ml) gives a finite set of elements of k, which lies in *)
-(* a finite Galois subfield.                                                 *)
+(* torsion is finite, so MTORSION_GALOIS_REP_JZERO_FINITE_LEVEL              *)
+(* (FLT/jzeromtorsionlevel.ml) gives a finite set of elements of k,          *)
+(* which lies in a finite Galois subfield.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let JZERO_HECKE_TORSION_FINITE_LEVEL = prove

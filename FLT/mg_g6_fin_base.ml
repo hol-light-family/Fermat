@@ -385,9 +385,6 @@ let QEXP_FIELD_FINITE_LEVEL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Section 3. The function field of X_1(M) over a field of characteristic q. *)
-(* The two lemmas on the rationals that are integral at p are the local      *)
-(* lemmas ZM_PINT_VAL and ZM_RED_HOM of FLT/modcurve_gaussresiduezmod        *)
-(* .ml (proofs unchanged).                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 prioritize_int();;

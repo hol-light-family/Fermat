@@ -25,12 +25,12 @@
 (*   FLT/mg_ip_joins.ml       MG_IP_ALGEBRAIC_RATIONAL                       *)
 (*   FLT/mg_x0two_genus.ml    X0_FUNCTION_FIELD_TWO_RESIDUE_GENUS_ZERO       *)
 (*   FLT/mg_ip_exists.ml      MG_IP_INSTANCE_EXISTS                          *)
-(* One more line stands for the order only (FLT/                             *)
-(* modcurve_phitwoeval.ml), and the numeral priorities are set before it and *)
-(* before the line after it, so that every file is read under the priorities *)
-(* of a fresh load of the line that brings it. The file pins the numeral     *)
-(* priorities after its needs lines and restores the interface and the type  *)
-(* invention flag at its end.                                                *)
+(* One more line stands for the order only                                   *)
+(* (FLT/modcurve_phitwoeval.ml), and the numeral priorities are set          *)
+(* before it and before the line after it, so that every file is read under  *)
+(* the priorities of a fresh load of the line that brings it. The file pins  *)
+(* the numeral priorities after its needs lines and restores the interface   *)
+(* and the type invention flag at its end.                                   *)
 (* ========================================================================= *)
 
 let mg_ip_gp_saved_tie = !type_invention_error;;

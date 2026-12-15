@@ -9,8 +9,8 @@
 (*   projective addition laws at two unimodular solutions generate the unit  *)
 (*   ideal (EC_PADD_UNIT_IDEAL)                                              *)
 (*                                                                           *)
-(* FLT/galrepindex2.ml is loaded with the constants V, Z, PI and FV of       *)
-(* arithlib.ml hidden, if they exist, and type_invention_error off; both are *)
+(* FLT/galrepindex2.ml is loaded with the constants V, Z, PI and FV hidden,  *)
+(* if they exist, and type_invention_error off; both are                     *)
 (* restored.                                                                 *)
 (* ========================================================================= *)
 

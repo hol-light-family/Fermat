@@ -11,8 +11,6 @@
 (* Theorems, in file order:                                                  *)
 (*   CURVE_PERIOD_LATTICE_SUBSET                                             *)
 (*   CURVE_PERIOD_LATTICE_LOOP                                               *)
-(*   CURVE_ABEL_JACOBI_VEC_0                                                 *)
-(*     sanity theorem (n = 0)                                                *)
 (*   CURVE_ABEL_JACOBI_DIV_0                                                 *)
 (*     sanity theorem (the zero divisor)                                     *)
 (*   COMPLEX_VECTOR_REAL_SPAN_FUNCTIONAL                                     *)
@@ -22,11 +20,8 @@
 (*   CURVE_PATH_INTEGRAL_REVERSE                                             *)
 (*   CURVE_PERIODS_RE_ZERO_COEFFS                                            *)
 (*   CURVE_PERIOD_LATTICE_REAL_SPAN                                          *)
-(*   CURVE_PERIOD_LATTICE_REAL_SPAN_EXPLICIT                                 *)
-(*     an explicit form of CURVE_PERIOD_LATTICE_REAL_SPAN                    *)
 (*   CURVE_ABEL_JACOBI_VEC_LOCAL                                             *)
 (*   CURVE_ABEL_JACOBI_VEC_LOCAL_RESTRICT                                    *)
-(*   CURVE_ABEL_JACOBI_DIV_LOCAL_OPEN                                        *)
 (*   CONTINUOUS_ON_SPHERE_EVENTUALLY_NE                                      *)
 (*   CURVE_CHART_CIRCLEPATH_ORDER_SUM                                        *)
 (*   CURVE_COMPLEX_CHARTS_EVAL_LOCALLY_BOUNDED                               *)
@@ -4778,8 +4773,8 @@ let CURVE_ABEL_JACOBI_VEC_LOCAL_RESTRICT =
         th)) []) THEN ASM_REWRITE_TAC[]]);;
 
 (* CURVE_ABEL_JACOBI_DIV_LINEAR: the divisor sums are additive (top-level    *)
-(* helper; it replaces the local lets n2c_fraglin of                         *)
-(* CURVE_ABEL_JACOBI_DIV_LOCAL_OPEN and CURVE_ABEL_JACOBI_DIV_SURJECTIVE).   *)
+(* helper; it replaces the local let n2c_fraglin of                          *)
+(* CURVE_ABEL_JACOBI_DIV_SURJECTIVE).                                        *)
 let CURVE_ABEL_JACOBI_DIV_LINEAR = prove
  (`!(f:A->complex) L.
      (!d. L d = vsum (frag_support d) (\v. Cx(real_of_int(dest_frag d v)) * f
@@ -5456,8 +5451,6 @@ let CURVE_COMPLEX_CHARTS_ZERO_LOCAL_DATA = prove
 (* place where f is regular the read differential of b i is read (g i) times *)
 (* the derivative of read f.                                                 *)
 let CURVE_READ_DIFFERENTIAL_COEFF_KAHLER_D =
-  (* KAHLER_D_SUB_CONST is a copy of the theorem of that name in             *)
-  (* FLT/curvetracedual.ml, which is not in this file's closure.             *)
   let KAHLER_D_SUB_CONST = prove
    (`!k l (h:A->B) f c.
           field_extension (k,l) h /\ f IN ring_carrier l /\ c IN ring_carrier k

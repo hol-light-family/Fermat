@@ -22,11 +22,10 @@
 (*   The images of OE under res and under res o sg are the fields kf(j) and  *)
 (*   kf(j^p) (j the j-invariant over kf); the image of ws under res o sg is  *)
 (*   that of W0 under res; [kf(j) : kf(j^p)] = p.                            *)
-(*   VERTICAL_VALUATIONS_X1_MUL_OF_DEGREES   if [fb : E] <= (p^2 - 1) d and  *)
-(*       (p - 1) d <= [res W0 : kf(j)] and ws <> W0, then every vertical     *)
-(*       valuation of fb is W0 or ws, a uniformizer of wa generates the      *)
-(*       nonunits of both, [res W0 : kf(j)] = (p - 1) d and                  *)
-(*       [fb : E] = (p^2 - 1) d.                                             *)
+(*   If [fb : E] <= (p^2 - 1) d and (p - 1) d <= [res W0 : kf(j)] and        *)
+(*   ws <> W0, then every vertical valuation of fb is W0 or ws, a            *)
+(*   uniformizer of wa generates the nonunits of both,                       *)
+(*   [res W0 : kf(j)] = (p - 1) d and [fb : E] = (p^2 - 1) d.                *)
 (*                                                                           *)
 (* The count is by the two theorems on primes over a discrete valuation ring *)
 (* (FLT/valuationtr3.ml, FLT/valuationtr4.ml).                               *)
@@ -68,7 +67,7 @@ type_invention_error := true;;
 (* ------------------------------------------------------------------------- *)
 
 (* A subring R of a field E whose field of fractions is E generates E as a
-   field (the local lemma of FLT/valuationtr5.ml). *)
+   field. *)
 let FIELD_OF_FRACTIONS_SUBFIELD_GENERATED_EQ = prove
  (`!(E:B ring) (R:B->bool).
      field E /\ R subring_of E /\ field_of_fractions (subring_generated E
@@ -115,8 +114,7 @@ let FIELD_OF_FRACTIONS_SUBFIELD_GENERATED_EQ = prove
     ASM_SIMP_TAC[]]);;
 
 (* The integral closure of a discrete valuation ring in a finite separable
-   extension of its field of fractions (the local lemma of
-   FLT/valuationtr5.ml). *)
+   extension of its field of fractions. *)
 let DVR_INTEGRAL_CLOSURE_SEPARABLE = prove
  (`!(O:A ring) (E:C ring) (L:B ring) (g:A->C) (j:C->B).
      DVR O /\ field E /\ field L /\ field_of_fractions (O,E) g /\

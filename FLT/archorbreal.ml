@@ -1,12 +1,7 @@
 (* ========================================================================= *)
 (* Change of variables for the orbital-integral charts of GL_2(R): the split *)
-(* product                                                                   *)
-(* chart (a1,a2,th,x) and the elliptic product charts (r,th,y,x) push their  *)
-(* densities forward to Lebesgue measure on the open sets of 2 x 2 real      *)
-(* matrices (flattened to real^4: m00, m01, m10, m11) that they cover, up to *)
-(* a null set; general tools: derivative rules in lift form (DIFF_LIFT_TAC)  *)
-(* and CHART_PUSHFORWARD_DENSITY_BOREL_EQ (injective C^1 charts with a       *)
-(* positive continuous Jacobian density).                                    *)
+(* product chart (a1,a2,th,x) and the elliptic product charts (r,th,y,x);    *)
+(* general tools: derivative rules in lift form (DIFF_LIFT_TAC).             *)
 (* ========================================================================= *)
 (* Pruned for this repository: 18 of the 22 theorems of this file are kept.  *)
 
@@ -327,13 +322,6 @@ let SPLIT_PRODUCT_REAL4_IMAGE = prove
   REPEAT CONJ_TAC THEN
   REPEAT(POP_ASSUM MP_TAC) THEN CONV_TAC REAL_FIELD);;
 
-(* ------------------------------------------------------------------------- *)
-(* The pushforward of abs(a1 * a2) da1 da2 dth dx (a1 * a2 <> 0, 0 <         *)
-(* th < pi) along (a1,a2,th,x) |-> UT(a1,a2,a1 x) * rotation(th)^-1 is       *)
-(* Lebesgue measure on {det <> 0, m10 <> 0}, on the Borel sets (sets,        *)
-(* finiteness and values).                                                   *)
-(* ------------------------------------------------------------------------- *)
-
 let ELLIPTIC_PRODUCT_REAL4_HAS_DERIVATIVE = prove
  (`!p:real^4.
      ~(p$3 = &0)
@@ -540,13 +528,6 @@ let ELLIPTIC_PRODUCT_REAL4_IMAGE = prove
   UNDISCH_TAC `&0 < (d:real)` THEN UNDISCH_TAC `&0 < (rho:real)` THEN
   CONV_TAC REAL_FIELD);;
 
-(* ------------------------------------------------------------------------- *)
-(* The pushforward of r^3 / y^4 dr dth dy dx (r > 0, y > 0, 0 < th < 2 pi)   *)
-(* along (r,th,y,x) |-> r [cos th, sin th; -sin th, cos th] [y x; 0 1]^-1 is *)
-(* Lebesgue measure on {det > 0}, on the                                     *)
-(* Borel sets (sets, finiteness and values).                                 *)
-(* ------------------------------------------------------------------------- *)
-
 let ELLIPTIC_PRODUCT_NEG_REAL4_HAS_DERIVATIVE = prove
  (`!p:real^4.
      ~(p$3 = &0)
@@ -732,10 +713,5 @@ let ELLIPTIC_PRODUCT_NEG_REAL4_IMAGE = prove
   UNDISCH_TAC `rho pow 2 = (y:real^4)$1 pow 2 + y$3 pow 2` THEN
   UNDISCH_TAC `&0 < (d:real)` THEN UNDISCH_TAC `&0 < (rho:real)` THEN
   CONV_TAC REAL_FIELD);;
-
-(* ------------------------------------------------------------------------- *)
-(* The same with [y x; 0 1] diag(1,-1) in place of [y x; 0 1]: the           *)
-(* pushforward is Lebesgue measure on {det < 0}, on the Borel sets.          *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := archorbreal_saved_interface;;

@@ -137,7 +137,7 @@ the Tate curve.
 
 **Size.** `Elliptic/freypkg.ml` (1,146 lines) and `Elliptic/ecmultred.ml` (9,094 lines) on
 top of the elliptic curve library `Elliptic/`; the top files `FLT/fermat_reduction_sqf.ml`
-(499 lines), `FLT/fermat_reduction.ml` and `FLT/frey_notions_bridges.ml`; the two files of
+(498 lines), `FLT/fermat_reduction.ml` and `FLT/frey_notions_bridges.ml`; the two files of
 notions (133 lines).
 
 ## 3. Modularity of the semistable curve, and the switch between 3 and 5
@@ -346,9 +346,9 @@ the frame (a form over `K6`, two cyclic descents, a form of weight one, weight t
 Of the 279 files of the six steps, 8 were written against the Lean proof; of the 157
 files of the analysis on the adeles under them, 105 were.
 
-**Size.** 436 files of `FLT/` with 1,037,000 lines: the adelic analysis under the steps 2
-and 3 (measures on the adeles, Fourier analysis, the local groups: 157 files, 317,000
-lines), the theta series (28 files, 69,000), the descents (179 files, 532,000), the steps 1,
+**Size.** 436 files of `FLT/` with 1,035,000 lines: the adelic analysis under the steps 2
+and 3 (measures on the adeles, Fourier analysis, the local groups: 157 files, 315,000
+lines), the theta series (28 files, 69,000), the descents (179 files, 531,000), the steps 1,
 4 and 5 (49 files, 83,000) and the types of step 6 (23 files, 37,000). The theorem reaches
 2.34 million lines of definitions and proofs in all, with the libraries and section 6; 1.09
 million of them are reached by no other block, more than any other block has of its own.
@@ -462,13 +462,13 @@ other files hold what is different here:
   subgroups of `SL2(Z[1/q])` and the centrality of the congruence kernel after Mennicke (On
   Ihara's modular group) and Serre (Le probleme des groupes de congruence pour SL2).
 
-**Size.** The files of modularity lifting itself: 257 files of `FLT/` with 402,000 lines
-(the Hecke side 102 files and 172,000 lines; the rings of traces and the ladder 60 files and
-57,000; patching, the Taylor-Wiles primes and the numerical criterion 34 files and 62,000;
-the other 61 files have 112,000 lines).
+**Size.** The files of modularity lifting itself: 257 files of `FLT/` with 400,000 lines
+(the Hecke side 102 files and 171,000 lines; the rings of traces and the ladder 60 files and
+56,000; patching, the Taylor-Wiles primes and the numerical criterion 34 files and 62,000;
+the other 61 files have 111,000 lines).
 Under them, shared with section 8 and in part with section 4: Galois representations,
-deformation conditions and Galois cohomology (95 files, 248,000 lines), class field theory
-(113 files, 290,000) and the Hopf algebras of the flat condition (31 files, 115,000). The
+deformation conditions and Galois cohomology (95 files, 247,000 lines), class field theory
+(113 files, 289,000) and the Hopf algebras of the flat condition (31 files, 115,000). The
 two theorems reach 2.45 million lines in all.
 
 ## 6. The Galois representations of the eigenforms of weight 2
@@ -586,14 +586,14 @@ files that were written against the Lean proof:
 - under them: curves 117 of 136 files, modular curves 290 of 310, modular forms and Hecke
   algebras 169 of 263.
 
-**Size.** 659 files of `FLT/` with 516,000 lines: existence (104 files, 77,000 lines), `p`
+**Size.** 659 files of `FLT/` with 515,000 lines: existence (104 files, 77,000 lines), `p`
 outside the level (24 files, 33,000), `q` once in the level with the theory of the coverings
-(334 files, 255,000), `p` once in the level (42 files, 32,000), the ramified character (151
+(334 files, 254,000), `p` once in the level (42 files, 32,000), the ramified character (151
 files, 116,000), and four files that these parts share (4,000 lines). Under them: curves as
 function fields with their class groups (136 files,
-214,000 lines), the modular curves (310 files, 204,000), modular forms, Hecke algebras and
-the cohomology of the modular groups (263 files, 191,000), and elliptic curves with the Tate
-curve (109 files, 233,000, most of them the library `Elliptic/`). The larger part of these
+212,000 lines), the modular curves (310 files, 202,000), modular forms, Hecke algebras and
+the cohomology of the modular groups (263 files, 189,000), and elliptic curves with the Tate
+curve (109 files, 232,000, most of them the library `Elliptic/`). The larger part of these
 lines is reached by all of the sections 4, 5, 7 and 8.
 
 ## 7. The irreducibility of the `p`-torsion of the Frey curve
@@ -800,25 +800,25 @@ in the part that it belongs to by its subject.
 
 | part | files | lines |
 |---|---:|---:|
-| The reduction, the Frey curve, the switch, the regular primes (sections 1 to 3) | 31 | 44,808 |
-| Langlands and Tunnell: the six steps (section 4) | 279 | 720,527 |
-| Analysis on the adeles and automorphic forms (under section 4) | 157 | 316,506 |
-| Modularity lifting (section 5) | 257 | 401,846 |
-| Galois representations, deformation conditions, Galois cohomology | 95 | 248,081 |
-| Class field theory, local fields, ideles | 113 | 290,272 |
-| Hopf algebras and the flat condition | 31 | 114,925 |
-| The Galois representations of eigenforms (section 6) | 659 | 516,482 |
-| Curves as function fields and their class groups | 136 | 213,720 |
-| Modular curves | 310 | 203,873 |
-| Modular forms, Hecke algebras, cohomology of the modular groups | 263 | 190,998 |
-| Elliptic curves and the Tate curve | 151 | 314,799 |
-| The irreducibility of the p-torsion (section 7) | 80 | 52,006 |
-| Level lowering (section 8) | 32 | 30,258 |
-| Commutative algebra and general lemmas | 92 | 61,407 |
-| Files that only set the state of the parser | 28 | 5,749 |
-| Library files of this repository (algebra, number theory, analysis, forms) | 120 | 330,976 |
+| The reduction, the Frey curve, the switch, the regular primes (sections 1 to 3) | 31 | 44,768 |
+| Langlands and Tunnell: the six steps (section 4) | 279 | 719,570 |
+| Analysis on the adeles and automorphic forms (under section 4) | 157 | 315,088 |
+| Modularity lifting (section 5) | 257 | 400,114 |
+| Galois representations, deformation conditions, Galois cohomology | 95 | 246,668 |
+| Class field theory, local fields, ideles | 113 | 289,317 |
+| Hopf algebras and the flat condition | 31 | 114,638 |
+| The Galois representations of eigenforms (section 6) | 659 | 514,998 |
+| Curves as function fields and their class groups | 136 | 212,366 |
+| Modular curves | 310 | 202,250 |
+| Modular forms, Hecke algebras, cohomology of the modular groups | 263 | 188,843 |
+| Elliptic curves and the Tate curve | 151 | 314,353 |
+| The irreducibility of the p-torsion (section 7) | 80 | 51,824 |
+| Level lowering (section 8) | 32 | 30,246 |
+| Commutative algebra and general lemmas | 92 | 60,041 |
+| Files that only set the state of the parser | 28 | 5,682 |
+| Library files of this repository (algebra, number theory, analysis, forms) | 120 | 330,968 |
 | HOL Light's library | 180 | 627,277 |
-| all | 3,014 | 4,684,510 |
+| all | 3,014 | 4,669,011 |
 
 **What the top theorem reaches.** `FERMAT_LAST_THEOREM` depends, through the names in the proofs and
 the constants in the statements, on 3.71 million lines of definitions and proofs outside the core of

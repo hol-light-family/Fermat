@@ -9,14 +9,15 @@
 (* traces (tr rho1 g, tr rho2 g) is again a finite local l-algebra with      *)
 (* residue field k, complete and noetherian; it carries a lift rho of rb     *)
 (* whose two projections are conjugate to rho1 and rho2, and it is generated *)
-(* by l and the traces of rho (TRACE_PAIR_ALGEBRA). The clauses of a         *)
+(* by l and the traces of rho. The clauses of a                              *)
 (* representation that hold for rho1 and rho2 hold for rho: for two          *)
 (* homomorphisms of a ring into rings of two types that are jointly          *)
 (* injective, with levels (RING_IDEAL_POW_LEVELS_PAIR, by the lemma of       *)
-(* Chevalley), the joint lemmas GALOIS_REP_ADIC_JOINT_LEVELS, GALOIS_REP_    *)
-(* FLAT_AT_JOINT_LEVELS and GALOIS_REP_DET_CYCLOTOMIC_JOINT_FINITE stand     *)
-(* beside GALOIS_REP_UNRAMIFIED_AT_JOINT and GALOIS_REP_UNIPOTENT_ON_        *)
-(* INERTIA_AT_JOINT of FLT/galrepcond.ml.                                    *)
+(* Chevalley), the joint lemmas GALOIS_REP_ADIC_JOINT_LEVELS,                *)
+(* GALOIS_REP_FLAT_AT_JOINT_LEVELS and                                       *)
+(* GALOIS_REP_DET_CYCLOTOMIC_JOINT_FINITE stand beside                       *)
+(* GALOIS_REP_UNRAMIFIED_AT_JOINT and                                        *)
+(* GALOIS_REP_UNIPOTENT_ON_INERTIA_AT_JOINT of FLT/galrepcond.ml.            *)
 (*                                                                           *)
 (* The first part holds the general lemmas on subrings of finite local       *)
 (* algebras and on conjugate representations that the rest cites.            *)
@@ -650,9 +651,9 @@ let MLXB_SUBRING_PRINCIPAL_LEVELS = prove
 (* over a noetherian ring, whose matrices lie in GL_N of a subring t that    *)
 (* contains the image of the base ring, has cyclotomic determinant over the  *)
 (* subring: the determinant minus the cyclotomic character modulo p^(n+c)    *)
-(* is divisible by p^(n+c) in b, hence by p^n in t (MLXB_SUBRING_PRINCIPAL_  *)
-(* LEVELS), and the characters modulo p^(n+c) and p^n agree modulo p^n       *)
-(* (CYCLOTOMIC_CHARACTER_CONG).                                              *)
+(* is divisible by p^(n+c) in b, hence by p^n in t                           *)
+(* (MLXB_SUBRING_PRINCIPAL_LEVELS), and the characters modulo p^(n+c) and    *)
+(* p^n agree modulo p^n (CYCLOTOMIC_CHARACTER_CONG).                         *)
 (* ------------------------------------------------------------------------- *)
 
 let MLXB_GALOIS_REP_DET_CYCLOTOMIC_SUBRING = prove
@@ -1290,9 +1291,9 @@ let RING_IDEAL_PAIR_PREIMAGE = prove
 (* noetherian local rings that map jc into the maximal ideals ja, jb. Then   *)
 (* for every j there is q such that fa t IN ja^q and fb t IN jb^q imply      *)
 (* t IN jc^j. The ideals of those t decrease, contain jc^q and meet in {0}   *)
-(* (KRULL_INTERSECTION_RING_LOCAL in a and in b): ADICALLY_COMPLETE_         *)
-(* CHEVALLEY. The form for two rings of two types of POINTS_IDEAL_POW_LEVELS *)
-(* of FLT/datumflat.ml.                                                      *)
+(* (KRULL_INTERSECTION_RING_LOCAL in a and in b):                            *)
+(* ADICALLY_COMPLETE_CHEVALLEY. The form for two rings of two types of       *)
+(* POINTS_IDEAL_POW_LEVELS of FLT/datumflat.ml.                              *)
 (* ------------------------------------------------------------------------- *)
 
 let RING_IDEAL_POW_LEVELS_PAIR = prove
@@ -1483,12 +1484,12 @@ let GALOIS_REP_ADIC_JOINT_LEVELS = prove
 (* under fa and fb are flat at p, so is r. An ideal J of finite index        *)
 (* contains some jc^j (IDEAL_POW_SUBSET_FINITE_QUOTIENT), hence the ideal I  *)
 (* of the t with fa t IN ja^q and fb t IN jb^q; (c/I)^N embeds equivariantly *)
-(* in (a/ja^q)^N x (b/jb^q)^N (FLAT_GALOIS_MODULE_PROD, FLAT_GALOIS_MODULE_  *)
-(* MONOMORPHIC_PREIMAGE), and (c/J)^N is pushed forward from (c/I)^N         *)
-(* (FLAT_GALOIS_MODULE_FREE_PUSHFORWARD). The proof of GALOIS_REP_FLAT_AT_   *)
-(* JOINT of FLT/flatrep.ml (finite a and b) with levels, as in GALOIS_       *)
-(* REP_FLAT_AT_JOINTLY_INJECTIVE_LEVELS of FLT/datumflat.ml (rings of        *)
-(* one type).                                                                *)
+(* in (a/ja^q)^N x (b/jb^q)^N (FLAT_GALOIS_MODULE_PROD,                      *)
+(* FLAT_GALOIS_MODULE_MONOMORPHIC_PREIMAGE), and (c/J)^N is pushed forward   *)
+(* from (c/I)^N (FLAT_GALOIS_MODULE_FREE_PUSHFORWARD). The proof of          *)
+(* GALOIS_REP_FLAT_AT_JOINT of FLT/flatrep.ml (finite a and b) with          *)
+(* levels, as in GALOIS_REP_FLAT_AT_JOINTLY_INJECTIVE_LEVELS of              *)
+(* FLT/datumflat.ml (rings of one type).                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let GALOIS_REP_FLAT_AT_JOINT_LEVELS = prove
@@ -1705,8 +1706,8 @@ let GALOIS_REP_FLAT_AT_JOINT_LEVELS = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The product of two finite algebras is a finite algebra: the images of     *)
-(* generators under x |-> (x,0) and y |-> (0,y) generate (MODULE_SPAN_       *)
-(* HOMOMORPHIC_IMAGE, MODULE_SPAN_UNION).                                    *)
+(* generators under x |-> (x,0) and y |-> (0,y) generate                     *)
+(* (MODULE_SPAN_HOMOMORPHIC_IMAGE, MODULE_SPAN_UNION).                       *)
 (* ------------------------------------------------------------------------- *)
 
 let FINITE_ALGEBRA_PROD_RING = prove
@@ -1796,9 +1797,8 @@ let FINITE_ALGEBRA_PROD_RING = prove
 (* containing the image of the base ring, has cyclotomic determinant when    *)
 (* its two projections have: the determinant minus the cyclotomic character  *)
 (* is divisible by p^n in b1 and in b2, hence in the product, and so in the  *)
-(* subring by the lemma of Artin and Rees (MLXB_GALOIS_REP_DET_CYCLOTOMIC_   *)
-(* SUBRING at the product). GALOIS_REP_DET_CYCLOTOMIC_JOINT of FLT/          *)
-(* galrep.ml is the case of two rings in which p is nilpotent.               *)
+(* subring by the lemma of Artin and Rees                                    *)
+(* (MLXB_GALOIS_REP_DET_CYCLOTOMIC_SUBRING at the product).                  *)
 (* ------------------------------------------------------------------------- *)
 
 let GALOIS_REP_DET_CYCLOTOMIC_JOINT_FINITE = prove
@@ -2605,8 +2605,8 @@ let TRACE_PAIR_ALGEBRA_LIFT = prove
 (* THE LEVELS. When k is finite, the adic topology of the trace algebra is   *)
 (* the one induced by b1 and b2: for every j there is q such that an element *)
 (* whose projections lie in the q-th powers of the maximal ideals of b1 and  *)
-(* b2 lies in the j-th power of the maximal ideal (RING_IDEAL_POW_LEVELS_    *)
-(* PAIR).                                                                    *)
+(* b2 lies in the j-th power of the maximal ideal                            *)
+(* (RING_IDEAL_POW_LEVELS_PAIR).                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let TRACE_PAIR_ALGEBRA_LEVELS = prove

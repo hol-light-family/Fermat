@@ -1,28 +1,12 @@
 (* ========================================================================= *)
-(* Ramanujan's differential equations for E2, E4, E6, and the divisor-sum    *)
-(* convolutions they give. With D = qderiv = q d/dq (mf_serre.ml):           *)
-(*   12 D E2 = E2^2 - E4              (RAMANUJAN_E2)                         *)
+(* Ramanujan's differential equation for E4. With D = qderiv = q d/dq        *)
+(* (mf_serre.ml):                                                            *)
 (*    3 D E4 = E2 E4 - E6             (RAMANUJAN_E4)                         *)
-(*    2 D E6 = E2 E6 - E4^2           (RAMANUJAN_E6)                         *)
-(* For n >= 1, with S_ab(n) = sum_(m=1)^(n-1) sigma_a(m) sigma_b(n-m),       *)
-(*   12 S_11(n) + 6 n sigma(n) = 5 sigma_3(n) + sigma(n)                     *)
-(*   240 S_13(n) + sigma(n) + 30 n sigma_3(n)                                *)
-(*       = 21 sigma_5(n) + 10 sigma_3(n)                                     *)
-(*   504 S_15(n) + 42 n sigma_5(n)                                           *)
-(*       = 20 sigma_7(n) + 21 sigma_5(n) + sigma(n)                          *)
-(* (SIGMA_CONVOLUTION, SIGMA_SIGMA3_CONVOLUTION, SIGMA_SIGMA5_CONVOLUTION).  *)
 (*                                                                           *)
-(* The equations. A modular form of even weight 4 <= m < 12 for SL2(Z) is    *)
-(* its constant coefficient times E_m (LEVEL_ONE_SMALL_EISNORM). Hence       *)
-(* 12 D E2 - E2^2, in M_4 by E2_QDERIV_MODULAR, is -E4; the Serre            *)
-(* derivatives serre 4 E4 in M_6 and serre 6 E6 in M_8 (SERRE_MODULAR_FORM)  *)
-(* are -E6/3 and -E8/2 (SERRE_EISNORM_4, SERRE_EISNORM_6), and E8 = E4^2     *)
-(* (EISNORM_4_SQUARED).                                                      *)
-(*                                                                           *)
-(* The convolutions. The coefficients of n on both sides (E2_QDERIV_QEXP1,   *)
-(* SERRE_QEXP1) are Cauchy products of E2 = 1 - 24 sum sigma(n) q^n with E2, *)
-(* E4 or E6; their end terms split off (VSUM_CONV_ENDS) and the middle sums  *)
-(* are S_11, S_13, S_15 times 576, -5760 and 12096.                          *)
+(* The equation. A modular form of even weight 4 <= m < 12 for SL2(Z) is its *)
+(* constant coefficient times E_m (LEVEL_ONE_SMALL_EISNORM). Hence the Serre *)
+(* derivative serre 4 E4 in M_6 (SERRE_MODULAR_FORM) is -E6/3                *)
+(* (SERRE_EISNORM_4).                                                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 5 of the 11 theorems of this file are kept.   *)
 
@@ -33,7 +17,7 @@ prioritize_real();;
 prioritize_complex();;
 
 (* ------------------------------------------------------------------------- *)
-(* Ramanujan's equations for E2, E4 and E6.                                  *)
+(* Ramanujan's equation for E4.                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let LEVEL_ONE_SMALL_EISNORM = prove
@@ -81,10 +65,6 @@ let RAMANUJAN_E4 = prove
            mf_e2 z * eisenstein_e 4 z - eisenstein_e 6 z`,
   REPEAT STRIP_TAC THEN MP_TAC(SPEC `z:complex` SERRE_EISNORM_4) THEN
   ASM_REWRITE_TAC[serre] THEN CONV_TAC COMPLEX_FIELD);;
-
-(* ------------------------------------------------------------------------- *)
-(* Divisor-sum convolutions from Ramanujan's equations.                      *)
-(* ------------------------------------------------------------------------- *)
 
 let VSUM_CONV_ENDS = prove
  (`!(a:num->complex) b n.

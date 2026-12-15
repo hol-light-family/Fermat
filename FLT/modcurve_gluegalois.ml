@@ -4,18 +4,12 @@
 (* acts on places of the function fields modular_function_field_bar k0 hq M  *)
 (* by the coefficientwise map laurent_coeffmap (k0,k0) s; this action        *)
 (* commutes with the restrictions along the two Hecke maps, so the           *)
-(* reductions of a place of level N q are inertia-invariant; places of       *)
-(* strict second type with given second restriction; the specialization on   *)
-(* degree-zero classes is determined by the place map and is                 *)
-(* inertia-invariant and intertwines Frobenius elements with the Frobenius   *)
-(* pushforward. As in FLT/modcurve_gluedata.ml: a place specialization is    *)
-(* its map sp on places (and sppic on classes), a statement assumes the laws *)
-(* it uses as hypotheses; the image of a place V under s is IMAGE            *)
-(* (laurent_coeffmap (k0,k0) s) V; the inertia group is inertia_group        *)
-(* (rational_field,k0) hq (subring_generated k0 v) m of ANT with m maximal;  *)
-(* the class of D is the right coset of D modulo the principal divisors of   *)
-(* degree zero (FLT/curvedivisor.ml CURVE_PIC0); the push forward by sp is   *)
-(* frag_extend (frag_of o sp).                                               *)
+(* reductions of a place of level N q are inertia-invariant. As in           *)
+(* FLT/modcurve_gluedata.ml: a place specialization is its map sp on places, *)
+(* a statement assumes the laws it uses as hypotheses; the image of a place  *)
+(* V under s is IMAGE (laurent_coeffmap (k0,k0) s) V; the inertia group is   *)
+(* inertia_group (rational_field,k0) hq (subring_generated k0 v) m of ANT    *)
+(* with m maximal.                                                           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 8 of the 12 theorems of this file are kept.   *)
 
@@ -641,10 +635,6 @@ let PLACE_SPEC_REDUCE_SND_ARITHMETIC_GALOIS_SMUL = prove
       MODULAR_FUNCTION_FIELD_BAR_SUBSET_LAURENT) THEN
     SET_TAC[];
     DISCH_THEN SUBST1_TAC THEN ASM_SIMP_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The specialization on degree-zero classes                                 *)
-(* ------------------------------------------------------------------------- *)
 
 (* A Frobenius element at v is a ring automorphism.                          *)
 let IS_FROBENIUS_AT_IMP_RING_AUTOMORPHISM = prove

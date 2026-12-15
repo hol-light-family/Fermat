@@ -8,16 +8,11 @@
 (* Delta^k then lies in M_0 and tends to 0 at infinity.                      *)
 (*                                                                           *)
 (* With linearity and the Cauchy product of q-expansions this gives: M_k = 0 *)
-(* for odd k and for k = 2; S_k = 0 for k < 12; S_12 = C Delta; S_k = Delta  *)
-(* M_{k-12}; and M_k = C E_k + S_k, where E_k = G_k / (2 zeta(k)). Comparing *)
-(* coefficients in E4^2 = E8 and E4 E6 = E10 gives the constants 240, 480    *)
-(* and -504, hence zeta(4) = pi^4/90 and zeta(6) = pi^6/945, and also        *)
-(* 1728 Delta = E4^3 - E6^2 and sigma_7 = sigma_3 + 120 sigma_3 * sigma_3.   *)
+(* for odd k and for k = 2; S_k = 0 for k < 12; S_k = Delta M_{k-12}; and    *)
+(* M_k = C E_k + S_k, where E_k = G_k / (2 zeta(k)). Comparing coefficients  *)
+(* in E4^2 = E8 and E4 E6 = E10 gives the constants 240, 480 and -504, hence *)
+(* zeta(4) = pi^4/90 and zeta(6) = pi^6/945.                                 *)
 (*                                                                           *)
-(* LEVEL_ONE_DIMENSION: the first mfdim k coefficients of a form in M_k can  *)
-(* be prescribed arbitrarily and determine the form. Here mfdim k is         *)
-(* floor(k/12) + 1 for even k, except floor(k/12) when k == 2 (mod 12),      *)
-(* and 0 for odd k. A triangular basis is E_{k-12j} Delta^j with E_0 = 1.    *)
 (* Finally the modular invariant j = E4^3 / Delta is SL2(Z)-invariant and    *)
 (* takes every complex value (KLEIN_J_SURJECTIVE).                           *)
 (* ========================================================================= *)
@@ -1272,14 +1267,6 @@ let MODULAR_FORM_WEIGHT_TWO = prove
     ASM_REWRITE_TAC[VSUM_NUMSEG_012; SUB_0; COMPLEX_MUL_LZERO];
     REWRITE_TAC[COMPLEX_ENTIRE]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* 1728 Delta = E4^3 - E6^2.                                                 *)
-(* ------------------------------------------------------------------------- *)
-
-(* ------------------------------------------------------------------------- *)
-(* The convolution identity sigma_7 = sigma_3 + 120 sigma_3 * sigma_3.       *)
-(* ------------------------------------------------------------------------- *)
-
 let EISNCOEFF_4_8 = prove
  (`(!n. eisncoeff 4 n =
         if n = 0 then Cx(&1) else Cx(&240 * &(divisor_sum 3 n))) /\
@@ -1359,10 +1346,6 @@ let QCOEFF_DELTA_POW = prove
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o REWRITE_RULE[ARITH_RULE `1 + j = SUC j`]) THEN
   ASM_REWRITE_TAC[QCOEFF_DELTA_0_1; COMPLEX_MUL_LID]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The modular invariant j = E4^3 / Delta takes every complex value.         *)
-(* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
 (* Lemmas used by all three chains (moved here from later files).            *)

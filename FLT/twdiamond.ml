@@ -1,16 +1,3 @@
-(* ========================================================================= *)
-(* The TW diamonds: the diamond operators on H1 and on the Taylor-Wiles      *)
-(* module ML that the TW Hecke ring needs, through endomorphisms commuting   *)
-(* with Hecke data. The file needs FLT/twlevel.ml.                           *)
-(*                                                                           *)
-(*   COHCARRIER_DIAMOND_MUL, COHCARRIER_DIAMOND_ONE and                      *)
-(*   COHCARRIER_DIAMOND_OF_MEM: the diamonds on H1.                          *)
-(*                                                                           *)
-(*   COHCARRIER_HECKEDATA_LOCALIZATION_MAP: commuting endomorphisms on ML.   *)
-(*                                                                           *)
-(*   twlevel_op_comm, twlevel_dia_comm, twlevel_dia_ml and twlevel_op_ml:    *)
-(*   the TW diamonds on ML.                                                  *)
-(* ========================================================================= *)
 (* Pruned for this repository: 6 of the 26 theorems of this file are kept.   *)
 
 needs "FLT/auxlevel.ml";;
@@ -146,22 +133,6 @@ let COHCARRIER_DIAMOND_ONE = prove
   MAP_EVERY EXISTS_TAC [`V:B group`; `e:R->B->B`] THEN
   ASM_REWRITE_TAC[] THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP IN_SUBGROUP_ID) THEN REWRITE_TAC[UNIT_GROUP]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Endomorphisms commuting with Hecke data (any data). A module endomorphism *)
-(* d of V that commutes with every op g commutes with every element of their *)
-(* bicommutant, so with cohcarrier_heckedata_op_alg_hom r (V,e) gens op p    *)
-(* for p in the free algebra (COHCARRIER_HECKEDATA_OP_ALG_HOM_COMM), and so  *)
-(* it is linear over the free algebra                                        *)
-(* (COHCARRIER_HECKEDATA_MODULE_HOMOMORPHISM_COMM). Its localization         *)
-(* (module_localization_map) is an endomorphism of ML with d(v/a) = (d v)/a  *)
-(* and d(cohcarrier_heckedata_to_ml v) = cohcarrier_heckedata_to_ml(d v)     *)
-(* (COHCARRIER_HECKEDATA_LOCALIZATION_MAP, with                              *)
-(* COHCARRIER_HECKEDATA_LOCALIZATION_MAP_LOCALEQUIV); the localization of d1 *)
-(* d2 is that of d1 after that of d2                                         *)
-(* (COHCARRIER_HECKEDATA_LOCALIZATION_MAP_COMPOSE), and that of the identity *)
-(* is the identity (COHCARRIER_HECKEDATA_LOCALIZATION_MAP_ID).               *)
-(* ------------------------------------------------------------------------- *)
 
 let COHCARRIER_HECKEDATA_MODULE_FST = prove
  (`!r (V:B group) (e:A->B->B) (gens:G->bool) op.

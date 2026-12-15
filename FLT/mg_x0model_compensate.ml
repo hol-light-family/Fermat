@@ -60,7 +60,6 @@ type_invention_error := false;;
 needs "FLT/curvedivisorfilter.ml";;
 type_invention_error := false;;
 needs "FLT/mg_x0model_kronecker.ml";;
-(* Priorities and flag as mg_x0model_kronecker.ml set them at this place. *)
 type_invention_error := true;;
 prioritize_complex();;
 prioritize_int();;

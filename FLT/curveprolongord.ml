@@ -11,21 +11,12 @@
 (* centred at the zero of r x - s a                                          *)
 (* (REGULAR_PROLONGATION_ORD_RESIDUE_LE_SUM_ORD), the place over a residue   *)
 (* place is unique (REGULAR_PROLONGATION_RESIDUE_PLACE_UNIQUE), and the two  *)
-(* sums agree (REGULAR_PROLONGATION_SUM_ORD_EQ_SUM_ORD_RESIDUE; for every f  *)
-(* of l when r is onto on the integral closures,                             *)
+(* sums agree (for every f of l when r is onto on the integral closures,     *)
 (* REGULAR_PROLONGATION_SUM_ORD_EQ_ORD_RESIDUE). Also                        *)
-(* CURVE_INTEGRAL_UNIFORMIZER_ALGCLOSED.                                     *)
-(* Residue spans of families of regular prolongations                        *)
-(* (REGULAR_PROLONGATIONS_RESIDUE_SPAN_INTER_CONSTANT,                       *)
-(* REGULAR_PROLONGATIONS_RESIDUE_CONSTANT_OF_LE) and the residue map on      *)
-(* integral closures when the genus does not drop                            *)
-(* (REGULAR_PROLONGATION_RESIDUE_INTEGRAL_SURJECTIVE_OF_GENUS_EQ).           *)
-(* Idempotents modulo an ideal with a common scalar                          *)
-(* (LOCAL_RING_IDEMPOTENTS_MOD_MAXIMAL_COMMON_SCALAR).                       *)
-(* Local and two-sided expansions in a Gauss basis                           *)
-(* (REGULAR_PROLONGATIONS_GAUSS_BASIS_LOCAL_EXPANSION,                       *)
-(* REGULAR_PROLONGATIONS_GAUSS_BASIS_TWO_SIDED_EXPANSION). One-use helpers   *)
-(* are local.                                                                *)
+(* CURVE_INTEGRAL_UNIFORMIZER_ALGCLOSED. The residue map on integral         *)
+(* closures when the genus does not drop                                     *)
+(* (REGULAR_PROLONGATION_RESIDUE_INTEGRAL_SURJECTIVE_OF_GENUS_EQ). One-use   *)
+(* helpers are local.                                                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 25 of the 39 theorems of this file are kept.  *)
 
@@ -8105,7 +8096,7 @@ let REGULAR_PROLONGATION_PLACE_MAP_PUSHFORWARD_ORD =
       ASM_REWRITE_TAC[]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Residue spans and integral closures under the residue map.                *)
+(* Integral closures under the residue map.                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let REGULAR_PROLONGATION_TRANSCENDENTAL_RESIDUE_INV =

@@ -1,9 +1,3 @@
-(* ========================================================================= *)
-(* Conductor exponents of local multiplicative characters and the level of   *)
-(* local additive characters, for an abstract local field (k, nv, p0): nv    *)
-(* the absolute value on k and p0 a uniformizer, 0 < nv p0 < 1, and for the  *)
-(* completion K_p of a number field K at a prime p.                          *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 19 theorems of this file is kept.    *)
 
 needs "FLT/tatelocal_psi.ml";;

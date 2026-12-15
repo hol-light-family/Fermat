@@ -1,17 +1,12 @@
 (* ========================================================================= *)
 (* The generic Phi layer: injectivity and integral coefficients.             *)
 (*                                                                           *)
-(* On top of FLT/modcurve_phigen.ml (the conjugates modular_phiconj k l c    *)
-(* i of the q-expansion modular_jq k, the product polynomial                 *)
-(* laurent_phiprod and the descent condition modular_phigen_descends) and    *)
-(* FLT/modcurve_jq.ml.                                                       *)
+(* On top of FLT/modcurve_phigen.ml (the conjugates modular_phiconj k l c i  *)
+(* of the q-expansion modular_jq k and the product polynomial                *)
+(* laurent_phiprod) and FLT/modcurve_jq.ml.                                  *)
 (*                                                                           *)
-(* Statements: MODULAR_PHICONJ_INJECTIVE (the l + 1 conjugates are pairwise  *)
-(* distinct), MODULAR_JQ_EVAL_INJECTIVE (evaluation of an integer polynomial *)
-(* at j(q) in Q((q)) is injective, from the transcendence of j(q) over Q)    *)
-(* and MODULAR_PHIGEN_DESCENDS_INTCOEFFS (if the coefficients of the product *)
-(* polynomial descend to rational Laurent series cf n, these have integer    *)
-(* coefficients).                                                            *)
+(* Statement: MODULAR_PHICONJ_INJECTIVE (the l + 1 conjugates are pairwise   *)
+(* distinct).                                                                *)
 (*                                                                           *)
 (* General lemmas: LAURENT_COEFFS_SUBRING (the Laurent series with all       *)
 (* coefficients in a subring form a subring),                                *)
@@ -19,9 +14,7 @@
 (* (q-twists by a unit u with u and its inverse in the subring, and          *)
 (* q-expansions, keep the coefficients in it) and                            *)
 (* INTEGRAL_ELEMENT_RATIONAL_FIELD (a rational number is integral over Z iff *)
-(* it is an integer). The third statement has a local lemma (an n-th root of *)
-(* unity is integral over Z; adapted from INTEGRAL_ELEMENT_ROOT_OF_UNITY of  *)
-(* FLT/localfield_cyclo.ml, which is not in this closure).                   *)
+(* it is an integer).                                                        *)
 (* ========================================================================= *)
 (* Pruned for this repository: 5 of the 7 theorems of this file are kept.    *)
 
@@ -193,9 +186,5 @@ let INTEGRAL_ELEMENT_RATIONAL_FIELD = prove
   SIMP_TAC[CARRIER_SUBRING_GENERATED_SUBRING; INTEGRAL_CLOSURE_SUBRING;
            RING_HOMOMORPHISM_INTEGER_RING_OF_INT] THEN
   REWRITE_TAC[IN_ELIM_THM]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The descended coefficients have integer coefficients                      *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_phigenconj_saved_interface;;

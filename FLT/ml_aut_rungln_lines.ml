@@ -65,11 +65,12 @@ type_invention_error := false;;
 (* MG_G5_ORDQ_SELF *)
 needs "FLT/mg_g5_ordq.ml";;
 type_invention_error := false;;
-(* ML_RUNG_LN_TSIDE with the terms of its statement, MLRLNT_LINE_FROBENIUS_  *)
-(* ROOT, MLRLNT_IMAGE_RING_CLAUSES; in its closure ml_galois_rep_line_at,    *)
-(* MLCL_IMAGE_POINTS, MLCL_UR_SCALAR_AT_POINT, ML_T1_CORNER_OCC_NONZERO      *)
-(* (FLT/ml_aut_cornermult_ln.ml), MLHK_UQ_SIGN_AT_POINT, the files of        *)
-(* the representations and FLT/ml_inputs.ml, ml_p_points.ml.                 *)
+(* ML_RUNG_LN_TSIDE with the terms of its statement,                         *)
+(* MLRLNT_LINE_FROBENIUS_ROOT, MLRLNT_IMAGE_RING_CLAUSES; in its closure     *)
+(* ml_galois_rep_line_at, MLCL_IMAGE_POINTS, MLCL_UR_SCALAR_AT_POINT,        *)
+(* ML_T1_CORNER_OCC_NONZERO (FLT/ml_aut_cornermult_ln.ml),                   *)
+(* MLHK_UQ_SIGN_AT_POINT, the files of the representations and               *)
+(* FLT/ml_inputs.ml, ml_p_points.ml.                                         *)
 needs "FLT/ml_aut_rungln_tside.ml";;
 (* RESIDUE_MAP_QUADRATIC_ROOTS_LIFT *)
 type_invention_error := false;;
@@ -2269,8 +2270,8 @@ let MLRLL_SIGN_AT_POINT = prove
 (* ML_POINTS_LINE_AT at Tr = Ti, the points of MLCL_IMAGE_POINTS.            *)
 (* ========================================================================= *)
 
-(* Tools: the n conjuncts of a right-nested conjunction; a hypothesis of the *)
-(* goal by its term; an existential theorem opened at given names.           *)
+(* Tools: the n conjuncts of a right-nested conjunction; an existential      *)
+(* theorem opened at given names.                                            *)
 
 let mlrll_split_conj (n:int) (th:thm) =
   let rec go n th =

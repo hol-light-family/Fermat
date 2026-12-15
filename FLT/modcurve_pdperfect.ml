@@ -10,9 +10,8 @@
 (* powers in k(j) (DERIVATION_KERNEL_PTH_POWER of FLT/curvepthpower.ml)      *)
 (* and f would be a p-th power. With the integrality of j_n over k(j)        *)
 (* (FLT/modcurve_ffbar.ml) the function field k(j, j_n) of X_0(n) then       *)
-(* has principal divisors by the separable form of the adjunction theorem    *)
-(* CURVE_HAS_PRINCIPAL_DIVISORS_ADJOIN of FLT/curveprincipal.ml. No new      *)
-(* constants.                                                                *)
+(* has principal divisors by the separable form of the adjunction theorem.   *)
+(* No new constants.                                                         *)
 (* ========================================================================= *)
 
 type_invention_error := false;;
@@ -551,10 +550,8 @@ let SEPARABLE_ELEMENT_OF_DERIVATION = prove
 (* Principal divisors of a separable adjunction.                             *)
 (* ------------------------------------------------------------------------- *)
 
-(* The function field k(x, ts) has principal divisors when the finite set    *)
-(* ts is integral over k(x) and every element integral over k(x) is          *)
-(* separable (the form of CURVE_HAS_PRINCIPAL_DIVISORS_ADJOIN without        *)
-(* characteristic 0).                                                        *)
+(* The function field k(x, ts) has principal divisors when the finite set ts *)
+(* is integral over k(x) and every element integral over k(x) is separable.  *)
 let CURVE_HAS_PRINCIPAL_DIVISORS_ADJOIN_SEPARABLE = prove
  (`!k l (h:A->B) x ts.
         field_extension (k,l) h /\

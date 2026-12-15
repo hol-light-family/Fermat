@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (* Lemmas on divisor sums and on Moebius inversion with the divisor function *)
-(* that the proofs of this repository use beside Library/multiplicative.ml.  *)
+(* beside Library/multiplicative.ml.                                         *)
 (* ========================================================================= *)
 
 needs "Library/multiplicative.ml";;

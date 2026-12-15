@@ -133,8 +133,7 @@ let QUOTIENT_GROUP_CHOICE = prove
 (* inside a set hr of G that meets every fibre: the set D0 of the chosen     *)
 (* elements lies in hr, is finite when D is, is mapped bijectively onto D by *)
 (* pq, and every element of G is congruent modulo the kernel of pq to        *)
-(* exactly one element of D0 (the argument stands inside a proof of          *)
-(* FLT/iatwauxbridge.ml).                                                    *)
+(* exactly one element of D0.                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_HOMOMORPHISM_SECTION_REPRESENTATIVES = prove
@@ -205,8 +204,7 @@ let GROUP_HOMOMORPHISM_SECTION_REPRESENTATIVES = prove
 (* ------------------------------------------------------------------------- *)
 (* Coefficients are unique: if a finite family y of a module is linearly     *)
 (* independent (a combination that vanishes has zero coefficients), two      *)
-(* combinations with the same value have the same coefficients (the argument *)
-(* stands inside a proof of FLT/iatwauxbridge.ml).                           *)
+(* combinations with the same value have the same coefficients.              *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULE_SUM_UNIQUE = prove
@@ -720,8 +718,7 @@ let GROUP_AUGMENTATION_SPAN_RESTRICT_SCALARS = prove
 (* ------------------------------------------------------------------------- *)
 (* Fractions with a fixed denominator d in the localization of a module M:   *)
 (* the fraction c/1 of the ring takes x/d to (c x)/d; x |-> x/d is a         *)
-(* homomorphism of groups; and its value on a finite sum (statements and     *)
-(* proofs as in FLT/releffresidual.ml).                                      *)
+(* homomorphism of groups; and its value on a finite sum.                    *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULE_LOCALIZATION_SMUL_FRACTIONATE_LOCALEQUIV = prove
@@ -2679,8 +2676,7 @@ let COHCARRIER_ML_AT_FREE_BASIS_OF_GROUP_RING_BASIS = prove
 (* For an absolutely irreducible residual representation rb whose Frobenius  *)
 (* traces are the values thetabar(T_l), l outside S, and an eigensystem th   *)
 (* that agrees with thetabar at T_l outside a finite set X: there is a prime *)
-(* l outside S, congruent to 1 modulo M, with th(T_l) different from l + 1   *)
-(* (the argument stands inside a proof of FLT/iatwauxremove.ml).             *)
+(* l outside S, congruent to 1 modulo M, with th(T_l) different from l + 1.  *)
 (* ------------------------------------------------------------------------- *)
 
 let IA_THETA_FROB_NON_EISENSTEIN_PRIME = prove

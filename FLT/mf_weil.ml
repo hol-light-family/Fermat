@@ -103,8 +103,4 @@ let PRIME_IN_RESIDUE_CLASS = prove
   ASM_REWRITE_TAC[num_congruent] THEN
   UNDISCH_TAC `(&n == (a:int)) (mod c)` THEN CONV_TAC INTEGER_RULE);;
 
-(* ------------------------------------------------------------------------- *)
-(* Cusp conditions from the growth bound.                                    *)
-(* ------------------------------------------------------------------------- *)
-
 the_interface := mf_weil_saved_interface;;

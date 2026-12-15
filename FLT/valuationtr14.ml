@@ -1,9 +1,3 @@
-(* ========================================================================= *)
-(* Valuation subrings under Galois groups: conjugacy of extensions, inertia  *)
-(* and wild inertia for DVRs, residue fields and Frobenius lifts for number  *)
-(* fields, and invariant rings of finite groups (degree index, integral      *)
-(* closure, Reynolds retraction).                                            *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 17 theorems of this file is kept.    *)
 
 type_invention_error := false;;

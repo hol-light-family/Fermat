@@ -3,13 +3,10 @@
 (* Weierstrass curve.                                                        *)
 (*                                                                           *)
 (* Over a field k with disc <> 0, for P = (x,y) on E(k): 2P = O iff          *)
-(* Psi2Sq(x) = 0 (EC_DOUBLE_EQ_NONE_PSI2SQ, EC_PSI2SQ_OF_DOUBLE_EQ_NONE);    *)
-(* nP = O implies PsiSq_n(x) = 0 (EC_PSISQ_OF_ZPOW_EQ_NONE). The             *)
-(* polynomials Psi2Sq and prePsi_n (n odd) are nonzero (EC_PSI2SQ_NONZERO,   *)
-(* EC_PREPSI_NONZERO_ODD), from the non-torsion generic point of the function *)
-(* field (Elliptic/hasse.ml, Elliptic/ectors.ml). Over any ring with ec_disc *)
-(* a unit, l odd and prePsi_l(x) = 0, the value 2y + a1 x + a3 is a unit     *)
-(* (EC_PSI2_UNIT_OF_PREPSI_ODD), by reduction modulo a maximal ideal.        *)
+(* Psi2Sq(x) = 0 (EC_DOUBLE_EQ_NONE_PSI2SQ); nP = O implies PsiSq_n(x) = 0   *)
+(* (EC_PSISQ_OF_ZPOW_EQ_NONE). The polynomials prePsi_n (n odd) are nonzero  *)
+(* (EC_PREPSI_NONZERO_ODD), from the non-torsion generic point of the        *)
+(* function field (Elliptic/hasse.ml, Elliptic/ectors.ml).                   *)
 (* ========================================================================= *)
 (* Pruned for this repository: 3 of the 6 theorems of this file are kept.    *)
 
@@ -67,7 +64,7 @@ let EC_PSISQ_OF_ZPOW_EQ_NONE = prove
   DISCH_THEN(ACCEPT_TAC o SYM));;
 
 (* Set-up at the generic point of the function field ec_ffield, used by      *)
-(* EC_PSI2SQ_NONZERO and EC_PREPSI_NONZERO_ODD: field, coefficients,         *)
+(* EC_PREPSI_NONZERO_ODD: field, coefficients,                               *)
 (* discriminant, the generic point on the curve and of infinite order,       *)
 (* and the constant embedding k -> ec_ffield as a ring homomorphism.         *)
 let ECDT_GENERIC_TAC (n:term) : tactic =

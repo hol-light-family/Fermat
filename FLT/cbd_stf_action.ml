@@ -15,11 +15,7 @@
 (* where they are first used):                                               *)
 (*   RIGHT_INVARIANT_MEASURE_INTEGRABLE, LEFT_INVARIANT_MEASURE_INTEGRABLE   *)
 (*                             integrability is invariant under translation  *)
-(*   HECKE_FUNCTIONS_FINITE_RIGHT_COSETS  the support of a Hecke function    *)
-(*                             consists of finitely many RIGHT cosets when   *)
-(*                             every double coset has finitely many left     *)
-(*                             cosets (by inversion)                         *)
-(*   LEFT_INVARIANT_EXPAND_RIGHT_COSETS, RIGHT_INVARIANT_EXPAND_LEFT_COSETS  *)
+(*   RIGHT_INVARIANT_EXPAND_LEFT_COSETS                                      *)
 (*                             an invariant function is the sum over the     *)
 (*                             cosets of its support of its values times     *)
 (*                             the indicators                                *)
@@ -36,33 +32,13 @@
 (*                             indicator of the double coset                 *)
 (*                                                                           *)
 (* PART 2, THE BRIDGE:                                                       *)
-(*   STF_HECKE_BRIDGE          for unit factorizations (fa,ff,fs) of f and   *)
+(*   STA_HECKE_BRIDGE_LEFT     for unit factorizations (fa,ff,fs) of f and   *)
 (*                             (fa,ff0,fs with the indicator of K at p) of   *)
 (*                             f0 over a FINITE set s' of nonzero primes, p  *)
-(*                             in s', fs p spherical, v continuous, g in G:  *)
-(*                             R(f) v g = the sum over the RIGHT cosets c =  *)
-(*                             K x of the support of fs p of fs p x_c *      *)
-(*                             R(f0) (\y. v(y * emb x_c)) g, x_c the chosen  *)
-(*                             element of c. Proof: for y in G, f y = the    *)
-(*                             sum of fs p x_c * f0(y * emb(x_c)^-1)         *)
-(*                             (STA_BRIDGE_POINTWISE: the components of a    *)
-(*                             product with an embedded element,             *)
-(*                             STA_MUL_EMBED_COMPONENTS, CPRODUCT_DELETE_GEN *)
-(*                             and the expansion over right cosets); the     *)
-(*                             index set is finite                           *)
-(*                             (STA_LOCAL_SUPPORT_FINITE, from               *)
-(*                             GL2_FINITE_IMAGE_INTEGRAL_SUBGROUP_MUL_       *)
-(*                             SINGLETON of FLT/localgl2.ml at the           *)
-(*                             completion); linearity of the integral and    *)
-(*                             the right invariance of haar                  *)
-(*                             (STA_TRANSLATE_INTEGRAL, with integrability;  *)
-(*                             ADELE_GL2_HAAR_RIGHT_INVARIANT of             *)
-(*                             FLT/gl2_unimodular.ml). The level and the     *)
-(*                             invariance of v in the statement are          *)
-(*                             not used.                                     *)
-(*   STA_HECKE_BRIDGE_LEFT     the mirror image: R(f) w g = the sum over     *)
-(*                             the LEFT cosets c = x K of fs p x_c *         *)
-(*                             (R(f0) w)(g * emb x_c) (left invariance of    *)
+(*                             in s', fs p spherical, w continuous, g in G:  *)
+(*                             R(f) w g = the sum over the LEFT cosets c =   *)
+(*                             x K of fs p x_c * (R(f0) w)(g * emb x_c), x_c *)
+(*                             the chosen element of c (left invariance of   *)
 (*                             haar; STA_EMBED_CONJ: emb r * y = y *         *)
 (*                             emb(yp^-1 r yp), yp the component of y at p)  *)
 (*                                                                           *)
@@ -72,12 +48,6 @@
 (*                             equal (STA_HECKE_OP_SYSTEM_EQ,                *)
 (*                             STA_HECKE_OP_RINV), for two primes the        *)
 (*                             embedded systems of GPS_COSET_SYSTEM commute  *)
-(*   STF_ARCH_CONV_HECKE_COMMUTE   cbd_arch_conv commutes with a Hecke       *)
-(*                             operator on continuous functions: the         *)
-(*                             archimedean inclusion commutes with the       *)
-(*                             finite adelic group                           *)
-(*                             (GL2_ADELE_ARCH_FIN_MUL_COMM), the integrand  *)
-(*                             is integrable (STA_ARCH_INTEGRABLE)           *)
 (*   STF_HECKE_COMMUTE         T R(f) v = R(f) T v for a test function f and *)
 (*                             v continuous and right invariant under the    *)
 (*                             level (with GPS_COSET_SYSTEM and, of          *)
@@ -113,8 +83,8 @@
 (*                             irreducible (STA_TYPE_IRREDUCIBLE); so its    *)
 (*                             level unit is level spherical and commutes    *)
 (*                             with a typed tensor of the SAME type by       *)
-(*                             CONV_OP_CONV_OP_COMM_OF_LEVEL_SPHERICAL_      *)
-(*                             COMPACT of FLT/convcomm.ml                    *)
+(*       CONV_OP_CONV_OP_COMM_OF_LEVEL_SPHERICAL_COMPACT                     *)
+(*                             of FLT/convcomm.ml                            *)
 (*                             (STA_LEVEL_UNIT_COMM_TYPED); for DIFFERENT    *)
 (*                             types both composites vanish (translation by  *)
 (*                             -1 at a real place: STA_TYPED_COMP_ZERO);     *)
@@ -247,9 +217,8 @@ let RIGHT_INVARIANT_MEASURE_INTEGRABLE = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(fun th -> REWRITE_TAC[th]));;
 
 (* ------------------------------------------------------------------------- *)
-(* The local group at a prime: the integral units are a subgroup, every      *)
-(* double coset consists of finitely many left cosets, and the support of a  *)
-(* spherical function consists of finitely many right cosets.                *)
+(* The local group at a prime: the integral units are a subgroup, and every  *)
+(* double coset consists of finitely many left cosets.                       *)
 (* ------------------------------------------------------------------------- *)
 
 let STA_GL_MUL = prove
@@ -1534,9 +1503,7 @@ let STF_HECKE_HECKE_COMMUTE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The inclusion of GL2 of the infinite adeles (arch_gl_embedding): a group  *)
-(* homomorphism into GL2 of the adeles with trivial finite part, continuous  *)
-(* slices, the Haar measure arch_haar_gl2, and the integrability of the      *)
-(* integrand of cbd_arch_conv for a member of the archimedean algebra.       *)
+(* homomorphism into GL2 of the adeles with trivial finite part.             *)
 (* ------------------------------------------------------------------------- *)
 
 let STA_ARCH_EMBED_EQ = prove
@@ -1585,8 +1552,7 @@ let STA_ARCH_EMBED = prove
              ring_matrix_1]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* A level is a subgroup inside the finite adelic group; the members of a    *)
-(* coset system of the level lie in the finite adelic group.                 *)
+(* A level is a subgroup inside the finite adelic group.                     *)
 (* ------------------------------------------------------------------------- *)
 
 let STA_LEVEL_FACTS = prove
@@ -2458,8 +2424,7 @@ let STA_HECKE_OP_CONV_UNIT = prove
   ASM_SIMP_TAC[ADELICGL2_FGE_LGE_GL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The mirror images of RIGHT_INVARIANT_MEASURE_INTEGRABLE and of            *)
-(* LEFT_INVARIANT_EXPAND_RIGHT_COSETS.                                       *)
+(* The mirror image of RIGHT_INVARIANT_MEASURE_INTEGRABLE.                   *)
 (* ------------------------------------------------------------------------- *)
 
 let LEFT_INVARIANT_MEASURE_INTEGRABLE = prove
@@ -4490,10 +4455,11 @@ let STA_COSET_SYSTEM_LOCAL = prove
     ASM_SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The local Hecke algebra at a prime is commutative (GL2_LOCAL_HECKE_MUL_   *)
-(* COMM of FLT/localgl2.ml at the completion); the indicator of a double     *)
-(* coset is spherical; a Hecke operator keeps continuity; a function with    *)
-(* the unit at p vanishes where the component at p is not integral.          *)
+(* The local Hecke algebra at a prime is commutative                         *)
+(* (GL2_LOCAL_HECKE_MUL_COMM of FLT/localgl2.ml at the completion); the      *)
+(* indicator of a double coset is spherical; a Hecke operator keeps          *)
+(* continuity; a function with the unit at p vanishes where the component    *)
+(* at p is not integral.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let STA_LOCAL_HECKE_COMM = prove
@@ -7044,10 +7010,9 @@ let STA_TYPED_BI_FINITE = prove
     DISCH_THEN(ACCEPT_TAC o CONJUNCT2)]);;
 
 (* ------------------------------------------------------------------------- *)
-(* conv_op of a continuous function with compact support keeps continuity    *)
-(* (as the local lemma l218_cont of FLT/spectralcuspadj.ml); the level       *)
-(* unit of a typed factor commutes with a typed tensor of the SAME type:     *)
-(* CONV_OP_CONV_OP_COMM_OF_LEVEL_SPHERICAL_COMPACT of FLT/convcomm.ml.       *)
+(* conv_op of a continuous function with compact support keeps continuity;   *)
+(* the level unit of a typed factor commutes with a typed tensor of the SAME *)
+(* type: CONV_OP_CONV_OP_COMM_OF_LEVEL_SPHERICAL_COMPACT of FLT/convcomm.ml. *)
 (* ------------------------------------------------------------------------- *)
 
 let STA_CONV_OP_CONTINUOUS = prove

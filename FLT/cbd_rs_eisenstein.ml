@@ -3,7 +3,6 @@
 (* and the Eisenstein series cbd_rs_eis of a pair of Gaussian tensors on GL2 *)
 (* of the adeles of a number field k (definitions: FLT/cbd_rs_defs.ml).      *)
 (*                                                                           *)
-(*   RS_TENSOR_ROW          the tensor as a product of two Gaussian factors  *)
 (*   RS_PAIR_CHARACTER      xc1 * cnj xc2 * |.|^-2 is a Hecke character of   *)
 (*                          modulus 0 for xc1, xc2 of modulus 1              *)
 (*   RS_TENSOR_STABILIZER   the tensor of the cosets 0 + d O, 1 + d O is     *)
@@ -11,25 +10,18 @@
 (*                          1 modulo d                                       *)
 (*   RS_THETA_SUMMABLE      the theta series converges                       *)
 (*   RS_THETA_BOUND_LARGE   bound of the theta series by |t|^-r, r >= 1      *)
-(*   RS_THETA_BOUND_SMALL   bound of the theta series through the Poisson    *)
-(*                          formula                                          *)
 (*   RS_EIS_INTEGRABLE      the integrand of the Eisenstein series is        *)
 (*                          integrable over a fundamental domain of the      *)
 (*                          principal ideles for x > 1                       *)
-(*   RS_EIS_LEFT_INVARIANT, RS_EIS_CENTRE, RS_EIS_RIGHT_INVARIANT,           *)
-(*   RS_EIS_CONTINUOUS, RS_EIS_DOMAIN_INDEPENDENT                            *)
+(*   RS_EIS_LEFT_INVARIANT, RS_EIS_CENTRE, RS_EIS_CONTINUOUS                 *)
 (*                          the Eisenstein series is invariant under GL2(k)  *)
 (*                          on the left, transforms by cnj(et u) under the   *)
-(*                          centre, is invariant under the stabilizer of the *)
-(*                          tensor on the right, continuous on GL2 of the    *)
-(*                          adeles, and independent of the fundamental       *)
-(*                          domain.                                          *)
+(*                          centre, and is continuous on GL2 of the adeles.  *)
 (*                                                                           *)
 (* Route.                                                                    *)
-(*  1. Algebra of rows: the theta series at gx w is the lattice sum of the   *)
-(*     tensor at the rows of gx multiplied by w; scalar matrices on either   *)
-(*     side multiply the idele t; a matrix of GL2(k) on the left reindexes   *)
-(*     the lattice (RSEA_THETA_RIGHT_MUL, _LSCALAR, _RSCALAR, _LEFT).        *)
+(*  1. Algebra of rows: scalar matrices on either side multiply the idele t; *)
+(*     a matrix of GL2(k) on the left reindexes the lattice                  *)
+(*     (RSEA_THETA_LSCALAR, _RSCALAR, _LEFT).                                *)
 (*  2. The stabilizer: the statement of FLT/cbd_rs_lattice.ml on the         *)
 (*     maximal compact subgroup, evaluated at the pair (0, (0,1)),           *)
 (*     identifies the                                                        *)
@@ -38,10 +30,8 @@
 (*     sums of the norms split at a1 = 0 and are bounded by the two lattice  *)
 (*     sum bounds of FLT/cbd_rs_lattice.ml, uniformly in v through the       *)
 (*     finitely many pairs of cosets (RSEA_PAIR_PARTIAL,                     *)
-(*     RSEA_THETA_PARTIAL); this gives                                       *)
-(*     convergence and the bound for large |t|. For small |t| the Poisson    *)
-(*     formula for a pair with the term at (0,0) split off, and the          *)
-(*     dual sum bounded through the Fourier majorants (RSEA_PAIR_SMALL).     *)
+(*     RSEA_THETA_PARTIAL); this gives convergence and the bound for large   *)
+(*     |t|.                                                                  *)
 (*  4. Continuity: for w in an explicit open neighbourhood of 1 in GL2 of    *)
 (*     the adeles (finite parts of the entries of w and of its inverse       *)
 (*     integral and preserving the cosets, infinite parts close to 1) the    *)
@@ -53,16 +43,11 @@
 (*  5. Integrability for x > 1: the bound for large |t| with r = 2x + 1      *)
 (*     where 1 < |t| and with r = 1 where |t| <= 1, against the two norm     *)
 (*     integrals of FLT/idelefundomain.ml (RSEA_THETA_MAJORANT).             *)
-(*  6. The centre and the independence of the domain: translation of the     *)
-(*     variable of integration by an idele and the comparison of two         *)
-(*     fundamental domains (FLT/fundomain_unfold.ml).                        *)
+(*  6. The centre: translation of the variable of integration by an idele.   *)
 (*                                                                           *)
 (* The file uses ADELIC_GAUSSIAN_LATTICE_SUM_IDELE_BOUND,                    *)
 (* ADELIC_GAUSSIAN_LATTICE_SUM_NONZERO_IDELE_BOUND,                          *)
-(* ADELIC_SCHWARTZ_BRUHAT_POISSON_SUMMATION_PAIR,                            *)
 (* SCHWARTZ_BRUHAT_FINITE_ADELE_COSET_INDICATOR,                             *)
-(* ADELIC_GAUSSIAN_TENSOR_SCHWARTZ_BRUHAT,                                   *)
-(* ADELIC_GAUSSIAN_TENSOR_FOURIER_MAJORANT,                                  *)
 (* ADELIC_GAUSSIAN_TENSOR_PAIR_MAXIMAL_COMPACT (FLT/cbd_rs_lattice.ml).      *)
 (*                                                                           *)
 (* Loading: the needs lines below, in this order (FLT/thetasum.ml            *)
@@ -1122,9 +1107,9 @@ let RSEA_CARRIER_TAC =
 
 (* ------------------------------------------------------------------------- *)
 (* Algebra of rows and of the Iwasawa coordinates. RSEA_BOREL_MAT,           *)
-(* RSEA_IWASAWA_ROWS, RSEA_ADELE_MAP_0, RSEA_IDELE_NORM_INV and              *)
-(* RSEA_GL2_ENTRIES are the lemmas RSEB_.. of FLT/cbd_rs_eisbound.ml         *)
-(* (that file is loaded after this one and assumes its statements).          *)
+(* RSEA_IWASAWA_ROWS, RSEA_ADELE_MAP_0 and RSEA_GL2_ENTRIES are the lemmas   *)
+(* RSEB_.. of FLT/cbd_rs_eisbound.ml (that file is loaded after this one and *)
+(* assumes its statements).                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let RSEA_ADELE_ADD_COMPONENTS = prove
@@ -1707,7 +1692,7 @@ let RSEA_PAIR_CHARACTER = prove
 
 (* ------------------------------------------------------------------------- *)
 (* General linear groups: the inverse, its entries for 2 x 2 matrices, the   *)
-(* idele norm of the determinant of a product, the maximal compact subgroup. *)
+(* idele norm of the determinant of a product.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let RSEA_GL_INV = prove
@@ -1817,9 +1802,9 @@ let RSEA_IDELE_NORM_DET_MUL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The theta series cbd_rs_theta k ph t gx of any function ph on pairs of    *)
-(* adeles: a second factor of gx acts on the rows (RSEA_THETA_RIGHT_MUL), a  *)
-(* scalar matrix on either side multiplies t, a rational matrix on the left  *)
-(* reindexes the sum, and a principal idele in t does not change it.         *)
+(* adeles: a scalar matrix on either side multiplies t, a rational matrix on *)
+(* the left reindexes the sum, and a principal idele in t does not change    *)
+(* it.                                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let RSEA_THETA_LSCALAR = prove
@@ -3904,11 +3889,8 @@ let RSEA_EIS_INTEGRABLE = prove
     ASM_SIMP_TAC[RSEA_INTEGRAND_NORM; REAL_LE_REFL]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The Eisenstein series: invariance under GL2 of k on the left and under    *)
-(* the stabilizer of the tensor in the maximal compact subgroup on the       *)
-(* right, the action of the centre, and independence of the fundamental      *)
-(* domain (RS_EIS_LEFT_INVARIANT, RS_EIS_RIGHT_INVARIANT, RS_EIS_CENTRE,     *)
-(* RS_EIS_DOMAIN_INDEPENDENT).                                               *)
+(* The Eisenstein series: invariance under GL2 of k on the left and the      *)
+(* action of the centre (RS_EIS_LEFT_INVARIANT, RS_EIS_CENTRE).              *)
 (* ------------------------------------------------------------------------- *)
 
 let RSEA_INTEGRAL_EQ_ON = prove
@@ -4310,7 +4292,7 @@ let RSEA_EIS_CONTINUOUS = prove
       MATCH_MP_TAC RSEA_EIS_INTEGRAL_CONTINUOUS THEN ASM_REWRITE_TAC[]]]);;
 
 (* ========================================================================= *)
-(* PART 3. THE TWELVE STATEMENTS.                                            *)
+(* PART 3. THE EIGHT STATEMENTS.                                             *)
 (* ========================================================================= *)
 
 let RS_PAIR_CHARACTER = prove

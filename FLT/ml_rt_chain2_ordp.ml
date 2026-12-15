@@ -10,8 +10,9 @@
 (* localized module, with its coset map sT, its action eI and its residue    *)
 (* map pTi. LT is the set of the primes of line type of the level N.         *)
 (*                                                                           *)
-(* MAIN STATEMENTS, in the letters of the rung of line type (FLT/            *)
-(* ml_aut_rungln_tside.ml: unprimed letters at N, primed letters at N p).    *)
+(* MAIN STATEMENTS, in the letters of the rung of line type                  *)
+(* (FLT/ml_aut_rungln_tside.ml: unprimed letters at N, primed letters        *)
+(* at N p).                                                                  *)
 (*  MLC6_LEVEL_P: let p not divide N, let the level N have its corner        *)
 (*    realization and a representation rT that is flat at p, let the         *)
 (*    residual representation r be ordinary at p and absolutely irreducible, *)
@@ -46,11 +47,12 @@ let ml_rt_chain2_ordp_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 (* MLC3_POINT_TRANSFER, MLC3_IMAGE_POINT_EXISTS, MLC3_LEVEL_PRIMES,          *)
 (* mlc3_piu, mlc3_vals; in its closure the blocks and rules of the line      *)
-(* chain, the lemmas on levels and image rings, ML_T1_LEVEL_L3_LT (FLT/      *)
-(* ml_rt_chain2_data.ml, ml_rt_chain2_rungs.ml), MLJD_LEVEL_POINT, the       *)
-(* corner theorem and the texts of the inputs (FLT/                          *)
-(* ml_rt_chain_data.ml), MLRLN_MODULAR_LEVEL_LN (FLT/                        *)
-(* ml_aut_rungln_level.ml), MLRLN_RUNG_MAPS (FLT/ml_aut_rungln.ml).          *)
+(* chain, the lemmas on levels and image rings, ML_T1_LEVEL_L3_LT            *)
+(* (FLT/ml_rt_chain2_data.ml, ml_rt_chain2_rungs.ml), MLJD_LEVEL_POINT,      *)
+(* the corner theorem and the texts of the inputs                            *)
+(* (FLT/ml_rt_chain_data.ml), MLRLN_MODULAR_LEVEL_LN                         *)
+(* (FLT/ml_aut_rungln_level.ml), MLRLN_RUNG_MAPS                             *)
+(* (FLT/ml_aut_rungln.ml).                                                   *)
 needs "FLT/ml_rt_chain2_point.ml";;
 type_invention_error := false;;
 (* MLRLP_HECKE_PAIR_AT_P, mlrlp_at_p.                                        *)
@@ -396,9 +398,10 @@ let mlc6_level_parts =
 (* hypotheses and the pair theorem pr0: the elements tq and a; the system of *)
 (* N p with the residue of a at p; the character of the Hecke algebra of N p *)
 (* (the eigenform, at the level N p: MLPT_POINT_OF_NEWFORM) with the values  *)
-(* of the system; the localized module of N p is not zero (MLRLN_MODULAR_    *)
-(* LEVEL_LN at the prime p). Result: the existence theorems with the clauses *)
-(* under their assumptions, and the pool of the facts of the level N p.      *)
+(* of the system; the localized module of N p is not zero                    *)
+(* (MLRLN_MODULAR_LEVEL_LN at the prime p). Result: the existence theorems   *)
+(* with the clauses under their assumptions, and the pool of the facts of    *)
+(* the level N p.                                                            *)
 
 let mlc6_level_first (pr0:thm) (pool0:thm list) =
   let v = mlc2_ov in

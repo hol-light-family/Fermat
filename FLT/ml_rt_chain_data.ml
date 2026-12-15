@@ -5,9 +5,8 @@
 (* primes qi 0, .., qi (ni - 1) that are inserted with their squares: the    *)
 (* levels NI ni = N0 and NI kk = NI (SUC kk) * qi kk EXP 2, over ONE set of  *)
 (* primes sp' = Smin UNION {qi j | j < ni} for the Hecke algebras. The R = T *)
-(* theorems on universal deformation rings (ML_RT_TOP_FLAT, ML_RT_TOP_ORD:   *)
-(* their statements are terms of FLT/ml_rt_chain_texts.ml) take, at          *)
-(* every index kk, a system                                                  *)
+(* theorems on universal deformation rings (their statements are terms of    *)
+(* FLT/ml_rt_chain_texts.ml) take, at every index kk, a system               *)
 (* tbI kk of residual eigenvalues, a character thI kk of the Hecke algebra   *)
 (* of the level NI kk, a corner realization of the localized cohomology, a   *)
 (* representation rT kk over the local Hecke algebra and a point piTI kk of  *)
@@ -18,11 +17,11 @@
 (* indices at once, from the frame of a lift:                                *)
 (*                                                                           *)
 (*   CHAIN_DATA_FLAT   for a curve good at p (the antecedents 1 to 42 of     *)
-(*                     ML_RT_TOP_FLAT with the hypotheses on the curve and   *)
-(*                     on the coefficient ring);                             *)
+(*                     ml_rt_top_flat_text with the hypotheses on the        *)
+(*                     curve and on the coefficient ring);                   *)
 (*   CHAIN_DATA_ORD    for a curve multiplicative at p whose p-torsion is    *)
-(*                     flat at p (the antecedents of ML_RT_TOP_ORD that the  *)
-(*                     frame supplies).                                      *)
+(*                     flat at p (the antecedents of ml_rt_top_ord_text      *)
+(*                     that the frame supplies).                             *)
 (*                                                                           *)
 (* The three antecedents of ML_T1_RHO of FLT/ml_aut_t1.ml on the Galois      *)
 (* representations at the points of the Hecke algebras gamma0_hecke_algebra  *)
@@ -105,8 +104,9 @@ prioritize_int();;
 prioritize_real();;
 prioritize_num();;
 type_invention_error := false;;
-(* MLRR_RESIDUAL_EQUIV, MLRR_UNRAMIFIED_RESIDUAL, MLRR_FIELD_HOMOMORPHISM_   *)
-(* INJECTIVE; through it MLPT_RESIDUE_MAP_EMBEDDING, MLPT_GALOIS_SUBSETS     *)
+(* MLRR_RESIDUAL_EQUIV, MLRR_UNRAMIFIED_RESIDUAL,                            *)
+(* MLRR_FIELD_HOMOMORPHISM_INJECTIVE; through it                             *)
+(* MLPT_RESIDUE_MAP_EMBEDDING, MLPT_GALOIS_SUBSETS                           *)
 (* (FLT/ml_p_points.ml), MLPT_POINT_OF_NEWFORM, ML_PT_NEWFORM                *)
 (* (FLT/ml_aut_point.ml).                                                    *)
 needs "FLT/ml_p_refine_sign.ml";;
@@ -116,8 +116,8 @@ prioritize_int();;
 prioritize_real();;
 prioritize_num();;
 type_invention_error := false;;
-(* ML_AUT_NE, MLDICT_THETA_INT_INL; ml_non_eisenstein (FLT/                  *)
-(* ml_aut_defs.ml).                                                          *)
+(* ML_AUT_NE, MLDICT_THETA_INT_INL; ml_non_eisenstein                        *)
+(* (FLT/ml_aut_defs.ml).                                                     *)
 needs "FLT/ml_aut_dict.ml";;
 (* priorities for the next line: num, real, int, complex *)
 prioritize_complex();;
@@ -150,8 +150,8 @@ prioritize_num();;
 prioritize_real();;
 prioritize_complex();;
 type_invention_error := false;;
-(* EC_GALOIS_REP_FROBENIUS_BASE_CHANGE, RING_HOMOMORPHISM_SUBRING_GENERATED_ *)
-(* RESTRICT.                                                                 *)
+(* EC_GALOIS_REP_FROBENIUS_BASE_CHANGE,                                      *)
+(* RING_HOMOMORPHISM_SUBRING_GENERATED_RESTRICT.                             *)
 needs "FLT/ml_frame_resrep.ml";;
 (* priorities for the next line: num, real, int, complex *)
 prioritize_complex();;
@@ -162,8 +162,8 @@ type_invention_error := false;;
 (* ML_T1_BASE_MODULAR.                                                       *)
 needs "FLT/ml_rt_chain_base.ml";;
 type_invention_error := false;;
-(* ml_rt_top_flat_text, ml_rt_top_ord_text: the statements of ML_RT_TOP_FLAT *)
-(* and ML_RT_TOP_ORD as terms; their antecedents make the frames.            *)
+(* ml_rt_top_flat_text, ml_rt_top_ord_text: the statements as terms; their   *)
+(* antecedents make the frames.                                              *)
 needs "FLT/ml_rt_chain_texts.ml";;
 type_invention_error := false;;
 (* MG_ES0_OF_G1_LEVEL: a point of a Hecke algebra has a Galois               *)

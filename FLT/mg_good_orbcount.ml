@@ -152,9 +152,7 @@ let CARD_ORDER3_TRIPLES = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The powers of S and of S T on a right coset of a subgroup of SL2(Z) that  *)
-(* contains -1: two, respectively three cosets. (The first lemma has the     *)
-(* statement of INT_PERIODIC_EQ_REM of FLT/cohparabolicgenus.ml, which       *)
-(* lies outside the files needed here.)                                      *)
+(* contains -1: two, respectively three cosets.                              *)
 (* ------------------------------------------------------------------------- *)
 
 let mg_good_orbcount_periodic = prove

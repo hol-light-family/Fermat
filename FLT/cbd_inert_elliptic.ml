@@ -13,7 +13,7 @@
 (* order dividing n and fixed ring R).                                       *)
 (*                                                                           *)
 (* Main theorems:                                                            *)
-(*  GL2_ELLIPTIC_NORMAL_FORM (E1): an elliptic g is conjugate in GL2(K) to   *)
+(*  (E1): an elliptic g is conjugate in GL2(K) to                            *)
 (*    (h p)^k (h c) with c over R of one of three shapes: c = u + p^e Y in   *)
 (*    GL2(R), u a unit, and Y without eigenvector modulo p (a), or det Y =   *)
 (*    p w (w a unit) and p | trace Y (b); or det c = p w, p | trace c (c).   *)

@@ -53,8 +53,9 @@
 (* for all but one of them, q0, a section f_q of 3 D0 - (the sum of the      *)
 (* other Pq) (degree g: Riemann's inequality), scaled into w. By the         *)
 (* inequality the residue of f_q vanishes at the other places and so not at  *)
-(* q; hence the f_q and their residues are independent (CURVE_PLACES_RING_   *)
-(* INDEPENDENT), 1 is not in their spans (they vanish at Pq0, at q0), and    *)
+(* q; hence the f_q and their residues are independent                       *)
+(* (CURVE_PLACES_RING_INDEPENDENT), 1 is not in their spans (they vanish at  *)
+(* Pq0, at q0), and                                                          *)
 (* 2 g + 1 independent elements of a space of dimension 2 g + 1 (Riemann-    *)
 (* Roch on both curves, equal genera) span it. No evaluation at points and   *)
 (* no function with equal degrees is used.                                   *)
@@ -536,14 +537,14 @@ let CURVE_PLACES_RING_INDEPENDENT_ONE = prove
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* The facts that are not clauses (in the order of CURVE_ONE_COMPONENT_      *)
-(* COVERING_FACTS of FLT/mg_cover_one.ml): 0 field k, 1 field l, 2 h a       *)
-(* homomorphism, 3 principal divisors on l, 4 places of l of degree 1, 5     *)
-(* field fb, 6 fb over its constants, 7 the constants algebraically closed,  *)
-(* 8 the constants are s(v), 9 principal divisors on fb, 10 places of fb of  *)
-(* degree 1, 11 v inside k, 12 every place of fb has a place of l over it    *)
-(* (CURVE_CONSTANT_REDUCTION_PLACE_SURJECTIVE), 13 fb has infinitely many    *)
-(* places.                                                                   *)
+(* The facts that are not clauses (in the order of                           *)
+(* CURVE_ONE_COMPONENT_COVERING_FACTS of FLT/mg_cover_one.ml): 0 field       *)
+(* k, 1 field l, 2 h a homomorphism, 3 principal divisors on l, 4 places of  *)
+(* l of degree 1, 5 field fb, 6 fb over its constants, 7 the constants       *)
+(* algebraically closed, 8 the constants are s(v), 9 principal divisors on   *)
+(* fb, 10 places of fb of degree 1, 11 v inside k, 12 every place of fb has  *)
+(* a place of l over it (CURVE_CONSTANT_REDUCTION_PLACE_SURJECTIVE), 13 fb   *)
+(* has infinitely many places.                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_CRED_FACTS = prove
@@ -677,10 +678,8 @@ let CURVE_CRED_DEGREE_LAW = prove
   USE_THEN "ds" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* THE INEQUALITY. If g of w has no pole on the fibre of pm P1 other than    *)
-(* at P1, then the order of g at P1 is at most the order of r g at pm P1     *)
-(* (for g regular on the whole fibre this is the lemma ord_le inside         *)
-(* CURVE_CONSTANT_REDUCTION_POINTWISE of FLT/curvebcpointwise.ml).           *)
+(* THE INEQUALITY. If g of w has no pole on the fibre of pm P1 other than at *)
+(* P1, then the order of g at P1 is at most the order of r g at pm P1.       *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_CRED_FIBRE_ORD_LE = prove
@@ -879,9 +878,9 @@ let CURVE_CRED_RESIDUE_BOUNDS = prove
 (* finitely many zeros and poles, the degree law, and THE POINTWISE LAW: a   *)
 (* function f of w that is regular on the fibre has a residue regular at y,  *)
 (* integral values on the fibre, and the value of r f at y is the residue    *)
-(* of the value of f at every place of the fibre (the steps of FLT/          *)
-(* mg_cover_one_laws.ml; CHART_FIBRE_REGULAR_OF_DEGREE, CHART_FIBRE_         *)
-(* POINTWISE).                                                               *)
+(* of the value of f at every place of the fibre (the steps of               *)
+(* FLT/mg_cover_one_laws.ml; CHART_FIBRE_REGULAR_OF_DEGREE,                  *)
+(* CHART_FIBRE_POINTWISE).                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_CRED_FIBRE_LAWS = prove
@@ -978,10 +977,9 @@ let CURVE_CRED_FIBRE_LAWS = prove
   DISCH_THEN MATCH_MP_TAC THEN ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Units on a fibre: a function g of w that is regular on the fibre of y     *)
-(* and whose residue has order 0 at y has unit values on the fibre (from     *)
-(* the pointwise law; the form for the eval map of a constant reduction is   *)
-(* CURVE_CONSTANT_REDUCTION_EVAL_UNIT of FLT/curvebcpointwise.ml).           *)
+(* Units on a fibre: a function g of w that is regular on the fibre of y and *)
+(* whose residue has order 0 at y has unit values on the fibre (from the     *)
+(* pointwise law).                                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_CRED_FIBRE_UNIT = prove

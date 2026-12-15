@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (* Tame inertia weights of flat representations (Raynaud's exponents at e =  *)
-(* 1), for modularity lifting: the statements C3, C4, W2, W1 below.          *)
+(* 1), for modularity lifting: the statements C3, C4, W2 below.              *)
 (*                                                                           *)
 (* Throughout k is an algebraically closed field of characteristic 0 that is *)
 (* Galois over its prime field (the algebraic numbers), (v,m) a place of k   *)
@@ -21,10 +21,8 @@
 (*     FVECT_HOPF_ORDER_TAME_CHARACTER: Iv acts on M by scalars c with       *)
 (*     io(c) = th^j, for EVERY io. A simple module is a line                 *)
 (*     (GROUP_ACTION_SIMPLE_FIELD_LINE: wild inertia acts trivially, the     *)
-(*     action is commutative), which gives the form for simple modules       *)
-(*     FLAT_GALOIS_MODULE_SIMPLE_TAME_CHARACTER. The form for a character    *)
-(*     with values in a finite field is                                      *)
-(*     FVECT_HOPF_ORDER_TAME_CHARACTER_FIELD.                                *)
+(*     action is commutative). The form for a character with values in a     *)
+(*     finite field is FVECT_HOPF_ORDER_TAME_CHARACTER_FIELD.                *)
 (* W2  GALOIS_REP_FLAT_INERTIA_TAME_WEIGHTS (every level f): the character   *)
 (*     of a common eigenvector of Iv over RK for a residual representation   *)
 (*     flat at p is th^j with digits <= 1. The F_(p^f)-line of the           *)
@@ -32,11 +30,6 @@
 (*     which is flat by pushforward of the level {0} of galois_rep_flat_at   *)
 (*     (MLFW_FLAT_VECTORS, MLFW_FLAT_EIGENLINE). No composition series and   *)
 (*     no change of level is used.                                           *)
-(* W1  GALOIS_REP_FLAT_INERTIA_IRREDUCIBLE_TAME: if Iv has no stable line in *)
-(*     F_p^2, it has eigenvectors over RK with the characters th and th^p    *)
-(*     of level 2 (the matrices commute by C4 for the simple module F_p^2,   *)
-(*     a common eigenvector exists, W2 at f = 2, and the digits (0,0),       *)
-(*     (1,1) would give a stable line).                                      *)
 (*                                                                           *)
 (* General lemmas:                                                           *)
 (*   VALUATION_SUBRING_POW_UNIT,                                             *)
@@ -44,9 +37,7 @@
 (*   FVECT_HOPF_ORDER_EIGEN_POWER,                                           *)
 (*   QBAR_TEICHMULLER_DATUM_RESIDUE, GROUP_ACTION_SIMPLE_FIELD_LINE,         *)
 (*   FVECT_HOPF_ORDER_TAME_CHARACTER, _FIELD,                                *)
-(*   FLAT_GALOIS_MODULE_SIMPLE_TAME_CHARACTER,                               *)
-(*   RING_MATRIX_VECTOR_MUL_SUBFIELD_GENERATED, RING_VECTOR_GROUP_POW,       *)
-(*   RING_MATRIX_2_COMMON_EIGENVECTOR.                                       *)
+(*   RING_MATRIX_VECTOR_MUL_SUBFIELD_GENERATED.                              *)
 (*   Lemmas named MLFW_ are local.                                           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 31 of the 50 theorems of this file are kept.  *)
@@ -1095,10 +1086,10 @@ let MLFW_FIELD_MUL_DIV_CANCEL = prove
         ==> ring_div f (ring_mul f a b) b = a`,
   FIELD_TAC);;
 
-(* The Teichmueller datum of DVR_TEICHMULLER_DATUM (raynaud.ml) with the     *)
-(* residues of chi prescribed by a homomorphism io of Fq into the residue    *)
-(* field of the place: chi(a) is the root of unity of order prime to p with  *)
-(* residue io(a); it lies in the inertia ring d = v INTER Fix(inertia).      *)
+(* The Teichmueller datum with the residues of chi prescribed by a           *)
+(* homomorphism io of Fq into the residue field of the place: chi(a) is the  *)
+(* root of unity of order prime to p with residue io(a); it lies in the      *)
+(* inertia ring d = v INTER Fix(inertia).                                    *)
 
 let QBAR_TEICHMULLER_DATUM_RESIDUE = prove
  (`!(k:A ring) p v m d (Fq:K ring) io.
@@ -1697,9 +1688,7 @@ let FVECT_HOPF_ORDER_TAME_CHARACTER = prove
 (* 1 and M, and let P be a normal subgroup of G that contains the            *)
 (* commutators and acts with p-power orders (wild inertia). Then P acts      *)
 (* trivially, the action is commutative, and M is a line over a finite field *)
-(* Fe of endomorphisms commuting with G (GROUP_BICOMMUTANT_FIELD_LINE). This *)
-(* is the argument inside the tree's GROUP_ACTION_LINE_QUOTIENT (raynaud.ml) *)
-(* for a given simple M instead of a suitable quotient.                      *)
+(* Fe of endomorphisms commuting with G (GROUP_BICOMMUTANT_FIELD_LINE).      *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_ACTION_SIMPLE_FIELD_LINE = prove
@@ -2658,17 +2647,6 @@ let GALOIS_REP_FLAT_INERTIA_TAME_WEIGHTS = prove
   ANTS_TAC THENL
    [REWRITE_TAC[GSYM I_DEF; RING_HOMOMORPHISM_SUBFIELD_INCLUSION];
     REWRITE_TAC[]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* W1: if the inertia group at a place over p has no stable line in F_p^2    *)
-(* (r flat at p, p odd), then over the residue field it has eigenvectors     *)
-(* with the fundamental characters of level 2: the tame character th of z,   *)
-(* z^(p^2 - 1) = p, and th^p. A common eigenvector w has psi = th^(a0 + a1   *)
-(* p) with a0, a1 <= 1 (W2 at f = 2); (0,0) and (1,1) give characters with   *)
-(* values in F_p (1 and the cyclotomic character, by                         *)
-(* TAME_CHARACTER_POW_CYCLOTOMIC), which is excluded; the other eigenvector  *)
-(* is the Frobenius image of w.                                              *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := ml_p_flatweights_saved_interface;;
 type_invention_error := ml_p_flatweights_saved_tie;;

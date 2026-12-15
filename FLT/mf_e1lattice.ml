@@ -1,20 +1,3 @@
-(* ========================================================================= *)
-(* The E1(chi_-3) lattice step of the weight-one to weight-two lift.         *)
-(*                                                                           *)
-(* lattice_realized: integer sequences a whose E1(chi_-3)-twisted bridge     *)
-(* product is congruent mod 3 to the q-expansion of a weight-two cusp form   *)
-(* on Gamma0(N) with integer coefficients.                                   *)
-(* MF_E1_LATTICE: for 3 | M, a formal Hecke eigensystem b over Z[sqrt(-2)]   *)
-(* realized by a weight-one cusp form g on Gamma1(M) gives, when             *)
-(* S_2(Gamma0(M)) has an integral structure, an integer eigensystem a with   *)
-(* the same reduction mod 3 that is lattice-realized.                        *)
-(* Proof: g has nebentypus chi_-3                                            *)
-(* (CUSP_FORM_SLASH_EQ_DIRICHLET_SMUL_OF_QCOEFF_HECKE_EIGEN), so g * E1 is a *)
-(* weight-two cusp form on Gamma0(M) (E1_CHI3_IS_MODULAR); the real-linear   *)
-(* map z -> Re z - Im z / Im(iota(sqrt(-2))) of its coefficients stays in    *)
-(* S_2(Gamma0(M)) and gives the integer coefficients of the bridge product   *)
-(* of FST - SND of b; a is the integer eigensystem with those prime values.  *)
-(* ========================================================================= *)
 (* Pruned for this repository: 5 of the 17 theorems of this file are kept.   *)
 
 needs "Multivariate/misc.ml";;
@@ -265,10 +248,5 @@ let WEIGHT_ONE_CHI3_REALIZED_SLASH_GAMMA0 = prove
   REWRITE_TAC[COMPLEX_MUL_LID] THEN
   DISCH_THEN(SUBST1_TAC o SYM) THEN COND_CASES_TAC THEN
   REWRITE_TAC[COMPLEX_MUL_RZERO] THEN REWRITE_TAC[MULT_SYM]);;
-
-(* ------------------------------------------------------------------------- *)
-(* A weight-one chi_-3 eigensystem gives a lattice-realized integer          *)
-(* eigensystem with the same reduction mod 3                                 *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mf_e1lattice_saved_interface;;

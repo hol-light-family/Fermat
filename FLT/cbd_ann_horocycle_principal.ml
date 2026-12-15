@@ -764,9 +764,7 @@ let CBDANN2C_COMPLETION_QUOTIENT_UNIT = prove
 (* ------------------------------------------------------------------------- *)
 (* 3b. A unit x of the finite adeles whose component at every prime q is a   *)
 (* unit w of the completed ring O_q with w - 1 in the ideal of mi: x and     *)
-(* x^-1 are integral and congruent to 1 modulo mi. (The general form of      *)
-(* CBDANN2_LOCAL_UNIT_INTEGRAL and CBDANN2_LOCAL_UNIT_BALL of                *)
-(* FLT/cbd_ann_finite.ml, whose x has the components 1 or those of a.)       *)
+(* x^-1 are integral and congruent to 1 modulo mi.                           *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDANN2C_UNIT_COMPONENTS_LEVEL = prove

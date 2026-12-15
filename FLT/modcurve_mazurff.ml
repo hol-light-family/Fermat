@@ -12,8 +12,7 @@
 (* automorphism is base_change_aut of FLT/jonehecke.ml).                     *)
 (* General lemmas: RING_ZPOLY2_MONIC_ROOT_INTEGRAL (a root of a polynomial   *)
 (* in two variables, monic in the second, is integral),                      *)
-(* X0_FUNCTION_FIELD_EXTENSION (copy of the local lemma JS_X0_FIELD_EXTENSION *)
-(* of FLT/modcurve_jqsep.ml), X0_FULL_QEXPAND_MODULAR_JQ and                 *)
+(* X0_FUNCTION_FIELD_EXTENSION, X0_FULL_QEXPAND_MODULAR_JQ and               *)
 (* X0_FULL_SUBRING_GENERATED.                                                *)
 (* ========================================================================= *)
 

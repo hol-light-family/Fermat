@@ -27,9 +27,6 @@
 (*    points of f are stable: f is 1 or the power chi f, and so is a;        *)
 (*    every subgroup is now stable, so M has prime order; and G is not the   *)
 (*    union of two proper subgroups.                                         *)
-(*  - GROUP_ACTION_SIMPLE_QUADRATIC_CHARACTER_COPRIME: the same in the       *)
-(*    classical form: every a has a power f = a^e, e prime to the order of   *)
-(*    a, with the quadratic relation.                                        *)
 (*  - GROUP_ACTION_CHARACTER_CHAIN: let G act by automorphisms on an abelian *)
 (*    group M with stable subgroups fil 0 = 1, fil 1, fil 2, ... increasing, *)
 (*    such that every a has an f as above on the union with                  *)
@@ -229,9 +226,8 @@ let GROUP_ACTION_POW_UNIPOTENT = prove
                  MATCH_MP GROUP_HOMOMORPHISM_MUL th; GROUP_POW]));;
 
 (* ------------------------------------------------------------------------- *)
-(* A map into the integers that is multiplicative modulo l: its values at    *)
-(* powers. Powers with exponents congruent modulo an exponent of x. An       *)
-(* element of prime-power order has a power of order l.                      *)
+(* Powers with exponents congruent modulo an exponent of x. An element of    *)
+(* prime-power order has a power of order l.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_ZPOW_CONG_EXPONENT = prove

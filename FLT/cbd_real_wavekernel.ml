@@ -11,7 +11,7 @@
 (* cbd_arch_wave l w c r pa is the wave operator W_c of cbd_real_wave.ml     *)
 (* applied to pa at the complex place and read at r times the argument.      *)
 (*                                                                           *)
-(* CR_ARCH_PARTNER_WAVE_KERNEL (the adelic form of CR_BC_WAVE): for f, f'    *)
+(* CR_ARCH_PARTNER_WAVE_KERNEL: for f, f'                                    *)
 (*   with unit factorizations with the same finite components and the        *)
 (*   archimedean factors cbd_real_arch_partner (k,l) h sg pa and             *)
 (*   cbd_real_arch_partner (k,l) h sg (cbd_arch_wave l w c r pa), &0 < r,    *)
@@ -46,9 +46,9 @@
 (* HAAR_MEASURE_PROD_GROUP); on the horocycle a factorizable function is a   *)
 (* tensor a(infinite part) * b(finite part), and the integral of a tensor    *)
 (* over a product measure is the product of the integrals as soon as the     *)
-(* FIRST factor is integrable (MEASURE_INTEGRAL_PROD_TENSOR_GEN, MEASURE_    *)
-(* INTEGRAL_PROD_GL2_HOROCYCLE: no integrability of the finite slice is      *)
-(* needed).                                                                  *)
+(* FIRST factor is integrable (MEASURE_INTEGRAL_PROD_TENSOR_GEN,             *)
+(* MEASURE_INTEGRAL_PROD_GL2_HOROCYCLE: no integrability of the finite slice *)
+(* is needed).                                                               *)
 (*                                                                           *)
 (* Needs FLT/cbd_defs.ml (the definitions of cyclic base change for          *)
 (* GL2), FLT/cbd_real_adelic.ml, FLT/cbd_real_wave.ml and                    *)
@@ -86,8 +86,8 @@ prioritize_real();;
 (* ------------------------------------------------------------------------- *)
 
 (* MEASURE_REAL_INTEGRABLE_MEASURE_SCALE of FLT/cuspunfold.ml (also a        *)
-(* local lemma of MEASURE_REAL_INTEGRAL_MEASURE_SCALE, FLT/                  *)
-(* twistedorbital.ml, whose proof this is).                                  *)
+(* local lemma of MEASURE_REAL_INTEGRAL_MEASURE_SCALE,                       *)
+(* FLT/twistedorbital.ml, whose proof this is).                              *)
 let CRW_MEASURE_REAL_INTEGRABLE_SCALE = prove
  (`!(m:A measure_space) (c:real) (p:A->real).
      &0 < c
@@ -108,8 +108,9 @@ let CRW_MEASURE_REAL_INTEGRABLE_SCALE = prove
   ASM_SIMP_TAC[measure_real_integrable; measure_measurable;
                MEASURE_SCALE_COMPONENTS; RIC]);;
 
-(* MEASURE_INTEGRAL_MEASURE_SCALE of FLT/cuspunfold.ml (WARC_MEASURE_        *)
-(* INTEGRABLE_SCALE, WARC_MEASURE_INTEGRAL_SCALE of FLT/weilarch.ml).        *)
+(* MEASURE_INTEGRAL_MEASURE_SCALE of FLT/cuspunfold.ml                       *)
+(* (WARC_MEASURE_INTEGRABLE_SCALE, WARC_MEASURE_INTEGRAL_SCALE of            *)
+(* FLT/weilarch.ml).                                                         *)
 let CRW_MEASURE_INTEGRAL_SCALE = prove
  (`!(m:A measure_space) (c:real) (f:A->real^N).
      &0 < c
@@ -127,8 +128,8 @@ let CRW_MEASURE_INTEGRAL_SCALE = prove
   ASM_SIMP_TAC[CART_EQ; LAMBDA_BETA; VECTOR_MUL_COMPONENT; VEC_COMPONENT;
                REAL_MUL_RZERO; MEASURE_REAL_INTEGRAL_MEASURE_SCALE]);;
 
-(* MEASURE_INTEGRABLE_IMP_MEASURABLE of FLT/cuspunfold.ml (APSB_             *)
-(* INTEGRABLE_IMP_MEASURABLE of FLT/adelicpoissonsb.ml).                     *)
+(* MEASURE_INTEGRABLE_IMP_MEASURABLE of FLT/cuspunfold.ml                    *)
+(* (APSB_INTEGRABLE_IMP_MEASURABLE of FLT/adelicpoissonsb.ml).               *)
 let CRW_INTEGRABLE_IMP_MEASURABLE = prove
  (`!(m:A measure_space) (f:A->real^N).
      measure_integrable m f ==> measure_measurable m f`,
@@ -159,12 +160,13 @@ let CRW_MEASURABLE_COMPLEX_MUL = prove
   GEN_TAC THEN MATCH_MP_TAC CONTINUOUS_COMPLEX_MUL THEN
   SIMP_TAC[LINEAR_CONTINUOUS_AT; LINEAR_FSTCART; LINEAR_SNDCART]);;
 
-(* TWYL_HAAR_MEASURE_SETS_SUBSET, TWYL_HAAR_MEASURE_EQ_SCALE and TWYL_HAAR_  *)
-(* INTEGRAL_MULTIPLE of FLT/thetaweyl.ml: two Haar measures of a second      *)
-(* countable group have the same measurable sets (a measurable set is a      *)
-(* Borel set up to a null set, a null set lies in a Borel null set, and      *)
-(* measure spaces are complete), so one is a positive multiple of the other  *)
-(* as a measure space, and the integrals of EVERY function are proportional. *)
+(* TWYL_HAAR_MEASURE_SETS_SUBSET, TWYL_HAAR_MEASURE_EQ_SCALE and             *)
+(* TWYL_HAAR_INTEGRAL_MULTIPLE of FLT/thetaweyl.ml: two Haar measures        *)
+(* of a second countable group have the same measurable sets (a measurable   *)
+(* set is a Borel set up to a null set, a null set lies in a Borel null set, *)
+(* and measure spaces are complete), so one is a positive multiple of the    *)
+(* other as a measure space, and the integrals of EVERY function are         *)
+(* proportional.                                                             *)
 let CRW_HAAR_MEASURE_SETS_SUBSET = prove
  (`!(G:A group) top m m' s.
      haar_measure G top m /\ haar_measure G top m' /\
@@ -334,9 +336,10 @@ let CRW_INTEGRABLE_NORM = prove
                 MEASURE_REAL_INTEGRABLE_POS_MONO) THEN
   ASM_SIMP_TAC[LE_REFL; NORM_POS_LE; NORM_LE_L1]);;
 
-(* TWYL_PROD_MEASURABLE_FST and TWYL_PROD_MEASURABLE_SND of FLT/             *)
-(* thetaweyl.ml: a function of one coordinate is measurable for the product  *)
-(* of two sigma-finite measures if it is measurable for its factor.          *)
+(* TWYL_PROD_MEASURABLE_FST and TWYL_PROD_MEASURABLE_SND of                  *)
+(* FLT/thetaweyl.ml: a function of one coordinate is measurable for          *)
+(* the product of two sigma-finite measures if it is measurable for its      *)
+(* factor.                                                                   *)
 let CRW_PROD_MEASURABLE_FST = prove
  (`!(m1:A measure_space) (m2:B measure_space) (p:A->real^N).
      sigma_finite_measure m1 /\ sigma_finite_measure m2 /\

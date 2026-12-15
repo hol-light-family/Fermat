@@ -561,17 +561,6 @@ let MODULAR_DELTA_QEXPAND_QUOTIENT_CHARP_SMALL = prove
   ASM_SIMP_TAC[RING_MUL_RZERO] THEN
   ASM_MESON_TAC[FIELD_NONTRIVIAL; LRF_BASICS]);;
 
-(* ------------------------------------------------------------------------- *)
-(* MODULAR_UNIT_SERIES_INT_JQ_POW_SMALL:                                     *)
-(* for p prime, p < 5, the unit series                                       *)
-(* Delta(q) / Delta(q^p) has integer coefficients and reduces to j^(p-1) in  *)
-(* every field of characteristic p. An integer Laurent series is rendered    *)
-(* as a Laurent series over rational_field with integer coefficients (as     *)
-(* EXISTS_QEXPAND_JQINT_SUB_POW_EQ_NATCAST_MUL); its image in k is taken     *)
-(* coefficientwise. Proof: MODULAR_DELTA_QEXPAND_QUOTIENT for rational_field *)
-(* and k, MODULAR_DELTA_QEXPAND_QUOTIENT_CHARP_SMALL.                        *)
-(* ------------------------------------------------------------------------- *)
-
 prioritize_real();;
 
 the_interface := modcurve_unitseriesint_saved_interface;;

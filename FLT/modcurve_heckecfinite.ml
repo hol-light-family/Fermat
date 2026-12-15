@@ -3,8 +3,7 @@
 (* any field k (any characteristic): x0_function_field k N = k(j, j(q^N))     *)
 (* into the roof k(j, j(q^N), j(q^q), j(q^(N q))) inside k((q)), along the    *)
 (* inclusion and, for q prime, along the q-expansion by                      *)
-(* q. Finiteness along a map is finite_extension, as in                      *)
-(* FLT/modcurve_heckesubst.ml. No new constants.                             *)
+(* q. Finiteness along a map is finite_extension. No new constants.          *)
 (* ========================================================================== *)
 
 needs "Library/binomial.ml";;

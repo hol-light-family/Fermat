@@ -8,12 +8,6 @@
 (* has a Haar measure, and the bands of its fundamental domains modulo the   *)
 (* rational centralizer have finite measure.                                 *)
 (*                                                                           *)
-(*   ADELE_GL2_CENTRALIZER_IDELE_ISOMORPHISM                                 *)
-(*       there is an isomorphism of groups and homeomorphism psi from the    *)
-(*       centralizer (subspace topology of GL2 of the adeles) onto the       *)
-(*       ideles of L (idele_topology L) that takes rational points to        *)
-(*       principal ideles, scalars to base changes, and the idele norm of    *)
-(*       the determinant to the idele norm of L                              *)
 (*   ADELE_GL2_CENTRALIZER_HAAR_EXISTS                                       *)
 (*       the centralizer has a Haar measure                                  *)
 (*   ADELE_GL2_CENTRALIZER_BAND_POS_FINITE                                   *)
@@ -2300,7 +2294,7 @@ let ORBTI_PSI_NORM = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN(ACCEPT_TAC o SYM));;
 
 (* ========================================================================= *)
-(* Rational points, scalars, and the isomorphism statement.                  *)
+(* Rational points.                                                          *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)

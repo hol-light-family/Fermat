@@ -1,47 +1,3 @@
-(* ========================================================================= *)
-(* Kummer covers and radical extensions of function fields: the degree of a  *)
-(* Kummer cover, ramification along radical maps, radical extensions         *)
-(* unramified at the rational places, logarithmic differentials of functions *)
-(* whose orders are divisible by the characteristic and divisors f/n.        *)
-(*                                                                           *)
-(* Radical extensions of prime degree (RADICAL_PRIME_DEGREE, every           *)
-(* characteristic): for a with a^p = f, f not a p-th power, the minimal      *)
-(* polynomial of a divides X^p - f, so d = [l(a):l] <= p, and the norm gives *)
-(* N(a)^p = f^d; if d < p then d x = p y + 1 and N(a)^x / f^y is a p-th root *)
-(* of f (FIELD_POW_BEZOUT_ROOT). So X^p - f is the minimal polynomial. In a  *)
-(* Kummer cover the p-th roots of unity are the powers of z, every root of   *)
-(* X^p - f is a z^i, so l = k(a) has degree p.                               *)
-(*                                                                           *)
-(* Unramified Kummer extensions (CURVE_KUMMER_UNRAMIFIED): the               *)
-(* characteristic is not p (a separable p-th root of j f would lie in j(l)); *)
-(* with ord_v f = p m and s of order -m, x = a j(s) has x^p = j(f s^p), a    *)
-(* unit at v; at the rational place w, x - j b has positive order for a      *)
-(* constant b, and X^p - f s^p has the simple root b modulo v. The           *)
-(* unramified place over a simple root, for l' separable over l              *)
-(* (CURVE_PLACE_OVER_SIMPLE_ROOT_SEPARABLE: the proof of                     *)
-(* CURVE_PLACE_OVER_SIMPLE_ROOT without its characteristic 0 step), with the *)
-(* norm of x - j b from CURVE_ORD_NORM_SUB_EVAL, gives e = 1.                *)
-(*                                                                           *)
-(* Ramification along radical maps: if ord_v u is prime to n = [l':l] then e *)
-(* ord_v u = n ord_w c gives n | e, and e <= n                               *)
-(* (CURVE_RAMIFICATION_INDEX_POW_COPRIME). If u is a unit at a rational      *)
-(* place v, k is algebraically closed and n is invertible in k, then l' =    *)
-(* l(c) is a Kummer extension (the n-th roots of unity of l come from k,     *)
-(* ALGEBRAICALLY_CLOSED_ROOTS_OF_UNITY_EXTENSION), and an element of the     *)
-(* stabilizer of w multiplies c by a constant root of unity that the value   *)
-(* at w forces to be 1 (CURVE_KUMMER_STABILIZER_TRIVIAL); so e f = 1 by      *)
-(* CURVE_GALOIS_STABILIZER_CARD (CURVE_RAMIFICATION_INDEX_POW_UNIT).         *)
-(*                                                                           *)
-(* Logarithmic differentials: at a place w with uniformizer t, t times the   *)
-(* coefficient of g^-1 dg on dt is h(ord_w g) + t e with e integral          *)
-(* (CURVE_DLOG_COEFF, from CURVE_LOG_DERIVATIVE_COEFF), so the coefficient   *)
-(* is integral iff ord_w g is 0 in k, i.e. p | ord_w g in characteristic p.  *)
-(* The divisor f/n: ord_v f = n q(v) defines a frag with the support of the  *)
-(* principal divisor d0 of f, and d0 = n d gives deg d = 0.                  *)
-(*                                                                           *)
-(* The fields l, l' come with j : l -> l', the places of l' over k via j o   *)
-(* h. Some hypotheses are kept where the proofs do not need them.            *)
-(* ========================================================================= *)
 (* Pruned for this repository: 2 of the 19 theorems of this file are kept.   *)
 
 needs "Library/galois.ml";;
@@ -49,13 +5,8 @@ needs "FLT/curvedegree.ml";;
 needs "FLT/curvegaloiscover.ml";;
 needs "FLT/curvetrace.ml";;
 
-(* ------------------------------------------------------------------------- *)
-(* Radical extensions unramified at rational places                          *)
-(* ------------------------------------------------------------------------- *)
-
 (* The unramified place of degree 1 over a simple root, for l' separable     *)
-(* over l (internal; CURVE_PLACE_OVER_SIMPLE_ROOT assumes ring_char l = 0    *)
-(* and curve_has_principal_divisors instead)                                 *)
+(* over l (internal)                                                         *)
 let CURVE_PLACE_OVER_SIMPLE_ROOT_SEPARABLE = prove
  (`!k l l' (h:A->B) (j:B->C) v q x b.
         field_extension (k,l) h /\ field_extension (k,l') (j o h) /\
@@ -212,10 +163,6 @@ let CURVE_PLACE_OVER_SIMPLE_ROOT_SEPARABLE = prove
   ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `w:C->bool` THEN STRIP_TAC THEN
   FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Units: e = 1 over an algebraically closed k                               *)
-(* ------------------------------------------------------------------------- *)
 
 (* n invertible in an algebraically closed k: the n-th roots of unity of l   *)
 (* are the images of those of k, n of them                                   *)

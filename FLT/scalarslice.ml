@@ -400,22 +400,12 @@ let SLICE_HOM_MESON_TAC ths =
                                with Failure _ -> false) asl in
     ASM_MESON_TAC(flat(map SLICE_HOM_RULES hs) @ ths));;
 
-(* ------------------------------------------------------------------------- *)
-(* The universal property of the scalar slice ring: over an adically         *)
-(* complete (B,j), two commuting 2x2 matrices congruent to 1 and to h a      *)
-(* mod j, the first of trace 1 + xi and determinant xi, the second of        *)
-(* determinant d, are the images of Sigma and Phi under a unique map of      *)
-(* r-algebras out of scalar_slice_ring r s xi y (s = {y 1, ..., y 6}).       *)
-(* ------------------------------------------------------------------------- *)
-
 (* The relation step of the universal property, for any finite set s of      *)
 (* variables containing y 1, ..., y 6 and any x on s with values in j taking *)
 (* the six prescribed values: powser_extend kills the slice relations and    *)
 (* maps slice_trace to b11 + b22; through any ring map q out of the power    *)
 (* series ring (with 2 a unit in the target) it gives the prescribed images  *)
 (* of Sigma and Phi, and these images determine the six variable values.     *)
-(* Shared by SCALAR_SLICE_UNIVERSAL and its multi-slice version in           *)
-(* FLT/slicedomain.ml.                                                       *)
 
 let POWSER_EXTEND_SLICE_RELATIONS =
   let SLICE_SQRT_RING1 = prove

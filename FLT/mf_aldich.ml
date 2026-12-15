@@ -9,10 +9,8 @@
 (* = p^(k-1) f|W + chi0(p) f|U_p has level L and character chi0 (trace from  *)
 (* Gamma0(L p) to Gamma0(L) twisted by the Atkin-Lehner character); F is a   *)
 (* T_l eigenform with the eigenvalues of f; if F = 0 then f|W is a multiple  *)
-(* of f and f|W|W = p^-k chi0(p)^3 f gives the relation. Then the norm form  *)
-(* for a primitive form g at l exactly dividing M: the second alternative is *)
-(* an eigenpacket at the level M DIV l, which primitivity excludes, and      *)
-(* |chi0(l)| = 1. The helpers are local lets of the first theorem.           *)
+(* of f and f|W|W = p^-k chi0(p)^3 f gives the relation. The helpers are     *)
+(* local lets of the theorem.                                                *)
 (* ========================================================================= *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 
@@ -26,8 +24,7 @@ needs "FLT/mf_primitiveform.ml";;
 (* qcoefficient (&1). The conclusion a_p^2 = chi0(p) p^(k-2) is stated       *)
 (* multiplied out by p^2: p^2 a_p^2 = chi0(p) p^k, an equal statement since  *)
 (* p /= 0. The weight k is a num: weight-0 cusp forms on Gamma1(M) vanish,   *)
-(* so k = 0 is vacuous (the local copy LI_WEIGHT0 of the weight-0 lemma of   *)
-(* FLT/gamma1uoplevel.ml).                                                   *)
+(* so k = 0 is vacuous (the local copy LI_WEIGHT0 of the weight-0 lemma).    *)
 (* ------------------------------------------------------------------------- *)
 
 let CUSP_FORM_QCOEFF_SQ_EQ_MUL_ZPOW_OR_EXISTS_HAS_NEBENTYPUS_QCOEFF_HECKE_EIGEN_OF_DVD_OF_NOT_SQ_DVD =

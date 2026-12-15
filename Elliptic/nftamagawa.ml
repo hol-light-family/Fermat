@@ -4,7 +4,7 @@
 (* the primes of bad reduction, the conductor ideal, the minimal             *)
 (* discriminant ideal and the Tamagawa product.                              *)
 (*                                                                           *)
-(* The splitting conditions of tamagawa.ml are multiplied through by         *)
+(* The splitting conditions are multiplied through by                        *)
 (* powers of a uniformizer pi, like the tests of nftate.ml:                  *)
 (* nf_root2 k P m B C says that Y^2 + (B / pi^m) Y - C / pi^(2m) has a       *)
 (* root mod P, written w = pi^m y, and nf_root2_gen does the same for the    *)

@@ -6,8 +6,7 @@
 (*   ml_hecke_pairing k (l,pl) (Th,hT,pT) (Mo,eT) Bp piT                     *)
 (*       a point of a Hecke ring and a perfect self-adjoint pairing of its   *)
 (*       module: the clauses of ml_hecke_point without the eigenspace and    *)
-(*       the ranks (ML_HECKE_POINT_PAIRING). It is what the lower of two     *)
-(*       levels has.                                                         *)
+(*       the ranks. It is what the lower of two levels has.                  *)
 (*                                                                           *)
 (* The lemmas on ml_lift_type:                                               *)
 (*   ML_LIFT_TYPE_FORGET_LINES   a lift of a type has the type in which      *)
@@ -67,9 +66,7 @@ prioritize_num();;
 (* The clauses of a point of a Hecke datum that the lower level of two       *)
 (* levels has: a homomorphism piT of Th onto l over l and over k with        *)
 (* nonzero congruence ideal, and a perfect pairing Bp of Mo over l for which *)
-(* Th is self-adjoint. A point with its pairing in the sense of              *)
-(* ml_hecke_point is this together with a nonzero eigenspace and the         *)
-(* inequality of the ranks (ML_HECKE_POINT_PAIRING).                         *)
+(* Th is self-adjoint.                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let ml_hecke_pairing = new_definition
@@ -623,9 +620,9 @@ let ML_LIFT_TYPE_AT_P = prove
 (* the line at t, when zl t is a root of the characteristic polynomial of r  *)
 (* at a Frobenius element g0 at t and the determinant of r g0 is not the     *)
 (* square of zl t: the scalar is the root over zl t of the characteristic    *)
-(* polynomial of rho g0 (RESIDUE_MAP_QUADRATIC_ROOT_LIFT, ML_GALOIS_REP_     *)
-(* LINE_AT_OF_UNRAMIFIED of FLT/tracelifts_line.ml). So a lift of a          *)
-(* type at which t is unramified has the type with a line at t.              *)
+(* polynomial of rho g0 (RESIDUE_MAP_QUADRATIC_ROOT_LIFT,                    *)
+(* ML_GALOIS_REP_LINE_AT_OF_UNRAMIFIED of FLT/tracelifts_line.ml). So        *)
+(* a lift of a type at which t is unramified has the type with a line at t.  *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_LIFT_TYPE_LINE_OF_UNRAMIFIED = prove

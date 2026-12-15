@@ -2,11 +2,10 @@
 (* Modularity lifting, the ladder with two kinds of rungs: THE HECKE SIDE OF *)
 (* THE R = T THEOREM FOR THE STRICT CHAIN, for a curve that is               *)
 (* multiplicative at p and not residually modular of any squarefree level    *)
-(* prime to p (the antecedents 44 to 63 and 68 to 74 of ML_RT_TOP2_STRICT,   *)
-(* the R = T theorem on universal deformation rings whose statement is the   *)
-(* term ml_rt_top2_strict_text of FLT/ml_rt_chain2_texts.ml, at the          *)
-(* data of the cuts of the two chains), with the strong tie at the top       *)
-(* ring.                                                                     *)
+(* prime to p (the antecedents 44 to 63 and 68 to 74 of the R = T theorem on *)
+(* universal deformation rings whose statement is the term                   *)
+(* ml_rt_top2_strict_text of FLT/ml_rt_chain2_texts.ml, at the data of the   *)
+(* cuts of the two chains), with the strong tie at the top ring.             *)
 (*                                                                           *)
 (* THE LEVELS (FLT/ml_rt_chain2_strict_rungs.ml): the minimal level          *)
 (* N0 * p; the levels NI kk with the squares of the primes qi j, kk <= j,    *)
@@ -21,9 +20,7 @@
 (*    the inertia groups at the inserted primes is the system of a newform   *)
 (*    of a level dividing N DIV m, m the product of the inserted primes      *)
 (*    (ML_CUT_TIE_LEVEL at the push-forward of the representation).          *)
-(*  mlc4b_hecke_tm, the Hecke side of the lift: the antecedents 44 to 63 and *)
-(*    68 to 74 of ML_RT_TOP2_STRICT at its twenty-six Hecke variables, and   *)
-(*    the strong tie (mlc4b_tie_tm): if the top module has a finite basis    *)
+(*  The strong tie (mlc4b_tie_tm): if the top module has a finite basis      *)
 (*    over the top ring, every such point x of the top ring is the system of *)
 (*    an eigenform of a squarefree level whose primes are in Smin or are     *)
 (*    qi j or tl j.                                                          *)
@@ -38,13 +35,13 @@
 (* HOW THE HECKE SIDE IS DERIVED (FLT/ml_rt_chain3_strict.ml, with the       *)
 (* minimal level on rings of traces). By rules, from the theorem on the      *)
 (* rungs (CHAIN2_RUNGS_STRICT). At the minimal level, the letters of the     *)
-(* index ni: with no inserted prime the cut is the whole module (ML_CUT_     *)
-(* EMPTY); the representation over its ring is strictly ordinary at p        *)
-(* (MLC4B_CUT_STRICT); every point of the trace ring of a Taylor-Wiles level *)
-(* carries a newform new at p (ML_IA_PN), because the module of the level N0 *)
-(* is zero (MLC4_NOLOW_MODULE). The rungs are the two conjuncts of the       *)
-(* theorem on the rungs in normal form. The tie: for a point x of the top    *)
-(* ring, x o sA reduces to the residue map (MLCV_POINT_RESIDUE), so the      *)
+(* index ni: with no inserted prime the cut is the whole module              *)
+(* (ML_CUT_EMPTY); the representation over its ring is strictly ordinary at  *)
+(* p (MLC4B_CUT_STRICT); every point of the trace ring of a Taylor-Wiles     *)
+(* level carries a newform new at p (ML_IA_PN), because the module of the    *)
+(* level N0 is zero (MLC4_NOLOW_MODULE). The rungs are the two conjuncts of  *)
+(* the theorem on the rungs in normal form. The tie: for a point x of the    *)
+(* top ring, x o sA reduces to the residue map (MLCV_POINT_RESIDUE), so the  *)
 (* push-forward of the representation has the clauses that ML_CUT_TIE_LEVEL  *)
 (* asks (MLC5_PUSH_REP of FLT/ml_rt_chain2_tie.ml); the level of its         *)
 (* newform divides NL 0 DIV m, which is squarefree (MLC4B_TIE_ARITH of       *)
@@ -246,10 +243,10 @@ let MLC4B_TIE_PUSH =
   GENL vars (DISCH hyp_tm th9);;
 
 (* ========================================================================= *)
-(* Section 3. The Hecke side of ML_RT_TOP2_STRICT at the types of the cut    *)
-(* (the rings of both chains are rings of cosets; O for its coefficient ring *)
-(* l): its variables, those of the frame by name, the 26 Hecke variables,    *)
-(* its antecedents by number; the strong tie.                                *)
+(* Section 3. The Hecke side of ml_rt_top2_strict_text at the types of the   *)
+(* cut (the rings of both chains are rings of cosets; O for its coefficient  *)
+(* ring l): its variables, those of the frame by name, the 26 Hecke          *)
+(* variables; the strong tie.                                                *)
 (* ========================================================================= *)
 
 let mlc4b_tvs =
@@ -319,9 +316,10 @@ let mlc4b_tie_tm =
 
 (* ========================================================================= *)
 (* Section 4. Tools for THE MINIMAL LEVEL at the index ni of the first       *)
-(* chain: "the module of the level N0 at the set Smin is zero" (MLC4_NOLOW_  *)
-(* MODULE: N0 is squarefree and prime to p), a statement on one level at the *)
-(* letters of an index, and the antecedents of a theorem assumed.            *)
+(* chain: "the module of the level N0 at the set Smin is zero"               *)
+(* (MLC4_NOLOW_MODULE: N0 is squarefree and prime to p), a statement on one  *)
+(* level at the letters of an index, and the antecedents of a theorem        *)
+(* assumed.                                                                  *)
 (* ========================================================================= *)
 
 (* The module of the level NI ni DIV p = N0 at the set Smin and the system   *)
@@ -412,8 +410,7 @@ let mlc4b_witnesses (evs:term list) =
         ["imI"; "jmI"; "dlI"; "ioL"; "joL"; "dlL"; "alL"] in
   map (fun x -> find (fun (_,y) -> y = x) wit) mlc4b_hvs;;
 
-(* The normal form: beta reduction. A term whose normal form is the          *)
-(* conclusion of a theorem of a pool of theorems in normal form.             *)
+(* The normal form: beta reduction.                                          *)
 
 let mlc4b_beta = REDEPTH_CONV BETA_CONV;;
 

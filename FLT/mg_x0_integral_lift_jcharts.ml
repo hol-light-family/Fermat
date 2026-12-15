@@ -41,7 +41,6 @@
 
 let mg_x0_integral_lift_jcharts_saved_tie = !type_invention_error;;
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "Library/wo.ml";;
 needs "Library/card.ml";;
@@ -468,7 +467,6 @@ needs "FLT/modcurve_basechangegal.ml";;
 needs "FLT/modcurve_mazurff.ml";;
 needs "FLT/modcurve_ffbar.ml";;
 needs "FLT/modcurve_heckefinite.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_relrank.ml";;
 needs "FLT/modcurve_degreebc.ml";;
@@ -477,7 +475,6 @@ needs "FLT/modcurve_unitseries.ml";;
 needs "FLT/modcurve_eqfull.ml";;
 needs "FLT/modcurve_eqfulldeg.ml";;
 needs "FLT/modcurve_heckeprime.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_frickeexists.ml";;
 needs "FLT/modcurve_phigenirred.ml";;
@@ -515,7 +512,6 @@ needs "FLT/modcurve_jqgamma0.ml";;
 needs "FLT/laurentpowserresidue.ml";;
 needs "FLT/modcurve_cosetconjtransfer.ml";;
 needs "FLT/modcurve_cosetconjc.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_fibremodel.ml";;
 needs "FLT/modcurve_jqnsep.ml";;
@@ -527,7 +523,6 @@ needs "FLT/modcurve_basechangefix.ml";;
 needs "FLT/modcurve_sharpmonic.ml";;
 needs "FLT/modcurve_unitseriesfield.ml";;
 needs "FLT/modcurve_unitseriesfull.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/polyrange.ml";;
 needs "FLT/modcurve_phigenslot.ml";;
@@ -540,7 +535,6 @@ needs "FLT/fibreproducts.ml";;
 needs "FLT/exterior.ml";;
 needs "FLT/twochart.ml";;
 needs "FLT/mf_levelhgauss.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/ecdivpoly.ml";;
 needs "FLT/ecedsnet.ml";;
@@ -549,400 +543,249 @@ needs "FLT/ecdivtors.ml";;
 needs "FLT/ecdivdeg.ml";;
 needs "FLT/ecsupersingj.ml";;
 needs "FLT/mf_fldefs.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/heckelocal.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/heckereduced.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/tensorreduced.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/fibreproductcharts_state.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/smoothcurves.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/koszul.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/dvrpoints.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/commringfacts.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/twochartfibre.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_basechangespan.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_basechangesum.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/finflat.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/finitefreemodule.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/powsubst.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/adicresidue.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/restrictscalars.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/dvrstackedbasis.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curvepullbackdiff.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curvedifftrace.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curvecovers.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/fielddegree.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/hopfpoints.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "Library/iter_lemmas.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/hopfpointcount.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/iharacorner.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/iharalocal.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_ratfuncsep.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/hermite_class.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/cyclotomic_class.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/cyclotomic_kummer.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_charpred.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_phigenprime_state.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_phikronecker.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_cosetslice.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "Library/agm.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/finabelian.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/qexpresfield_int.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/laurentprimitive.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/qexpresfield_gauss.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/mf_g0ptrace.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/jonefinite_alg.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/jonefinite.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curveweilrec.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curvekummergcd.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curveweilpair.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curvetatepair.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curvetaterank.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/jonetorsion.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/qexpresfield_fin.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_jzerotate.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_ffbarrr_state.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_cuspinftybar.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/qbarclosure.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_phigenprimroot.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_lambdasplit.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_fullcdeg.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_prodslots.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_jqnmulprime.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_fullcnotmem.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_fullone.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_package.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_jqncharzero.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_adjoindescent.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curvealgcompositum.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_socketdeg.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_bcfulldeg.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_sumordjbar.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_starbank.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/mf_zetaeven.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/mf_eisint.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_diffqexp.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_thetaj.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_stark.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_sbpress.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_onepoint.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_sbnorm.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_sbclosure.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_hauptmodul.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_sbhasse.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_jqnadjoin.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_sbmain.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_fullcpsi.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_gaussprolong_state.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_charpredval.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_jqfrob.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/jzerofrobmodl.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "Library/agm.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modredlockernelinv.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := true;;
 needs "FLT/modcurve_fmbasics.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := true;;
 needs "Library/agm.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/modcurve_relfinrankpsi.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/jzerocusp.ml";;
 needs "Library/agm.ml";;
-(* Priorities and flag as modintegrallift.ml set them at this place. *)
 type_invention_error := true;;
 type_invention_error := false;;
 needs "FLT/modcurve_charpred.ml";;

@@ -16,7 +16,7 @@
 (* Two hypotheses on the ring homomorphisms ps of rr to the dual numbers     *)
 (* over l / m^(n+1) that lift x0 o th and have second component 0 on l:      *)
 (* ps o rho has the line condition at (dsub,isub,sg) with the residual       *)
-(* scalar z0 (ml_line_frob_condition of FLT/ml_rt_line.ml); and if           *)
+(* scalar z0 (ml_line_frob_condition); and if                                *)
 (* ps o rho is trivial on the conjugates of isub, then ps kills the kernel   *)
 (* of th.                                                                    *)
 (*                                                                           *)
@@ -102,7 +102,7 @@ let RESIDUE_MAP_QUADRATIC_ROOT_SIMPLE = prove
 (* columns of the matrix of ph at every element s of isub and the columns of *)
 (* F - alpha, F the matrix of sg at the point: the scalar of the line        *)
 (* condition is a root of the characteristic polynomial of F over z0, and so *)
-(* is alpha (RESIDUE_MAP_QUADRATIC_ROOT_UNIQUE of FLT/ml_rt_line.ml).        *)
+(* is alpha (RESIDUE_MAP_QUADRATIC_ROOT_UNIQUE).                             *)
 (* ------------------------------------------------------------------------- *)
 
 let COTANGENT_LINE_SHAPE_REP =

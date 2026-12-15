@@ -1,14 +1,11 @@
 (* ========================================================================= *)
-(* The Tate modules of J_0(N), a determinant criterion for values at         *)
-(* places, and the finite generation, constants and canonical degree of      *)
-(* the function field of X_0(N) over an algebraically closed field.          *)
+(* The Tate modules of J_0(N).                                               *)
 (*                                                                           *)
 (* The file needs FLT/modcurve_ffbar.ml. As there: the function field of     *)
 (* X_0(N) is modular_function_field_bar l h n for an algebraically closed    *)
 (* field l with a ring homomorphism h from Q; J_0(N) is jzero l h n; the     *)
 (* Tate module is tate_module with tate_module_smul; a finite module is      *)
-(* finitely_generated_module; the value at a place is curve_eval; the        *)
-(* Riemann-Roch space is curve_lspace. No new definitions.                   *)
+(* finitely_generated_module. No new definitions.                            *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 11 theorems of this file are kept.   *)
 
@@ -279,9 +276,5 @@ let MODULE_FINITE_PADIC_INT_TATE_MODULE_JZERO = prove
     MP_TAC(ISPECL [`l:B ring`; `h:real->B`; `n:num`; `p:num`; `m:num`]
       JZERO_TORSION_CARD_GENUS) THEN
     ASM_REWRITE_TAC[] THEN REWRITE_TAC[MULT_AC]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Finite generation, constants and the canonical degree.                    *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_jzerotate_saved_interface;;

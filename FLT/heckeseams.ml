@@ -1,25 +1,10 @@
-(* ========================================================================= *)
-(* Hecke seams: sums over Hecke coset systems and the Hecke tree walk count. *)
-(*                                                                           *)
-(* Theorems:                                                                 *)
-(*   HECKE_COSET_SYSTEM_EXISTS_BIJECTION_MUL_EQ                              *)
-(*   HECKE_COSET_SYSTEM_SUM_APPLY_MUL_PROD                                   *)
-(*   HECKE_TREE_WALK_COUNT_CENTRAL_BINOM                                     *)
-(*                                                                           *)
-(* Words are the functions w in the cartesian product of k copies of s       *)
-(* indexed by 1..k; the product of the representatives along a word is       *)
-(* group_product G (<=) (1..k) (\j. reps(w j)), as in FLT/localgl2hecke.ml;  *)
-(* the walk count is an abstract W:num->num->num with its four recursion     *)
-(* equations.                                                                *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 11 theorems of this file is kept.    *)
 
 needs "Library/isum.ml";;
 needs "FLT/localgl2.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* Hecke coset systems: left multiplication by u permutes the cosets, and    *)
-(* sums over words are invariant under right multiplication by u.            *)
+(* Hecke coset systems: left multiplication by u permutes the cosets.        *)
 (* ------------------------------------------------------------------------- *)
 
 let HECKE_COSET_SYSTEM_EXISTS_BIJECTION_MUL_EQ = prove

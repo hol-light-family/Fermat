@@ -1,8 +1,7 @@
 (* ========================================================================= *)
-(* Consequences of Riemann-Roch in Kahler form over an algebraically         *)
-(* closed k: Hurwitz-type sums along x : l -> P^1, polar and third-kind      *)
-(* differentials, a basis of the regular differentials with an invertible    *)
-(* evaluation matrix, and the genus of k(x).                                 *)
+(* Consequences of Riemann-Roch in Kahler form over an algebraically closed  *)
+(* k: Hurwitz-type sums along x : l -> P^1 and a basis of the regular        *)
+(* differentials with an invertible evaluation matrix.                       *)
 (*                                                                           *)
 (* Hurwitz sums: with x separating, the divisor of dx has degree 2g - 2      *)
 (* (CURVE_KAHLER_RIEMANN_ROCH); ord(dx) >= ord(x - x(w)) - 1 at the places   *)
@@ -12,22 +11,11 @@
 (* and Hurwitz along x in characteristic 0 or the tame case: sum_w (e_w - 1) *)
 (* = 2g - 2 + 2 [l : k(x)], with e_w the ramification index over the         *)
 (* subfield k(x) (CURVE_RAMIFICATION_INDEX_EVAL: e_w = |ord_w(x - x(w))|).   *)
-(* The genus formula of a j-map is arithmetic on finite sums.                *)
-(*                                                                           *)
-(* Polar differentials: f |-> f om0 identifies L(c + s) with the             *)
-(* differentials with at most simple poles on s, of dimension g + |s| - 1    *)
-(* for s nonempty; normalized differentials with two simple poles and        *)
-(* induction on s realize any residues with sum 0                            *)
-(* (CURVE_POLAR_RESIDUES_EXIST), hence differentials of the third kind. At a *)
-(* place of degree 1 the simple residue of f du is curve_eval w (u f).       *)
 (*                                                                           *)
 (* Regular differentials: for a basis b_1..b_n there are n places with a     *)
 (* nonzero evaluation determinant (RING_DET_MINOR_SELECTION; a nonzero       *)
 (* regular differential cannot vanish at every place), and L(v_1 + ... +     *)
-(* v_n) = k by the residue theorem for simple poles; the k-span of the       *)
-(* differentials of nonnegative order has dimension curve_genus. The genus   *)
-(* of k(x) is 0 (CURVE_GENUS_RATFUNC), and over a perfect k every nonzero    *)
-(* differential of k(x) has divisor degree -2.                               *)
+(* v_n) = k by the residue theorem for simple poles.                         *)
 (*                                                                           *)
 (* Some hypotheses are kept where the proofs do not need them.               *)
 (* ========================================================================= *)
@@ -846,10 +834,6 @@ let CURVE_SUM_ORD_SUB_ONE_LE = prove
     MAP_EVERY EXISTS_TAC [`k:A ring`; `h:A->B`; `(a:(B->bool)->A) w`] THEN
     ASM_SIMP_TAC[INT_LT_IMP_LE]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* Simple residues as values at a place                                      *)
-(* ------------------------------------------------------------------------- *)
-
 (* The coefficient on dt is additive                                         *)
 let CURVE_KAHLER_COEFF_ADD = prove
  (`!k l (h:A->B) x w t om1 om2.
@@ -882,7 +866,7 @@ let CURVE_KAHLER_COEFF_ADD = prove
     ASM_SIMP_TAC[RING_ADD; CURVE_KAHLER_COEFF_IN_CARRIER]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Generic facts: spans, determinants                                        *)
+(* Generic facts: determinants                                               *)
 (* ------------------------------------------------------------------------- *)
 
 (* A nonzero determinant kills every column relation                         *)

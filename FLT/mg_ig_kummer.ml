@@ -293,8 +293,7 @@ let KUMMER_GENERATOR_HASSE_ROOT = prove
 (* ------------------------------------------------------------------------- *)
 (* The degree of a radical extension l(a), a^n = f, is n when no power f^d   *)
 (* with 0 < d < n is an n-th power in l (the norm of a is an n-th root of    *)
-(* f^d for the degree d). For a prime n this is RADICAL_PRIME_DEGREE         *)
-(* (FLT/curvekummer.ml), whose manner the proof follows.                     *)
+(* f^d for the degree d).                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let RADICAL_DEGREE_OF_NOT_POWER = prove

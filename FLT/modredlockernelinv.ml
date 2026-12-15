@@ -1,16 +1,3 @@
-(* ========================================================================= *)
-(* Factoring a modular function whose reduction vanishes, at the cusp chart. *)
-(* As in FLT/modredlockernel.ml, but f is integral over v[1/j] (a monic P    *)
-(* in v[X][Y] with P(1/j,f) = 0) and the modular relation has X-degree at    *)
-(* most N (psi(N) - i) in Y^i. If the reduction of f vanishes then           *)
-(* f = m f' with m in v, red m = 0 and f' again in the localized ring and    *)
-(* integral over v[1/j].                                                     *)
-(* Proof: EXISTS_EQ_CONST_MUL_OF_KERNEL_INTEGRAL_POLY_EXTEND with X = 1/j,   *)
-(* the pole ring v[1/j, jN (1/j)^N] (SUBRING_GENERATED_EXISTS_MUL_POW_INV),  *)
-(* the relation of EXISTS_MONIC_BIVAR_POLY_INT_COEFFS_EXPLICIT inverted by   *)
-(* EXISTS_MONIC_EVAL2_INV_MUL_INV_POW_EQ_ZERO and                            *)
-(* EXISTS_EQ_CONST_MUL_OF_REDHOM_EQ_ZERO.                                    *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 4 theorems of this file is kept.     *)
 
 type_invention_error := false;;
@@ -369,9 +356,5 @@ let EXISTS_MONIC_BIVAR_POLY_INT_COEFFS_EXPLICIT =
   ASM_SIMP_TAC[] THEN
   REWRITE_TAC[MATCH_MP RING_HOMOMORPHISM_RING_OF_INT
     (ASSUME `ring_homomorphism(a,e) (g:A->B)`)]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Clearing powers of 1/j in the pole ring; subfields.                       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modredlockernelinv_saved_interface;;

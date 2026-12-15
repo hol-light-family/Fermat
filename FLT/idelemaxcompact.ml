@@ -1,8 +1,3 @@
-(* ========================================================================= *)
-(* Measurability and finiteness facts for the product of the idelic Haar     *)
-(* measure (restricted to d, with density 1/|t|) and the Haar measure of the *)
-(* adelic maximal compact subgroup K.                                        *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 4 theorems of this file is kept.     *)
 
 type_invention_error := false;;
@@ -130,10 +125,5 @@ let MEASURE_REAL_INTEGRABLE_BOUNDED = prove
   ASM_REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
   X_GEN_TAC `z:A` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   ASM_REAL_ARITH_TAC);;
-
-(* ------------------------------------------------------------------------- *)
-(* For a fundamental domain d of the principal ideles and 0 < a, the band    *)
-(* {p | a <= |FST p| <= b} has finite measure for the product measure.       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := idelemaxcompact_saved_interface;;

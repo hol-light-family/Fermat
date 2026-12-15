@@ -67,8 +67,9 @@ type_invention_error := true;;
 
 (* ========================================================================= *)
 (* Section 1. THE TEXT OF THE RUNG AT p: 55 clauses in letters, made from    *)
-(* the 56 clauses of the insert rung (mlrsqt_rung_text of FLT/               *)
-(* ml_aut_rungsq_tside.ml: the index kk the upper level, SUC kk the lower).  *)
+(* the 56 clauses of the insert rung (mlrsqt_rung_text of                    *)
+(* FLT/ml_aut_rungsq_tside.ml: the index kk the upper level, SUC kk          *)
+(* the lower).                                                               *)
 (* The upper level is written in the letters Tho, .., Bo, im, jm, dl, the    *)
 (* lower level in the letters of the line chain at the index 0; the rings    *)
 (* have a type Z. In this order: the point of the lower level (4 clauses);   *)
@@ -318,8 +319,8 @@ let MLRLP_POINT_TRACES = prove
 
 (* ========================================================================= *)
 (* Section 3. THE HECKE ELEMENT AT p AND THE UNIT ROOT. At a level N prime   *)
-(* to p, under the hypotheses of ML_T1_HECKE_AT_P (FLT/                      *)
-(* ml_aut_cornerhecke.ml): there are tq and                                  *)
+(* to p, under the hypotheses of ML_T1_HECKE_AT_P                            *)
+(* (FLT/ml_aut_cornerhecke.ml): there are tq and                             *)
 (* a in the local Hecke algebra Th with: tq acts on Mo as T_p; a a + p =     *)
 (* tq a on Mo; the residue of a is the residue of tq and is not 0. (tq is    *)
 (* the unit of that theorem; modulo the maximal ideal X^2 - tq X + p is      *)

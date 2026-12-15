@@ -11,15 +11,16 @@
 (* t y with t in the twisted centralizer of w d and y in ds.                 *)
 (*                                                                           *)
 (* Route: the general theorem on closed twisted orbits of a locally compact  *)
-(* second countable Hausdorff group (CBDALG_TWISTED_CONJ_COMPACT_PREIMAGE_   *)
-(* CLOSED_ORBIT, FLT/cbd_bad_normclass.ml) applied once, to GL2 of the       *)
-(* adeles of l. The twisted class of the principal adelic matrix of d is     *)
-(* closed because it is a fibre of the continuous map e |-> (trace, det) of  *)
-(* the twisted norm of e: THE ADELIC NORM THEOREM (ORBTC_ADELIC_NORM_FIBRE), *)
-(* proved place by place and glued: nonsplit primes (the bad-place family),  *)
-(* split primes (cyclic coordinates on the fibre ring), integral conjugators *)
-(* at almost all primes (ORB_GOOD_TWISTED_LOCAL), the infinite adeles (the   *)
-(* split kind by cyclic coordinates, C over R by the norm theorem of         *)
+(* second countable Hausdorff group                                          *)
+(* (CBDALG_TWISTED_CONJ_COMPACT_PREIMAGE_CLOSED_ORBIT,                       *)
+(* FLT/cbd_bad_normclass.ml) applied once, to GL2 of the adeles of l. The    *)
+(* twisted class of the principal adelic matrix of d is closed because it is *)
+(* a fibre of the continuous map e |-> (trace, det) of the twisted norm of   *)
+(* e: THE ADELIC NORM THEOREM (ORBTC_ADELIC_NORM_FIBRE), proved place by     *)
+(* place and glued: nonsplit primes (the bad-place family), split primes     *)
+(* (cyclic coordinates on the fibre ring), integral conjugators at almost    *)
+(* all primes (ORB_GOOD_TWISTED_LOCAL), the infinite adeles (the split kind  *)
+(* by cyclic coordinates, C over R by the norm theorem of                    *)
 (* FLT/twistednorm.ml).                                                      *)
 (*                                                                           *)
 (* Part I: general lemmas. Part II: twisted conjugacy classes of GL2 of the  *)
@@ -837,8 +838,6 @@ let ORBTC_ELLIPTIC_REGULAR = prove
 (* restriction semilocal_eval (k,l) h p of a finite adele of l to the primes *)
 (* above p is a ring homomorphism into the fibre ring, compatible with the   *)
 (* Galois twist (finite_adele_transport above, sigma_tensor below).          *)
-(* (RING_HOMOMORPHISM_SEMILOCAL_EVAL is a local lemma of                     *)
-(* FLT/twistedcutshift.ml.)                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBTC_SEMILOCAL_EVAL_HOM = prove
@@ -3410,8 +3409,7 @@ let ORBTC_INFINITE_TRANSPORT_GL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The j-th component of the theta map of FLT/archsplittheta.ml is a ring    *)
-(* homomorphism from the infinite adeles of l to those of k (the first step  *)
-(* of the proof of SPM_THETA_GL_COMPONENT there).                            *)
+(* homomorphism from the infinite adeles of l to those of k.                 *)
 (* ------------------------------------------------------------------------- *)
 
 let ORBTC_THETA_RING_HOM = prove
@@ -4691,8 +4689,7 @@ let ORBTC_NORM_FIBRE_CLOSED = prove
        GEN_REWRITE_RULE I [topological_ring]) THEN
      REWRITE_TAC[RING_MATRIX_TRACE_IN_CARRIER; RING_MATRIX_DET]]));;
 
-(* Cancellation of a factor and its inverse (GROUP_MUL_INV_CANCEL_LEFT of    *)
-(* FLT/liftfunctor.ml, which is not loaded here).                            *)
+(* Cancellation of a factor and its inverse.                                 *)
 
 let ORBTC_GROUP_CANCEL = prove
  (`!(G:A group) x y.
@@ -4920,8 +4917,8 @@ let ORBTC_TWISTED_CLASS_CLOSED = prove
 (* adeles of l modulo the twisted centralizer of w times the principal       *)
 (* adelic matrix of d. The general theorem on closed twisted orbits          *)
 (* (CBDALG_TWISTED_CONJ_COMPACT_PREIMAGE_CLOSED_ORBIT) applied to GL2 of the *)
-(* adeles, whose twisted class of w d is closed (ORBTC_TWISTED_CLASS_        *)
-(* CLOSED).                                                                  *)
+(* adeles, whose twisted class of w d is closed                              *)
+(* (ORBTC_TWISTED_CLASS_CLOSED).                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let ORB_TWISTED_COMPACT = prove

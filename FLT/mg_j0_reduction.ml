@@ -10,8 +10,7 @@
 (* the inertia group of the place, carries a Frobenius element to the        *)
 (* pushforward F_* along f(q) -> f(q^l), and is injective on the classes of  *)
 (* order prime to l (EXISTS_REDUCTION_MODL_JZERO_OF_NOT_DVD); the same map   *)
-(* is onto (EXISTS_REDUCTION_MODL_JZERO_SURJECTIVE_OF_NOT_DVD: the six laws  *)
-(* for one map; REDUCTION_MODL_JZERO_LAWS names the map).                    *)
+(* is onto (REDUCTION_MODL_JZERO_LAWS names the map).                        *)
 (*                                                                           *)
 (* The map is the reduction of q-expansions of FLT/mg_g1_defs.ml at the      *)
 (* group Gamma_H(N) of H = all units, {x:int | coprime(x,&N)}: its function  *)
@@ -231,10 +230,6 @@ let EXISTS_REDUCTION_MODL_JZERO_OF_NOT_DVD = prove
    REDUCTION_MODL_JZERO_LAWS) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC);;
-
-(* ------------------------------------------------------------------------- *)
-(* The same with the sixth law: the reduction is onto.                       *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_j0_reduction_saved_interface;;
 type_invention_error := mg_j0_reduction_saved_tie;;

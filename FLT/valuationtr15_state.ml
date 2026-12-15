@@ -1,9 +1,7 @@
 (* ========================================================================= *)
-(* The load lines and the parser settings of FLT/valuationtr15.ml            *)
-(* (numeral priorities, the flag for invented type variables, interface      *)
-(* lines) without its definitions and theorems. Files that were written to   *)
-(* be read after valuationtr15.ml and use none of its theorems load this     *)
-(* file in its place and are read in the same parser state.                  *)
+(* Load lines and parser settings (numeral priorities, the flag for invented *)
+(* type variables, interface lines) and no definitions or theorems: the      *)
+(* files that load this file are read in this parser state.                  *)
 (* ========================================================================= *)
 
 type_invention_error := false;;

@@ -38,13 +38,10 @@ prioritize_int();;
 prioritize_real();;
 prioritize_num();;
 needs "FLT/curvebcembed.ml";;
-(* Priorities and flag as the file mg_top_corr.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curvepic0diff.ml";;
-(* Priorities and flag as the file mg_top_corr.ml set them at this place. *)
 type_invention_error := false;;
 needs "FLT/curvecorrdiff.ml";;
-(* Priorities and flag as mg_top_corr.ml and 1 more file set them here. *)
 type_invention_error := false;;
 needs "FLT/mg_top_algebra.ml";;
 type_invention_error := false;;

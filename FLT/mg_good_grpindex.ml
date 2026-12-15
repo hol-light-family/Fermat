@@ -12,9 +12,9 @@
 (*       antihomomorphism of d into a finite group GG with trivial kernel,   *)
 (*       a is a subgroup of GG with a rho(d) = GG, and k contains every g of *)
 (*       d with rho(g) in a, then |f(d)| |a| divides |GG|: the product       *)
-(*       formula for the subgroups a and rho(d) of GG (CARD_GROUP_SETMUL_    *)
-(*       MUL) gives |GG| |n| = |a| |d| for n = d INTER rho^-1(a), and |n|    *)
-(*       divides |k| (LAGRANGE_THEOREM).                                     *)
+(*       formula for the subgroups a and rho(d) of GG                        *)
+(*       (CARD_GROUP_SETMUL_MUL) gives |GG| |n| = |a| |d| for n = d INTER    *)
+(*       rho^-1(a), and |n| divides |k| (LAGRANGE_THEOREM).                  *)
 (* ========================================================================= *)
 
 let mg_good_grpindex_saved_tie = !type_invention_error;;

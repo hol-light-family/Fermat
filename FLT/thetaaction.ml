@@ -138,9 +138,7 @@ let TACT_IDELIC_NORM_ADELE = prove
 (* ------------------------------------------------------------------------- *)
 (* The complex place: consequences of WEIL_ARCH_ACT and WEIL_ARCH_FAMILY in  *)
 (* the form used below (the parameter as one variable p; s = 1), and the     *)
-(* pair (z,(z,z)) of a scalar matrix. TACT_ARCH_ACT_SCALAR is                *)
-(* WARC_ACT_SCALAR of FLT/weilarch.ml with a variable for the triple         *)
-(* of parameters (proved here from the definition).                          *)
+(* pair (z,(z,z)) of a scalar matrix.                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let TACT_ARCH_ACT_SCALAR = prove

@@ -1,8 +1,4 @@
 (* ========================================================================= *)
-(* The level pairing family cusp_form_bfam (pairings on the parabolic        *)
-(* classes at the levels Gamma_H(M), their corner restriction) from the      *)
-(* theorem Q1b of FLT/ml_aut_pairing.ml.                                     *)
-(*                                                                           *)
 (* Parabolic classes, i_deg, j_deg, T_q and the diamonds are those of        *)
 (* FLT/cohpairing.ml and its needs.                                          *)
 (* ========================================================================= *)

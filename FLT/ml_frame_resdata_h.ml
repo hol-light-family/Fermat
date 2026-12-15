@@ -3,11 +3,12 @@
 (* CLAUSE ON THE ORDER OF THE IMAGE, and the type of a lift from its clauses *)
 (* on the indices of two chains of primes.                                   *)
 (*                                                                           *)
-(* The residual representation r of ML_RB_DATA (FLT/ml_frame_                *)
-(* resdata.ml) is, on the Galois group, the base change to a finite field k  *)
-(* of the representation on the p-torsion of the curve in a basis. So its    *)
-(* image has the order of a subgroup of GL_2 of the field with p elements,   *)
-(* which is p (p - 1)^2 (p + 1): the square of p does not divide it.         *)
+(* The residual representation r of ML_RB_DATA                               *)
+(* (FLT/ml_frame_resdata.ml) is, on the Galois group, the base change        *)
+(* to a finite field k of the representation on the p-torsion of the curve   *)
+(* in a basis. So its image has the order of a subgroup of GL_2 of the       *)
+(* field with p elements, which is p (p - 1)^2 (p + 1): the square of p      *)
+(* does not divide it.                                                       *)
 (*                                                                           *)
 (* General lemmas:                                                           *)
 (*   PRIME_SQUARE_NOT_DIVIDES_GL2_ORDER   p^2 does not divide                *)
@@ -17,8 +18,8 @@
 (*   MATRIX_ACTION_BASE_CHANGE_PRIME_FIELD_IMAGE   nor the order of the      *)
 (*       image of a representation that is the base change of one over a     *)
 (*       field with p elements (with MATRIX_ACTION_BASE_CHANGE_IMAGE_CARD of *)
-(*       FLT/twprimes.ml; for p = 3 this is MATRIX_ACTION_BASE_CHANGE_       *)
-(*       F3_IMAGE_NOT_9 there);                                              *)
+(*       FLT/twprimes.ml; for p = 3 this is                                  *)
+(*       MATRIX_ACTION_BASE_CHANGE_F3_IMAGE_NOT_9 there);                    *)
 (*   MLSE_IN_GALOIS_GROUP, ML_GALOIS_REP_LINE_AT_EQ   a line of a Galois     *)
 (*       representation at a prime depends only on the values of the         *)
 (*       representation on the Galois group (the statements and proofs of    *)
@@ -31,8 +32,8 @@
 (*   ML_LIFT_TYPE_OF_CHAIN_CLAUSES   a lift with the clauses of the type     *)
 (*       (Smin,{qi j | j < ni},{tl j | j < nl},zlp,cp) written on the        *)
 (*       indices, the scalars of its lines over values zl j with             *)
-(*       zlp (tl j) = zl j, has that type (ML_LIFT_TYPE_CHAIN of FLT/        *)
-(*       ml_rt_types.ml at the indices 0).                                   *)
+(*       zlp (tl j) = zl j, has that type (ML_LIFT_TYPE_CHAIN of             *)
+(*       FLT/ml_rt_types.ml at the indices 0).                               *)
 (* No new definitions.                                                       *)
 (*                                                                           *)
 (* The file pins the numeral priorities after its needs lines and restores   *)
@@ -41,9 +42,9 @@
 
 let ml_frame_resdata_h_saved_tie = !type_invention_error;;
 type_invention_error := false;;
-(* ML_RB_DATA, ML_RB_EC_REP; in its closure MATRIX_ACTION_BASE_CHANGE_IMAGE_
-   CARD (FLT/twprimes.ml), HAS_SIZE_GENERAL_LINEAR_GROUP_2 (Library/
-   matrix_groups.ml) *)
+(* ML_RB_DATA, ML_RB_EC_REP; in its closure
+   MATRIX_ACTION_BASE_CHANGE_IMAGE_CARD (FLT/twprimes.ml),
+   HAS_SIZE_GENERAL_LINEAR_GROUP_2 (Library/matrix_groups.ml) *)
 needs "FLT/ml_frame_resdata.ml";;
 type_invention_error := false;;
 (* ML_LIFT_TYPE_CHAIN; in its closure ml_lift_type (FLT/ml_rt_defs.ml),

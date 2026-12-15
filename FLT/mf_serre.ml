@@ -1,15 +1,12 @@
 (* ========================================================================= *)
 (* The derivative D = q d/dq = (1/(2 pi i)) d/dz and the Serre derivative on *)
-(* level one (the first half of Ramanujan's differential equations for E2,   *)
-(* E4, E6). With qderiv f z = f'(z)/(2 pi i) and                             *)
-(* serre k f = qderiv f - (k/12) E2 f:                                       *)
+(* level one (the first half of Ramanujan's differential equation for E4).   *)
+(* With qderiv f z = f'(z)/(2 pi i) and serre k f = qderiv f - (k/12) E2 f:  *)
 (*   qcoefficient (qderiv f) n = n a_n                    (QEXP1_QDERIV)     *)
 (*   modular_form k (group_carrier modular_group) f                          *)
 (*   ==> modular_form (k+2) (group_carrier modular_group) (serre k f)        *)
 (*                                                  (SERRE_MODULAR_FORM)     *)
-(*   12 D E2 - E2^2 is in M_4(SL2(Z))                (E2_QDERIV_MODULAR)     *)
-(* with the coefficients of serre k f (SERRE_QEXP1) and of 12 D E2 - E2^2    *)
-(* (E2_QDERIV_QEXP1).                                                        *)
+(* with the coefficients of serre k f (SERRE_QEXP1).                         *)
 (*                                                                           *)
 (* The q-expansion. If f = sum a_n q^n on the upper half-plane,              *)
 (* then f = P o q with                                                       *)
@@ -23,11 +20,9 @@
 (*   g'(Az) = (cz+d)^(m+2) g'(z) + m c (cz+d)^(m+1) g(z) + (cz+d)^2 h'(z)    *)
 (* (DERIVATIVE_SLASH_GEN). For a modular form h = 0                          *)
 (* (DERIVATIVE_SLASH_INVARIANT); for E2,                                     *)
-(* E2(Az) = (cz + d)^2 E2(z) - (6 i/pi) c (cz + d) (E2_TRANSFORM) gives      *)
-(* E2_DERIVATIVE_TRANSFORM. In serre k f the term k c (cz + d)^(k+1)         *)
-(* f/(2 pi i) from f' cancels the one from E2, since                         *)
-(* 1/(2 pi i) + i/(2 pi) = 0 (SERRE_SLASH); in 12 D E2 - E2^2 the terms in c *)
-(* and c^2 cancel in the same way.                                           *)
+(* E2(Az) = (cz + d)^2 E2(z) - (6 i/pi) c (cz + d) (E2_TRANSFORM).           *)
+(* In serre k f the term k c (cz + d)^(k+1) f/(2 pi i) from f' cancels the   *)
+(* one from E2, since 1/(2 pi i) + i/(2 pi) = 0 (SERRE_SLASH).               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 10 of the 14 theorems of this file are kept.  *)
 
@@ -278,7 +273,7 @@ let DERIVATIVE_SLASH_INVARIANT = prove
   CONV_TAC COMPLEX_FIELD);;
 
 (* ------------------------------------------------------------------------- *)
-(* The Serre derivative maps M_k to M_(k+2); 12 D E2 - E2^2 is in M_4.       *)
+(* The Serre derivative maps M_k to M_(k+2).                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let QEXP1_E2 = prove

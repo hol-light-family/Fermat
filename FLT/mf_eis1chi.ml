@@ -8,8 +8,7 @@
 (* (Hecke's series of mf_eis1g.ml, tau the Gauss sum gsum) is a modular form *)
 (* of weight one on Gamma0(N) with character chi (EIS1CHI_MODULAR_FORM)      *)
 (* whose q-coefficients are a_n = sum_(d | n) chi(d) for n >= 1              *)
-(* (EIS1CHI_QCOEFF, with the constant term in eis1chicoeff): the main        *)
-(* statement, WEIGHT_ONE_EISENSTEIN_PRIMITIVE_ODD.                           *)
+(* (EIS1CHI_QCOEFF, with the constant term in eis1chicoeff).                 *)
 (*                                                                           *)
 (*   QNOME_CMUL_NUM_E1C, COT_NEG_E1C, SUMS_GP1_E1C, UHP_SHIFTS_E1C,          *)
 (*   WZCOT_ZFOLD_E1C, ZFOLD_ROW_SUMS_E1C, QNOME_RAT_E1C.                     *)
@@ -22,8 +21,7 @@
 (*   VSUM_CHAR_REINDEX_E1C, EIS1CHI_SLASH_E1C, EIS1G_GAMMA0_TERM_E1C,        *)
 (*   EIS1CHI_GAMMA0.                                                         *)
 (*                                                                           *)
-(*   EIS1CHI_BOUNDED_SLASH, EIS1CHI_QCOEFF, EIS1CHI_MODULAR_FORM,            *)
-(*   WEIGHT_ONE_EISENSTEIN_PRIMITIVE_ODD.                                    *)
+(*   EIS1CHI_BOUNDED_SLASH, EIS1CHI_QCOEFF, EIS1CHI_MODULAR_FORM.            *)
 (*                                                                           *)
 (* Proofs. The q-expansion of eis1g N (0,b): its rows folded over +-c are    *)
 (* geometric series in q^c (COT_QSERIES), then the Lambert rearrangement     *)
@@ -424,7 +422,6 @@ let VSUM_CHAR_REINDEX_E1C = prove
         ~(N = 0) /\ dirichlet_character N chi /\ (a * a' == 1) (mod N)
         ==> vsum {u | u < N} (\u. cnj(chi u) * h((u * a) MOD N)) =
             chi a * vsum {u | u < N} (\u. cnj(chi u) * h u)`,
-  (* FLT/mf_twist.ml *)
   MATCH_ACCEPT_TAC TWIST_REINDEX);;
 
 let EIS1CHI_SLASH_E1C = prove

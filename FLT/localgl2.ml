@@ -16,11 +16,8 @@
 (*     hecke_indicator; for GL2(k) and K = GL2(r) the convolution is         *)
 (*     commutative and the indicators of K diag(p^m,p^n) K, m <= n, form a   *)
 (*     basis.                                                                *)
-(*   - K_0(p^n), K_1(p^n) (local_congruence_subgroup_0/1) are subgroups of   *)
-(*     GL2(k), nested in GL2(r), equal to it at level 0 and antitone in n;   *)
-(*     conductor_exponent and local_newvector, and a newvector exists when   *)
-(*     some level has a nonzero fixed vector; principal_series_space and     *)
-(*     whittaker_space are complex subspaces stable under right translation. *)
+(*   - K_0(p^n), K_1(p^n) (local_congruence_subgroup_0/1) are nested in      *)
+(*     GL2(r), and K_0(p^n) is a subgroup of GL2(k).                         *)
 (* ========================================================================= *)
 (* Pruned for this repository: 76 of the 95 theorems of this file are kept.  *)
 
@@ -4772,7 +4769,7 @@ let GL2_EXISTS_BASIS_HECKE_INDICATOR_ZPOW =
         ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_ACCEPT_TAC;
         DISCH_THEN MATCH_ACCEPT_TAC]]);;
 
-(* Helper (generic; the core of the theorem below): for g central in G the   *)
+(* Helper (generic): for g central in G the                                  *)
 (* double coset u g u is the single left coset g u, so the indicator of g is *)
 (* a Hecke function, commutes with every Hecke function and is a unit with   *)
 (* inverse the indicator of g^-1 (1 is the indicator of group_id G).         *)
@@ -5066,12 +5063,10 @@ let HECKE_INDICATOR_CENTRAL_UNIT =
       FIRST_ASSUM ACCEPT_TAC;
       FIRST_ASSUM ACCEPT_TAC]);;
 
-(* Helper (the core of GL2_HECKE_INDICATOR_DIAG_PI_MUL_SELF and              *)
-(* GL2_HECKE_INDICATOR_DIAG_PI_MUL_REP_INF_POW): the GL2 local Hecke         *)
-(* recursion T(diag(p,1)) * T(diag(1,p^N)) = T(diag(1,p^(N+1))) + (q + [N =  *)
-(* 1]) T(diag(p,p^N)) for N >= 1, where T(g) is the indicator of the double  *)
-(* coset u g u, u = GL2(r) inside GL2(k) for the DVR r with fraction field   *)
-(* k, p irreducible and q = CARD(r/(p)).                                     *)
+(* Helper: the GL2 local Hecke recursion T(diag(p,1)) * T(diag(1,p^N)) =     *)
+(* T(diag(1,p^(N+1))) + (q + [N = 1]) T(diag(p,p^N)) for N >= 1, where T(g)  *)
+(* is the indicator of the double coset u g u, u = GL2(r) inside GL2(k) for  *)
+(* the DVR r with fraction field k, p irreducible and q = CARD(r/(p)).       *)
 let GL2_HECKE_INDICATOR_DIAG_PI_MUL_DIAG_POW =
   let h2g_split = prove
    (`!(G:A group) u (r0:R ring) g s (reps:K->A) f x.
@@ -13455,9 +13450,7 @@ let GL2_EXISTS_HECKE_SATAKE_ALGHOM =
 
 (* ------------------------------------------------------------------------- *)
 (* Congruence subgroups K_0(p^n), K_1(p^n) of GL2(k), k the fraction field   *)
-(* of r (h:r->k, p a uniformizer), the conductor exponent and newvectors,    *)
-(* the normalized principal series (nv the absolute value) and the           *)
-(* psi-Whittaker functions.                                                  *)
+(* of r (h:r->k, p a uniformizer).                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let local_congruence_subgroup_0 = new_definition

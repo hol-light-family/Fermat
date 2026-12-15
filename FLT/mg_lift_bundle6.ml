@@ -8,10 +8,9 @@
 (* FLT/modcurve_gaussx1.ml), with pi-adic limits: the                        *)
 (* chart algebras of x1_function_field_bar k h M at j = modular_jq k and     *)
 (* at 1/j are a lift_datum (TWO_CHART_LIFT_DATUM_X1), and the base is local  *)
-(* with maximal ideal (q) in the form that LIFT_GOOD_IDEAL asks for. The     *)
-(* base facts are X1_CHART_ALG_BASE_HYPOTHESES of                            *)
-(* FLT/modcurve_xonecentre.ml and                                            *)
-(* COEFFEMB_JQ_IN_LAURENT_BASE_CHANGE_X1 of FLT/modcurve_fieldgen.ml.        *)
+(* with maximal ideal (q). The base facts are X1_CHART_ALG_BASE_HYPOTHESES   *)
+(* of FLT/modcurve_xonecentre.ml and COEFFEMB_JQ_IN_LAURENT_BASE_CHANGE_X1   *)
+(* of FLT/modcurve_fieldgen.ml.                                              *)
 (* ========================================================================= *)
 
 let mg_lift_bundle6_saved_tie = !type_invention_error;;

@@ -66,7 +66,7 @@ type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
 (* The statement. It is built from the conclusion of ML_XI_TIE_LEVEL: its    *)
-(* variables qb and rbar around the 25 of the front with a point of FLT/     *)
+(* variables qb and rbar around the 25 of the front with a point of          *)
 (* FLT/ml_aut_cut.ml; qbar_setting qb, the 53 hypotheses of                  *)
 (* that front and its three clauses on rbar; then its part on the point x    *)
 (* and the representation rw (six clauses and the conclusion) at the type of *)

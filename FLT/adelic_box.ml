@@ -453,15 +453,6 @@ let INFINITE_ADELE_BOX_INTEGER_TRANSLATE =
     REWRITE_TAC[IN_ELIM_THM] THEN DISCH_TAC THEN BETA_TAC THEN
     REWRITE_TAC[CX_SUB] THEN CONV_TAC COMPLEX_RING);;
 
-(* ------------------------------------------------------------------------- *)
-(* RING_OF_INTEGERS_INFINITE_PLACE_APPROX. There is a bound U such that      *)
-(* every family xi of complex numbers indexed by the infinite places, real   *)
-(* at the real places, is within U at every infinite place of the embedding  *)
-(* of some algebraic integer b (the ring of integers is cocompact in the     *)
-(* mixed space): an integer translate of the adele lifting xi lies in the    *)
-(* box. The local helper mrl_lift gives that adele.                          *)
-(* ------------------------------------------------------------------------- *)
-
 let ADELIC_BOX_UNIQUE_TRANSLATE =
   let coordeq_lemma = prove
    (`!(k:A ring) n (w:num->A) z (s:num->real) (t:num->real).

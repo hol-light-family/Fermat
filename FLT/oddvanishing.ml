@@ -1,17 +1,3 @@
-(* ========================================================================= *)
-(* Odd vanishing at a prime (V0 and V1).                                     *)
-(*                                                                           *)
-(* For a number field k and a nonzero prime p of its integers, a function f  *)
-(* on GL_2 of the adeles of k is odd at p when it vanishes wherever the      *)
-(* p-adic valuation of the determinant is even. Over an extension l of k     *)
-(* along h, semilocal_det_order is the p-adic valuation of the idelic norm   *)
-(* of the determinant of g in GL_2 of the adeles of l, and a function on     *)
-(* GL_2 of the adeles of l is odd above p when it vanishes wherever that     *)
-(* order is even. V0: the order as a sum over the primes of l above p        *)
-(* weighted by residue degrees, its additivity, its value on scalar          *)
-(* matrices and on global points. V1: the central and unipotent parts of     *)
-(* the adelic kernel of a function odd at p vanish.                          *)
-(* ========================================================================= *)
 (* Pruned for this repository: 3 of the 13 theorems of this file are kept.   *)
 
 needs "Multivariate/measure.ml";;
@@ -23,7 +9,7 @@ needs "FLT/semilocal_ideles.ml";;
 needs "FLT/adelickernel.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* Helpers on adele units, determinants and the idelic norm.                 *)
+(* Helpers on adele units.                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let ADELE_RING_MUL_SND = prove
@@ -52,7 +38,7 @@ let FINITE_ADELE_UNIT_COMPONENT_NONZERO = prove
     MESON_TAC[RING_UNIT_0]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Squares of adele units and conjugated scalar determinants.                *)
+(* Conjugated scalar determinants.                                           *)
 (* ------------------------------------------------------------------------- *)
 
 let ADELE_GL_CONJ_SCALAR_DET = prove

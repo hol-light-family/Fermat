@@ -1,21 +1,13 @@
 (* ========================================================================= *)
 (* Function field of X_1(M) over a field k of characteristic 0 (the base     *)
 (* change x1_function_field_bar k h M of FLT/jonehecke.ml) is a curve over   *)
-(* k and finitely generated over k; Gauss-type presentations of a valuation  *)
-(* subring of a field of Laurent series: elements of the maximal ideal are   *)
-(* p times elements of the ring, and q-expansion q -> q^N preserves the      *)
-(* ring and its maximal ideal.                                               *)
+(* k and finitely generated over k.                                          *)
 (*                                                                           *)
-(* The main statements: IS_CURVE_OVER_X1_FUNCTION_FIELD_BAR,                 *)
-(* ESS_FINITE_TYPE_X1_FUNCTION_FIELD_BAR,                                    *)
-(* EXISTS_EQ_MUL_OF_MEM_NONUNITS_OF_FORALL_MEM_IFF_GAUSS_PRESENTATION and    *)
-(* QEXPAND_MEM_AND_MEM_NONUNITS_OF_FORALL_MEM_IFF_EXISTS_POWER_SERIES.       *)
+(* The main statements: IS_CURVE_OVER_X1_FUNCTION_FIELD_BAR and              *)
+(* ESS_FINITE_TYPE_X1_FUNCTION_FIELD_BAR.                                    *)
 (*                                                                           *)
 (* A finitely generated field extension is finitely_generated_extension (as  *)
-(* in curvecurve.ml); the DVR residue condition is a coefficient outside the *)
-(* maximal ideal (divisibility by the uniformizer p in the Gauss             *)
-(* presentation statement, a ring ideal m in the q-expansion statement); the *)
-(* nonunits of w are f IN w /\ (f = 0 \/ inv f NOTIN w).                     *)
+(* in curvecurve.ml).                                                        *)
 (* The other theorems are general lemmas; GAMMA1_COSET_REPS is a copy of a   *)
 (* local lemma of FLT/jonetorsion.ml.                                        *)
 (* ========================================================================= *)
@@ -166,10 +158,5 @@ let ESS_FINITE_TYPE_X1_FUNCTION_FIELD_BAR = prove
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [ASM_SIMP_TAC[X1_FUNCTION_FIELD_BAR; QEXP_FUNCTION_FIELD_C_FIELD_EXTENSION];
     ASM_SMT_TAC[transcendental_over]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* LAURENT_EMBED_COMPOSE_QEXPAND: the substitution q -> q^N on power         *)
-(* series over a commutes with the Laurent embedding over l.                 *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_x1bar_saved_interface;;

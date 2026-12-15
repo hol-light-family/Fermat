@@ -747,9 +747,8 @@ let PHI2_SPLIT = prove
     DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* POLY_X_SUB_CONST_CUBIC_COEFFS (general): the coefficients 0, 1, 2         *)
-(* of (X - u)(X - v)(X - w) (local copy of the expansion                     *)
-(* POLY_X_SUB_CONST_CUBIC_EXPAND of FLT/modcurve_phi2velu.ml).               *)
+(* POLY_X_SUB_CONST_CUBIC_COEFFS (general): the coefficients 0, 1, 2 of (X - *)
+(* u)(X - v)(X - w).                                                         *)
 (* ------------------------------------------------------------------------- *)
 
 let POLY_X_SUB_CONST_CUBIC_COEFFS = prove

@@ -1,15 +1,11 @@
 (* ========================================================================= *)
 (* The places over a place under constant field extensions, with no new      *)
-(* constant. For k perfect, k'/k algebraic, l with constants k and l' =      *)
-(* k'(l), a place v of degree 1 has exactly one place of l' over it, with    *)
-(* the orders preserved. For k perfect and k' algebraically closed (not      *)
-(* assumed algebraic over k), with l and k' linearly disjoint in l' = k'(l), *)
-(* the places of l' over v are finitely many, deg v in number, and two of    *)
-(* them that agree on the nonunits j f - h' a (f in O_v, a in k') are equal. *)
+(* constant. For k perfect and k' algebraically closed (not assumed          *)
+(* algebraic over k), l with constants k and l' = k'(l), the places of l'    *)
+(* over a place v are finitely many, deg v in number, and two of them that   *)
+(* agree on the nonunits j f - h' a (f in O_v, a in k') are equal.           *)
 (*                                                                           *)
-(* Routes: the rational case is the place extension and orders with the      *)
-(* uniqueness over a rational place, after l' = k'(l) = l[k'] for algebraic  *)
-(* k'. The linearly disjoint case: linear disjointness gives constants k     *)
+(* Route: linear disjointness gives constants k                              *)
 (* (CURVE_BASE_CHANGE_LINEARLY_DISJOINT_CONSTANTS); inside an algebraic      *)
 (* closure L of l' the algebraic closure k1 of k lies in k', and l1 = k1(l)  *)
 (* lies in l'; the fibre (curvebcfibre.ml) counts the places of l1 over v    *)
@@ -19,11 +15,7 @@
 (* places).                                                                  *)
 (*                                                                           *)
 (* The comap of w is {y | y IN ring_carrier l /\ j y IN w}; a nonunit of w   *)
-(* is an element of w that is 0 or has no inverse in w. Some hypotheses are  *)
-(* kept where the proofs do not need them: the rational case does not use    *)
-(* curve_over (k,l) h nor the two transcendental elements; the linearly      *)
-(* disjoint case uses the linear disjointness only for constants k           *)
-(* (CURVE_BASE_CHANGE_FIBRE_CARD_CONSTANTS states it with constants k).      *)
+(* is an element of w that is 0 or has no inverse in w.                      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 9 of the 11 theorems of this file are kept.   *)
 
@@ -974,8 +966,7 @@ let CURVE_BASE_CHANGE_FIBRE_CARD_MAIN = prove
     USE_THEN "H" (MATCH_MP_TAC o SPECL [`y:B`; `a:C`]) THEN
     ASM_REWRITE_TAC[]]);;
 
-(* The theorem with constants k in place of the linear disjointness: an      *)
-(* algebraic closure L of l' (the library's                                  *)
+(* The theorem with constants k: an algebraic closure L of l' (the library's *)
 (* ALGEBRAIC_CLOSURE_EXISTS_BIGENOUGH), left inverses of J and J o h', and   *)
 (* CURVE_BASE_CHANGE_FIBRE_CARD_MAIN                                         *)
 let CURVE_BASE_CHANGE_FIBRE_CARD_CONSTANTS = prove

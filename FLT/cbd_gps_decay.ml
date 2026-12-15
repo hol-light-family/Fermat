@@ -11,10 +11,6 @@
 (* in the FIRST variable), V = cbd_central_volume k nuz omega alpha beta.    *)
 (*                                                                           *)
 (* Main statements:                                                          *)
-(*   GPS_HEIGHT_CUSP, GPS_HEIGHT_BOREL   if x^-1 q (z.y) lies in a compact   *)
-(*       set and q in GL2(k) is not upper triangular, h(x) h(y) is bounded;  *)
-(*       if x^-1 n(t) q (z.y) does and q is upper triangular, h(x) and h(y)  *)
-(*       are comparable.                                                     *)
 (*   GPS_DIAGONAL_COUNT   the number of diagonal d in GL2(k) with x^-1 n(t)  *)
 (*       d y in a compact set for some adele t is bounded for ALL x, y.      *)
 (*   GPS_CONV_CONSTANT_TERM   V * the constant term of conv_op k f v at x is *)
@@ -25,14 +21,12 @@
 (*   GPS_KERNEL_DECAY (the key estimate)   KER - KERC decays rapidly in both *)
 (*       heights on Siegel unions, for finite sums of factorizable test      *)
 (*       functions.                                                          *)
-(*   GPS_KERNEL_BAND_BOUND, GPS_KERNEL_L2_PROD   for an annihilated function *)
-(*       KER is bounded on bands of the determinant and square integrable    *)
-(*       on s0 x s0.                                                         *)
+(*   GPS_KERNEL_BAND_BOUND   for an annihilated function KER is bounded on   *)
+(*       bands of the determinant.                                           *)
 (*   GPS_KERNEL_ROW   the rows of the weighted kernel are continuous         *)
 (*       members.                                                            *)
 (*   GPS_SUP_CUSPIDAL, GPS_SUP_DOMAIN   sup bounds of conv_op k f v by the   *)
 (*       L2 norm of a cuspidal v.                                            *)
-(*   GPS_KERNEL_OP   the kernel identity for a cbd_test_fn.                  *)
 (*                                                                           *)
 (* Method. (1) Heights: three theorems of FLT/adelic_height*.ml and          *)
 (* siegelsets.ml. (2) Counting: if q0 and q both have x^-1 q y in a compact  *)
@@ -320,9 +314,9 @@ let VSUM_REGROUP_BY_REDUCTION = prove
 (* Fubini for a parametrized translate: the integral over a group of ph      *)
 (* times the average over b of f(x^-1 (u b)^-1 z) is the average over b of   *)
 (* the integrals of ph(u b y) * f(x^-1 y). The proof is that of              *)
-(* GROUP_HAAR_INTEGRAL_MUL_PARAMETRIC_TRANSLATE_ZERO of FLT/cuspunfold       *)
-(* .ml (its special case with all averages of ph equal to 0), with the last  *)
-(* step changed.                                                             *)
+(* GROUP_HAAR_INTEGRAL_MUL_PARAMETRIC_TRANSLATE_ZERO of                      *)
+(* FLT/cuspunfold.ml (its special case with all averages of ph equal         *)
+(* to 0), with the last step changed.                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_HAAR_INTEGRAL_MUL_PARAMETRIC_TRANSLATE = prove
@@ -833,8 +827,7 @@ let GPSD_GL2_MEMBERS = prove
              RING_UNIT_1]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Heights. The forms with a general second point w are the ones used below; *)
-(* the interface forms have w = z.y.                                         *)
+(* Heights. The forms with a general second point w are the ones used below. *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSD_REAL_CUSP = prove
@@ -3626,8 +3619,8 @@ let GPS_KERNEL_CUSPIDAL = prove
   ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The kernel identity for a cbd_test_fn, and ANN_KILLS: an annihilated      *)
-(* function kills constant terms (ANN_KILLS uses ORB_DATA and ORB_VOLUME).   *)
+(* ANN_KILLS: an annihilated function kills constant terms (ANN_KILLS uses   *)
+(* ORB_DATA and ORB_VOLUME).                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let ANN_KILLS = prove
@@ -6786,9 +6779,8 @@ let GPS_KERNEL_BAND_BOUND = prove
   REWRITE_TAC[COMPLEX_SUB_RZERO]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Measurability on the product of two restrictions of a Haar measure of a   *)
-(* jointly continuous function; bounded measurable functions on a finite     *)
-(* measure space are square integrable; the fundamental domain s0.           *)
+(* Bounded measurable functions on a finite measure space are square         *)
+(* integrable; the fundamental domain s0.                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSD_L2_BOUNDED = prove

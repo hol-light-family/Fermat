@@ -15,7 +15,7 @@
 (* inertia v INTER fixed_field k (inertia group), no constant term, and is   *)
 (* an expansion of x i (P + Q) in the coordinates of P and Q; and every      *)
 (* class of the reduced Jacobian is red of a class fixed by the inertia      *)
-(* group. ACL_X0_CONN is the same without the last clause.                   *)
+(* group.                                                                    *)
 (*                                                                           *)
 (* How the proof goes. red is the reduction of q-expansions at the level of  *)
 (* all units, whose curve is X_0(N). ACL_QEXP_FRAME (at any level G of       *)

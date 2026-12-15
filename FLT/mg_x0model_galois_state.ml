@@ -1,9 +1,7 @@
 (* ========================================================================= *)
-(* The load lines and the parser settings of FLT/mg_x0model_galois.ml        *)
-(* (numeral priorities, the flag for invented type variables, interface      *)
-(* lines) without its definitions and theorems. Files that were written to   *)
-(* be read after mg_x0model_galois.ml and use none of its theorems load this *)
-(* file in its place and are read in the same parser state.                  *)
+(* Load lines and parser settings (numeral priorities, the flag for invented *)
+(* type variables, interface lines) and no definitions or theorems: the      *)
+(* files that load this file are read in this parser state.                  *)
 (* ========================================================================= *)
 
 let mg_x0model_galois_state_saved_tie = !type_invention_error;;
@@ -103,11 +101,9 @@ prioritize_real();;
 prioritize_num();;
 needs "FLT/modcurve_valltonefin_state.ml";;
 type_invention_error := false;;
-(* Priorities and flag as mg_x0bar_value_maximal_inf.ml set them here. *)
 let mg_x0model_galois_state_saved_tie_1 = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/modcurve_valltoneinf.ml";;
-(* Priorities and flag as mg_x0bar_value_maximal_inf.ml set them here. *)
 type_invention_error := mg_x0model_galois_state_saved_tie_1;;
 prioritize_int();;
 prioritize_num();;

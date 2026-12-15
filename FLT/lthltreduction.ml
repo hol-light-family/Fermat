@@ -2,43 +2,12 @@
 (* Langlands-Tunnell at 3: what the statement of Langlands-Tunnell at 3 is   *)
 (* reduced to.                                                               *)
 (*                                                                           *)
-(* Three statements, each written as a predicate:                            *)
+(* One statement, written as a predicate:                                    *)
 (*                                                                           *)
 (* lt_e3_rep_hyp k w                                                         *)
 (*     the mod 3 representation of the curve: onto GL2(F3), cyclotomic       *)
-(*     determinant, traces of Frobenius = a_l (the first antecedent of the   *)
-(*     wiring theorems of FLT/no2bridgewiring.ml and FLT/ltwiringfam.ml,     *)
-(*     for one k and w); it holds for all k and w                            *)
-(*     (LT_E3_REP, FLT/lte3rep.ml);                                          *)
-(* lt_residual_ds_hyp qb kf                                                  *)
-(*     residual representations of weight one eigenforms                     *)
-(*     (FLT/ltresidual.ml);                                                  *)
-(* lt_descent_pair L e                                                       *)
-(*     the output of the two cyclic descents for a number field L with       *)
-(*     Galois group GL2(F3) through e: a complex Hecke eigensystem over the  *)
-(*     prime subfield of L whose base change to K6, the fixed field of       *)
-(*     lt_quat_h L e, is the lifted seed, with central character chi_-3,     *)
-(*     such that it and its twist by chi_-3 are realized over the rationals  *)
-(*     by holomorphic cusp forms of weight one (the conclusion of the second *)
-(*     antecedent of LT_WT1_OF_DESCENT_PAIR).                                *)
-(*                                                                           *)
-(* The body of the first predicate is the text of the wiring theorem, letter *)
-(* for letter.                                                               *)
-(*                                                                           *)
-(* A fourth predicate is defined here and is no longer used:                 *)
-(*                                                                           *)
-(* lt_ds_tame_hyp k r N f                                                    *)
-(*     the tame conductor of a weight one eigenform attached to an odd       *)
-(*     irreducible r into GL2(C) (the fifth antecedent of the wiring theorem *)
-(*     of FLT/no2bridgewiring.ml, for one k, r, N, f, in its text, letter    *)
-(*     for letter).                                                          *)
-(*                                                                           *)
-(* DS_TAME_FAM of FLT/dstamefam.ml proves the implication of the predicate   *)
-(* for the lifts r = iota o psi o rho of the residual representations rho    *)
-(* onto GL2(F3) with cyclotomic determinant (the conditions on r replaced by *)
-(* those on rho, psi and iota), and these are the only instances that the    *)
-(* wiring uses (FLT/ltwiringfam.ml). No theorem of the tree concludes        *)
-(* lt_ds_tame_hyp k r N f for all r.                                         *)
+(*     determinant, traces of Frobenius = a_l; it holds for all k and w      *)
+(*     (LT_E3_REP, FLT/lte3rep.ml).                                          *)
 (*                                                                           *)
 (* The file sets its own numeral priorities after the needs lines and        *)
 (* restores the interface at the end.                                        *)
@@ -277,11 +246,9 @@ needs "FLT/mf_heckeeigenint.ml";;
 needs "FLT/mfnotions.ml";;
 needs "Elliptic/ecdensity.ml";;
 needs "FLT/mf_genuslb.ml";;
-(* Priorities and flag as the file ltwiringfam.ml set them at this place. *)
 let lthltreduction_saved_tie_1 = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/dstamefam.ml";;
-(* Priorities and flag as the file ltwiringfam.ml set them at this place. *)
 type_invention_error := lthltreduction_saved_tie_1;;
 needs "FLT/ltwt1assembly.ml";;
 
@@ -292,9 +259,7 @@ prioritize_num();;
 prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
-(* The statements: lt_e3_rep_hyp and lt_descent_pair (lt_residual_ds_hyp is  *)
-(* defined in FLT/ltresidual.ml), and lt_ds_tame_hyp, which is no longer     *)
-(* used.                                                                     *)
+(* The statement: lt_e3_rep_hyp.                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let lt_e3_rep_hyp = new_definition

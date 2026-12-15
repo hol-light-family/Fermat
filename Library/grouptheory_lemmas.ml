@@ -1,6 +1,6 @@
 (* ========================================================================= *)
-(* Lemmas on quotient groups, cosets and transversals that the proofs of     *)
-(* this repository use beside Library/grouptheory.ml.                        *)
+(* Lemmas on quotient groups, cosets and transversals beside                 *)
+(* Library/grouptheory.ml.                                                   *)
 (* ========================================================================= *)
 
 needs "Library/grouptheory.ml";;

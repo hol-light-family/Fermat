@@ -1,12 +1,3 @@
-(* ========================================================================= *)
-(* The j-width at the places j = a of k(j) and the modulus of the annuli of  *)
-(* an annulus context: the ramification index of j - j(w) at a place w of    *)
-(* the function field of X_0(N) and the place width ec_jwidth(j(w)) DIV it;  *)
-(* at the place j = a of k(j) the index is 1 and the width is ec_jwidth k    *)
-(* a.                                                                        *)
-(* The modulus p pow ec_jwidth of an annulus of an annulus context is p      *)
-(* times an element of the valuation subring.                                *)
-(* ========================================================================= *)
 (* Pruned for this repository: none of the 2 theorems of this file is kept;  *)
 (* the file stays for what it loads and for the parser state that it sets.   *)
 
@@ -238,16 +229,5 @@ let place_ramification_j = new_definition
              (laurent_const k
                (curve_eval (k,x0_function_field k n) (laurent_const k) w
                            (modular_jq k))))))`;;
-
-(* ------------------------------------------------------------------------- *)
-(* At the place j = a of k(j) (char_l_geom_place_of_point k a, level 1)      *)
-(* the ramification index of j is 1 and the width is ec_jwidth k a. Proof:   *)
-(* j(w) = a and the order of j - a is 1                                      *)
-(* (CHAR_L_GEOM_PLACE_OF_POINT_ORD_JQ_SUB).                                  *)
-(* The local lets copy RING_SUB_ADD_RCANCEL (FLT/curveresdata.ml),           *)
-(* CURVE_HAS_VALUE_EVAL (FLT/curvelinsys.ml) and                             *)
-(* CHAR_L_GEOM_PLACE_OF_POINT_CURVE_PLACE, _DEGREE and _EVAL_JQ              *)
-(* (FLT/ecssjperfect.ml), which keeps the needs closure small.               *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := modcurve_placewidth_saved_interface;;

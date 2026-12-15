@@ -1,15 +1,13 @@
 (* ========================================================================= *)
 (* The Gauss valuation of the field of the Hecke correspondence at q on      *)
-(* X_1(M), q exactly once in M, over a base (k,w) at q (the statement        *)
-(* G6_T_L1).                                                                 *)
+(* X_1(M), q exactly once in M, over a base (k,w) at q.                      *)
 (*                                                                           *)
 (* F is the field of X_1(M) over k, F' the field of the group Gamma_1(M)     *)
-(* INTER Gamma_0(M q), both inside k((t)); alpha is the inclusion of F in    *)
-(* F' and beta the map z(t) -> z(t^q). w0 and wa are the Gauss rings of F    *)
-(* and of F'. Then wa meets F in w0, the preimage of wa under beta is w0,    *)
-(* the residue of z(t^q) is the residue of z at t^q, the residues of wa      *)
-(* generate with the constants the field of X_1(M) over the residue field,   *)
-(* and wa is the only valuation ring of F' whose preimage under beta is w0.  *)
+(* INTER Gamma_0(M q), both inside k((t)); alpha is the inclusion of F in F' *)
+(* and beta the map z(t) -> z(t^q). w0 and wa are the Gauss rings of F and   *)
+(* of F'. Then wa meets F in w0, the residue of z(t^q) is the residue of z   *)
+(* at t^q, and wa is the only valuation ring of F' whose preimage under beta *)
+(* is w0.                                                                    *)
 (*                                                                           *)
 (* Section 1: Laurent series with pairwise distinct orders have a nonzero    *)
 (* sum; the series c_i(t^q) x^i, i < q, for x of order 1 or -1 are           *)
@@ -23,7 +21,7 @@
 (* Section 4: the dependence argument: the residues of 1, j, .., j^(q-1)     *)
 (* have the orders 0, -1, .., -(q-1), so they are independent over the       *)
 (* series in t^q, and the degree of F' over beta F is q.                     *)
-(* Section 5: G6_T_L1.                                                       *)
+(* Section 5: the Gauss ring of F' along the inclusion and the stretch.      *)
 (*                                                                           *)
 (* The texts are read under prioritize_num with type_invention_error on;     *)
 (* the interface is restored at the end.                                     *)
@@ -2763,11 +2761,6 @@ let G6T_GAUSS_UNIQUE = prove
   SUBST1_TAC THENL
    [MATCH_MP_TAC RING_INV_INV THEN ASM_SIMP_TAC[FIELD_UNIT]; ALL_TAC] THEN
   ASM_SIMP_TAC[FIELD_INV_EQ_0]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The statement G6_T_L1 of the interface: the Gauss valuation of the field  *)
-(* of the correspondence along the inclusion and along the stretch.          *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_g6_tq_gauss_saved_interface;;
 type_invention_error := mg_g6_tq_gauss_saved_tie;;

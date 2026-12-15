@@ -537,8 +537,8 @@ let FREY_TWO_TORSION_POINTS = prove
 (* zero component at a place over l, the kernel N lies in the zero           *)
 (* component there: a point R of E[p] in the zero component and outside N    *)
 (* has a Galois-fixed image of order p in the zero component; so the p       *)
-(* points of E[p] in the zero component (EC_ZERO_COMPONENT_TORSION_CARD_     *)
-(* EVERY) are the p points of N.                                             *)
+(* points of E[p] in the zero component                                      *)
+(* (EC_ZERO_COMPONENT_TORSION_CARD_EVERY) are the p points of N.             *)
 (* ------------------------------------------------------------------------- *)
 
 let EC_QUOTIENT_STABLE_LINE_ZERO_COMPONENT = prove

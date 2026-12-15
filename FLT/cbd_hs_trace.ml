@@ -31,9 +31,6 @@
 (*   INTEGRAL_OPERATOR_COMPACT                                               *)
 (*       if every row of the kernel is in L2, the operator is a compact      *)
 (*       operator of the inner product space L2 (ips_compact_op).            *)
-(*   INTEGRAL_OPERATOR_COMPACT_SEQUENTIALLY                                  *)
-(*       for every kernel: the images of a bounded sequence of L2 have a     *)
-(*       subsequence that converges in L2.                                   *)
 (*   MEASURE_LP_2_PROD_ROWS_SEPARABLE                                        *)
 (*       almost every row of a kernel lies in the closed span of one         *)
 (*       countable set of vectors.                                           *)
@@ -44,12 +41,6 @@
 (*       <e, T1 (T2 e)>, e in b, is absolutely summable (family_sums of      *)
 (*       Multivariate/family_sums.ml) with sum the integral over x of the    *)
 (*       integral over y of k1(x,y) * k2(y,x).                               *)
-(*   INTEGRAL_OPERATOR_TRACE_PRODUCT_BASIS                                   *)
-(*       the same for an orthonormal basis b of L2 of m1.                    *)
-(*   INTEGRAL_OPERATOR_HILBERT_SCHMIDT_NORM                                  *)
-(*       for an orthonormal basis b of L2 of m2 the squares of the norms of  *)
-(*       the images T e, e in b, sum to the square of the norm of the        *)
-(*       kernel.                                                             *)
 (*                                                                           *)
 (* An integral that does not exist is 0 in this vocabulary, and the norm     *)
 (* measure_lnorm m (&2) f is 0 when f is not in L2. So approximations are    *)
@@ -66,22 +57,20 @@
 (* products (inclusion and exclusion). The indicators of the sets of finite  *)
 (* measure span a dense subspace of L2 of any measure space (dyadic step     *)
 (* functions below the positive and negative parts of the real and           *)
-(* imaginary part, and dominated convergence). Compactness: the kernel is    *)
-(* changed on a null set of rows so that all rows are in L2, and then the    *)
-(* operator is Hilbert-Schmidt for an orthonormal basis of L2 (Bessel's      *)
-(* inequality for the kernel, FLT/cbd_hs_kernel.ml, and the criterion        *)
-(* of FLT/cbd_hs_compact.ml). Trace: <e, T1 (T2 e)> is the integral          *)
-(* over y of <r y, e> * <e, c y> with the row r y = \x. cnj(k2(y,x)) and     *)
-(* the column c y = \x. k1(x,y) (the adjoint identity); for almost every y   *)
-(* these terms sum over b to <r y, c y> (Parseval), dominated by half the    *)
-(* sum of the squares of the two norms (Bessel). Since almost every row      *)
-(* lies in the closed span of a countable set dv, only the countably many    *)
-(* members of b that are not orthogonal to dv contribute, with one null set  *)
-(* for all the others; so the sum over b is a series, and dominated          *)
-(* convergence and Fubini's theorem give its value. Absolute summability     *)
-(* over all of b follows from the Cauchy-Schwarz inequality and Bessel's     *)
-(* inequality for both kernels. The Hilbert-Schmidt norm is the trace of     *)
-(* the product of the operator with its adjoint.                             *)
+(* imaginary part, and dominated convergence). Compactness: the operator is  *)
+(* Hilbert-Schmidt for an orthonormal basis of L2 (Bessel's inequality for   *)
+(* the kernel, FLT/cbd_hs_kernel.ml, and the criterion of                    *)
+(* FLT/cbd_hs_compact.ml). Trace: <e, T1 (T2 e)> is the integral over y of   *)
+(* <r y, e> * <e, c y> with the row r y = \x. cnj(k2(y,x)) and the column    *)
+(* c y = \x. k1(x,y) (the adjoint identity); for almost every y these terms  *)
+(* sum over b to <r y, c y> (Parseval), dominated by half the sum of the     *)
+(* squares of the two norms (Bessel). Since almost every row lies in the     *)
+(* closed span of a countable set dv, only the countably many members of b   *)
+(* that are not orthogonal to dv contribute, with one null set for all the   *)
+(* others; so the sum over b is a series, and dominated convergence and      *)
+(* Fubini's theorem give its value. Absolute summability over all of b       *)
+(* follows from the Cauchy-Schwarz inequality and Bessel's inequality for    *)
+(* both kernels.                                                             *)
 (*                                                                           *)
 (* No definitions, overloads or infix. The file pins the numeral priorities  *)
 (* after its needs lines and restores the interface at its end; its own      *)
@@ -118,7 +107,7 @@ prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
 (* General lemmas: the sum of two finite sums as one sum; measurability of   *)
-(* Cx o f; the pairing of a member of L2 with itself.                        *)
+(* Cx o f.                                                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let VSUM_NUMSEG_CONCAT = prove
@@ -1013,12 +1002,9 @@ let MEASURE_LP_2_PROD_FINITE_RANK_DENSE = prove
       ASM_REWRITE_TAC[]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Compactness. A kernel in L2 of a product of sigma-finite measures can be  *)
-(* changed on a null set of rows so that every row is in L2. For kernels     *)
-(* with all rows in L2 the operator is linear as a map of functions, and it  *)
-(* is compact by the Hilbert-Schmidt criterion for an orthonormal basis of   *)
-(* L2. For an arbitrary kernel this gives convergent subsequences of the     *)
-(* images of bounded sequences.                                              *)
+(* Compactness. For kernels with all rows in L2 the operator is linear as a  *)
+(* map of functions, and it is compact by the Hilbert-Schmidt criterion for  *)
+(* an orthonormal basis of L2.                                               *)
 (* ------------------------------------------------------------------------- *)
 
 let INTEGRAL_OPERATOR_COMPACT = prove
@@ -2146,12 +2132,6 @@ let INTEGRAL_OPERATOR_TRACE_PRODUCT = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[COMPLEX_VEC_0];
     DISCH_THEN(SUBST1_TAC o SYM) THEN FIRST_ASSUM ACCEPT_TAC]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The Hilbert-Schmidt norm: the trace of the product of the operator of     *)
-(* the adjoint kernel with the operator, term by term (the adjoint           *)
-(* identity) and as a double integral (Fubini).                              *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := cbd_hs_trace_saved_interface;;
 type_invention_error := cbd_hs_trace_saved_tie;;

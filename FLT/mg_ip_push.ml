@@ -150,9 +150,9 @@ let CURVE_CHART_REDUCTION_RESTRICT_ID = prove
 (* map: the image under the lower place map of the push forward of a divisor *)
 (* with support in the two domains is the sum of the restrictions along the  *)
 (* two residue maps of its two reductions. No covering of the lower curve is *)
-(* asked (CURVE_COVER_CHART_PUSHFORWARD_REDUCTION of FLT/                    *)
-(* mg_cover_one_push.ml is the form for a covering of the lower curve by one *)
-(* chart).                                                                   *)
+(* asked (CURVE_COVER_CHART_PUSHFORWARD_REDUCTION of                         *)
+(* FLT/mg_cover_one_push.ml is the form for a covering of the lower          *)
+(* curve by one chart).                                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let CURVE_COVER_CHART_PLACE_MAP_PUSHFORWARD = prove

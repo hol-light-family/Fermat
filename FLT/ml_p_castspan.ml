@@ -24,9 +24,6 @@
 (*   MODULE_SPAN_TOPOLOGICALLY_NILPOTENT_CUBIC: the relation uf (uf (uf z))  *)
 (*   + jf b * uf z = jf a * uf (uf z) gives uf z = 0.                        *)
 (*                                                                           *)
-(*   MODULE_SPAN_TOPOLOGICALLY_NILPOTENT_UNIT: uf z = jf b * z with b a      *)
-(*   unit of P gives z = 0.                                                  *)
-(*                                                                           *)
 (* The proof. An element z of the span, multiplied by a nonzero element of   *)
 (* P, is the cast of a function v : gm -> P all of whose components y k lie  *)
 (* in sm (MLCS_SPAN_COMPONENTS: clearing denominators); the relation for z   *)
@@ -278,9 +275,8 @@ let MODULE_HOMOMORPHISM_FUNCTIONS_RING_SUM = prove
 (* ------------------------------------------------------------------------- *)
 (* Components: the coordinates of the values of a function gm -> Ap in a     *)
 (* free basis w of Ap over O. The components of a multiple p * v are         *)
-(* combinations of those of v (the matrix of multiplication by p); a         *)
-(* function is determined by its components; any family of n functions       *)
-(* gm -> O is the family of components of a function.                        *)
+(* combinations of those of v (the matrix of multiplication by p); any       *)
+(* family of n functions gm -> O is the family of components of a function.  *)
 (* ------------------------------------------------------------------------- *)
 
 let MLCS_COMPONENTS_SMUL = prove
@@ -337,9 +333,7 @@ let MLCS_COMPONENTS_BUILD = prove
   ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Casts. The cast of a function gm -> Ap is the sum over k of jf (w k)      *)
-(* times the cast of its k-th component; so it lies in the span of the       *)
-(* casts of sm when all components lie in sm.                                *)
+(* Casts.                                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let MLCS_VALUES = prove
@@ -1404,9 +1398,7 @@ let MODULE_SPAN_TOPOLOGICALLY_NILPOTENT_QUADRATIC = prove
   ASM_SIMP_TAC[INTEGRAL_DOMAIN_MUL_EQ_0]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Two corollaries: the cubic relation (apply the lemma to uf z), and an     *)
-(* eigenvector of uf with a unit eigenvalue (the relation with a = 0 and     *)
-(* the unit - b^2).                                                          *)
+(* A corollary: the cubic relation (apply the lemma to uf z).                *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULE_SPAN_TOPOLOGICALLY_NILPOTENT_CUBIC = prove

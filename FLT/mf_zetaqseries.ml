@@ -3,7 +3,7 @@
 (* zeta = e^(2 pi i / n) and T = nome (&n) z = e^(2 pi i z / n),             *)
 (* zetaqseries n is the class of functions f t z whose T-expansions have     *)
 (* integer polynomial functions of zeta^t as coefficients (t indexes the     *)
-(* conjugates zeta -> zeta^t). It is closed under sums and products and      *)
+(* conjugates zeta -> zeta^t). It is closed under products and               *)
 (* contains the coefficients of finite products prod_s (x - A s t z) of      *)
 (* members; a member invariant under t -> v t for all v prime to n has an    *)
 (* integral T-expansion at t = 1 (ZETAQSERIES_INVARIANT_INTEGRAL); and       *)
@@ -11,7 +11,7 @@
 (* (ZETAQSERIES_JINV_HNF).                                                   *)
 (*                                                                           *)
 (*   zetaqseries, ZETAQSERIES_EQ, ZETAQSERIES_CONST, ZETAQSERIES_QPOW,       *)
-(*   ZETAQSERIES_ZETAPOW, ZETAQSERIES_ADD, ZETAQSERIES_SUB and               *)
+(*   ZETAQSERIES_ZETAPOW, ZETAQSERIES_SUB and                                *)
 (*   ZETAQSERIES_MUL.                                                        *)
 (*                                                                           *)
 (*   ZETAQSERIES_CPRODUCT_SUB, ZETAQSERIES_INVARIANT_INTEGRAL,               *)
@@ -98,7 +98,7 @@ let ZETAQSERIES_ZETAPOW = prove
   SIMP_TAC[INTPOLYFUN_CONST; INTEGER_CLOSED]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Closure under sums, differences and products (Cauchy products,            *)
+(* Closure under differences and products (Cauchy products,                  *)
 (* QEXPANSION_MUL).                                                          *)
 (* ------------------------------------------------------------------------- *)
 

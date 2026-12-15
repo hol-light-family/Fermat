@@ -1,7 +1,7 @@
 (* ========================================================================= *)
 (* Lemmas for Jacobi's six-squares formula. chi4 = chi_{-4}, a primitive     *)
-(* character mod 4 (CHI4_PRIMCHAR). E_k^(psi,xi) = eischar k u v psi xi of   *)
-(* mf_eischar.ml. The file needs both the main and the theta chain.          *)
+(* character mod 4 (CHI4_PRIMCHAR). The file needs both the main and the     *)
+(* theta chain.                                                              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 6 of the 17 theorems of this file are kept.   *)
 
@@ -14,7 +14,7 @@ prioritize_real();;
 prioritize_complex();;
 
 (* ------------------------------------------------------------------------- *)
-(* The character chi4 = chi_{-4} and the trivial character mod 1.            *)
+(* The character chi4 = chi_{-4}.                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let chi4 = new_definition
@@ -79,7 +79,4 @@ let CHI4_PRIMCHAR = prove
     CONV_TAC(ONCE_DEPTH_CONV DIVIDES_CONV) THEN REWRITE_TAC[ARITH];
     STRIP_TAC THEN ASM_REWRITE_TAC[CONG] THEN CONV_TAC NUM_REDUCE_CONV]);;
 
-(* ------------------------------------------------------------------------- *)
-(* E_3^(1,chi4) and E_3^(chi4,1).                                            *)
-(* ------------------------------------------------------------------------- *)
 the_interface := mf_sixsq_saved_interface;;

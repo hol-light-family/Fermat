@@ -5,12 +5,8 @@
 (* the adele ring of k by the principal ideles, and idele_class_topology k,  *)
 (* the quotient topology of the idele topology. Lemmas: the idele class      *)
 (* group is a Hausdorff locally compact topological group with a continuous  *)
-(* open quotient map; the finite, infinite and full idele topologies and the *)
-(* idele class topology are second countable; the principal ideles are       *)
-(* countable. Main theorem                                                   *)
-(* HAUSDORFF_SECOND_COUNTABLE_LOCALLY_COMPACT_IDELE_CLASS: the idele class   *)
-(* group is T2, second countable and locally compact; its Haar measure is in *)
-(* HAUSDORFF_SECOND_COUNTABLE_LOCALLY_COMPACT_HAAR_IDELE_CLASS.              *)
+(* open quotient map; the finite, infinite and full idele topologies are     *)
+(* second countable; the principal ideles are countable.                     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 8 of the 18 theorems of this file are kept.   *)
 
@@ -75,8 +71,7 @@ let SECOND_COUNTABLE_IDELE_TOPOLOGY = prove
   ASM_SIMP_TAC[DEDEKIND_RING_OF_INTEGERS; COUNTABLE_RING_OF_INTEGERS]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The idele class group: topological group, second countable, countable     *)
-(* principal ideles.                                                         *)
+(* The idele class group: topological group, countable principal ideles.     *)
 (* ------------------------------------------------------------------------- *)
 
 (* The idele class group is a Hausdorff locally compact topological group,   *)
@@ -250,7 +245,7 @@ let IDELE_CLASS_PUSHFORWARD_MEASURE_BOREL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Pushing a Haar measure of the ideles to the idele class group, part 2:    *)
-(* the Radon clauses, left invariance and the Haar measure.                  *)
+(* a Radon clause.                                                           *)
 (* ------------------------------------------------------------------------- *)
 
 (* Compact sets of the idele class group have finite measure for the         *)

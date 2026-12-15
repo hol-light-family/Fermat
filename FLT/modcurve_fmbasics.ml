@@ -1,12 +1,10 @@
 (* ========================================================================= *)
-(* Basic facts for fibre models of the modular curve X_0(N) at a place:      *)
-(* three general lemmas (integral closures in a subring that generates a     *)
-(* field are integrally closed; integrality over a ring with one adjoined    *)
-(* generator by monic bivariate polynomials; elements of a generated         *)
-(* subfield are fractions), then the facts on the two affine bases (finite   *)
-(* and at infinity), the localized ring of the reduction and its             *)
-(* homomorphism, and fractions in the reduced function field that the        *)
-(* fibre-model existence theorems build on. No new definitions.              *)
+(* Basic facts for fibre models of the modular curve X_0(N) at a place: one  *)
+(* general lemma (integrality over a ring with one adjoined generator by     *)
+(* monic bivariate polynomials), then the facts on the two affine bases      *)
+(* (finite and at infinity) and the localized ring of the reduction and its  *)
+(* homomorphism that the fibre-model existence theorems build on. No new     *)
+(* definitions.                                                              *)
 (* ========================================================================= *)
 (* Pruned for this repository: 6 of the 10 theorems of this file are kept.   *)
 
@@ -839,12 +837,6 @@ let MODULAR_LOCALIZED_SUBSET_X0_FUNCTION_FIELD = prove
   MATCH_MP_TAC IN_SUBRING_MUL THEN
   ASM_SIMP_TAC[SUBFIELD_IMP_SUBRING_OF] THEN
   MATCH_MP_TAC IN_SUBFIELD_INV THEN ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Every element of the reduced function field is a fraction of              *)
-(* reductions of elements of the integral closure of an affine base          *)
-(* (finite or at infinity) in the function field.                            *)
-(* ------------------------------------------------------------------------- *)
 
 prioritize_real();;
 the_interface := modcurve_fmbasics_saved_interface;;

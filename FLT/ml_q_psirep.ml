@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (* Modularity lifting, at q: THE HYPOTHESIS ml_ia_psi_rep_hyp OF THE         *)
-(* CORRECTED HEAD OF THE LEVEL-LOWERING STATEMENT AT q = 1 MOD p HOLDS AT    *)
+(* HEAD OF THE LEVEL-LOWERING STATEMENT AT q = 1 MOD p HOLDS AT              *)
 (* THE CALL SITE.                                                            *)
 (*                                                                           *)
 (* The frame is that of FLT/ml_aut_repchi_ring.ml without a level: a         *)

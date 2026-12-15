@@ -76,7 +76,7 @@ let EC_COV_POINT_EQ_NONE = prove
               option_DISTINCT; GSYM option_DISTINCT]);;
 
 (* ------------------------------------------------------------------------- *)
-(* (FLT/ecfullkvred.ml) Reduction is onto the cyclic subgroups of order      *)
+(* Reduction is onto the cyclic subgroups of order                           *)
 (* M: for a model (b1,..,b6) of a curve (c1,..,c6) over an algebraically     *)
 (* closed field l with coefficients in a valuation ring v and unit           *)
 (* discriminant, a residue isomorphism e onto an algebraically closed field  *)

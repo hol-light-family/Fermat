@@ -21,11 +21,9 @@ needs "FLT/semilocal_ideles.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* With F the fixed ring as the image of h : F -> A. Local lets:             *)
-(* ITER_RING_HOMOMORPHISM (a copy of RING_HOMOMORPHISM_ITER,                 *)
-(* FLT/twtowerh1.ml) and IDEMPOTENT_OF_MAXIMAL_UNIQUE (a copy of             *)
-(* IHARA_IDEMPOTENT_OF_MAXIMAL_UNIQUE, FLT/iharasplit.ml); then the          *)
-(* primitive idempotent of a maximal ideal is orthogonal to its other        *)
-(* iterates.                                                                 *)
+(* ITER_RING_HOMOMORPHISM (a copy of RING_HOMOMORPHISM_ITER) and             *)
+(* IDEMPOTENT_OF_MAXIMAL_UNIQUE; then the primitive idempotent of a maximal  *)
+(* ideal is orthogonal to its other iterates.                                *)
 (* ------------------------------------------------------------------------- *)
 let IDEMPOTENT_ORBIT_PARTITION_OF_UNITY =
   let ITER_PRIME_PERIOD_FIXED = prove
@@ -491,11 +489,10 @@ let IDEMPOTENT_ORBIT_PARTITION_OF_UNITY =
     ASM_REWRITE_TAC[ITER] THEN ASM_SMT_TAC[RING_MUL_RZERO]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Local lets: copies of ADIC_COMPLETION_FIELD_HOM_TOWER                     *)
-(* (FLT/ideleclass_pgroup.ml), TENSOR_RING_FREE_BASIS                        *)
-(* (FLT/heckereduced.ml) and CURVE_BASE_CHANGE_SPAN_JMUL, _SPAN_MUL,         *)
-(* _SUBRING_GENERATED_SPAN (FLT/curvebcplaces.ml), then the fibre, basis     *)
-(* and iso steps.                                                            *)
+(* Local lets: copies of ADIC_COMPLETION_FIELD_HOM_TOWER,                    *)
+(* TENSOR_RING_FREE_BASIS (FLT/heckereduced.ml) and                          *)
+(* CURVE_BASE_CHANGE_SPAN_JMUL, _SPAN_MUL, _SUBRING_GENERATED_SPAN           *)
+(* (FLT/curvebcplaces.ml), then the fibre, basis and iso steps.              *)
 (* ------------------------------------------------------------------------- *)
 let EXISTS_TENSOR_ADICCOMPLETION_ALGEQUIV_OF_BASECHANGE =
   let ADIC_COMPLETION_FIELD_HOM_TOWER = prove

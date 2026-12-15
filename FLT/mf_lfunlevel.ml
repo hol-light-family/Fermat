@@ -1,7 +1,7 @@
 (* ========================================================================= *)
 (* The L-function of a cusp form at level N: analytic continuation and the   *)
 (* functional equation through the Fricke involution. Trivial character;     *)
-(* lam = sqrt N and a(n) is qcoefficient (&1) f n.                           *)
+(* lam = sqrt N.                                                             *)
 (*                                                                           *)
 (* Incomplete Mellin transforms. imagdecay F means that F is continuous on   *)
 (* the upper half-plane and |F(iy)| <= B e^(-cy) for y >= 1, for some c > 0; *)
@@ -19,33 +19,16 @@
 (* (HLAMBDA2_FUNCTIONAL_EQUATION). If F(i/y) = (iy)^k G(iy), then mapping    *)
 (* (0,1] to [1,inf) by t |-> 1/t gives hlambda2 k F G s = integral over      *)
 (* [0,inf) of F(it) t^(s-1) wherever the latter converges (HLAMBDA2_MELLIN). *)
-(* The level-one hlambda k f is hlambda2 k f f (HLAMBDA_HLAMBDA2).           *)
 (*                                                                           *)
 (* The Fricke involution. W_N = ring_mat2 (&0) (-- &1) (&N) (&0) = (0 -1; N  *)
 (* 0) is an Atkin-Lehner matrix with q = N (ALMAT_FRICKE), and W_N^2 = -N I  *)
 (* (the library's FRICKE_MATRIX_SQUARE). The involution is fricke_involution *)
-(* N (&k) f = lam^k f|W_N. It maps S_k(Gamma0(N)) to itself, commutes with   *)
-(* the T_n for (n,N) = 1 (WFRICKE_CUSP_FORM, HECKE_WFRICKE) and applied      *)
-(* twice gives (-1)^k f (WFRICKE_WFRICKE). For a normalized newform, strong  *)
-(* multiplicity one gives fricke_involution N (&k) f = eps f with eps^2 =    *)
-(* (-1)^k (NEWFORM_WFRICKE).                                                 *)
+(* N (&k) f = lam^k f|W_N. Applied twice it gives (-1)^k f                   *)
+(* (WFRICKE_WFRICKE).                                                        *)
 (*                                                                           *)
-(* The L-function at level N. With F(z) = f(z/lam) and                       *)
-(* G(z) = fricke_involution N (&k) f (z/lam), F(i/y) = (iy)^k G(iy)          *)
-(* (FRICKE_IMAG_INVERSION), and both decay                                   *)
-(* (CUSP_FORM_GAMMA0_IMAGDECAY_SCALE). hlambda0 N k f = hlambda2 k F G is    *)
-(* entire (LAMBDA0_HOLOMORPHIC). Integrating the q-series termwise           *)
-(* (CUSP_FORM_GAMMA0_MELLIN_SCALE) gives, for Re s > k/2 + 1                 *)
-(* (LAMBDA0_MELLIN),                                                         *)
-(*   hlambda0 N k f s = (lam / 2 pi)^s Gamma(s) L(f,s),                      *)
-(* so lfunction0 N k f s = (2 pi/lam)^s Gamma(s)^(-1) hlambda0 N k f s is an *)
-(* entire continuation of L(f,s) (LFUNCTION0_HOLOMORPHIC,                    *)
-(* LFUNCTION0_LSERIES). The functional equation is                           *)
-(* hlambda0 N k f s = i^k hlambda0 N k (fricke_involution N (&k) f) (k - s)  *)
-(* (LAMBDA0_FUNCTIONAL_EQUATION). For a normalized newform there is w = 1 or *)
-(* -1 with hlambda0 N k f (k - s) = w hlambda0 N k f s for all s; here       *)
-(* w = i^k eps (NEWFORM_FUNCTIONAL_EQUATION). There is no newform of level 2 *)
-(* and weight 2 (NEWFORM_LEVEL2_WEIGHT2).                                    *)
+(* The L-function at level N. With F(z) = f(z/lam) and G(z) =                *)
+(* fricke_involution N (&k) f (z/lam), F(i/y) = (iy)^k G(iy)                 *)
+(* (FRICKE_IMAG_INVERSION). hlambda0 N k f = hlambda2 k F G.                 *)
 (* ========================================================================= *)
 (* Pruned for this repository: 28 of the 49 theorems of this file are kept.  *)
 
@@ -602,10 +585,6 @@ let WFRICKE_CMUL = prove
   c * fricke_involution N (&k) f z`,
   REWRITE_TAC[FRICKE_INVOLUTION_NUM; SLASH_CMUL] THEN CONV_TAC COMPLEX_RING);;
 
-(* ------------------------------------------------------------------------- *)
-(* Cusp forms on the rescaled imaginary axis: decay, q-series and Mellin.    *)
-(* ------------------------------------------------------------------------- *)
-
 let TWOPI_DIV_POS = prove
  (`!lam. &0 < lam ==> &0 < &2 * pi / lam`,
   REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LT_MUL THEN
@@ -652,8 +631,7 @@ let FRICKE_IMAG_INVERSION = prove
   CONV_TAC COMPLEX_FIELD);;
 
 (* ------------------------------------------------------------------------- *)
-(* The completed L-function at level N, its continuation and functional      *)
-(* equation.                                                                 *)
+(* The completed L-function at level N.                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let hlambda0 = new_definition

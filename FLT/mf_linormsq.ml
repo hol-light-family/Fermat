@@ -22,8 +22,7 @@ needs "FLT/mf_g0ptrace.ml";;
 (* The hypothesis that chi does not factor through level M DIV l is spelled  *)
 (* out: there is no Dirichlet character chi0 mod M DIV l with chi n = chi0 n *)
 (* for every n coprime to M. The weight k is a num with &l pow (k - 1):      *)
-(* weight-0 cusp forms on Gamma1(M) vanish, so k = 0 is vacuous (as in       *)
-(* FLT/mf_eigenboundchar.ml).                                                *)
+(* weight-0 cusp forms on Gamma1(M) vanish, so k = 0 is vacuous.             *)
 (* ------------------------------------------------------------------------- *)
 
 let CUSP_FORM_NORM_SQ_EQ_POW_OF_QCOEFF_MUL_EQ_OF_NOT_FACTORS_THROUGH = prove

@@ -558,7 +558,7 @@ let COMPLETION_FIBRE_FIELD_SINGLETON = prove
   MATCH_MP_TAC FIELD_ADIC_COMPLETION_FRACTION_RING_INTEGERS THEN
   ASM_REWRITE_TAC[]);;
 
-(* Quadratic rings: matrices, maps, iterated norms, number fields. *)
+(* Quadratic rings: matrices, maps, iterated norms. *)
 let QUADRATIC_RING_MATRIX_MUL = prove
  (`!(s:B ring) (C:B^2^2) x1 y1 x2 y2.
      ring_matrix s C /\ x1 IN ring_carrier s /\ y1 IN ring_carrier s /\

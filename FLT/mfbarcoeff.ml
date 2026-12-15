@@ -221,11 +221,8 @@ let FINITE_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC = prove
 (* ------------------------------------------------------------------------- *)
 (* Every element f of modular_function_field_bar k h n has all its           *)
 (* Laurent coefficients in a subfield e of k that is a finite                *)
-(* extension of the rationals. The four local lemmas are copies of           *)
-(* RATIONAL_FIELD_HOMOMORPHISM_INTO_PRIME_SUBFIELD,                          *)
-(* LAURENT_COEFF_SUBFIELD_SUBFIELD,                                          *)
-(* SUBFIELD_GENERATED_LAURENT_FINITE_COEFF_FIELD and                         *)
-(* LAURENT_BASE_CHANGE_RATIONAL_FINITE_COEFF_FIELD of                        *)
+(* extension of the rationals. One of the four local lemmas is a copy of     *)
+(* RATIONAL_FIELD_HOMOMORPHISM_INTO_PRIME_SUBFIELD of                        *)
 (* FLT/mf_constredgauss.ml (outside the needs closure).                      *)
 (* ------------------------------------------------------------------------- *)
 

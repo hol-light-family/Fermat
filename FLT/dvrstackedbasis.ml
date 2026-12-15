@@ -1,14 +1,3 @@
-(* ========================================================================= *)
-(* Stacked bases for submodules of finite free modules over a DVR: a         *)
-(* submodule N of span b (b finite, independent) containing t^n span b,      *)
-(* t irreducible, has a basis f of span b with exponents k such that the     *)
-(* t^(k x) x (x IN f) are a basis of N; the variant with a given             *)
-(* element u of N outside t span b in the basis with exponent 0; finite      *)
-(* separating families of functionals (no new definitions).                  *)
-(* The full-rank hypothesis (t^n span b SUBSET N) is assumed; the general    *)
-(* form (any submodule N, a basis of N given by a subset of f) needs a       *)
-(* separate rank and content argument, so it is not done here.               *)
-(* ========================================================================= *)
 (* Pruned for this repository: 1 of the 9 theorems of this file is kept.     *)
 
 type_invention_error := false;;
@@ -61,10 +50,5 @@ let MODULE_SPAN_FINITE_COMBINATION = prove
   ASM_SIMP_TAC[ABELIAN_GROUP_SUM_CLAUSES; FINITE_RESTRICT] THEN
   REWRITE_TAC[] THEN AP_TERM_TAC THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN ASM_MESON_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Stacked bases over a DVR with a given element u of N, not t times an      *)
-(* element of span b, in the basis with exponent 0.                          *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := dvrstackedbasis_saved_interface;;

@@ -35,7 +35,7 @@
 (*                       0 for all n is 0), so it lies in the level by the   *)
 (*                       sixth clause of cbd_level; the level is open in the *)
 (*                       finite adelic group, hence some K(j^n) lies in it.  *)
-(* GPS_PRINCIPAL, GPS_PRINCIPAL_LEVEL   corollaries of GPS_PRINCIPAL_SAME.   *)
+(* GPS_PRINCIPAL         a corollary of GPS_PRINCIPAL_SAME.                  *)
 (*                                                                           *)
 (* All three level statements go through the criterion GPSL_LEVEL_INTRO: a   *)
 (* subgroup that is open in the finite adelic group and consists of the      *)
@@ -668,9 +668,10 @@ let GPSL_LEVEL_INTRO = prove
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* The two facts on conjugation by an element (SUBGROUP_OF_CONJUGATION_      *)
-(* PREIMAGE and IN_SUBGROUP_CONJUGATION_EQ above) for the conjugate written  *)
-(* with products, a^-1 x a, as in GPS_LEVEL_CONJUGATE.                       *)
+(* The two facts on conjugation by an element                                *)
+(* (SUBGROUP_OF_CONJUGATION_PREIMAGE and IN_SUBGROUP_CONJUGATION_EQ above)   *)
+(* for the conjugate written with products, a^-1 x a, as in                  *)
+(* GPS_LEVEL_CONJUGATE.                                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let GPSL_CONJUGATE_SUBGROUP = prove
@@ -1499,7 +1500,7 @@ let GPS_LEVEL_PRINCIPAL = prove
 
 (* ========================================================================= *)
 (* GPS_PRINCIPAL_SAME: a level contains a principal level that is a level    *)
-(* for the same bad set; GPS_PRINCIPAL and GPS_PRINCIPAL_LEVEL.              *)
+(* for the same bad set; GPS_PRINCIPAL.                                      *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
@@ -1662,8 +1663,8 @@ let GPS_PRINCIPAL_SAME = prove
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* GPS_PRINCIPAL and GPS_PRINCIPAL_LEVEL: corollaries of GPS_PRINCIPAL_SAME  *)
-(* (the bad set of the principal level is s itself).                         *)
+(* GPS_PRINCIPAL: a corollary of GPS_PRINCIPAL_SAME (the bad set of the      *)
+(* principal level is s itself).                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let GPS_PRINCIPAL = prove

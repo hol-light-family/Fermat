@@ -502,8 +502,8 @@ let FRD_EIGEN_LINE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* An endomorphism of an irreducible G-module with an eigenvector is the     *)
-(* scalar (the second half of the Library's SCHUR_LEMMA_ALGEBRAICALLY_       *)
-(* CLOSED, with the eigenvector given).                                      *)
+(* scalar (the second half of the Library's                                  *)
+(* SCHUR_LEMMA_ALGEBRAICALLY_CLOSED, with the eigenvector given).            *)
 (* ------------------------------------------------------------------------- *)
 
 let FRD_SCHUR_EIGENVECTOR = prove
@@ -808,9 +808,10 @@ let FRD_COMMUTATOR_KERNEL = prove
 (* With Frobenius density as a hypothesis. If a_l = 2 mod p at all good      *)
 (* l = 1 mod pN outside S0, the Frobenius elements fixing a primitive pN-th  *)
 (* root of unity have trace 2 and determinant 1, so rho_{E,p} is not         *)
-(* absolutely irreducible (GALOIS_REP_NOT_ABSOLUTELY_IRREDUCIBLE_OF_         *)
-(* UNIPOTENT_FROBENIUS); but it is irreducible and complex conjugation has   *)
-(* trace 0 and determinant -1, so it is absolutely irreducible.             *)
+(* absolutely irreducible                                                    *)
+(* (GALOIS_REP_NOT_ABSOLUTELY_IRREDUCIBLE_OF_UNIPOTENT_FROBENIUS); but it    *)
+(* is irreducible and complex conjugation has trace 0 and determinant -1,    *)
+(* so it is absolutely irreducible.                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let EC_NOT_FORALL_TRACE_TWO = prove

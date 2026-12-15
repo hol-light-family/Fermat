@@ -9,8 +9,7 @@
 (* 5, and the sum of the inverse widths of its elements (the width is 3 at j *)
 (* = 0, 2 at j = 1728, else 1) is (q - 1) / 12: the theorems                 *)
 (* SS_JSET_HASSE_EQ_IMAGE_LEGENDRE_J, SS_JSET_HASSE_FINITE,                  *)
-(* SS_JSET_HASSE_CARD, SS_JSET_HASSE_SUM_INV_JWIDTH and                      *)
-(* HASSE_POLY_ROOTS_SUM_INV_JWIDTH.                                          *)
+(* SS_JSET_HASSE_CARD and SS_JSET_HASSE_SUM_INV_JWIDTH.                      *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 5 theorems of this file are kept.    *)
 

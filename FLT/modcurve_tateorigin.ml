@@ -5,8 +5,7 @@
 (* q-Laurent series) and L2 = laurent_field K: the series                    *)
 (* modular_tateoriginx k and modular_tateoriginy k in L2 (the coefficients   *)
 (* sit in the field K) and (1 + t) DX = 2 Y + X.                             *)
-(* Then the Tate base curve over laurent_field k, the q-adic absolute value  *)
-(* laurent_qabs k on laurent_field k with sums of Laurent series for it.     *)
+(* Then the Tate base curve over laurent_field k.                            *)
 (* Then the toric point on the Tate base curve, the Tate equation of the     *)
 (* origin series and, for k a field of characteristic q an odd prime, Hasse  *)
 (* invariant 1 for the Tate curve over laurent_field k.                      *)
@@ -20,11 +19,8 @@ needs "FLT/padics_state.ml";;
 needs "FLT/modcurve_tatecusps.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* Geometric series in t: INT_NONNEG_DIVISION (i = (i div j) j + i rem j),   *)
-(* LAURENT_ONE_SUB_SINGLE_MUL_OF (multiplying by 1 - c t^j subtracts the     *)
-(* shifted coefficients) and LAURENT_SINGLE_DIV_ONE_SUB_SQ_COEFF (a series   *)
-(* with these coefficients is c t^j / (1 - c t^j)^2), then the two           *)
-(* quotients.                                                                *)
+(* Geometric series in t: LAURENT_ONE_SUB_SINGLE_MUL_OF (multiplying by 1 -  *)
+(* c t^j subtracts the shifted coefficients).                                *)
 (* ------------------------------------------------------------------------- *)
 
 let LAURENT_ONE_SUB_SINGLE_MUL_OF =
@@ -1050,12 +1046,8 @@ let MODULAR_EQUATION_TATEBASE_IFF =
                  RING_MUL; RING_POW; RING_ADD; RING_ADD_ASSOC]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The q-adic absolute value on Laurent series: laurent_qabs k z = 2^-(ord   *)
-(* z) (and 0 at 0). General Laurent-field facts: laurent_qabs is a           *)
-(* nonarchimedean absolute value, the ring characteristic of laurent_field   *)
-(* k is that of k, coefficients of differences, laurent_qabs z < 2^-n when   *)
-(* the coefficients below n vanish, and laurent_field k is complete for      *)
-(* laurent_qabs k.                                                           *)
+(* General Laurent-field fact: the ring characteristic of laurent_field k is *)
+(* that of k.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let RING_CHAR_LAURENT_FIELD = prove

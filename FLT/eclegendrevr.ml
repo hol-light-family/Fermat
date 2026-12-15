@@ -14,19 +14,14 @@
 (* The second section defines the Hasse invariant ec_hasse_invariant q E:    *)
 (* the coefficient of X^(q - 1) in the ((q - 1) DIV 2)-th power of the       *)
 (* 2-torsion polynomial 4 X^3 + b2 X^2 + 2 b4 X + b6 of E, and proves its    *)
-(* bridge to ec_hasse of supersing.ml, its images under ring homomorphisms   *)
-(* and changes of variables, its value on the Legendre curve, the            *)
-(* separability of the Deuring polynomial and the lift over the dual numbers *)
-(* with nonzero Hasse invariant.                                             *)
+(* images under ring homomorphisms and changes of variables, its value on    *)
+(* the Legendre curve and the separability of the Deuring polynomial.        *)
 (*                                                                           *)
 (* Two more statements: the j-invariant of the Legendre curve                *)
 (* (EC_LEGENDRE_CURVE_JINV, in the first section) and: curves with equal     *)
 (* j-invariants have H^12 Delta'^(q - 1) = H'^12 Delta^(q - 1) over any      *)
 (* field of prime characteristic q (EC_HASSE_INVARIANT_JINV_EQ, after        *)
 (* EC_HASSE_INVARIANT_COV; its two helpers are local lemmas).                *)
-(*                                                                           *)
-(* The Deuring polynomial takes the value 1 at 0, over any ring              *)
-(* (HASSE_POLY_EVAL_0, after HASSE_POLY_SEPARABLE).                          *)
 (* ========================================================================= *)
 (* Pruned for this repository: 7 of the 10 theorems of this file are kept.   *)
 
@@ -565,11 +560,9 @@ let EC_LEGENDRE_CURVE_JINV = prove
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN RING_CARRIER_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The Hasse invariant. EC_HASSE_INVARIANT_EC_HASSE, the bridge to ec_hasse; *)
-(* EC_HASSE_INVARIANT_MAP, the image under a ring homomorphism;              *)
-(* EC_HASSE_INVARIANT_LEGENDRE (ring form); EC_HASSE_INVARIANT_COV;          *)
-(* HASSE_POLY_SEPARABLE; EC_HASSE_INVARIANT_DUAL_LIFT, whose helpers are     *)
-(* local lemmas.                                                             *)
+(* The Hasse invariant. EC_HASSE_INVARIANT_MAP, the image under a ring       *)
+(* homomorphism; EC_HASSE_INVARIANT_LEGENDRE (ring form);                    *)
+(* EC_HASSE_INVARIANT_COV; HASSE_POLY_SEPARABLE.                             *)
 (* ------------------------------------------------------------------------- *)
 
 let ec_hasse_invariant = define

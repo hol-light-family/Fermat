@@ -10,7 +10,7 @@
 (* EC_OFJ_GENERIC_DISC_UNIT), and then the j-invariants are 0, 1728 and j    *)
 (* (EC_OFJ0_JINV, EC_OFJ1728_JINV, EC_OFJ_GENERIC_JINV). Over a field f,     *)
 (* ec_ofj f j is one of the three curves, chosen by j and the                *)
-(* characteristic; EC_OFJ_0_THREE_NZ to EC_OFJ_GENERIC are its cases,        *)
+(* characteristic; EC_OFJ_GENERIC is one of its cases,                       *)
 (* EC_OFJ_DISC_UNIT says that its discriminant is a unit and EC_OFJ_JINV     *)
 (* says that its j-invariant is j.                                           *)
 (*                                                                           *)

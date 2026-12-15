@@ -1,8 +1,8 @@
 (* ========================================================================= *)
 (* Level lowering: a proof tool and the lemmas that the two joins of the     *)
-(* area share (FLT/mg_ribet_stepp.ml, the step at p, and FLT/                *)
-(* mg_g8_join.ml, Mazur's principle at a prime other than p). Every lemma is *)
-(* general; nothing is defined in this file.                                 *)
+(* area share (FLT/mg_ribet_stepp.ml, the step at p, and                     *)
+(* FLT/mg_g8_join.ml, Mazur's principle at a prime other than p). Every      *)
+(* lemma is general; nothing is defined in this file.                        *)
 (*                                                                           *)
 (*   mg_asm_mp_then                      a theorem tactical for instances of *)
 (*                                       assumptions                         *)
@@ -14,8 +14,7 @@
 (*                                       lies in m                           *)
 (*   MG_COPRIME_NOT_IN_PROPER_IDEAL      a proper ideal does not hold two    *)
 (*                                       coprime natural numbers             *)
-(*   MG_RING_DIFF_SQUARES, MG_RING_SUB_ADD_CANCEL                            *)
-(*                                       two ring identities                 *)
+(*   MG_RING_SUB_ADD_CANCEL              a ring identity                     *)
 (*   MG_EC_GALOIS_REP_POW_SCALAR         an automorphism that raises a basis *)
 (*                                       of the n-torsion to the power c has *)
 (*                                       the scalar matrix c                 *)
@@ -216,7 +215,7 @@ let MG_COPRIME_NOT_IN_PROPER_IDEAL = prove
     ASM_REWRITE_TAC[RING_OF_INT]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Two identities in a commutative ring.                                     *)
+(* An identity in a commutative ring.                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let MG_RING_SUB_ADD_CANCEL = prove

@@ -15,7 +15,7 @@
 (* (RATFUNC_ORD_INFTY); the degree of the place at (p) is deg p and that     *)
 (* of infinity is 1 (RATFUNC_PLACE_DEGREE, _INFTY). k(x) has principal       *)
 (* divisors (RATFUNC_HAS_PRINCIPAL_DIVISORS), and a divisor is principal     *)
-(* iff it has degree 0 (RATFUNC_PRINCIPAL_DEGREE, _OF_DEGREE). Over an       *)
+(* if it has degree 0 (RATFUNC_PRINCIPAL_OF_DEGREE). Over an                 *)
 (* algebraically closed k, Weil reciprocity holds                            *)
 (* (RATFUNC_WEIL_RECIPROCITY). The RATFUNC_POLY_* lemmas are the             *)
 (* poly_ring forms of the library's POLY_DEG_* and COEFF_IN_CARRIER.         *)
@@ -2180,7 +2180,7 @@ let RATFUNC_PLACE_POINT_DEGREE = prove
   ASM_SIMP_TAC[RATFUNC_PLACE_DEGREE]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Evaluation at x - a and at infinity                                       *)
+(* Evaluation at x - a                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 (* polynomials lie in a finite place, whose maximal ideal meets k[x] in (p)  *)

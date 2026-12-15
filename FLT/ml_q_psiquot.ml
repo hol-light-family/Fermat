@@ -3,10 +3,8 @@
 (* TAYLOR-WILES MODULE (two lemmas, called L1 and L4 below, and their        *)
 (* general form).                                                            *)
 (*                                                                           *)
-(*   ML_PSI_QUOTIENT_BASIS   L1: the local lemma                             *)
-(*                           ra89_m0_basis of FLT/iaavoid.ml with a          *)
-(*                           character psi of the set D of diamonds in the   *)
-(*                           place of the trivial character                  *)
+(*   ML_PSI_QUOTIENT_BASIS   L1, with a character psi of the set D of        *)
+(*                           diamonds                                        *)
 (*   ML_PSI_QUOTIENT_LAM     L4: a Hecke polynomial maps                     *)
 (*                           the trivial-character quotient into lam times   *)
 (*                           itself iff it does so on the psi-quotient       *)
@@ -26,10 +24,7 @@
 (* and psi a multiplicative map on D with values in r that is 1 on D INTER   *)
 (* H. Then every element of G modulo the span n of the dm(d) y - psi(d) y,   *)
 (* d in D, is a unique r-combination of the classes of the dm(rep0 be) y,    *)
-(* rep0 be running over representatives in D0 of Ug modulo H D. The proof    *)
-(* follows the proof of the case psi = 1 in FLT/iaavoid.ml (its local        *)
-(* lemmas ra88_span_kill, ra88_fiber_fl, ra88_qb_basis, ra89_transfer and    *)
-(* ra89_m0_basis) with weights:                                              *)
+(* rep0 be running over representatives in D0 of Ug modulo H D. The proof:   *)
 (*                                                                           *)
 (*  (1) Weights. There is wt on Ug with wt(hh * (dv * rep0 be)) = psi dv and *)
 (*      wt(hh * (dv * u)) = psi dv * wt u for hh in H, dv in D               *)
@@ -53,13 +48,10 @@
 (*                                                                           *)
 (* The second section instantiates both at the Taylor-Wiles module           *)
 (* cohcarrier_tw_ml with the unit group of Z/L acting by the diamond         *)
-(* variables. NEEDS: FLT/ml_q_iacore.ml (the local lemmas of the head        *)
-(* of FLT/iaavoid.ml at top level, prefix ML_IAC_), for the general          *)
-(* lemmas that are used unchanged: ra80_coset_perm, ra80_coef_select,        *)
-(* ra80_sum_smul, ra80_sum_add, ra99_rep_perm_g, ra88_qb_xsum,               *)
-(* ra88_qb_exists, ra81_frac_facts, ra79_ml_diam_mul, ra79_ml_diam_triv. No  *)
-(* new constant. The file pins the numeral priorities after its needs line   *)
-(* and restores the overloading interface at its end.                        *)
+(* variables. NEEDS: FLT/ml_q_iacore.ml (prefix ML_IAC_), for the general    *)
+(* lemmas that are used unchanged. No new constant. The file pins the        *)
+(* numeral priorities after its needs line and restores the overloading      *)
+(* interface at its end.                                                     *)
 (* ========================================================================= *)
 
 let ml_q_psiquot_saved_tie = !type_invention_error;;
@@ -77,18 +69,16 @@ let ml_psi_label_conjuncts (ls:string list) : thm_tactic =
   fun th -> MAP_EVERY (fun (l,t) -> LABEL_TAC l t) (zip ls (CONJUNCTS th));;
 
 (* ========================================================================= *)
-(* General lemmas on groups and modules. They cite the general lemmas of the *)
-(* head of FLT/iaavoid.ml that FLT/ml_q_iacore.ml has at top level           *)
-(* (ML_IAC_RA80_*, ML_IAC_RA88_QB_*, ML_IAC_RA99_REP_PERM_G).                *)
+(* General lemmas on groups and modules. They cite the general lemmas of     *)
+(* FLT/ml_q_iacore.ml (ML_IAC_RA80_*, ML_IAC_RA88_QB_*,                      *)
+(* ML_IAC_RA99_REP_PERM_G).                                                  *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
 (* An additive functional fl on a module (G,e) that takes the same value on  *)
 (* dm(d) x and on ps(d) x for all d in D and all x vanishes on the submodule *)
 (* spanned by the differences dm(d) x - ps(d) x: the scalars commute, so     *)
-(* the multiples of a difference are differences. (The local lemma           *)
-(* ra88_span_kill of FLT/iaavoid.ml has "fl(dm(d) x) = fl x and ps(d)        *)
-(* acts as the identity" in the place of the last hypothesis.)               *)
+(* the multiples of a difference are differences.                            *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_PSI_SPAN_KILL = prove
@@ -186,8 +176,7 @@ let ML_PSI_SPAN_KILL = prove
 (*            (d0,b1)) * wt d0                                               *)
 (* is r-linear, and when the scalar dm(d) permutes the w(d0,y) along a       *)
 (* bijection sg of D0 that keeps the labels and multiplies the weights by    *)
-(* ps(d), then fl(dm(d) x) = ps(d) * fl x. (The local lemma ra88_fiber_fl of *)
-(* FLT/iaavoid.ml is the case of the weight 1, without the linearity.)       *)
+(* ps(d), then fl(dm(d) x) = ps(d) * fl x.                                   *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_PSI_FIBER_FL = prove
@@ -437,8 +426,7 @@ let ML_PSI_FIBER_FL = prove
 (* wt z of w(rep(cl z)) in G0, with wt(rep k) = 1. If there are additive     *)
 (* functionals fl k, k in Ek, that vanish on the kernel of pq and take the   *)
 (* value a * wt z or 0 on a w z according as cl z = k or not, then every     *)
-(* element of G0 is a unique combination of the pq(w(rep k)). (The local     *)
-(* lemma ra88_qb_basis of FLT/iaavoid.ml is the case wt = 1.)                *)
+(* element of G0 is a unique combination of the pq(w(rep k)).                *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_PSI_QB_BASIS = prove
@@ -870,9 +858,7 @@ let ML_PSI_WEIGHT_EXISTS = prove
 (* A group of operators on a module. Let dm map an abelian group Ug into the *)
 (* scalars of (G,e) multiplicatively on G (dm(u) dm(u') x = dm(u u') x) and  *)
 (* let dm(h) act as the identity for h in the subgroup H. If d0 * d and s    *)
-(* differ by an element of H, then dm(d) dm(d0) y = dm(s) y. (The local      *)
-(* lemma ra80_free_perm of FLT/iaavoid.ml, there for the diamond             *)
-(* operators of a Hecke module.)                                             *)
+(* differ by an element of H, then dm(d) dm(d0) y = dm(s) y.                 *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_PSI_OP_PERM = prove
@@ -991,8 +977,8 @@ let ML_PSI_SPAN_COSET = prove
 (* The permutation of the representatives made by an element d of D: it      *)
 (* keeps the classes modulo H D, multiplies the weights of                   *)
 (* ML_PSI_WEIGHT_EXISTS by psi d, and it is the action of the operator dm d  *)
-(* on the translates dm(d0) y. (ML_IAC_RA80_COSET_PERM, the lemma            *)
-(* ra80_coset_perm, and ML_PSI_OP_PERM put together.)                        *)
+(* on the translates dm(d0) y. (ML_IAC_RA80_COSET_PERM and ML_PSI_OP_PERM    *)
+(* put together.)                                                            *)
 (* ------------------------------------------------------------------------- *)
 
 let ML_PSI_PERM = prove
@@ -1649,9 +1635,8 @@ let ML_PSI_CHAR_LAM = prove
 (* is the unit group of Z/L, L = cohcarrier_tw_level N Q, acting through the *)
 (* diamond variables frac(poly_var(INR d)); H is cohcarrier_tw_units; the    *)
 (* scalars of r come along frac o poly_const r. What is used of the module:  *)
-(* MODULE_COHCARRIER_ML_AT_GENS (FLT/heckeopcomm.ml) and the lemmas          *)
-(* ra81_frac_facts, ra79_ml_diam_mul, ra79_ml_diam_triv on the fraction map  *)
-(* and the diamond variables (ML_IAC_RA81_FRAC_FACTS,                        *)
+(* MODULE_COHCARRIER_ML_AT_GENS (FLT/heckeopcomm.ml) and the lemmas on the   *)
+(* fraction map and the diamond variables (ML_IAC_RA81_FRAC_FACTS,           *)
 (* ML_IAC_RA79_ML_DIAM_MUL, ML_IAC_RA79_ML_DIAM_TRIV of ml_q_iacore.ml).     *)
 (* ========================================================================= *)
 

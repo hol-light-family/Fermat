@@ -1,9 +1,8 @@
 (* ========================================================================= *)
 (* Valuation subrings, continued: for a valuation subring v of an algebraic  *)
 (* extension of Q lying over a prime q, the rationals in v are those whose   *)
-(* denominator in lowest terms is prime to q, every nonzero element of the   *)
-(* residue field is a root of unity, and every element a of the residue      *)
-(* field satisfies a^(q^r) = a for some r > 0.                               *)
+(* denominator in lowest terms is prime to q, and every element a of the     *)
+(* residue field satisfies a^(q^r) = a for some r > 0.                       *)
 (* ========================================================================= *)
 (* Pruned for this repository: 5 of the 7 theorems of this file are kept.    *)
 

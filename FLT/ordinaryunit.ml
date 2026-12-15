@@ -2164,10 +2164,9 @@ let PADIC_ORDINARY_NILPOTENT_LINE = prove
 (* 4 (PADIC_ORDINARY_UNIT_COCYCLES_BOUND). For the bound, Lt' = span(dX1     *)
 (* INSERT OU) with X1 = psi(.) w: every coboundary dX is a dX1 + dY with Y   *)
 (* Borel, so dY IN OU (B2-4a), and |Lt'| <= |k| |OU| gives dim Lt' <= 5.     *)
-(* contlocal.ml's MODULE_DIMENSION_GROUP_CONTINUOUS_COHOMOLOGY_1_            *)
-(* CLASSES_0 with dim ad = 4 gives dim (classes of Lt') <= h^0 + 1, and the  *)
-(* classes of OU are a submodule of those                                    *)
-(* (PADIC_ORDINARY_UNIT_CLASSES_BOUND).                                      *)
+(* contlocal.ml's MODULE_DIMENSION_GROUP_CONTINUOUS_COHOMOLOGY_1_CLASSES_0   *)
+(* with dim ad = 4 gives dim (classes of Lt') <= h^0 + 1, and the classes of *)
+(* OU are a submodule of those (PADIC_ORDINARY_UNIT_CLASSES_BOUND).          *)
 (* ------------------------------------------------------------------------- *)
 
 let PADIC_ORDINARY_UNIT_COCYCLES_BOUND = prove

@@ -30,9 +30,10 @@
 (* General lemmas: COMPONENT_CHART_REDUCTION_DIVISOR (the reduction of a     *)
 (* divisor on a chart is a divisor of the residue curve).                    *)
 (*                                                                           *)
-(* The file needs FLT/mg_cover_corr_annulus.ml and FLT/                      *)
-(* mg_cover_comp.ml; its text is read with num on top, then real, then int,  *)
-(* and the interface and type_invention_error are restored at the end.       *)
+(* The file needs FLT/mg_cover_corr_annulus.ml and                           *)
+(* FLT/mg_cover_comp.ml; its text is read with num on top, then real,        *)
+(* then int, and the interface and type_invention_error are restored at the  *)
+(* end.                                                                      *)
 (* ========================================================================= *)
 
 let mg_cover_corr_tau_saved_tie = !type_invention_error;;

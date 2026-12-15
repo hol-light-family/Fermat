@@ -1,14 +1,6 @@
 (* ========================================================================= *)
-(* Coefficients of the Tate-curve Weierstrass data at the cusp points. First *)
-(* c6 of the Tate power series is minus the weight-6 Eisenstein series.      *)
-(* Then, for the cusp point modular_cusppoint k p z v of a field k (a pair   *)
-(* of Laurent series over k), the constant coefficient of 2 y + x, the       *)
-(* constant coefficient of (x + 1/12)^2, and for 1 <= n the n-th coefficient *)
-(* of 2 y + x as a sum over the divisors d of n. Route: the Laurent series   *)
-(* of the cusp point are slot substitutions of the universal Tate series     *)
-(* (FLT/ectatemodeval.ml); their constant terms come from the toric part,    *)
-(* and the n-th coefficient splits into the toric sum and a reindexed double *)
-(* divisor sum.                                                              *)
+(* Coefficients of the Tate-curve Weierstrass data. c6 of the Tate power     *)
+(* series is minus the weight-6 Eisenstein series.                           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 2 of the 7 theorems of this file are kept.    *)
 
@@ -99,8 +91,7 @@ let MODULAR_TATEPOWSER_C6 =
     RING_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* Helper MODULAR_SLOTSUBST_IN_POWSER_CARRIER (used by 2+ top-level theorems
-    below) *)
+(* Helper MODULAR_SLOTSUBST_IN_POWSER_CARRIER *)
 (* ------------------------------------------------------------------------- *)
 
 let MODULAR_SLOTSUBST_IN_POWSER_CARRIER = prove

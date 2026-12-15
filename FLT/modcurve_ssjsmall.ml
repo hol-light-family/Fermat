@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (* Supersingular j-invariants in small characteristic: the theorems          *)
-(* EC_SSJSET_OF_POW, EC_SSJSET_CHAR2_EQ_0, EC_SSJSET_CHAR3_EQ_0 and          *)
+(* EC_SSJSET_CHAR2_EQ_0, EC_SSJSET_CHAR3_EQ_0 and                            *)
 (* EC_SSJSET_ZERO_SMALL_CHAR about ec_ssjset of FLT/ecsupersingj.ml: the j   *)
 (* in k such that every curve over k with nonzero discriminant and           *)
 (* j-invariant j has no point of order p.                                    *)

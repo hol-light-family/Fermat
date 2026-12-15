@@ -6,25 +6,17 @@
 (* differentiation under the integral sign for a smooth function of compact  *)
 (* support on real^1 x real^N, and smoothness in p of integral (\x. w x %    *)
 (* f(pastecart (c x) p)), and a smooth radial bump function of compact       *)
-(* support equal to 1 on the closed unit ball, and the Gaussian exp(--(pi *  *)
-(* norm x pow 2)) as a Schwartz function (smooth, every iterated partial     *)
-(* rapidly decreasing).                                                      *)
+(* support equal to 1 on the closed unit ball.                               *)
 (*                                                                           *)
-(* Theorems:                                                                 *)
-(*   HAS_DERIV_AT_INTEGRAL_PROD_MK_OF_CONT_DIFF_OF_HAS_COMPACT_SUPPORT       *)
-(*   ABS_ONE_SUB_EXP_INV_EQ_EXP_NEG_MUL_ABS_ONE_SUB_EXP_AND_CONT_DIFF        *)
-(*   NORM_ONE_SUB_INV_EXP_AND_SQ_MUL_LOG_EQ_AND_CONT_DIFF                    *)
+(* Theorem:                                                                  *)
 (*   EXISTS_HAS_COMPACT_SUPPORT_RE_NONNEG_APPLY_EQ_ONE_OF_NORM_LE_ONE        *)
-(*   EXISTS_EUCLIDEAN_SPACE_APPLY_EQ_EXP_NEG_PI_MUL_NORM_SQ                  *)
-(*   EXISTS_CONT_DIFF_ON_NORM_ONE_SUB_EXP_SQ_MUL_LOG_EQ_MUL_ADD              *)
-(*   EXISTS_FORALL_NORM_POW_MUL_NORM_ITERATED_FDERIV_MUL_LOG_QUADRATIC_LE    *)
 (*                                                                           *)
 (* Helper, Lebesgue form:                                                    *)
 (*   CONT_DIFF_INTEGRAL_SMUL_COMP_LEBESGUE                                   *)
 (*                                                                           *)
 (* Generic closure lemmas for smooth_on on open sets (constants, sums,       *)
-(* products, real composition, real parts of holomorphic maps, log) are at   *)
-(* top level; other helpers are local lets.                                  *)
+(* products, real composition, log) are at top level; other helpers are      *)
+(* local lets.                                                               *)
 (* New constants: higher_partial, smooth_on.                                 *)
 (* ========================================================================= *)
 (* Pruned for this repository: 46 of the 53 theorems of this file are kept.  *)
@@ -832,15 +824,13 @@ let CONT_DIFF_INTEGRAL_SMUL_COMP_LEBESGUE = prove
 
 
 (* ------------------------------------------------------------------------- *)
-(* Smoothness by invariant families; the theorems on exp, cexp and log       *)
+(* Smoothness by invariant families                                          *)
 (* ------------------------------------------------------------------------- *)
 
 (* A function is smooth on the whole space if it lies in a family of         *)
 (* everywhere differentiable functions closed under the partials in the      *)
 (* basis directions; derivatives of lift(u(p$k)) and lift(u(p$j) * v(p$k))   *)
-(* for real functions u, v; then                                             *)
-(* ABS_ONE_SUB_EXP_INV_EQ_EXP_NEG_MUL_ABS_ONE_SUB_EXP_AND_CONT_DIFF and      *)
-(* NORM_ONE_SUB_INV_EXP_AND_SQ_MUL_LOG_EQ_AND_CONT_DIFF (exp, cexp, log).    *)
+(* for real functions u, v.                                                  *)
 
 let SMOOTH_ON_INVARIANT_FAMILY = prove
  (`!P (f:real^M->real^N).
@@ -866,7 +856,7 @@ let SMOOTH_ON_INVARIANT_FAMILY = prove
 (* Smoothness on an open set s by an invariant family (members               *)
 (* differentiable on s, every basis partial equal on s to a member), and     *)
 (* closure of smooth_on on open sets under constants, sums, products,        *)
-(* composition with real functions, real parts of holomorphic maps and log.  *)
+(* composition with real functions and log.                                  *)
 
 let SMOOTH_ON_INVARIANT_FAMILY_OPEN = prove
  (`!P s (f:real^M->real^N).

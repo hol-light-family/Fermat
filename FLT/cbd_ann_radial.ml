@@ -32,8 +32,8 @@
 (*        e^2t / (2 (e^2t - e^-2t)) * a1(m t)).                              *)
 (*    The terms along the diagonal come from the hypothesis and the right    *)
 (*    invariance; for the unipotent term, af along a curve in SL2(C) is      *)
-(*    p(radius(inv_frob_sq)) and the chain rule applies (CBDRAD_CURVE_       *)
-(*    DERIV).                                                                *)
+(*    p(radius(inv_frob_sq)) and the chain rule applies                      *)
+(*    (CBDRAD_CURVE_DERIV).                                                  *)
 (* 4. u t = (e^2t - e^-2t) p t solves u'' = (4 - 16 lam) u on the line       *)
 (*    with u 0 = 0 and u' 0 = 4 af 1 (CBDRAD_PROFILE_ODE; for t < 0 by the   *)
 (*    symmetry, at 0 because p' 0 = 0). Two solutions with u 0 = 0 are       *)
@@ -47,9 +47,9 @@
 (*                                                                           *)
 (* THE FILE. The first part holds general lemmas, those                      *)
 (* without prefix in standard form: vector derivatives of functions of one   *)
-(* real variable (HAS_VECTOR_DERIVATIVE_SHIFT_AT, _REFLECT_AT, _REAL_CHAIN_  *)
-(* AT), linear equations of the first and of the second order on the line    *)
-(* (LINEAR_ODE_FIRST_ORDER_ZERO_INITIAL and                                  *)
+(* real variable (HAS_VECTOR_DERIVATIVE_SHIFT_AT, _REFLECT_AT,               *)
+(* _REAL_CHAIN_AT), linear equations of the first and of the second order    *)
+(* on the line (LINEAR_ODE_FIRST_ORDER_ZERO_INITIAL and                      *)
 (* SECOND_ORDER_ODE_ZERO_INITIAL_DEPENDENT are taken over from               *)
 (* FLT/cbd_ann_selberg.ml with their proofs;                                 *)
 (* SECOND_ORDER_ODE_ZERO_INITIAL_ZERO is new), and the Cartan decomposition  *)
@@ -144,10 +144,8 @@ let HAS_VECTOR_DERIVATIVE_REFLECT_AT = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The chain rule for a real function inside a function of one real          *)
-(* variable, and the case of the embedding of the                            *)
-(* reals in the complex numbers (local: it is the form "at" of               *)
-(* HAS_VECTOR_DERIVATIVE_CX_DROP_WITHIN of FLT/radialgreen.ml, which         *)
-(* this file does not load).                                                 *)
+(* variable, and the case of the embedding of the reals in the complex       *)
+(* numbers.                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let HAS_VECTOR_DERIVATIVE_REAL_CHAIN_AT = prove
@@ -805,10 +803,10 @@ let CBDRAD_EXISTS_VD_TAC : thm_tactic =
 
 (* ------------------------------------------------------------------------- *)
 (* Complex 2 x 2 matrices in the form ring_mat2: product and determinant     *)
-(* (the statements of COMPLEX_RING_MATRIX_MUL_MAT2, FLT/                     *)
-(* cbd_real_iwasawa.ml, and COMPLEX_RING_MATRIX_DET_MAT2, FLT/               *)
-(* infinite_adele_mixed.ml, which this file does not load), then the         *)
-(* matrices of the curves.                                                   *)
+(* (the statements of COMPLEX_RING_MATRIX_MUL_MAT2,                          *)
+(* FLT/cbd_real_iwasawa.ml, and COMPLEX_RING_MATRIX_DET_MAT2,                *)
+(* FLT/infinite_adele_mixed.ml, which this file does not load),              *)
+(* then the matrices of the curves.                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let CBDRAD_MUL_MAT2 = prove

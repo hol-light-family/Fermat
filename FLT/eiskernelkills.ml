@@ -1,11 +1,3 @@
-(* ========================================================================== *)
-(* The Eisenstein kernel kills the cuspidal class: for the Hecke module      *)
-(* structure hecke_module_bar k h p on jzero k h p, an element c with the    *)
-(* Eisenstein eigenvalues 1 + l (l prime, l other than p) and 1 (at p) is    *)
-(* killed by every t in the eisenstein kernel of eisenstein_ideal p. General *)
-(* lemma: hecke_alg acts on a common eigenvector of its generators through   *)
-(* the evaluation at the eigenvalues.                                        *)
-(* ========================================================================== *)
 (* Pruned for this repository: 1 of the 3 theorems of this file is kept.     *)
 
 needs "Library/binomial.ml";;
@@ -266,12 +258,5 @@ let HECKE_MODULE_BAR_HECKE_GEN = prove
   DISCH_THEN(MP_TAC o SPEC `q:num` o CONJUNCT1 o CONJUNCT2) THEN
   ASM_REWRITE_TAC[IN_ELIM_THM] THEN DISCH_TAC THEN
   ASM_REWRITE_TAC[hecke_module_bar; hecke_gen; RESTRICTION]);;
-
-(* -------------------------------------------------------------------------- *)
-(* If the Hecke operators commute and c is an eigenvector with T_l c = (1 +  *)
-(* l) c for primes l other than p and U_p c = c, then the eisenstein kernel  *)
-(* kills c for hecke_module_bar k h p. Any such c, not only the cuspidal     *)
-(* class.                                                                    *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := eiskernelkills_saved_interface;;

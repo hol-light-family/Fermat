@@ -44,15 +44,14 @@ let ml_q_steinberg_saved_tie = !type_invention_error;;
 (* FLT/ml_aut_repchi_ring.ml and under its numeral priorities (the           *)
 (* files do not pin theirs; the complex numbers last where that              *)
 (* load has not met them): ml_aut_defs.ml (ml_non_eisenstein);               *)
-(* iatwauxremove.ml, iatwcoinv2.ml, iatwqold.ml (IA_TW_FREE_, _COINV_,       *)
-(* _QOLD_HYP_DISCHARGE and the Hecke data); ml_q_defs.ml                     *)
-(* (ml_ia_steinberg_hyp); ml_q_iacore.ml (ML_IAC_RA81_.., RA82_.., RA83_..,  *)
-(* RA107_..); dvrpoints.ml (INTEGRAL_LOCAL_ALGEBRA_POINT_LOCAL,              *)
-(* FREE_BASIS_QUOTIENT_RING_FINITE); ml_aut_repchi_ring.ml (MLREP_RING_AT,   *)
-(* MLREP_DIAMONDS_AT, MLREP_FREE_BASIS, MLREP_COMPLETE_DVR_POINTS, ..). The  *)
-(* last three lines: commringfacts.ml (KRULL_INTERSECTION_JACOBSON_          *)
-(* SUBMODULE), galrepindex2.ml (RING_MATRIX_TRACE_1_2), ml_aut_newat.ml      *)
-(* (ML_TW_POINT_NEW_AT).                                                     *)
+(* iatwqold.ml (IA_TW_FREE_, _COINV_, _QOLD_HYP_DISCHARGE and the Hecke      *)
+(* data); ml_q_defs.ml (ml_ia_steinberg_hyp); ml_q_iacore.ml                 *)
+(* (ML_IAC_RA81_.., RA82_.., RA83_.., RA107_..); dvrpoints.ml                *)
+(* (INTEGRAL_LOCAL_ALGEBRA_POINT_LOCAL, FREE_BASIS_QUOTIENT_RING_FINITE);    *)
+(* ml_aut_repchi_ring.ml (MLREP_RING_AT, MLREP_DIAMONDS_AT,                  *)
+(* MLREP_FREE_BASIS, MLREP_COMPLETE_DVR_POINTS, ..). The last three lines:   *)
+(* commringfacts.ml (KRULL_INTERSECTION_JACOBSON_SUBMODULE), galrepindex2.ml *)
+(* (RING_MATRIX_TRACE_1_2), ml_aut_newat.ml (ML_TW_POINT_NEW_AT).            *)
 
 type_invention_error := false;;
 needs "FLT/mg_g5_ordq.ml";;

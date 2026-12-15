@@ -1,6 +1,6 @@
 (* ========================================================================= *)
 (* The Rubin-Silverberg family, part 2: icosahedral orbits of Klein data,    *)
-(* descent of the family to Q, and supporting facts for the 3-5 switch.      *)
+(* descent of the family to Q, and supporting facts.                         *)
 (*                                                                           *)
 (*   icosahedral symmetries acting on points: inverses, Moebius              *)
 (*   denominators, the forms at g u, data to data, and fixed points          *)
@@ -198,7 +198,7 @@ let ICG_COV_INV_CORE = prove
   RING_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* ICG target: the inverse of a symmetry is one.                             *)
+(* The inverse of a symmetry is one.                                         *)
 (* ------------------------------------------------------------------------- *)
 
 let RS_ICO_SYMMETRY_INV = prove
@@ -282,7 +282,7 @@ let ICG_MOEB_FACTS = prove
   ASM_REWRITE_TAC[GSYM rs_moeb] THEN SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* ICG targets: the Moebius denominator and the forms at g u.                *)
+(* The Moebius denominator and the forms at g u.                             *)
 (* ------------------------------------------------------------------------- *)
 
 let RS_ICO_MOEB_DEN_NZ = prove
@@ -445,7 +445,7 @@ let ICG_EIGEN_CORE = prove
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THEN RING_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* ICG target: a symmetry fixing u with V(u) H(u) T(u) <> 0 is +-1.          *)
+(* A symmetry fixing u with V(u) H(u) T(u) <> 0 is +-1.                      *)
 (* ------------------------------------------------------------------------- *)
 
 let RS_ICO_FIXED_POINT = prove
@@ -511,7 +511,7 @@ let RS_ICO_FIXED_POINT = prove
 (* ------------------------------------------------------------------------- *)
 
 (* ------------------------------------------------------------------------- *)
-(* KDO: a curve y^2 = x^3 + a x + b with 4 a^3 + 27 b^2 <> 0 has at most 60  *)
+(* A curve y^2 = x^3 + a x + b with 4 a^3 + 27 b^2 <> 0 has at most 60       *)
 (* Klein data.                                                               *)
 (* ------------------------------------------------------------------------- *)
 
@@ -1293,7 +1293,7 @@ let KDO_ORB_INJ = prove
   ASM_REWRITE_TAC[] THEN KDO_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* KDO: for a, b <> 0 any two Klein data are related by an icosahedral       *)
+(* For a, b <> 0 any two Klein data are related by an icosahedral            *)
 (* symmetry (the 60 symmetries S^i h, h among I, T, U S^j, U S^j T, give 60  *)
 (* distinct data).                                                           *)
 (* ------------------------------------------------------------------------- *)

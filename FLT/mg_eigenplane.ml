@@ -1,22 +1,10 @@
 (* ========================================================================= *)
-(* For the eigenplane of a newform in the Tate module of J_0(M): a copy of a *)
-(* complete discrete valuation ring on the type num->P, the Hecke operator   *)
-(* at a prime of the level in the eigen-ideal, and the terms of the          *)
-(* eigenplane statement.                                                     *)
+(* For the eigenplane of a newform in the Tate module of J_0(M): the Hecke   *)
+(* operator at a prime of the level in the eigen-ideal.                      *)
 (*                                                                           *)
-(* 1. A complete discrete valuation ring oo with finite residue field, of    *)
-(*    characteristic 0 and residue characteristic lam, has a copy b on the   *)
-(*    type num->P with the same properties and a homomorphism from the       *)
-(*    lam-adic integers (COMPLETE_DVR_COPY_PADIC): the ring b of the         *)
-(*    eigenplane statement.                                                  *)
 (* 2. At a prime q of the level the coefficient a_q of a normalized newform  *)
 (*    is an integer a in {0,1,-1}, and X_q - a lies in the eigen-ideal       *)
 (*    (NEWFORM_BAD_PRIME_EIGEN_IDEAL).                                       *)
-(* 3. The terms of the eigenplane statement that FLT/                        *)
-(*    mg_eigenplane_det.ml proves: the base change of the Tate module, the   *)
-(*    Galois maps, the Hecke maps and the plane (the common eigenspace of    *)
-(*    the Hecke operators at the good primes in fK (x) T, FLT/               *)
-(*    mg_eigenplane_core.ml).                                                *)
 (*                                                                           *)
 (* No new definitions. Numeral priority: num, pinned after the needs; the    *)
 (* interface is restored at the end.                                         *)
@@ -112,13 +100,6 @@ let NEWFORM_BAD_PRIME_EIGEN_IDEAL = prove
     ALL_TAC] THEN
   USE_THEN "aq" SUBST1_TAC THEN REWRITE_TAC[COMPLEX_RING_OF_INT] THEN
   MATCH_MP_TAC RING_SUB_REFL THEN REWRITE_TAC[COMPLEX_RING_CLAUSES; IN_UNIV]);;
-
-(* ------------------------------------------------------------------------- *)
-(* 3. The terms of the eigenplane statement of FLT/                          *)
-(* mg_eigenplane_det.ml: the base change bc, the Galois maps galk, the Hecke *)
-(* maps hekk and the plane wl (the common eigenspace of the Hecke operators  *)
-(* at the good primes).                                                      *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_eigenplane_saved_interface;;
 type_invention_error := mg_eigenplane_saved_tie;;

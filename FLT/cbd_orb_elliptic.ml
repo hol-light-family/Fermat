@@ -9,10 +9,6 @@
 (*    Hecke characters xi of k with xi o N = xil, of the elliptic sides of   *)
 (*    f for xi.                                                              *)
 (* ORB_ELLIPTIC   the same for finite sums of matching pure tensors.         *)
-(* ORB_NORM_CLASS_IMAGE   an elliptic element of GL2(k) that is a norm up    *)
-(*    to conjugacy at every finite place and at infinity has a norm          *)
-(*    representative in GL2(l) (ORB_NORM_CLASS_IMAGE_LOCAL with the local    *)
-(*    components written with local_at and adele_map).                       *)
 (*                                                                           *)
 (* Method (ORB_ELLIPTIC_PURE). The constant is cst / n with cst of           *)
 (* ORB_CLASS_COMPARISON. Two relations: d ~ a x^-1 d sg(x) on the twisted    *)
@@ -47,8 +43,7 @@
 (* ORB_XI_SUM, ORB_FINITE_XI, ORB_LOWER_NORM_SUM                             *)
 (* (FLT/cbd_orb_characters.ml); ORB_CLASS_COMPARISON, ORB_CLASS_VANISH       *)
 (* (FLT/cbd_orb_volume.ml); ORB_CLASSES_MOD_CENTRE, ORB_STABILIZER_TWISTED   *)
-(* (FLT/cbd_orb_normclass.ml); ORB_NORM_CLASS_IMAGE_LOCAL                    *)
-(* (FLT/cbd_orb_localglobal.ml).                                             *)
+(* (FLT/cbd_orb_normclass.ml).                                               *)
 (* Two files are loaded by needs lines for general lemmas:                   *)
 (* FLT/cbd_orb_unfold.ml (EQUIVALENCE_REPRESENTATIVES_EXTEND,                *)
 (* ORBU_CYCLIC_FACTS, ORBU_SCALAR_FACTS, ORBU_SG0_FACTS, ORBU_NEG_1_NE_1,    *)
@@ -1109,7 +1104,7 @@ let ORB_ELLIPTIC_PURE = prove
       REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC]]);;
 
 (* ========================================================================= *)
-(* PART 3. The statements ORB_ELLIPTIC and ORB_NORM_CLASS_IMAGE.             *)
+(* PART 3. The statement ORB_ELLIPTIC.                                       *)
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)

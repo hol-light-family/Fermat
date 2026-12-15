@@ -1,16 +1,5 @@
 (* ========================================================================= *)
-(* FLT/modcurve_prolongself.ml: the valuation of the base field kb below     *)
-(* the Gauss prolongation extends to a regular prolongation of the modular   *)
-(* function field modular_function_field_bar kb h N whose residue field is   *)
-(* the function field x0_function_field_full k N of level N over the residue *)
-(* field k of characteristic N. Route: the Gauss valuation ring W and its    *)
-(* reduction r come from FLT/laurentprimitive.ml                             *)
-(* (MODULAR_FUNCTION_FIELD_BAR_GAUSS_REGULAR_PROLONGATION,                   *)
-(* X0_FUNCTION_FIELD_FULL_SUBSET_GAUSS_RESIDUES); the opposite inclusion     *)
-(* IMAGE r W SUBSET x0_function_field_full k N is proved here by a degree    *)
-(* count over the reduction of j and the Fricke involution                   *)
-(* (MODULAR_FUNCTION_FIELD_BAR_GAUSS_RESIDUES_SUBSET_X0_FULL). No new        *)
-(* definitions. Numeral priority: num, pinned after the needs;               *)
+(* No new definitions. Numeral priority: num, pinned after the needs;        *)
 (* prioritize_real at the end.                                               *)
 (* ========================================================================= *)
 (* Pruned for this repository: 4 of the 7 theorems of this file are kept.    *)
@@ -254,7 +243,7 @@ prioritize_complex();;
 
 prioritize_num();;
 
-(* General lemma of the Fricke/degree part of the main theorem below. *)
+(* General lemma. *)
 let LAURENT_QEXPAND_MODULAR_JQ_POW_SUM_EQ_0 = prove
  (`!(k:A ring) N c.
    field k /\ ~(N = 0) /\

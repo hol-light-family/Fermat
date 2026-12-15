@@ -1,8 +1,7 @@
 (* ========================================================================= *)
 (* The full charts of X_0(N q) at a prime q not dividing N: the two charts   *)
 (* of a model with their domains extended over the places fixed by the       *)
-(* square of Frobenius that are not supersingular; the statement on them is  *)
-(* reduced here to its obligations.                                          *)
+(* square of Frobenius that are not supersingular.                           *)
 (*                                                                           *)
 (* The charts of a model (X0NQ_COMPONENT_CHART_FST, _SND) have the places of *)
 (* strict type as domain and every place of the residue curve fixed by the   *)
@@ -20,15 +19,13 @@
 (*   of FLT/mg_x0model_doms.ml;                                              *)
 (* - X0NQ_ORDER_LAW_FIXED_SUM, X0NQ_CUSP_LAW_INFTY_SUM, _ZERO_SUM: the laws  *)
 (*   of a model as sums over fibres;                                         *)
-(* - X0NQ_FULL_CHARTS_JOIN: the statement from the degree laws on the new    *)
-(*   fibres, coordinates and the partition of the places;                    *)
 (* - X0NQ_FULL_CHARTS_AFFINE: the degree laws of both charts over an affine  *)
 (*   place fixed by the square of Frobenius, from facts on the modular       *)
 (*   unit, coordinates and the two reductions (CHART_FIBRE_SPLIT);           *)
 (* - X0NQ_FULL_CHARTS_CUSP_FST, _CUSP_SND: the degree law over a fixed cusp  *)
 (*   from the cusp laws (CHART_FIBRE_ONE_SIDED).                             *)
 (* The statement on the full charts itself is not reached in this file:      *)
-(* what remains is the antecedents of these four theorems.                   *)
+(* what remains is the antecedents of these three theorems.                  *)
 (* ========================================================================= *)
 (* Pruned for this repository: 9 of the 10 theorems of this file are kept.   *)
 
@@ -264,7 +261,7 @@ let X0NQ_CUSP_LAW_ZERO_SUM = prove
   ANTS_TAC THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The setting, and the statement from its obligations.                      *)
+(* The setting.                                                              *)
 (* ------------------------------------------------------------------------- *)
 
 (* The hypotheses of the statement on the full charts.                       *)

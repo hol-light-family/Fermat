@@ -1,7 +1,6 @@
 (* ========================================================================= *)
 (* Places of a function field of one variable and the weight floor divisor   *)
-(* of the modular curve X_1(M); small theorems on the function field of      *)
-(* level M over the complex numbers.                                         *)
+(* of the modular curve X_1(M).                                              *)
 (*                                                                           *)
 (* For a function field l over k, an element t of l and a constant c, the    *)
 (* weight floor divisor of weight m at a place w is                          *)
@@ -23,23 +22,13 @@
 (* integrality read in the field of Laurent series.                          *)
 (*                                                                           *)
 (* The other theorems:                                                       *)
-(*   CURVE_PLACE_EXISTS_OF_VALUATION_SUBRING_OF_SEPARABLE                    *)
-(*       a proper valuation subring containing the constants is a place,     *)
-(*       for l finite over k(x) (CURVE_PLACE_FUNCTION_FIELD; separability    *)
-(*       is not used);                                                       *)
 (*   FINITE_DIMENSIONAL_RIEMANN_ROCH_SPACE_LBC_GAMMA1                        *)
 (*       every L(d) of the function field of X_1(M) over an algebraically    *)
 (*       closed field of characteristic 0 is finite dimensional;             *)
 (*   CARD_FIBRES_JQ_X1_LE_CARD_DOUBLE_COSET_GAMMA1                           *)
 (*       the numbers of places of X_1(M) in characteristic l over j = 0,     *)
 (*       j = 1728 and j = infinity are at most the numbers of double cosets  *)
-(*       (the statement for Gamma_H(M) at the trivial subgroup H);           *)
-(*   LEVEL_N_ISDOMAIN_RING                                                   *)
-(*       the ring of modular functions of level N is a domain;               *)
-(*   EXISTS_MODULAR_FORM_MUL_QEXPANSION_EQ_OF_MEM_LBC_QEXP_FIELD_OF_T_MEM    *)
-(*       an element of the complex function field of a group G containing T  *)
-(*       is a quotient of the q-expansions of two modular forms of one       *)
-(*       weight on G (no finiteness of the index is needed).                 *)
+(*       (the statement for Gamma_H(M) at the trivial subgroup H).           *)
 (* ========================================================================= *)
 (* Pruned for this repository: 11 of the 14 theorems of this file are kept.  *)
 
@@ -848,10 +837,6 @@ let CARD_FIBRES_JQ_X1_LE_CARD_DOUBLE_COSET_GAMMA1 = prove
     CARD_FIBRES_JQ_QEXP_FIELD_GAMMAH_LE_CARD_DOUBLE_COSET) THEN
   REWRITE_TAC[GAMMAH_TRIVIAL; ZMOD_UNIT_SUBGROUP_TRIVIAL] THEN
   DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Two theorems on the functions of level N over the complex numbers.        *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := mg_ig_floor_saved_interface;;
 type_invention_error := mg_ig_floor_saved_tie;;

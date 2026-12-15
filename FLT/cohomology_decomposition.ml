@@ -40,11 +40,7 @@
 needs "FLT/contcohomology.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* Products of modules and of G-modules. Semilocal injectivity in any        *)
-(* degree: if e is a G-module isomorphism of M onto the product of the       *)
-(* co-induced modules Coind_(h i)^G X i, a class of H^n(G,M) whose           *)
-(* restriction to every h i, pushed to X i by the Shapiro evaluation m |-> e *)
-(* m i 1, vanishes is trivial (GROUP_COHOMOLOGY_SEMILOCAL_INJECTIVE).        *)
+(* Products of modules and of G-modules.                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_COHOMOLOGY_PRODUCT_MODULE = prove

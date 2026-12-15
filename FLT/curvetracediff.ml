@@ -14,8 +14,8 @@
 (*   into an algebraic closure and Lagrange interpolation,                   *)
 (*   FIELD_LAGRANGE_SUM, ALGEBRA_TRACE_POW_DIV_DERIV);                       *)
 (* - over an algebraically closed k, the integral closure S of a place with  *)
-(*   finite residue field is O_v[y] (CURVE_INTEGRAL_CLOSURE_MONOGENIC; the   *)
-(*   _GEN form keeps ord_w(y - c_w) = 1 at every w over v);                  *)
+(*   finite residue field is O_v[y] (CURVE_INTEGRAL_CLOSURE_MONOGENIC_GEN    *)
+(*   keeps ord_w(y - c_w) = 1 at every w over v);                            *)
 (* - the trace of a regular differential is regular, in every                *)
 (*   characteristic (CURVE_TRACE_DIFFERENTIAL_REGULAR): with S = O_v[y],     *)
 (*   f'(y) dy = -c d(j p) with c in S (derivations extend along separable    *)
@@ -584,8 +584,7 @@ let ALGEBRA_TRACE_EULER_LEMMA = prove
 (* Generic lemmas: divisibility and traces of rank-one idempotents           *)
 (* ------------------------------------------------------------------------- *)
 
-(* Divisibility is closed under ring sums (RING_DIVIDES_RING_SUM_GEN of      *)
-(* FLT/wittvectors.ml).                                                      *)
+(* Divisibility is closed under ring sums.                                   *)
 let RING_DIVIDES_RING_SUM_FINITE = prove
  (`!r d (f:K->A) s.
         d IN ring_carrier r /\ (!i. i IN s ==> ring_divides r d (f i))

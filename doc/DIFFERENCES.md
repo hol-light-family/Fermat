@@ -95,24 +95,24 @@ labels that the files carried while the proof was made (each name was looked up 
 
 | part | files | against Lean | lines | their lines |
 |---|---:|---:|---:|---:|
-| Sections 1 to 3: reduction, Frey curve, switch | 31 | 18 | 44,808 | 27,771 |
-| Section 4: the six steps | 279 | 8 | 720,527 | 7,478 |
-| Analysis on the adeles (under section 4) | 157 | 105 | 316,506 | 233,677 |
-| Section 5: modularity lifting | 257 | 31 | 401,846 | 66,425 |
-| Galois representations, Galois cohomology | 95 | 46 | 248,081 | 96,717 |
-| Class field theory, local fields | 113 | 69 | 290,272 | 144,943 |
-| Hopf algebras, the flat condition | 31 | 13 | 114,925 | 64,995 |
-| Section 6: representations of eigenforms | 659 | 191 | 516,482 | 145,254 |
-| Curves as function fields | 136 | 117 | 213,720 | 191,004 |
-| Modular curves | 310 | 290 | 203,873 | 182,889 |
-| Modular forms, Hecke algebras | 263 | 169 | 190,998 | 118,187 |
-| Elliptic curves, the Tate curve | 151 | 53 | 314,799 | 108,950 |
-| Section 7: irreducibility | 80 | 8 | 52,006 | 3,416 |
-| Section 8: level lowering | 32 | 6 | 30,258 | 3,047 |
-| Commutative algebra, general lemmas | 92 | 57 | 61,407 | 37,144 |
-| Files that set the state of the parser | 28 | 0 | 5,749 | 0 |
-| Library directories other than `Elliptic/` | 120 | 4 | 330,976 | 42,769 |
-| all | 2,834 | 1,185 | 4,057,233 | 1,474,666 |
+| Sections 1 to 3: reduction, Frey curve, switch | 31 | 18 | 44,768 | 27,736 |
+| Section 4: the six steps | 279 | 8 | 719,570 | 7,397 |
+| Analysis on the adeles (under section 4) | 157 | 105 | 315,088 | 232,488 |
+| Section 5: modularity lifting | 257 | 31 | 400,114 | 66,083 |
+| Galois representations, Galois cohomology | 95 | 46 | 246,668 | 96,285 |
+| Class field theory, local fields | 113 | 69 | 289,317 | 144,278 |
+| Hopf algebras, the flat condition | 31 | 13 | 114,638 | 64,808 |
+| Section 6: representations of eigenforms | 659 | 191 | 514,998 | 144,692 |
+| Curves as function fields | 136 | 117 | 212,366 | 189,679 |
+| Modular curves | 310 | 290 | 202,250 | 181,351 |
+| Modular forms, Hecke algebras | 263 | 169 | 188,843 | 117,096 |
+| Elliptic curves, the Tate curve | 151 | 53 | 314,353 | 108,515 |
+| Section 7: irreducibility | 80 | 8 | 51,824 | 3,324 |
+| Section 8: level lowering | 32 | 6 | 30,246 | 3,041 |
+| Commutative algebra, general lemmas | 92 | 57 | 60,041 | 36,108 |
+| Files that set the state of the parser | 28 | 0 | 5,682 | 0 |
+| Library directories other than `Elliptic/` | 120 | 4 | 330,968 | 42,763 |
+| all | 2,834 | 1,185 | 4,041,734 | 1,465,644 |
 
 (The lines are those of the files in this repository; `LEAN-files.tsv` has the count file
 by file. The library of HOL Light is not in the table.) In words:
@@ -135,25 +135,20 @@ by file. The library of HOL Light is not in the table.) In words:
 
 - The files of this repository that the top file loads define 3,158 constants and types.
   None has scheme, sheaf, stalk, ringed, Zariski, etale, fppf, Neron or Picard in its name.
-- One definition stands in a file on schemes: `weierstrass_form` (`FLT/fibreproducts.ml`:
-  the cubic form of a Weierstrass equation over any ring, no scheme). The head comment of
-  that file describes fibre products of schemes, and the line under it says that none of
-  the 133 theorems of the file is kept. The definition stays because lemmas of the library
-  file `Elliptic/ecaddlocal.ml` are stated with it, and the top theorem does not depend on
-  it.
-- The word scheme stands in the comments of 20 files. Outside comments the letters occur
+- One definition is left of a file on schemes: `weierstrass_form` (`FLT/fibreproducts.ml`:
+  the cubic form of a Weierstrass equation over any ring, no scheme). The notice at the
+  head of that file says that none of its 133 theorems is kept. The definition stays
+  because lemmas of the library file `Elliptic/ecaddlocal.ml` are stated with it, and the
+  top theorem does not depend on it.
+- The word scheme stands in the comments of 14 files. Outside comments the letters occur
   only in the name of the file `FLT/fvectschemes.ml`, in the lines of three files that
-  load it. In 10 of the 20 the word names the finite flat group schemes of the printed
+  load it. In 10 of the 14 the word names the finite flat group schemes of the printed
   proofs, which are Hopf algebras here (`FLT/finflat.ml`, and `Algebra/hopf.ml` in the
-  library). In 4 of the 20 a comment of a cut-down file describes theorems on schemes that
-  the file no longer holds: the head comments of `FLT/fibreproducts.ml`, of
-  `FLT/smoothcurves.ml` (1 of its 48 theorems is kept) and of `FLT/twochartfibre.ml` (4 of
-  49), and one comment inside `FLT/twochart.ml`. In 4 of the 20 a comment points to the
-  files on schemes, which this repository lacks or holds cut down
-  (`Elliptic/ecaddlocal.ml`, `FLT/valuation_algebra_lemmas.ml`,
-  `FLT/module_scalars_lemmas.ml`, `FLT/mg_pa_defs.ml`). In 2 of the 20 it is a remark on
-  the meaning of a statement on rings (`FLT/mg_lift_bundle3.ml`) or has another sense
-  (`FLT/cbd_a1_weilcasimir.ml`). `NOSCHEMES.txt` lists the lines.
+  library). In 2 of the 14 a comment points to the files on schemes, which this repository
+  lacks or holds cut down (`Elliptic/ecaddlocal.ml`, `FLT/module_scalars_lemmas.ml`). In 2
+  of the 14 it is a remark on the meaning of a statement on rings
+  (`FLT/mg_lift_bundle3.ml`) or has another sense (`FLT/cbd_a1_weilcasimir.ml`).
+  `NOSCHEMES.txt` lists the lines.
 
 For comparison, in the Lean proof 3,322 theorems are in the namespace AlgebraicGeometry,
 236 of its 1,450 definition modules have the word Scheme, and so have the statements of

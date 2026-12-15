@@ -683,15 +683,6 @@ let IDELE_ADJUSTER_ONE_SUBGROUP = prove
   POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC THEN REWRITE_TAC[RE_CX] THEN
   SIMP_TAC[]]]);;
 
-(* ------------------------------------------------------------------------- *)
-(* IDELE_ADJUSTER_ONE_UNIT_IDELES: an idele z with valuation 0 at every      *)
-(* finite place that is an adjuster of 1 for m lies in the unit ideles for m *)
-(* (written out as the set of                                                *)
-(* units of the adele ring with valuation 0 at every finite place, the       *)
-(* congruence condition of idele_adjuster at every P dividing m and a        *)
-(* positive real part at every real embedding).                              *)
-(* ------------------------------------------------------------------------- *)
-
 let IDELE_ADJUSTER_RATIO_ONE = prove
  (`!k:A ring m u a.
         number_field k /\ idele_adjuster k m u a

@@ -21,14 +21,12 @@
 (*    consecutive levels; and the system of the minimal level at the set     *)
 (*    Smin with its character and its nonzero module.                        *)
 (*                                                                           *)
-(* HOW THE PROOF GOES. It is the part of the proof of MLJS_CHAIN_DATA_OF_    *)
-(* NEWFORM of FLT/ml_rt_chain_strict.ml that does not read the               *)
-(* hypothesis "not residually modular of a level prime to p": the levels     *)
-(* (MLJD_LEVELS_EXIST), the system of the newform (MLJD_SYSTEM_EXISTS), the  *)
-(* auxiliary prime (ML_AUT_NE), the characters (MLPT_POINT_OF_NEWFORM), the  *)
-(* module of the minimal level (ML_T1_BASE_MODULAR), the chain (MLJD_CHAIN_  *)
-(* ANT) and the corners (ML_T1_CORNER). The set sp is a variable with three  *)
-(* hypotheses in the place of the set Smin and the inserted primes.          *)
+(* HOW THE PROOF GOES. The levels (MLJD_LEVELS_EXIST), the system of the     *)
+(* newform (MLJD_SYSTEM_EXISTS), the auxiliary prime (ML_AUT_NE), the        *)
+(* characters (MLPT_POINT_OF_NEWFORM), the module of the minimal level       *)
+(* (ML_T1_BASE_MODULAR), the chain (MLJD_CHAIN_ANT) and the corners          *)
+(* (ML_T1_CORNER). The set sp is a variable with three hypotheses in the     *)
+(* place of the set Smin and the inserted primes.                            *)
 (*                                                                           *)
 (* No constant is defined. The file pins the numeral priorities after its    *)
 (* needs line and restores the interface of the parser and the flag          *)
@@ -38,8 +36,8 @@
 (* The strict chain of the first ladder: the texts of a chain over a newform *)
 (* (mljt_nf_hyp, mljd_ctx, mljd_b_ant0, mljd_b_corner, mljd_b_link10,        *)
 (* mljd_b_theta', mljd_b_xt, mljt_x1, mljt_n0, mljt_e1), the lemmas of its   *)
-(* proof and the tactics MLJT_BASE_SYSTEM_TAC, MLJT_XT4_TAC, MLJD_LABELS_    *)
-(* TAC, MLJD_SKOLEM_TAC, MLJD_CHOOSE_CONJ_TAC.                               *)
+(* proof and the tactics MLJT_BASE_SYSTEM_TAC, MLJT_XT4_TAC,                 *)
+(* MLJD_LABELS_TAC, MLJD_SKOLEM_TAC, MLJD_CHOOSE_CONJ_TAC.                   *)
 
 let ml_rt_chain2_strict_core_saved_tie = !type_invention_error;;
 type_invention_error := false;;
@@ -52,13 +50,13 @@ prioritize_complex();;
 prioritize_num();;
 type_invention_error := true;;
 
-(* The hypotheses: those of MLJS_CHAIN_DATA_OF_NEWFORM on the residual       *)
-(* representation, the coefficient ring, Smin, the inserted primes and the   *)
-(* newform f1 of level N0 * p (its first 27, in its order, so that the       *)
-(* labels k1 to k27 name the same clauses); the residues of the eigenvalues  *)
-(* of f1 are the a_q of the curve at the primes outside sp; N0 * p is        *)
-(* squarefree; the primes of Smin other than p divide it; sp is finite and   *)
-(* holds Smin and the inserted primes.                                       *)
+(* The hypotheses: those of mljt_nf_hyp on the residual representation, the  *)
+(* coefficient ring, Smin, the inserted primes and the newform f1 of level   *)
+(* N0 * p (its first 27, in its order, so that the labels k1 to k27 name the *)
+(* same clauses); the residues of the eigenvalues of f1 are the a_q of the   *)
+(* curve at the primes outside sp; N0 * p is squarefree; the primes of Smin  *)
+(* other than p divide it; sp is finite and holds Smin and the inserted      *)
+(* primes.                                                                   *)
 
 let mlsd_core_hyp =
   map (fun i -> el i mljt_nf_hyp) (0--26) @

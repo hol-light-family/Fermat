@@ -1,8 +1,5 @@
 (* ========================================================================== *)
-(* A monic integer relation between j and j(q^N): for N nonzero there is an  *)
-(* integer polynomial in two variables, monic in the first, vanishing at (j, *)
-(* j(q^N)) over Q (EXISTS_MONIC_EVAL_AT_J_JQN_EQ_0). The file needs          *)
-(* FLT/modcurve_phigenirred.ml. No new constants.                            *)
+(* The file needs FLT/modcurve_phigenirred.ml. No new constants.             *)
 (* ========================================================================== *)
 (* Pruned for this repository: 1 of the 2 theorems of this file is kept.     *)
 
@@ -309,12 +306,5 @@ let EXISTS_INT_BIVAR_LAURENT_ZPOLY2 = prove
       ASM_SMT_TAC[NOT_LT]];
     DISCH_THEN SUBST1_TAC] THEN
   ASM_REWRITE_TAC[LAURENT_ZPOLY2]);;
-
-(* -------------------------------------------------------------------------- *)
-(* EXISTS_MONIC_EVAL_AT_J_JQN_EQ_0: for N nonzero there is an integer         *)
-(* polynomial ph in two variables, monic in the outer variable, with ph(j,    *)
-(* j(q^N)) = 0 over Q (the modular polynomial of                             *)
-(* FLT/modcurve_phigenirred.ml, through EXISTS_INT_BIVAR_LAURENT_ZPOLY2).    *)
-(* -------------------------------------------------------------------------- *)
 
 the_interface := modcurve_jqnmonic_saved_interface;;

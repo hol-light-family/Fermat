@@ -148,9 +148,10 @@ let brauer_cyclic_class = new_definition
 
 (* ------------------------------------------------------------------------- *)
 (* Restriction of Brauer classes to an intermediate field. (The two          *)
-(* identities at the start of the proof are KRULL_TOPOLOGY_INTERMEDIATE_     *)
-(* SUBGROUP of FLT/localfield_brauerunr.ml, which is not in the closure of   *)
-(* this file; use it once it moves to Library/galois.ml.)                    *)
+(* identities at the start of the proof are                                  *)
+(* KRULL_TOPOLOGY_INTERMEDIATE_SUBGROUP of FLT/localfield_brauerunr.ml,      *)
+(* which is not in the closure of this file; use it once it moves to         *)
+(* Library/galois.ml.)                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let brauer_restriction = new_definition

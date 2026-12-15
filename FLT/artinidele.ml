@@ -16,7 +16,7 @@
 (*                                                                           *)
 (* at every nonzero prime P of O_k, the last line when the order of the      *)
 (* inertia group at the chosen prime of O_l over P is prime to the residue   *)
-(* characteristic p of P (ARTIN_HECKE_CHARACTER; ARTIN_HECKE_CHARACTERS is   *)
+(* characteristic p of P (ARTIN_HECKE_CHARACTERS is                          *)
 (* the form with one map art for all psi). The Artin map sends a uniformizer *)
 (* to the Frobenius element itself (x |-> x^q modulo the prime above), so    *)
 (* the character of psi has the local values of psi, and the character of    *)
@@ -627,10 +627,9 @@ let ARTIN_HECKE_CHARACTER_CNJ = prove
                HCA_UNIFORMIZER_IDELE_VALUATION]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The character om of psi together with its inverse, the character of       *)
-(* cnj o psi: both have the clauses of ARTIN_HECKE_CHARACTER, their          *)
-(* conductor exponents agree, and om is 1 on the ideles with finite part 1   *)
-(* that are positive at the real embeddings.                                 *)
+(* The character om of psi together with its inverse, the character of cnj o *)
+(* psi: their conductor exponents agree, and om is 1 on the ideles with      *)
+(* finite part 1 that are positive at the real embeddings.                   *)
 (* ------------------------------------------------------------------------- *)
 
 let ARTIN_HECKE_CHARACTER_PAIR = prove
@@ -735,11 +734,6 @@ let ARTIN_HECKE_CHARACTER_PAIR = prove
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
   DISCH_THEN(fun th -> REWRITE_TAC[th]) THEN
   ASM_REWRITE_TAC[LOCAL_CHARACTER_CONDUCTOR_HECKE_INV]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The main theorem: the idele class character of an abelian Artin           *)
-(* character.                                                                *)
-(* ------------------------------------------------------------------------- *)
 
 the_interface := artinidele_saved_interface;;
 type_invention_error := artinidele_saved_tie;;

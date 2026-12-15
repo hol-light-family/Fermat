@@ -4532,7 +4532,7 @@ let MODULE_IDEAL_POW_FREE_MODULE = prove
 (* image is the sum of the c i . iota(e_i). If that is zero, its component   *)
 (* at n is the coset of (i |-> a i n), for representatives a i of the c i,   *)
 (* so every a i n lies in j^n (MODULE_IDEAL_POW_FREE_MODULE) and c = 0. Onto *)
-(* is cp09.                                                                  *)
+(* is ADIC_COMPLETION_TENSOR_MAP_SURJECTIVE.                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let ADIC_COMPLETION_TENSOR_MAP_FREE_MODULE = prove
@@ -4833,10 +4833,12 @@ let ADIC_COMPLETION_TENSOR_MAP_FREE_MODULE = prove
 (* A-M 10.13: for r Noetherian and M finitely generated, the canonical map   *)
 (* r^ (x)_r M -> M^ is an isomorphism. Take a presentation 0 -> N -> F -> M  *)
 (* -> 0 with F finite free and N the kernel (finitely generated, since r is  *)
-(* Noetherian). If t_M y = 0, lift y to y' in r^ (x) F (cp11). By naturality *)
-(* (cp10), t_F y' lies in the kernel of F^ -> M^, which is the image of N^   *)
-(* (10.12). N^ is the image of t_N (cp09) and t_F is injective (cp13), so    *)
-(* y' comes from r^ (x) N, and y = 0 since the composite N -> F -> M is 0.   *)
+(* Noetherian). If t_M y = 0, lift y to y' in r^ (x) F. By naturality        *)
+(* (ADIC_COMPLETION_TENSOR_MAP_NATURAL), t_F y' lies in the kernel of F^ ->  *)
+(* M^, which is the image of N^ (10.12). N^ is the image of t_N              *)
+(* (ADIC_COMPLETION_TENSOR_MAP_SURJECTIVE) and t_F is injective              *)
+(* (ADIC_COMPLETION_TENSOR_MAP_FREE_MODULE), so y' comes from r^ (x) N, and  *)
+(* y = 0 since the composite N -> F -> M is 0.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let ADIC_COMPLETION_TENSOR_MAP_ISOMORPHISM = prove
@@ -5067,11 +5069,12 @@ let ISOMORPHIC_ADIC_COMPLETION_BASE_CHANGE = prove
 (* ------------------------------------------------------------------------- *)
 (* A-M 10.14: for r Noetherian, r^ is a flat r-algebra. For a monomorphism   *)
 (* u: M -> N of finitely generated modules, r^ (x) u is injective, because   *)
-(* t_N o (r^ (x) u) = u^ o t_M by naturality (cp10), u^ is injective by      *)
-(* 10.12 and t_M is injective by 10.13 (cp14). FLAT_MODULE_INCLUSION reduces *)
-(* flatness to the inclusions a -> r of ideals, which are finitely generated *)
-(* since r is Noetherian, after swapping the tensor factors                  *)
-(* (MODULE_MONOMORPHISM_TENSOR_MODULE_MAP_SWAP).                             *)
+(* t_N o (r^ (x) u) = u^ o t_M by naturality                                 *)
+(* (ADIC_COMPLETION_TENSOR_MAP_NATURAL), u^ is injective by 10.12 and t_M is *)
+(* injective by 10.13 (ADIC_COMPLETION_TENSOR_MAP_ISOMORPHISM).              *)
+(* FLAT_MODULE_INCLUSION reduces flatness to the inclusions a -> r of        *)
+(* ideals, which are finitely generated since r is Noetherian, after         *)
+(* swapping the tensor factors (MODULE_MONOMORPHISM_TENSOR_MODULE_MAP_SWAP). *)
 (* ------------------------------------------------------------------------- *)
 
 let BASE_CHANGE_MAP_ADIC_COMPLETION_MONOMORPHISM = prove

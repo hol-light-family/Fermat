@@ -34,8 +34,6 @@
 (*   CURVE_ABEL_JACOBI_DIV_LATTICE_IMP_PRINCIPAL: the converse of Abel's     *)
 (*     theorem: a divisor of degree 0 whose Abel-Jacobi image lies in the    *)
 (*     period lattice is principal.                                          *)
-(*   CURVE_ABEL_THEOREM: with the direct part, a divisor of degree 0 is      *)
-(*     principal exactly when its Abel-Jacobi image lies in the lattice.     *)
 (*   CURVE_PIC0_ISOMORPHIC_PERIOD_LATTICE_QUOTIENT: the group of divisor     *)
 (*     classes of degree 0 is isomorphic to C^n modulo the period lattice.   *)
 (*   CURVE_PERIOD_LATTICE_REAL_BASIS: the period lattice has 2 n elements    *)

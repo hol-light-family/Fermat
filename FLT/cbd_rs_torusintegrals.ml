@@ -30,11 +30,11 @@
 (* (4), (5) Both factors are a function of the sb-part times a product over  *)
 (* the primes outside sb of functions of the valuation (a general lemma on   *)
 (* multiplicative functions of the ideles;                                   *)
-(* RS_WHITTAKER_IDELE_FACTORIZATION), so S_PART_MEASURE_INTEGRAL_MUL_FAMILY_ *)
-(* PRODUCT applies: a geometric series in u, RS_LOCAL_SERIES in t; the       *)
-(* partial products are bounded by powers of the Euler product of the        *)
-(* Dedekind zeta function. (6) Fubini; the factor 1 - b1 cnj b2 N^(-2x)      *)
-(* cancels; rho = 1 / (n(d) n(d3)).                                          *)
+(* RS_WHITTAKER_IDELE_FACTORIZATION), so                                     *)
+(* S_PART_MEASURE_INTEGRAL_MUL_FAMILY_PRODUCT applies: a geometric series in *)
+(* u, RS_LOCAL_SERIES in t; the partial products are bounded by powers of    *)
+(* the Euler product of the Dedekind zeta function. (6) Fubini; the factor 1 *)
+(* - b1 cnj b2 N^(-2x) cancels; rho = 1 / (n(d) n(d3)).                      *)
 (*                                                                           *)
 (* RS_WHITTAKER_CENTRE, _INVARIANT, _CONTINUOUS                              *)
 (* (FLT/cbd_rs_whittaker.ml), RS_WHITTAKER_IDELE_FACTORIZATION               *)
@@ -50,9 +50,9 @@
 (*                                                                           *)
 (* PART 1 (up to INTEGRAL_FINITE_ADELE_CONGRUENCE_LOCAL_GLOBAL) holds the    *)
 (* general lemmas, in library form and without prefix; PART 2 the proof,     *)
-(* with the prefix RSZT_ (one more general lemma is there: S_PART_MEASURE_   *)
-(* EMPTY_INTEGRAL_CONGRUENCE, after the lemmas on the congruence unit ideles *)
-(* that it uses).                                                            *)
+(* with the prefix RSZT_ (one more general lemma is there:                   *)
+(* S_PART_MEASURE_EMPTY_INTEGRAL_CONGRUENCE, after the lemmas on the         *)
+(* congruence unit ideles that it uses).                                     *)
 (* ========================================================================= *)
 (* Pruned for this repository: 130 of 131 theorems of this file are kept.    *)
 
@@ -4063,8 +4063,8 @@ let RSZT_CUTOFF_FACTOR = prove
   REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
   USE_THEN "ve" ACCEPT_TAC);;
 
-(* On the congruence unit ideles the Whittaker function on the torus and the *)
-(* central character depend on the infinite part only.                       *)
+(* On the congruence unit ideles the Whittaker function on the torus depends *)
+(* on the infinite part only.                                                *)
 
 let RSZT_CD_WHITTAKER_PART = prove
  (`!(k:A ring) alpha beta s0 xc U sb chis tb f

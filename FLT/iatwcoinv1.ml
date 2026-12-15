@@ -1,12 +1,3 @@
-(* ========================================================================= *)
-(* Coinvariant descent at the auxiliary level: IA_TW_COINV_AUX_LEVEL says   *)
-(* that the localized corestriction j_deg from tw_units p M Tp to tw_units  *)
-(* p M (Tp DIFF V) is onto with kernel spanned by the diamond differences,  *)
-(* under the two index hypotheses (the coset counts are units of ro).       *)
-(* Route: the Gamma_1-type level, then transfer descent                     *)
-(* (COHCARRIER_ML_AT_J_DEG_ONE_KERNEL_SPAN_DESCENT) through transitivity    *)
-(* and the one-coset Mackey formula of j_deg and i_deg.                     *)
-(* ========================================================================= *)
 (* Pruned for this repository: 21 of the 41 theorems of this file are kept.  *)
 
 needs "Library/binomial.ml";;
@@ -849,8 +840,7 @@ let COHCARRIER_J_DEG_ONE_TRANS =
                  SUBGROUP_GENERATED_IDEMPOT; group_transfer] THEN
     DISCH_THEN(fun th -> REWRITE_TAC[th])]);;
 
-(* Top-level copy of the local let mc_transfer_comap of
-   FLT/cohjdeghecke.ml: transfer sums along a
+(* Transfer sums along a
    homomorphism f : G' -> G that meets every left coset of k. *)
 let GROUP_TRANSFER_COMAP = prove
  (`!(G':J group) (G:K group) (A:B group) f k psi g.

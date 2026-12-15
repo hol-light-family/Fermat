@@ -9,11 +9,10 @@
 (* Part 1 has the bridges to the Library. In degrees k >= 1 the group is     *)
 (* group_cohomology (GROUP_TATE_COHOMOLOGY_POSITIVE); in degree 0 it is      *)
 (* isomorphic to group_tate_cohomology_0, the invariants modulo the norms    *)
-(* (GROUP_TATE_COHOMOLOGY_ZERO); in degree -1 to                             *)
+(* (GROUP_TATE_COHOMOLOGY_ZERO); and in degree -1 to                         *)
 (* group_tate_cohomology_minus1, the kernel of the norm modulo the           *)
-(* augmentation span (GROUP_TATE_COHOMOLOGY_MINUS_ONE); and every Hhat^k is  *)
-(* an r-module (MODULE_GROUP_TATE_COHOMOLOGY). The last needs d o d = 0 in   *)
-(* every degree (GROUP_TATE_DIFFERENTIAL): for k >= 0 the Library's          *)
+(* augmentation span (GROUP_TATE_COHOMOLOGY_MINUS_ONE). In every degree d o  *)
+(* d = 0 (GROUP_TATE_DIFFERENTIAL): for k >= 0 the Library's                 *)
 (* GROUP_COBOUNDARY_COBOUNDARY; the coboundary of a norm is 0 since norms    *)
 (* are invariant (GROUP_TATE_COBOUNDARY_NORM); the norm of the boundary of a *)
 (* 1-chain is 0 (GROUP_TATE_NORM_BOUNDARY); and the homology boundary        *)
@@ -42,19 +41,16 @@
 (* extension by zero follow. So they are r-linear on Hhat^k and send a       *)
 (* representative's image into the image class                               *)
 (* (GROUP_TATE_COHOMOLOGY_RESTRICTION, GROUP_TATE_COHOMOLOGY_CORESTRICTION). *)
-(* It adds the bridges in degrees 0 and -1 and the vanishing of Hhat^k(G,M)  *)
+(* It adds the bridges in degree 0 and the vanishing of Hhat^k(G,M)          *)
 (* for coinduced M in every degree (GROUP_TATE_COHOMOLOGY_COINDUCED).        *)
 (* ========================================================================= *)
 (* Part 4 adds the laws of the maps. Classes: every class contains its       *)
 (* select representative and classes sharing an element are equal            *)
 (* (GROUP_TATE_COHOMOLOGY_CLASS). The induced maps satisfy                   *)
-(* GROUP_TATE_COHOMOLOGY_MAP_ID and GROUP_TATE_COHOMOLOGY_MAP_COMPOSE; the   *)
-(* connecting map is natural for morphisms of short exact sequences          *)
-(* (GROUP_TATE_CONNECTING_MAP_NATURAL, from                                  *)
-(* MODULE_COMPLEX_CONNECTING_NATURAL); restriction and corestriction commute *)
-(* with the induced maps (GROUP_TATE_COHOMOLOGY_RESTRICTION_MAP,             *)
-(* _CORESTRICTION_MAP) and with the connecting maps                          *)
-(* (GROUP_TATE_COHOMOLOGY_RESTRICTION_CONNECTING,                            *)
+(* GROUP_TATE_COHOMOLOGY_MAP_ID and GROUP_TATE_COHOMOLOGY_MAP_COMPOSE;       *)
+(* restriction and corestriction commute with the induced maps               *)
+(* (GROUP_TATE_COHOMOLOGY_RESTRICTION_MAP, _CORESTRICTION_MAP) and with the  *)
+(* connecting maps (GROUP_TATE_COHOMOLOGY_RESTRICTION_CONNECTING,            *)
 (* _CORESTRICTION_CONNECTING).                                               *)
 (* ========================================================================= *)
 (* Part 5 adds the tools for dimension shifting at subgroups. Isomorphic     *)
@@ -67,8 +63,7 @@
 (* augmentation kernel, GROUP_COINDUCED_AUGMENTATION) work at every subgroup *)
 (* (GROUP_TATE_DIMENSION_SHIFT_UP, _DOWN). With them, cor o res is           *)
 (* multiplication by the index in every degree                               *)
-(* (GROUP_TATE_COHOMOLOGY_CORESTRICTION_RESTRICTION), and |G| kills every    *)
-(* Hhat^k (GROUP_TATE_COHOMOLOGY_ANNIHILATED_BY_ORDER).                      *)
+(* (GROUP_TATE_COHOMOLOGY_CORESTRICTION_RESTRICTION).                        *)
 (* ========================================================================= *)
 (* Part 6 has the generic section of S_UNIT_H3_NO_P_TORSION. Let G be a      *)
 (* finite p-group and M a Z[G]-module with a class u in H^2(G, M) such that, *)
@@ -1896,7 +1891,7 @@ let GROUP_TATE_DIFFERENTIAL = prove
 
 
 (* ------------------------------------------------------------------------- *)
-(* The bridges in degrees 0 and -1, and the module structure.                *)
+(* The bridges in degrees 0 and -1.                                          *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_TATE_COHOMOLOGY_ZERO = prove
@@ -6183,9 +6178,6 @@ let GROUP_TATE_DIFFERENTIAL_COCHAIN_MAP = prove
 
 (* GROUP_TATE_COHOMOLOGY_MAP: group_tate_cohomology_map is r-linear and      *)
 (* sends a representative's image into the image class.                      *)
-(* GROUP_TATE_CONNECTING_MAP: group_tate_connecting_map is r-linear and      *)
-(* contains every lift a (the differential of M2 given by the bd2/D2         *)
-(* hypotheses).                                                              *)
 (* GROUP_TATE_COHOMOLOGY_LONG_EXACT_SEQUENCE: for a short exact sequence of  *)
 (* G-modules and every k, Hhat^k(M1) -> Hhat^k(M2) -> Hhat^k(M3) ->          *)
 (* Hhat^(k+1)(M1) -> Hhat^(k+1)(M2) is exact, the Library's                  *)
@@ -7479,14 +7471,10 @@ let GROUP_TATE_COHOMOLOGY_LONG_EXACT_SEQUENCE = prove
 (* ------------------------------------------------------------------------- *)
 
 (* In degrees n >= 1, where Hhat^n is group_cohomology: the induced map is   *)
-(* group_cohomology_map (GROUP_TATE_COHOMOLOGY_MAP_POSITIVE), the connecting *)
-(* map is group_connecting_map (GROUP_TATE_CONNECTING_MAP_POSITIVE),         *)
-(* restriction is group_cohomology_restriction                               *)
-(* (GROUP_TATE_COHOMOLOGY_RESTRICTION_POSITIVE), and in degree 1             *)
-(* corestriction is group_cohomology_corestriction_1, whose cochain the      *)
-(* corestriction formula reproduces term for term                            *)
-(* (GROUP_TATE_COHOMOLOGY_CORESTRICTION_ONE). These are the bridges of the   *)
-(* four maps.                                                                *)
+(* group_cohomology_map (GROUP_TATE_COHOMOLOGY_MAP_POSITIVE) and restriction *)
+(* is group_cohomology_restriction                                           *)
+(* (GROUP_TATE_COHOMOLOGY_RESTRICTION_POSITIVE). These are the bridges of    *)
+(* the two maps.                                                             *)
 
 let GROUP_TATE_COHOMOLOGY_MAP_POSITIVE = prove
  (`!r G (M:B group#(A->B->B)) (act:K->B->B) (N:C group#(A->C->C))
@@ -12697,17 +12685,13 @@ let GROUP_TATE_COHOMOLOGY_CLASS_COCHAIN = prove
 
 
 (* ------------------------------------------------------------------------- *)
-(* The bridges in degrees 0 and -1.                                          *)
+(* The bridges in degree 0.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 (* In degree 0 restriction is the restriction of the 0-cochain               *)
 (* (GROUP_TATE_COHOMOLOGY_RESTRICTION_ZERO) and corestriction is the         *)
-(* Library's group_norm_map (GROUP_TATE_COHOMOLOGY_CORESTRICTION_ZERO); in   *)
-(* degree -1 restriction is the transfer of the 0-chain, the sum over the    *)
-(* cosets X of r(X)^-1 c (GROUP_TATE_COHOMOLOGY_RESTRICTION_MINUS_ONE), and  *)
-(* corestriction keeps the representative                                    *)
-(* (GROUP_TATE_COHOMOLOGY_CORESTRICTION_MINUS_ONE). These are the bridges of *)
-(* the maps.                                                                 *)
+(* Library's group_norm_map (GROUP_TATE_COHOMOLOGY_CORESTRICTION_ZERO).      *)
+(* These are the bridges of the maps.                                        *)
 
 let GROUP_TATE_COHOMOLOGY_RESTRICTION_ZERO = prove
  (`!r G (M:B group#(A->B->B)) (act:K->B->B) h x c.
@@ -15440,11 +15424,7 @@ let GROUP_TATE_COHOMOLOGY_MAP_COMPOSE = prove
 (* For a morphism (f1,f2,f3) of short exact sequences of complexes, f1 on    *)
 (* cohomology after the connecting map of the first sequence is the          *)
 (* connecting map of the second after f3                                     *)
-(* (MODULE_COMPLEX_CONNECTING_NATURAL). With GROUP_COCHAIN_MAP_SQUARE (a     *)
-(* commuting square of modules gives one of cochain maps), for a morphism    *)
-(* (a1,a2,a3) of short exact sequences of G-modules: a1 after the connecting *)
-(* map is the connecting map after a3, in every degree                       *)
-(* (GROUP_TATE_CONNECTING_MAP_NATURAL).                                      *)
+(* (MODULE_COMPLEX_CONNECTING_NATURAL).                                      *)
 
 let MODULE_COMPLEX_CONNECTING_NATURAL = prove
  (`!r (X1:int->B group#(A->B->B)) d1 (X2:int->C group#(A->C->C)) d2
@@ -21146,11 +21126,7 @@ let GROUP_TATE_CONNECTING_MAP_ISOMORPHISM = prove
 
 
 (* ------------------------------------------------------------------------- *)
-(* Coinduced modules restricted to a subgroup. Hom out of a module           *)
-(* co-induced from the trivial subgroup has trivial Tate cohomology over     *)
-(* every subgroup h: for an r-module V and a G-module Y, H^k_T(h,            *)
-(* Hom(Coind_1^G V, Y)) = 0 for every k                                      *)
-(* (GROUP_TATE_COHOMOLOGY_TRIVIAL_COINDUCED_HOM).                            *)
+(* Coinduced modules restricted to a subgroup.                               *)
 (* ------------------------------------------------------------------------- *)
 
 (* For h subgroup_of G with left cosets COS and representatives r(X) = @g. g *)
@@ -21972,9 +21948,7 @@ let GROUP_TATE_DIMENSION_SHIFT_DOWN = prove
 (* SELECT_PREIMAGE_EQ), as contcohomology's GROUP_SHAPIRO_ALL does, and      *)
 (* gives the identity in every degree                                        *)
 (* (GROUP_TATE_COHOMOLOGY_CORESTRICTION_RESTRICTION). Hhat^k of a trivial    *)
-(* group is 0 (GROUP_TATE_COHOMOLOGY_TRIVIAL_GROUP), so at h = {1} the order *)
-(* of G kills every Hhat^k(G,M)                                              *)
-(* (GROUP_TATE_COHOMOLOGY_ANNIHILATED_BY_ORDER).                             *)
+(* group is 0 (GROUP_TATE_COHOMOLOGY_TRIVIAL_GROUP).                         *)
 
 let GROUP_TATE_COHOMOLOGY_CLASS_POW = prove
  (`!r G (M:B group#(A->B->B)) (act:K->B->B) k x c n.

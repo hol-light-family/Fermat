@@ -16,9 +16,9 @@
 (*  - the action of the Galois group on G (STF_SIGMA_ACTION), the inverse    *)
 (*    generator, the calculus of transports, the class spaces                *)
 (*    (STF_SIGMA_CLASS);                                                     *)
-(*  - the Haar measures are preserved by the action (the general statements  *)
-(*    HAAR_MEASURE_AUTOMORPHISM_PUSHFORWARD, _INTEGRAL; STF_SIGMA_HAAR), and *)
-(*    a transfer of fundamental domains for equivariant maps;                *)
+(*  - the Haar measures are preserved by the action (the general statement   *)
+(*    HAAR_MEASURE_AUTOMORPHISM_PUSHFORWARD; STF_SIGMA_HAAR), and a transfer *)
+(*    of fundamental domains for equivariant maps;                           *)
 (*  - the integral operator of a kernel that is transported in its first     *)
 (*    variable (STFTW_CUT_KERNEL_OPERATOR).                                  *)
 (*                                                                           *)
@@ -271,10 +271,8 @@ let STF_SIGMA_ACTION = prove
     EXISTS_TAC `adele_ring (l:B ring)` THEN ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* An element and its inverse generate the same subgroup (as groups; the     *)
-(* equality of carriers is SUBGROUP_GENERATED_SING_INV of                    *)
-(* FLT/modulipointcyc.ml); in a finite group the inverse of an               *)
-(* element is one of its powers.                                             *)
+(* An element and its inverse generate the same subgroup (as groups); in a   *)
+(* finite group the inverse of an element is one of its powers.              *)
 (* ------------------------------------------------------------------------- *)
 
 let SUBGROUP_GENERATED_INV_SING = prove
@@ -932,12 +930,10 @@ let STF_SIGMA_CLASS = prove
     REWRITE_TAC[MATCH_MP STFTW_CLASS_SPACE_CHARACTER th]));;
 
 (* ------------------------------------------------------------------------- *)
-(* HAAR_MEASURE_AUTOMORPHISM_PUSHFORWARD,                                    *)
-(* HAAR_MEASURE_AUTOMORPHISM_INTEGRAL. A group automorphism of finite order  *)
-(* preserves a Haar measure: its modulus c satisfies c pow n = 1             *)
+(* HAAR_MEASURE_AUTOMORPHISM_PUSHFORWARD. A group automorphism of finite     *)
+(* order preserves a Haar measure: its modulus c satisfies c pow n = 1       *)
 (* (HAAR_MODULUS_COMPOSE, HAAR_MODULUS_ID, HAAR_MODULUS_UNIQUE), so c = 1    *)
-(* and the pushforward of the measure is the measure (HAAR_MODULUS_EQ_1);    *)
-(* then the change of variables MEASURE_INTEGRAL_PUSHFORWARD.                *)
+(* and the pushforward of the measure is the measure (HAAR_MODULUS_EQ_1).    *)
 (* ------------------------------------------------------------------------- *)
 
 let HAAR_MEASURE_AUTOMORPHISM_PUSHFORWARD = prove
@@ -1011,9 +1007,10 @@ let HAAR_MEASURE_AUTOMORPHISM_PUSHFORWARD = prove
 (* The entrywise map of a ring automorphism that is a homeomorphism for a    *)
 (* topology on the ring and has finite order: an automorphism of the general *)
 (* linear group, a homeomorphism of its topology, of finite order. (The      *)
-(* first two parts are CR_ADELIC_GL_ISOMORPHISMS_RING_MATRIX_MAP of FLT      *)
-(* /cbd_real_adelic.ml, the third is RING_MATRIX_MAP_ITER_FIXED of FLT/      *)
-(* cbd_orb_normclass.ml: neither file is in the closure of this one.)        *)
+(* first two parts are CR_ADELIC_GL_ISOMORPHISMS_RING_MATRIX_MAP of          *)
+(* FLT/cbd_real_adelic.ml, the third is RING_MATRIX_MAP_ITER_FIXED of        *)
+(* FLT/cbd_orb_normclass.ml: neither file is in the closure of this          *)
+(* one.)                                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let STFTW_MATRIX_MAP_AUTOMORPHISM = prove
@@ -1096,8 +1093,9 @@ let STFTW_GENERATOR_ORDER = prove
 (* ------------------------------------------------------------------------- *)
 (* The transports of the adeles and of the infinite adeles by the generator  *)
 (* and by its inverse: ring homomorphisms, continuous, inverse to each other *)
-(* on the carrier, of finite order (ADELE_GALOIS_ACTION, INFINITE_ADELE_     *)
-(* GALOIS_ACTION, GROUP_ACTION_LINV, GROUP_ACTION_RINV, GROUP_ACTION_ITER).  *)
+(* on the carrier, of finite order (ADELE_GALOIS_ACTION,                     *)
+(* INFINITE_ADELE_GALOIS_ACTION, GROUP_ACTION_LINV, GROUP_ACTION_RINV,       *)
+(* GROUP_ACTION_ITER).                                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let stftw_adele (n:string) =
@@ -1256,9 +1254,9 @@ let STFTW_TRANSPORT_BASE_INF = prove
 (* ------------------------------------------------------------------------- *)
 (* The automorphisms that the generator induces preserve the Haar measures   *)
 (* (W1 of the mathematical note of the family): each is a group automorphism *)
-(* and a homeomorphism of finite order, so HAAR_MEASURE_AUTOMORPHISM_        *)
-(* PUSHFORWARD applies. First GL2 of the adeles with the chosen Haar         *)
-(* measure.                                                                  *)
+(* and a homeomorphism of finite order, so                                   *)
+(* HAAR_MEASURE_AUTOMORPHISM_PUSHFORWARD applies. First GL2 of the adeles    *)
+(* with the chosen Haar measure.                                             *)
 (* ------------------------------------------------------------------------- *)
 
 let stftw_haar =
@@ -1784,8 +1782,8 @@ let STFTW_SIGMA_DOMAIN_IDELES = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The GL2 half of STF_SIGMA_DOMAIN. The action of an element of the Galois  *)
-(* group maps the global points to global points (SIGMA_ADELIC_ACT_GLOBAL_   *)
-(* POINTS).                                                                  *)
+(* group maps the global points to global points                             *)
+(* (SIGMA_ADELIC_ACT_GLOBAL_POINTS).                                         *)
 (* ------------------------------------------------------------------------- *)
 
 let STFTW_SIGMA_GLOBAL_POINTS = prove

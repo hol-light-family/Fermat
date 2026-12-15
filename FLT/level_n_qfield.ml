@@ -28,10 +28,6 @@
 (*                                                                           *)
 (*   LEVEL_N_RING_OVER_QEXP_COEFF: for zeta_N in K the series of the         *)
 (*     elements of the ring over K have their coefficients in K.             *)
-(*   LEVEL_N_RING_SPAN_OVER: the ring of level N is spanned over the complex *)
-(*     numbers by the ring over K.                                           *)
-(*   LEVEL_N_QFIELD_FRACTIONS: level_n_qfield K N is the field of fractions  *)
-(*     of the ring over K, through the q-expansion.                          *)
 (*   LEVEL_N_FUNCTION_FRACTION_OVER: a holomorphic function invariant under  *)
 (*     Gamma(N), with poles of bounded order at the cusps, whose series at   *)
 (*     infinity has its coefficients in K is a quotient of two elements of   *)
@@ -42,11 +38,6 @@
 (*     translate of x by A for all A, A' in SL2(Z) with A' congruent to      *)
 (*     diag(1,c)^-1 A diag(1,c) modulo N: the action of the matrix diag(1,c) *)
 (*     in Shimura's Theorem 6.6, with its rule against SL2(Z).               *)
-(*   LEVEL_N_QFIELD_COEFFMAP_AUTOMORPHISM: an automorphism sg of the complex *)
-(*     numbers with sg(zeta_N) = zeta_N^c acts on the coefficients of the    *)
-(*     Laurent series as an automorphism of level_n_qfield (Q(zeta_N)) N     *)
-(*     that fixes the series of j and moves the Fricke series of (r,s) to    *)
-(*     that of (r,c s).                                                      *)
 (*                                                                           *)
 (* The proofs rest on the q-expansions of the Fricke functions under         *)
 (* zeta_N -> zeta_N^c (G0R_FRICKE_TRANSPORT) and on the linear disjointness  *)
@@ -325,7 +316,7 @@ let LAURENT_QSUMS_MUL_DELTA_POW = prove
     REWRITE_TAC[ETA_AX; HOLOMORPHIC_ON_MODULAR_DISCRIMINANT]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The series of j; the indices of the Fricke series.                        *)
+(* The indices of the Fricke series.                                         *)
 (* ------------------------------------------------------------------------- *)
 
 let FRICKE_INDEX_MUL_MOD = prove

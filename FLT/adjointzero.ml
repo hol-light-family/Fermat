@@ -1104,12 +1104,6 @@ let ODD_NONSCALAR_2 = prove
      ==> ring_of_num (k:K ring) 2 = ring_0 k`) THEN
   ASM_REWRITE_TAC[]);;
 
-(* ------------------------------------------------------------------------- *)
-(* For a G-module M and g in G, the trace-zero endomorphisms of M fixed by g *)
-(* under the conjugation action hom_module_action are exactly those          *)
-(* commuting with the action of g (TRACE_ZERO_FIXED_EQ_COMMUTANT).           *)
-(* ------------------------------------------------------------------------- *)
-
 let GROUP_INVARIANTS_TRACE_ZERO_2 = prove
  (`!(G:H group) (k:K ring) rb c.
         field k /\ ~(ring_char k divides 2) /\

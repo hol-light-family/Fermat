@@ -1,20 +1,10 @@
-(* ========================================================================= *)
-(* Iterates of Frobenius as multiplication maps: let k be an algebraically   *)
-(* closed field of prime characteristic p, q = p^d with d > 0, and E a curve *)
-(* over k with nonzero discriminant whose coefficients are fixed by x ->     *)
-(* x^q. If E(k) has no point of order p, then some iterate (n > 0) of the    *)
-(* q-power Frobenius map on E(k) is multiplication by an integer a. The      *)
-(* proof writes the x-coordinate of [q]P as c0 x^(q^2) + c1, so that [q] is  *)
-(* an affine map composed with the square of Frobenius.                      *)
-(* ========================================================================= *)
 (* Pruned for this repository: 3 of the 14 theorems of this file are kept.   *)
 
 needs "Elliptic/ecmorph.ml";;
 needs "FLT/ecdivdeg.ml";;
 
 (* ------------------------------------------------------------------------- *)
-(* Group-theoretic helpers: torsion-freeness for prime powers and two        *)
-(* homomorphisms agreeing up to sign.                                        *)
+(* Group-theoretic helper: two homomorphisms agreeing up to sign.            *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_HOMS_ALL_EQ_OR_ALL_INV = prove
@@ -50,8 +40,7 @@ let GROUP_HOMS_ALL_EQ_OR_ALL_INV = prove
   ASM_SIMP_TAC[GROUP_MUL_LCANCEL; GROUP_INV]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Points over a given x-coordinate, iterates of the Frobenius map and the   *)
-(* x-coordinate of [q]P.                                                     *)
+(* Points over a given x-coordinate.                                         *)
 (* ------------------------------------------------------------------------- *)
 
 let EC_ALGCLOSED_X_POINT = prove
