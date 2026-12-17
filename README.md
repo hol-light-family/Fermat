@@ -14,6 +14,8 @@ for natural numbers `n`, `x`, `y`, `z` (`FERMAT_LAST_THEOREM` in
 hypothesis, and the proof assumes nothing beyond the three axioms of HOL Light (`ETA_AX`,
 `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem is taken on trust.
 
+<a href="https://hol-light.github.io/benchmark-results/"><img src="https://img.shields.io/badge/hol%20light%20benchmark-8A2BE2" alt="Proofs are continuously checked by HOL Light Benchmarks" /></a>
+
 ## Loading the proof
 
 You need HOL Light at commit `18bf2086` or later, built in the usual way so that it has its
