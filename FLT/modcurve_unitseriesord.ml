@@ -220,6 +220,7 @@ needs "FLT/curvealgcompositum.ml";;
 needs "FLT/modcurve_unitseriesfield.ml";;
 needs "FLT/modcurve_unitseriesfull.ml";;
 needs "FLT/modcurve_unitseriesjq.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 prioritize_num();;
@@ -297,7 +298,7 @@ let INTEGRAL_ADJOIN_JQ_LAURENT_QEXPAND =
       ALL_TAC] THEN
     SUBGOAL_THEN `(I:A->A) = I o I` SUBST1_TAC THENL
      [REWRITE_TAC[I_O_ID]; ALL_TAC] THEN
-    MATCH_MP_TAC INTEGRAL_ELEMENT_TRANS THEN
+    MATCH_MP_TAC INTEGRAL_ELEMENT_TRANS_OLD THEN
     EXISTS_TAC `subring_generated l (y INSERT s):A ring` THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [SUBGOAL_THEN

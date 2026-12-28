@@ -25,6 +25,7 @@
 let mg_lat_torus_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/mg_lat_commute.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let mg_lat_torus_saved_interface = !the_interface;;
@@ -301,7 +302,7 @@ let REAL_TORUS_TATE_INDEPENDENT = prove
     MP_TAC(ISPECL
      [`gr:A group`; `tr:B group`; `io:A->B`; `ks:K->bool`;
       `\k:K. group_pow gr ((xv:K->num->A) k 1) (c k)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [SIMP_TAC[abg; ab; hom; FINITE_RESTRICT; fin; GROUP_POW; hx];
       DISCH_THEN SUBST1_TAC] THEN
@@ -414,7 +415,7 @@ let REAL_TORUS_TATE_OPERATOR = prove
     MP_TAC(ISPECL
      [`gr:A group`; `tr:B group`; `io:A->B`; `ks:K->bool`;
       `\y:K. group_zpow gr ((xv:K->num->A) y m) ((N:K->K->int) x y)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [SIMP_TAC[abg; ab; hom; FINITE_RESTRICT; fin; GROUP_ZPOW; hx1];
       DISCH_THEN SUBST1_TAC] THEN

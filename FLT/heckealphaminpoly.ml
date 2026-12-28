@@ -263,6 +263,7 @@ needs "FLT/modcurve_jqnsep.ml";;
 needs "FLT/modcurve_jqprimeadjoin.ml";;
 needs "FLT/modcurve_heckeprime.ml";;
 needs "FLT/modcurve_bcconstants.ml";;
+needs "Library/hol_light_compat.ml";;
 prioritize_num();;
 
 let MINIMAL_POLYNOMIAL_DEG_GE_CARD_CONJUGATES = prove
@@ -290,7 +291,7 @@ let MINIMAL_POLYNOMIAL_DEG_GE_CARD_CONJUGATES = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `!v. (q:(1->num)->A) v IN ring_carrier k` ASSUME_TAC THENL
    [UNDISCH_TAC `q IN ring_carrier(poly_ring (k:A ring) (:1))` THEN
-    SIMP_TAC[IN_POLY_RING_CARRIER; ring_polynomial; ring_powerseries];
+    SIMP_TAC[IN_POLY_RING_CARRIER_OLD; ring_polynomial; ring_powerseries];
     ALL_TAC] THEN
   ABBREV_TAC `e = (g:K->B->C) i0 o (f:A->B)` THEN
   SUBGOAL_THEN `ring_homomorphism(k,m) (e:A->C)` ASSUME_TAC THENL
@@ -347,7 +348,7 @@ let MINIMAL_POLYNOMIAL_DEG_GE_CARD_CONJUGATES = prove
       EXISTS_TAC `l:B ring` THEN ASM_SIMP_TAC[] THEN
       ASM_SMT_TAC[ALGEBRAIC_OVER_IN_CARRIER]];
     MATCH_MP_TAC POLY_DEG_HOMOMORPHIC_IMAGE THEN
-    ASM_SMT_TAC[IN_POLY_RING_CARRIER]]);;
+    ASM_SMT_TAC[IN_POLY_RING_CARRIER_OLD]]);;
 
 (* ========================================================================= *)
 (* For p prime not dividing n and modular polynomial data c, m of level      *)
@@ -587,7 +588,7 @@ let MINPOLY_HECKE_ALPHA_BAR_ALONG_HECKE_BETA_BAR = prove
     ASSUME_TAC THENL
      [MATCH_MP_TAC POLY_DEG_EQ_FROM_LE THEN ASM_REWRITE_TAC[] THEN
       CONJ_TAC THENL
-       [ASM_SMT_TAC[IN_POLY_RING_CARRIER];
+       [ASM_SMT_TAC[IN_POLY_RING_CARRIER_OLD];
         ASM_SMT_TAC[FIELD_NONTRIVIAL]];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[monic] THEN ASM_SIMP_TAC[DEDEKIND_PSI_PRIME];

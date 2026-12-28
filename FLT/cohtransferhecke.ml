@@ -16,6 +16,7 @@
 (* Pruned for this repository: 23 of the 27 theorems of this file are kept.  *)
 
 needs "Library/group_cohomology.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Twisted endomorphisms.                                                    *)
@@ -428,7 +429,7 @@ let HCOH_COR_FUN_MEM_COCYCLES1 = prove
                    `\q. (act:K->B->B)
                           (group_inv G (hcoh_rep (hcoh_mul_right G x q)))
                           ((g:K->B) (hcoh_slip G s2 (hcoh_mul_right G x q) y))`]
-                  GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                  GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [REWRITE_TAC[group_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
       ASM_SIMP_TAC[FINITE_RESTRICT];
@@ -561,7 +562,7 @@ let HCOH_COR_FUN_COBOUNDARY = prove
                    `{right_coset G s2 x | x | x IN group_carrier (G:K group)}`;
                    `\q. (act:K->B->B)
                           (group_inv G (hcoh_rep (hcoh_mul_right G x q))) a`]
-                  GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                  GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [REWRITE_TAC[group_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
       ASM_SIMP_TAC[FINITE_RESTRICT];
@@ -681,7 +682,7 @@ let HCOH_COR_FUN_SMUL = prove
                  `{right_coset G s2 x | x | x IN group_carrier (G:K group)}`;
                  `\q. (act:K->B->B) (group_inv G (hcoh_rep q))
                         ((g:K->B) (hcoh_slip G s2 q x))`]
-                GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL [ASM_SIMP_TAC[FINITE_RESTRICT]; ALL_TAC] THEN
   DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[o_DEF] THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `q:K->bool` THEN

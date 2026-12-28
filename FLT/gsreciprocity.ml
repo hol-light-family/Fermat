@@ -93,6 +93,7 @@ needs "FLT/localfield_brauerinv.ml";;
 needs "FLT/gskummer.ml";;
 needs "FLT/brauer_reciprocity.ml";;
 needs "FLT/gssurjm.ml";;
+needs "Library/hol_light_compat.ml";;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -14864,7 +14865,7 @@ let GALOIS_GROUP_UNRAMIFIED_OUTSIDE_TRIVIAL_COHOMOLOGY_2_REALIZATION = prove
       (N:X group#(K->X->X)) (\g x. x) 2 (\u:A. SND (N:X group#(K->X->X))
       ((lgmS:A->K) u) ((aW:(A->bool)->X) W1)) ((Y:(A->bool)->((num->A->A)->A)->
       bool) W1)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[] THEN MATCH_MP_TAC FINITE_RESTRICT THEN
     ASM_SIMP_TAC[FINITE_DELETE];

@@ -207,6 +207,7 @@ needs "Library/agm.ml";;
 needs "FLT/modcurve_jqintdescent.ml";;
 needs "FLT/modcurve_phigencoeff.ml";;
 needs "FLT/modcurve_phigenlead.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let modcurve_phigenevalsymm_saved_interface = !the_interface;;
 prioritize_num();;
@@ -253,7 +254,7 @@ let RATIONAL_POLY_INT_COEFFS_LIFT = prove
     REWRITE_TAC[GSYM int_of_num_th; GSYM int_eq] THEN MESON_TAC[];
     ALL_TAC] THEN
   UNDISCH_TAC `P IN ring_carrier(poly_ring rational_field (:1))` THEN
-  REWRITE_TAC[IN_POLY_RING_CARRIER; ring_polynomial; ring_powerseries;
+  REWRITE_TAC[IN_POLY_RING_CARRIER_OLD; ring_polynomial; ring_powerseries;
               INTEGER_RING; IN_UNIV; SUBSET_UNIV] THEN
   ASM_REWRITE_TAC[GSYM RING_0] THEN
   POP_ASSUM(fun th -> REWRITE_TAC[GSYM th]) THEN

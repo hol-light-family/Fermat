@@ -88,6 +88,8 @@ type_invention_error := false;;
 needs "FLT/ltdihedralgalois.ml";;
 type_invention_error := false;;
 needs "FLT/heckecharartin.ml";;
+needs "Library/hol_light_compat.ml";;
+needs "ANT/places_compat.ml";;
 type_invention_error := true;;
 
 let cbd_tower_saved_interface = !the_interface;;
@@ -175,7 +177,7 @@ let PRIME_SUBFIELD_RATIONAL_ISOMORPHISM = prove
         ==> ?hq. ring_isomorphism (subfield_generated real_ring {},
                                    subfield_generated k {}) hq`,
   REPEAT STRIP_TAC THEN
-  MP_TAC(ISPEC `k:A ring` ISOMORPHIC_PRIME_SUBFIELD_RATIONAL_FIELD) THEN
+  MP_TAC(ISPEC `k:A ring` ISOMORPHIC_PRIME_SUBFIELD_RATIONAL_FIELD_OLD) THEN
   ASM_REWRITE_TAC[] THEN ONCE_REWRITE_TAC[ISOMORPHIC_RING_SYM] THEN
   REWRITE_TAC[isomorphic_ring] THEN MESON_TAC[]);;
 
@@ -789,7 +791,7 @@ let HECKE_CHARACTER_TRANSPORT_UNIFORMIZER_COFINITE = prove
 let INFINITE_PLACES_RATIONAL_FIELD = prove
  (`?v. infinite_places (subfield_generated real_ring {}) = {v} /\
        v IN real_infinite_places (subfield_generated real_ring {})`,
-  MP_TAC(CONJUNCT1 RATIONAL_FIELD_COMPLEX_EMBEDDINGS) THEN
+  MP_TAC(CONJUNCT1 RATIONAL_FIELD_COMPLEX_EMBEDDINGS_OLD) THEN
   CONV_TAC(LAND_CONV HAS_SIZE_CONV) THEN
   DISCH_THEN(X_CHOOSE_TAC `gq:real->complex`) THEN
   EXISTS_TAC `\x:real. norm((gq:real->complex) x)` THEN
@@ -799,7 +801,7 @@ let INFINITE_PLACES_RATIONAL_FIELD = prove
   ASM_REWRITE_TAC[IN_SING] THEN
   X_GEN_TAC `x:real` THEN DISCH_TAC THEN
   MP_TAC(SPECL [`gq:real->complex`; `x:real`]
-    (CONJUNCT2 RATIONAL_FIELD_COMPLEX_EMBEDDINGS)) THEN
+    (CONJUNCT2 RATIONAL_FIELD_COMPLEX_EMBEDDINGS_OLD)) THEN
   ASM_REWRITE_TAC[IN_SING] THEN DISCH_THEN SUBST1_TAC THEN
   REWRITE_TAC[REAL_CX]);;
 
@@ -1030,7 +1032,7 @@ let LT_TOWER_CYCLIC_STEPS = prove
   MP_TAC(ISPEC `L:A ring` PRIME_SUBFIELD_RATIONAL_ISOMORPHISM) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[]; DISCH_THEN(X_CHOOSE_TAC `hq:real->A`)] THEN
-  ASSUME_TAC NUMBER_FIELD_RATIONAL_FIELD THEN
+  ASSUME_TAC NUMBER_FIELD_RATIONAL_FIELD_OLD THEN
   ASSUME_TAC INFINITE_PLACES_RATIONAL_FIELD THEN
   ABBREV_TAC `qz = subfield_generated (L:A ring) {}` THEN
   ABBREV_TAC

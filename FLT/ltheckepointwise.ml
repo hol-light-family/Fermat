@@ -47,6 +47,7 @@
 (* Pruned for this repository: 16 of the 18 theorems of this file are kept.  *)
 
 needs "FLT/cuspheckedescent.ml";;
+needs "ANT/places_compat.ml";;
 
 let ltheckepointwise_saved_interface = !the_interface;;
 prioritize_int();;
@@ -194,7 +195,7 @@ let LTHP_INTEGER_TRANSLATION = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `complex_embeddings rational_field HAS_SIZE 1` ASSUME_TAC THENL
    [REWRITE_TAC[RATIONAL_FIELD_PRIME_SUBFIELD_EQ; REAL_RING_CLAUSES] THEN
-    REWRITE_TAC[RATIONAL_FIELD_COMPLEX_EMBEDDINGS];
+    REWRITE_TAC[RATIONAL_FIELD_COMPLEX_EMBEDDINGS_OLD];
     ALL_TAC] THEN
   SUBGOAL_THEN `rational(x:real)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[RATIONAL_INTEGER]; ALL_TAC] THEN

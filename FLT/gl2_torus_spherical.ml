@@ -57,6 +57,7 @@
 (* ========================================================================= *)
 
 needs "FLT/gl2_torus_lattices.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let gl2_torus_spherical_saved_interface = !the_interface;;
 let gl2_torus_spherical_saved_invention = !type_invention_error;;
@@ -411,7 +412,7 @@ let MODULE_TRACE_RANK_ONE_MAP = prove
    [ASM_REWRITE_TAC[GSYM ring_module; MODULE_RING_MODULE]; ALL_TAC] THEN
   USE_THEN "wexp" (fun th -> REWRITE_TAC[th]) THEN
   DISCH_THEN SUBST1_TAC THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP]);;
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD]);;
 
 (* ------------------------------------------------------------------------- *)
 (* A finite sum of integers of a ring is an integer of the ring, and         *)
@@ -1063,7 +1064,7 @@ let MODULE_HOMOMORPHISM_GROUP_SUM_FAMILY = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [module_homomorphism]) THEN
   MP_TAC(ISPECL
    [`vg:B group`; `wg:C group`; `f:B->C`; `s:K->bool`;
-    `\i:K. (sm:A->B->B) (c i) (w i)`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    `\i:K. (sm:A->B->B) (c i) (w i)`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     ASM_SMT_TAC[MODULE_IMP_ABELIAN_GROUP; MODULE_SMUL];
@@ -1114,7 +1115,7 @@ let GL2_NO_UNIPOTENT_FIXED_SUM = prove
     `ring_carrier(f:D ring)`;
     `\t. (act:D^2^2->C->C)
            (ring_mat2 (ring_1 f) t (ring_0 f) (ring_1 f)) x`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     REWRITE_TAC[GROUP_HOMOMORPHISM; SUBSET; FORALL_IN_IMAGE] THEN
@@ -1256,11 +1257,11 @@ let GL2_SPHERICAL_UNIPOTENT_VALUE = prove
       `lam:C->A`; `ring_carrier(f:D ring)`;
       `\t. (act:D^2^2->C->C)
              (ring_mat2 (ring_1 f) t (ring_0 f) (ring_1 f)) v`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; ABELIAN_RING_ADDITIVE_GROUP];
       DISCH_THEN SUBST1_TAC] THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; o_DEF];
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; o_DEF];
     ALL_TAC] THEN
   X_GEN_TAC `s:D` THEN STRIP_TAC THEN
   ABBREV_TAC
@@ -1527,7 +1528,7 @@ let GL2_SPHERICAL_COORDINATES = prove
     ANTS_TAC THENL [ASM_SIMP_TAC[MODULE_RING_MODULE]; ALL_TAC] THEN
     REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
     REWRITE_TAC[ring_module; FST; SND] THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP];
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD];
     ALL_TAC] THEN
   X_GEN_TAC `s:D` THEN STRIP_TAC THEN
   SUBGOAL_THEN
@@ -1569,7 +1570,7 @@ let GL2_SPHERICAL_COORDINATES = prove
     ANTS_TAC THENL [ASM_SIMP_TAC[MODULE_RING_MODULE]; ALL_TAC] THEN
     REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
     REWRITE_TAC[ring_module; FST; SND] THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
     MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `t:D` THEN DISCH_TAC THEN
     REWRITE_TAC[] THEN AP_TERM_TAC THEN AP_TERM_TAC THEN
     SUBGOAL_THEN
@@ -2057,7 +2058,7 @@ let GL2_SPHERICAL_FUNCTION_TRACE = prove
       `uu:D->bool`;
       `\a:D. (act:D^2^2->C->C)
                (ring_mat2 a (ring_0 f) (ring_0 f) (ring_1 f)) y`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; ABELIAN_RING_ADDITIVE_GROUP];
       ALL_TAC] THEN
@@ -2105,7 +2106,7 @@ let GL2_SPHERICAL_FUNCTION_TRACE = prove
     REMOVE_THEN "lpy" MP_TAC THEN
     SUBGOAL_THEN `(lam:C->A) ((sm:A->C->C) c v) = c` SUBST1_TAC THENL
      [ASM_SIMP_TAC[RING_MUL_RID]; DISCH_THEN SUBST1_TAC] THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; o_DEF] THEN
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; o_DEF] THEN
     TRANS_TAC EQ_TRANS `ring_sum k (uu:D->bool) (\a. (lam:C->A) y)` THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `a:D` THEN DISCH_TAC THEN
@@ -2157,7 +2158,7 @@ let GL2_SPHERICAL_FUNCTION_TRACE = prove
      [`vg:C group`; `vg:C group`; `(act:D^2^2->C->C) h`; `uu:D->bool`;
       `\a:D. (act:D^2^2->C->C)
                (ring_mat2 a (ring_0 f) (ring_0 f) (ring_1 f)) y`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
     MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `a:D` THEN DISCH_TAC THEN

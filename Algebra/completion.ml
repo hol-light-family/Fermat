@@ -21,6 +21,7 @@
 
 needs "Algebra/algebras.ml";;
 needs "Algebra/primes.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Ideal products acting on modules: (j k) s = j (k s), and the j-adic       *)
@@ -4268,7 +4269,7 @@ let ADIC_COMPLETION_TENSOR_MAP_SURJECTIVE = prove
                     (adic_completion_ring_map r j) (G:B group,e:A->B->B))`;
               `FST(adic_completion r (G:B group,e:A->B->B) j)`;
               `adic_completion_tensor_map r (G:B group,e:A->B->B) j`]
-       GROUP_SUM_HOMOMORPHIC_IMAGE))) THEN
+       GROUP_SUM_HOMOMORPHIC_IMAGE_OLD))) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
   REWRITE_TAC[o_DEF] THEN
   TRANS_TAC EQ_TRANS
@@ -4289,7 +4290,7 @@ let ADIC_COMPLETION_TENSOR_MAP_SURJECTIVE = prove
      (ISPECL [`FST(adic_completion r (G:B group,e:A->B->B) j)`;
               `quotient_group G (module_ideal_pow r (G:B group,e:A->B->B) j n)`;
               `\x:num->B->bool. x n`]
-       GROUP_SUM_HOMOMORPHIC_IMAGE))) THEN
+       GROUP_SUM_HOMOMORPHIC_IMAGE_OLD))) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN X_GEN_TAC `z:B` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`adic_completion_ring r (j:A->bool)`;
@@ -4313,7 +4314,7 @@ let ADIC_COMPLETION_TENSOR_MAP_SURJECTIVE = prove
                    (module_ideal_pow r (G:B group,e:A->B->B) j n)`;
                  `right_coset G (module_ideal_pow r (G:B group,e:A->B->B) j n)`;
                  `b:B->bool`; `\z. (e:A->B->B) ((c:num->B->A) n z) z`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[GROUP_HOMOMORPHISM_RIGHT_COSET] THEN
   MODULE_ASM_SIMP_TAC[FINITE_RESTRICT; o_DEF]);;
 
@@ -4713,7 +4714,7 @@ let ADIC_COMPLETION_TENSOR_MAP_FREE_MODULE = prove
                   (module_ideal_pow r (free_module (r:A ring) (k:K->bool))
                                     j n)`;
                 `\x:num->(K->A)->bool. x n`]
-         GROUP_SUM_HOMOMORPHIC_IMAGE))) THEN
+         GROUP_SUM_HOMOMORPHIC_IMAGE_OLD))) THEN
     SUBGOAL_THEN
      `abelian_group(FST(adic_completion r (free_module (r:A ring) (k:K->bool))
                                        j)) /\
@@ -4767,7 +4768,7 @@ let ADIC_COMPLETION_TENSOR_MAP_FREE_MODULE = prove
       `k:K->bool`;
       `\i. SND(free_module (r:A ring) (k:K->bool)) ((a:K->num->A) i n)
              (free_module_basis r k i)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[GROUP_HOMOMORPHISM_RIGHT_COSET; FINITE_RESTRICT;
                  ABELIAN_QUOTIENT_GROUP; o_DEF] THEN
     ANTS_TAC THENL

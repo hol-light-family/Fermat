@@ -58,6 +58,7 @@ type_invention_error := false;;
 needs "FLT/artinlocal.ml";;
 type_invention_error := false;;
 needs "FLT/ml_p_dvrpoints.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let ml_p_pointrank_saved_interface = !the_interface;;
 prioritize_num();;
@@ -133,7 +134,7 @@ let MLPR_MODULE_DIMENSION_MONO_LE = prove
     USE_THEN "inj" MATCH_MP_TAC THEN REWRITE_TAC[GROUP_SUM; GROUP_ID] THEN
     MP_TAC(ISPECL [`G:B group`; `H:C group`; `f:B->C`; `b:B->bool`;
                    `\x:B. (e:A->B->B) (cf x) x`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `b:B->bool` THEN
@@ -576,7 +577,7 @@ let MLPR_LATTICE_DIMENSION = prove
      [USE_THEN "inj" MATCH_MP_TAC THEN REWRITE_TAC[GROUP_SUM; GROUP_ID] THEN
       MP_TAC(ISPECL [`H:U group`; `G:V group`; `jm:U->V`; `c:U->bool`;
                      `\x:U. (eH:P->U->U) (af x) x`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
          [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `c:U->bool` THEN
@@ -591,7 +592,7 @@ let MLPR_LATTICE_DIMENSION = prove
        [MP_TAC(ISPECL [`G:V group`; `G:V group`; `(e:Q->V->V) ((j:P->Q) d)`;
                        `c:U->bool`;
                        `\x:U. (e:Q->V->V) ((cf:U->Q) x) ((jm:U->V) x)`]
-          GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+          GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
         ANTS_TAC THENL
          [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
            [MATCH_MP_TAC GROUP_HOMOMORPHISM_MODULE_SMUL THEN
@@ -1541,7 +1542,7 @@ let MLPR_POINTS_DECOMPOSITION = prove
     MP_TAC(ISPECL
      [`G:M group`; `G:M group`; `(s:X->M->M) (ti (k:num))`;
       `{i:num | i < n}`; `z:num->M`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
        [MATCH_MP_TAC GROUP_HOMOMORPHISM_MODULE_SMUL THEN

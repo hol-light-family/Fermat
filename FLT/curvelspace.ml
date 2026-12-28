@@ -19,6 +19,7 @@
 (* ========================================================================= *)
 
 needs "FLT/curvedivisor.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The constant                                                              *)
@@ -1006,7 +1007,7 @@ let INTEGRAL_ELEMENT_CONSTANTS_ALGEBRAIC = prove
   DISCH_TAC THEN ASM_SIMP_TAC[GSYM INTEGRAL_OVER_FIELD_EQ_ALGEBRAIC] THEN
   GEN_REWRITE_TAC (RATOR_CONV o RAND_CONV)
    [GSYM(CONJUNCT1(SPEC_ALL I_O_ID))] THEN
-  MATCH_MP_TAC INTEGRAL_ELEMENT_TRANS THEN
+  MATCH_MP_TAC INTEGRAL_ELEMENT_TRANS_OLD THEN
   EXISTS_TAC `subring_generated l (IMAGE (h:A->B) (ring_carrier k))` THEN
   ASM_SIMP_TAC[RING_HOMOMORPHISM_INTO_SUBRING_EQ; SUBSET_REFL] THEN
   ASM_SIMP_TAC[CARRIER_SUBRING_GENERATED_SUBRING; FORALL_IN_IMAGE] THEN

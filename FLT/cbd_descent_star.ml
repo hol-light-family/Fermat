@@ -115,6 +115,7 @@ needs "FLT/cbd_fib_fibre.ml";;
 type_invention_error := false;;
 needs "FLT/cbd_descent_invariant.ml";;
 needs "FLT/cbd_split_k3_join.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let cbd_descent_star_saved_interface = !the_interface;;
@@ -734,7 +735,7 @@ let END_OCCURS = prove
                                ==> arch_casimir_real (subfield_generated
                                    real_ring {}) w f g = lam * f g)`,
   REPEAT GEN_TAC THEN
-  DISCH_THEN(fun th -> MP_TAC(CONJ NUMBER_FIELD_RATIONAL_FIELD th)) THEN
+  DISCH_THEN(fun th -> MP_TAC(CONJ NUMBER_FIELD_RATIONAL_FIELD_OLD th)) THEN
   STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [cbd_cuspidal] o
     check (cbdds_is_app "cbd_cuspidal")) THEN

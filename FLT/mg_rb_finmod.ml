@@ -29,6 +29,7 @@
 let mg_rb_finmod_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/mg_jzero_tatehecke.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let mg_rb_finmod_saved_interface = !the_interface;;
 prioritize_num();;
@@ -424,7 +425,7 @@ let BASE_CHANGE_UNIT_PADIC_MULTIPLE = prove
   REWRITE_TAC[GROUP_SUM] THEN
   MP_TAC(ISPECL
    [`G:B group`; `G:B group`; `(e:int->B->B) (&p)`; `b:B->bool`;
-    `\y:B. (e:int->B->B) (d y) y`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    `\y:B. (e:int->B->B) (d y) y`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC GROUP_HOMOMORPHISM_MODULE_SMUL THEN

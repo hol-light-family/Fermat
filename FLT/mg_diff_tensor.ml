@@ -21,6 +21,7 @@ let mg_diff_tensor_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/mg_diff_regint.ml";;
 needs "FLT/level_n_conjugate.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let mg_diff_tensor_saved_interface = !the_interface;;
@@ -135,7 +136,7 @@ let MODULAR_DIFF_QEXP_GROUP_SUM_SMUL = prove
       ASM_REWRITE_TAC[FIELD_EXTENSION_REFL; I_THM] THEN
       SIMP_TAC[is_qexpansion_diff_along]];
     DISCH_THEN SUBST1_TAC] THEN
-  SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_NUMSEG_LT] THEN
+  SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_NUMSEG_LT] THEN
   MATCH_MP_TAC RING_SUM_EQ THEN REWRITE_TAC[IN_ELIM_THM] THEN
   X_GEN_TAC `i:num` THEN DISCH_TAC THEN
   USE_THEN "qd" (fun th -> ASM_SIMP_TAC[th; MODULAR_DIFF_QEXP_SMUL]));;

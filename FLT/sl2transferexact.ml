@@ -7,6 +7,7 @@
 (* ========================================================================= *)
 
 needs "FLT/sl2coinducedlift.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* For h <= SL2(Z) with no -I and no element of trace 0, 1 or -1, every      *)
@@ -1138,7 +1139,7 @@ let SL2_INTEGER_NONELLIPTIC_TRANSFER_KERNEL =
           `k:J->bool`;
           `\X. group_div (product_group n (\x:K. (V:B group)))
                  ((a:J->K->B) X) (b X)`]
-         GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+         GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
         ASM_SIMP_TAC[FINITE_RESTRICT; GROUP_DIV] THEN
         DISCH_THEN SUBST1_TAC THEN
         REWRITE_TAC[o_DEF; group_div; PRODUCT_GROUP] THEN

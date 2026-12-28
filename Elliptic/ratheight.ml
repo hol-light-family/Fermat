@@ -16,6 +16,7 @@
 needs "Elliptic/elliptic_base.ml";;
 
 needs "Elliptic/polytop.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* This file's body runs under prioritize_real() and type_invention_error := *)
 (* true, with the caller's interface and flag saved here and restored at the *)
@@ -142,7 +143,7 @@ let RATFUN_HEIGHT_COPRIME = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC POLY_DEG_DIVIDES_LE THEN EXISTS_TAC `(:1)` THEN
     REWRITE_TAC[POLY_CLAUSES] THEN ASM_SIMP_TAC[FIELD_IMP_INTEGRAL_DOMAIN] THEN
-    MATCH_MP_TAC RING_COPRIME_DIVPROD_LEFT THEN
+    MATCH_MP_TAC RING_COPRIME_DIVPROD_LEFT_OLD THEN
     EXISTS_TAC `a:(1->num)->A` THEN
     ASM_SIMP_TAC[PID_IMP_BEZOUT_RING] THEN
     REWRITE_TAC[ring_divides] THEN ASM_SIMP_TAC[RING_MUL] THEN
@@ -161,7 +162,7 @@ let RATFUN_HEIGHT_COPRIME = prove
       MATCH_MP_TAC POLY_DEG_DIVIDES_LE THEN EXISTS_TAC `(:1)` THEN
       REWRITE_TAC[POLY_CLAUSES] THEN
       ASM_SIMP_TAC[FIELD_IMP_INTEGRAL_DOMAIN] THEN
-      MATCH_MP_TAC RING_COPRIME_DIVPROD_RIGHT THEN
+      MATCH_MP_TAC RING_COPRIME_DIVPROD_RIGHT_OLD THEN
       EXISTS_TAC `b:(1->num)->A` THEN
       ASM_SIMP_TAC[PID_IMP_BEZOUT_RING] THEN CONJ_TAC THENL
        [REWRITE_TAC[ring_divides] THEN ASM_SIMP_TAC[RING_MUL] THEN

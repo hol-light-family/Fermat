@@ -17,6 +17,7 @@ needs "Multivariate/transcendentals.ml";;
 needs "Library/representations.ml";;
 needs "FLT/cohheckemf.ml";;
 needs "FLT/cohparabolicbasis.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let COHCARRIER_HECKE_EIGENCLASS_RINGHOM_OF_KER_EQ =
   let QPI_LINCOMB = prove
@@ -319,10 +320,10 @@ let COHCARRIER_HECKE_EIGENCLASS_RINGHOM_OF_KER_EQ =
                      `s:num->bool`;
                      `\i. RESTRICTION G (\j:K. ring_mul k ((c:num->A) i)
                                                     ((h:num->K->A) i j))`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ASM_SIMP_TAC[ABELIAN_PRODUCT_GROUP; ABELIAN_RING_ADDITIVE_GROUP;
                    FINITE_RESTRICT; o_DEF; RESTRICTION;
-                   GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+                   GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
       ANTS_TAC THENL
        [X_GEN_TAC `i:num` THEN DISCH_TAC THEN
         SUBGOAL_THEN `RESTRICTION G (\j:K. ring_mul k ((c:num->A) i)
@@ -549,7 +550,7 @@ let COHCARRIER_HECKE_EIGENCLASS_RINGHOM_OF_KER_EQ =
       COHCARRIER_HECKE_T_COSETS) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     ASM_SIMP_TAC[COHCARRIER_HECKE_T_APPLY; ring_module;
-                 GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
     W(fun (_,w) ->
       let tl = lhs w in
       let cs = rand(rator tl) and f = rand tl in

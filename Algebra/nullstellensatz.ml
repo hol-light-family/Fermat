@@ -5,6 +5,7 @@
 (* ========================================================================= *)
 
 needs "Algebra/integral.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Nagata's trick. Let f be a nonzero polynomial over a field k with         *)
@@ -74,7 +75,7 @@ let NAGATA_INTEGRAL_ELEMENT = prove
    `!m. ~((f:(num->num)->A) m = ring_0 k)
         ==> FINITE(monomial_vars m) /\ monomial_vars m SUBSET 1..n`
   (LABEL_TAC "supp") THENL
-   [FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [IN_POLY_RING_CARRIER] o
+   [FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [IN_POLY_RING_CARRIER_OLD] o
      check (is_binary "IN" o concl)) THEN
     REWRITE_TAC[ring_polynomial; ring_powerseries; poly_vars; INFINITE] THEN
     REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_GSPEC] THEN MESON_TAC[];
@@ -84,7 +85,7 @@ let NAGATA_INTEGRAL_ELEMENT = prove
     (!m. f m IN ring_carrier k)`
   STRIP_ASSUME_TAC THENL
    [UNDISCH_TAC `(f:(num->num)->A) IN ring_carrier(poly_ring k (1..n))` THEN
-    SIMP_TAC[IN_POLY_RING_CARRIER; ring_polynomial; ring_powerseries];
+    SIMP_TAC[IN_POLY_RING_CARRIER_OLD; ring_polynomial; ring_powerseries];
     ALL_TAC] THEN
   SUBGOAL_THEN `?m. ~((f:(num->num)->A) m = ring_0 k)` ASSUME_TAC THENL
    [UNDISCH_TAC `~(f = ring_0(poly_ring k (1..n)):(num->num)->A)` THEN
@@ -149,7 +150,7 @@ let NAGATA_INTEGRAL_ELEMENT = prove
      [REWRITE_TAC[POLY_RING_CLAUSES] THEN
       MP_TAC(ISPECL [`k:A ring`; `ring_inv k ((f:(num->num)->A) a)`;
                      `f:(num->num)->A`] POLY_MUL_CONST) THEN
-      ANTS_TAC THENL [ASM_SMT_TAC[IN_POLY_RING_CARRIER]; SIMP_TAC[]];
+      ANTS_TAC THENL [ASM_SMT_TAC[IN_POLY_RING_CARRIER_OLD]; SIMP_TAC[]];
       MP_TAC(ISPECL [`k:A ring`; `s:B ring`; `1..n`; `h:A->B`; `x:num->B`]
         RING_HOMOMORPHISM_POLY_EXTEND) THEN
       ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -176,7 +177,7 @@ let NAGATA_INTEGRAL_ELEMENT = prove
             monic t (Y i) /\ poly_deg t (Y i) = e EXP (i - 1)`
   ASSUME_TAC THENL
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN EXPAND_TAC "Y" THEN
-    REWRITE_TAC[IN_POLY_RING_CARRIER; SUBSET_UNIV] THEN
+    REWRITE_TAC[IN_POLY_RING_CARRIER_OLD; SUBSET_UNIV] THEN
     MP_TAC(ISPECL
      [`t:B ring`; `poly_pow t (poly_var t one) (e EXP (i - 1)):(1->num)->B`;
       `poly_const t ((z:num->B) i):(1->num)->B`] MONIC_POLY_ADD_LOWER) THEN
@@ -365,7 +366,7 @@ let NOETHER_NORMALIZATION_SUBRING = prove
    [MAP_EVERY X_GEN_TAC [`m:num->num`; `i:num`] THEN DISCH_TAC THEN
     REWRITE_TAC[ARITH_RULE `a < b + 1 <=> a <= b`] THEN
     SUBGOAL_THEN `ring_polynomial k (f:(num->num)->A)` ASSUME_TAC THENL
-     [ASM_SMT_TAC[IN_POLY_RING_CARRIER]; ALL_TAC] THEN
+     [ASM_SMT_TAC[IN_POLY_RING_CARRIER_OLD]; ALL_TAC] THEN
     ASM_CASES_TAC `i IN monomial_vars(m:num->num)` THENL
      [MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `monomial_deg(m:num->num)` THEN
       ASM_SIMP_TAC[MONOMIAL_DEG_LE_POLY_DEG] THEN

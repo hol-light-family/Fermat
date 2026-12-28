@@ -83,6 +83,7 @@
 
 needs "FLT/contcohomology.ml";;
 needs "Library/grouptheory_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The Tate cohomology groups.                                               *)
@@ -396,7 +397,7 @@ let GROUP_MODULE_ACT_GROUP_SUM = prove
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP GROUP_MODULE_ACTION) THEN
   MP_TAC(ISPECL [`FST(M:B group#(A->B->B))`; `FST(M:B group#(A->B->B))`;
                  `(act:K->B->B) g`; `k:I->bool`; `x:I->B`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT; o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
   ASM_SIMP_TAC[GROUP_HOMOMORPHISM; SUBSET; FORALL_IN_IMAGE]);;
 
@@ -788,7 +789,7 @@ let GROUP_TATE_FACE_ADD_SMUL = prove
                                    `SND(M:B group#(A->B->B)) (c:A)`;
                                    `group_carrier(G:K group)`;
                                    rand(rand(rhs w))]
-                                     GROUP_SUM_HOMOMORPHIC_IMAGE)) THEN
+                                     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; GROUP_INV]; DISCH_THEN SUBST1_TAC] THEN
     MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `g:K` THEN DISCH_TAC THEN
@@ -807,7 +808,7 @@ let GROUP_TATE_FACE_ADD_SMUL = prove
                                    `SND(M:B group#(A->B->B)) (c:A)`;
                                    `group_carrier(G:K group)`;
                                    rand(rand(rhs w))]
-                                     GROUP_SUM_HOMOMORPHIC_IMAGE)) THEN
+                                     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
     MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `h:K` THEN DISCH_TAC THEN
@@ -1520,7 +1521,7 @@ let MODULE_HOMOMORPHISM_GROUP_TATE_BOUNDARY = prove
                                 `FST(M:B group#(A->B->B))`;
                                  `SND(M:B group#(A->B->B)) (c:A)`; `0..SUC n`;
                                  rand(rand(rhs w))]
-                                   GROUP_SUM_HOMOMORPHIC_IMAGE)) THEN
+                                   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)) THEN
   ANTS_TAC THENL
    [TATE_NODEFS(ASM_SIMP_TAC[FINITE_NUMSEG; FINITE_RESTRICT]) THEN
     REPEAT STRIP_TAC THEN BETA_TAC THEN
@@ -1714,14 +1715,14 @@ let GROUP_TATE_NORM_BOUNDARY = prove
      `group_module_norm (G:K group) (M:B group#(A->B->B)) (act:K->B->B)`;
      `group_carrier(G:K group)`;
      `\g. (act:K->B->B) (group_inv G g) ((f:(num->K)->B) (\l. g))`]
-       GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+       GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     MP_TAC(ISPECL
      [`FST(M:B group#(A->B->B))`;
       `FST(M:B group#(A->B->B))`;
       `group_module_norm (G:K group) (M:B group#(A->B->B)) (act:K->B->B)`;
       `group_carrier(G:K group)`;
       `\g:K. (f:(num->K)->B) (\l. g)`]
-       GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+       GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT; o_DEF; GROUP_INV] THEN
     REPEAT(DISCH_THEN SUBST1_TAC) THEN
     MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `g:K` THEN DISCH_TAC THEN
@@ -2692,7 +2693,7 @@ let GROUP_SUM_MODULE_HOMOMORPHISM = prove
     `u:B->C`;
     `k:I->bool`;
     `g:I->B`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     REPEAT CONJ_TAC THEN
@@ -13657,7 +13658,7 @@ let GROUP_TATE_COINDUCED_HOMOTOPY_FACE = prove
                     `FST(group_coinduced G {group_id G} (M:B group#(A->B->B))
                            (\g:K x:B. x))`;
                     dlam; `group_carrier(G:K group)`; mk_abs(k, arg)]
-                      GROUP_SUM_HOMOMORPHIC_IMAGE)) THEN
+                      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     ASM_SIMP_TAC[MATCH_MP GROUP_HOMOMORPHISM_COINDUCED_DELTA
@@ -14413,7 +14414,7 @@ let GROUP_TATE_COINDUCED_EXACT_NEGATIVE = prove
                       (FST(group_coinduced G {group_id G} (M:B group#(A->B->B))
                              (\g:K x:B. x)))) ((Ff:num->K->B) x))
                                ((s:num->K) 0)`]
-                  GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                  GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN BETA_TAC THEN CONJ_TAC THENL
        [SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG];
@@ -15830,7 +15831,7 @@ let GROUP_TATE_TRANSFER_COCHAIN_MAP = prove
      MP_TAC(ISPECL [`FST(M:B group#(A->B->B))`;
                     `FST(N:C group#(A->C->C))`;
                     `u:B->C`; rand(rator rr); rand rr]
-                   GROUP_SUM_HOMOMORPHIC_IMAGE)) THEN
+                   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN X_GEN_TAC `X:num->K->bool` THEN
     DISCH_TAC THEN BETA_TAC THEN
@@ -15941,7 +15942,7 @@ let GROUP_TATE_CORESTRICTION_COCHAIN_MAP = prove
      MP_TAC(ISPECL [`FST(M:B group#(A->B->B))`;
                     `FST(N:C group#(A->C->C))`;
                     `u:B->C`; rand(rator rr); rand rr]
-                   GROUP_SUM_HOMOMORPHIC_IMAGE)) THEN
+                   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN X_GEN_TAC `X:K->bool` THEN DISCH_TAC THEN
     BETA_TAC THEN
@@ -21701,7 +21702,7 @@ let GROUP_COINDUCED_AUGMENTATION = prove
     `SND(M:B group#(A->B->B)) a`;
     `group_carrier(G:K group)`;
     `\g:K. (act:K->B->B) g (f (group_inv G g))`]
-                GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [MP_TAC(ISPECL
     [`r:A ring`;
@@ -23809,7 +23810,7 @@ let GROUP_SPLITTING_MODULE = prove
       MP_TAC(ISPECL [`integer_group`; `V:B group`; `\a:int. (sm:int->B->B) a y`;
                      `group_carrier G:K->bool`;
                      `\s:K. (n:K->int) (group_inv G s)`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ANTS_TAC THENL
        [ASM_SIMP_TAC[ABELIAN_INTEGER_GROUP; FINITE_RESTRICT; GROUP_HOMOMORPHISM;
                      INTEGER_GROUP; IN_UNIV; SUBSET; FORALL_IN_IMAGE;

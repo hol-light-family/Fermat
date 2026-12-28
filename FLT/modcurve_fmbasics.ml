@@ -208,6 +208,7 @@ needs "FLT/modcurve_mazurff.ml";;
 needs "FLT/modredlockernelinv.ml";;
 needs "FLT/modcurve_charpredval.ml";;
 needs "FLT/modcurve_fibremodel.ml";;
+needs "Library/hol_light_compat.ml";;
 
 prioritize_num();;
 
@@ -270,7 +271,7 @@ let INTEGRAL_ELEMENT_ADJOIN_EQ_BIVARIATE_MONIC = prove
        [REWRITE_TAC[I_O_ID]; ALL_TAC] THEN
       MATCH_MP_TAC(ISPECL [`poly_ring (r:A ring) (:1)`; `s:B ring`; `l:B ring`;
                            `E:((1->num)->A)->B`; `I:B->B`]
-                          INTEGRAL_ELEMENT_TRANS) THEN
+                          INTEGRAL_ELEMENT_TRANS_OLD) THEN
       ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `ring_carrier s =
                     IMAGE (E:((1->num)->A)->B) (ring_carrier(poly_ring r (:1)))`

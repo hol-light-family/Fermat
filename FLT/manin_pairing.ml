@@ -81,6 +81,7 @@ needs "FLT/cohparabolicbasis.ml";;
 needs "FLT/cohperiodbasis.ml";;
 needs "FLT/manin_symbols.ml";;
 needs "FLT/manin_form.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let manin_pairing_saved_interface = !the_interface;;
@@ -1242,7 +1243,7 @@ let SL2_CUSP_SUM_COSET_SUM = prove
                 ==> z IN group_carrier(special_linear_group integer_ring)`
   ASSUME_TAC THENL
    [ASM_SMT_TAC[SUBGROUP_OF_IMP_SUBSET; SUBSET]; ALL_TAC] THEN
-  ASM_SIMP_TAC[sl2_cusp_sum; group_coset_sum; GROUP_SUM_RING_ADDITIVE_GROUP;
+  ASM_SIMP_TAC[sl2_cusp_sum; group_coset_sum; GROUP_SUM_RING_ADDITIVE_GROUP_OLD;
                SL2_CUSP_CLASSES_AS_IMAGE] THEN
   MP_TAC(ISPECL
    [`l:A ring`;
@@ -2603,7 +2604,7 @@ let GROUP_COSET_SUM_RING = prove
                        ring_mul l a
                         (group_coset_sum G h (ring_additive_group l) f))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  ASM_SIMP_TAC[group_coset_sum; GROUP_SUM_RING_ADDITIVE_GROUP; RING_SUM] THEN
+  ASM_SIMP_TAC[group_coset_sum; GROUP_SUM_RING_ADDITIVE_GROUP_OLD; RING_SUM] THEN
   MP_TAC(ISPECL [`G:K group`; `h:K->bool`] GROUP_COSET_REPRESENTATIVE_INV) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
   REPEAT STRIP_TAC THEN

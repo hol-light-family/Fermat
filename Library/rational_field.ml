@@ -23,8 +23,29 @@ needs "ANT/relative_split.ml";;
 (* integers (RATIONAL_INT_FRAC).                                             *)
 (* ------------------------------------------------------------------------- *)
 
-let rational_field = new_definition
- `rational_field = ring({x | rational x},&0,&1,( -- ),( + ),( * ))`;;
+(* Library/fieldtheory.ml defines rational_field as the prime subfield      *)
+(* subfield_generated real_ring {}; the equation of the earlier definition   *)
+(* is proved from it and bound to the name rational_field, so that the       *)
+(* files that rewrite with rational_field see the same theorem as before.    *)
+
+let RATIONAL_FIELD_PRIME_SUBFIELD_EQ = rational_field;;
+
+let rational_field = prove
+ (`rational_field = ring({x | rational x},&0,&1,( -- ),( + ),( * ))`,
+  SUBGOAL_THEN
+   `ring_operations rational_field =
+    ring_carrier rational_field,ring_0 rational_field,ring_1 rational_field,
+    ring_neg rational_field,ring_add rational_field,ring_mul rational_field`
+  MP_TAC THENL
+   [REWRITE_TAC[ring_carrier; ring_0; ring_1; ring_neg; ring_add; ring_mul;
+                PAIR];
+    REWRITE_TAC[RATIONAL_FIELD_CARRIER; RATIONAL_FIELD_CLAUSES] THEN
+    DISCH_THEN(MP_TAC o AP_TERM `ring:(real->bool)#real#real#(real->real)#
+                                     (real->real->real)#(real->real->real)
+                                     ->real ring`) THEN
+    REWRITE_TAC[CONJUNCT1 ring_tybij] THEN DISCH_THEN SUBST1_TAC THEN
+    AP_TERM_TAC THEN REWRITE_TAC[PAIR_EQ; EXTENSION; IN_ELIM_THM] THEN
+    REWRITE_TAC[IN]]);;
 
 let RATIONAL_FIELD_CLAUSES = prove
  (`ring_carrier rational_field = {x | rational x} /\
@@ -89,19 +110,9 @@ let RATIONAL_INT_FRAC = prove
     MAP_EVERY EXISTS_TAC [`real_of_int p`; `real_of_int q`] THEN
     ASM_REWRITE_TAC[INTEGER_REAL_OF_INT; REAL_OF_INT_CLAUSES]]);;
 
-let RATIONAL_FIELD_PRIME_SUBFIELD_EQ = prove
- (`rational_field = subfield_generated real_ring {}`,
-  REWRITE_TAC[RINGS_EQ; CONJUNCT2 SUBFIELD_GENERATED] THEN
-  MP_TAC(ISPECL [`real_ring`; `{}:real->bool`]
-    RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS) THEN
-  REWRITE_TAC[RING_CARRIER_SUBRING_GENERATED_EMPTY] THEN ANTS_TAC THENL
-   [SIMP_TAC[FIELD_IMP_NONTRIVIAL_RING; FIELD_REAL_RING; FIELD_UNIT] THEN
-    REWRITE_TAC[REAL_RING_CLAUSES; IN_UNIV];
-    DISCH_THEN SUBST1_TAC] THEN
-  REWRITE_TAC[RATIONAL_FIELD_CLAUSES; REAL_FIELD_CLAUSES;
-              REAL_RING_OF_INT] THEN
-  REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_UNIV; RATIONAL_INT_FRAC] THEN
-  REWRITE_TAC[int_eq; int_of_num_th] THEN MESON_TAC[]);;
+(* RATIONAL_FIELD_PRIME_SUBFIELD_EQ, rational_field = subfield_generated     *)
+(* real_ring {}, is the definition of Library/fieldtheory.ml, bound to that  *)
+(* name at the head of this file.                                            *)
 
 (* ------------------------------------------------------------------------- *)
 (* The earlier name of FINITE_FIELD_POW_ITERATE (Library/finite_fields.ml):  *)
@@ -118,13 +129,11 @@ let FINITE_FIELD_POW_CARD_EXP_ELEMENT = FINITE_FIELD_POW_ITERATE;;
 
 let NUMBER_FIELD_RATIONAL_FIELD_COMPAT = prove
  (`number_field rational_field`,
-  REWRITE_TAC[RATIONAL_FIELD_PRIME_SUBFIELD_EQ; REAL_RING_CLAUSES;
-              NUMBER_FIELD_RATIONAL_FIELD]);;
+  REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD]);;
 
 let RING_OF_INTEGERS_RATIONAL_FIELD_COMPAT = prove
  (`!x. x IN ring_carrier(ring_of_integers rational_field) <=> integer x`,
-  REWRITE_TAC[RATIONAL_FIELD_PRIME_SUBFIELD_EQ; REAL_RING_CLAUSES;
-              RING_OF_INTEGERS_RATIONAL_FIELD]);;
+  REWRITE_TAC[RING_OF_INTEGERS_RATIONAL_FIELD]);;
 
 (* ========================================================================= *)
 (* Supplements: integers and finite sums in the rational field.              *)

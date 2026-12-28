@@ -40,6 +40,7 @@ needs "FLT/tate_lattices.ml";;
 needs "Library/group_cohomology.ml";;
 needs "Library/finite_fields.ml";;
 needs "ANT/decomposition.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Tate cohomology of finite cyclic groups. For G finite with generator s    *)
@@ -2910,7 +2911,7 @@ let GROUP_TATE_COHOMOLOGY_INTEGRAL_UNITS_UNRAMIFIED = prove
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
         DISCH_THEN(X_CHOOSE_THEN `z:B->bool` STRIP_ASSUME_TAC) THEN
         EXISTS_TAC `z:B->bool` THEN
-        ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP]];
+        ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD]];
       X_GEN_TAC `k:num` THEN ASM_CASES_TAC `k = 0` THEN
       ASM_REWRITE_TAC[UNIT_GROUP; RING_ADDITIVE_GROUP; IN_ELIM_THM;
                       group_div] THENL
@@ -2952,7 +2953,7 @@ let GROUP_TATE_COHOMOLOGY_INTEGRAL_UNITS_UNRAMIFIED = prove
           FIRST_X_ASSUM(MP_TAC o check (fun th ->
             can (find_term ((=) `group_sum:((B->bool)group)->((B->B)->bool)->
                     ((B->B)->(B->bool))->(B->bool)`)) (concl th))) THEN
-          ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP];
+          ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD];
           ALL_TAC] THEN
         DISCH_THEN(X_CHOOSE_THEN `z:B->bool` STRIP_ASSUME_TAC) THEN
         EXISTS_TAC `z:B->bool` THEN ASM_REWRITE_TAC[GSYM ring_sub]]];

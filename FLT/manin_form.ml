@@ -133,6 +133,7 @@ needs "FLT/cohparabolic.ml";;
 needs "FLT/cohparanorm.ml";;
 needs "Library/pidmodules.ml";;
 needs "FLT/manin_symbols.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let manin_form_saved_interface = !the_interface;;
@@ -288,7 +289,7 @@ let GROUP_COSET_PAIRING_RING_SUM = prove
               (\q. ring_mul l (c(group_inv G (@y. y IN q)))
                               (w(group_inv G (@y. y IN q))))`,
   SIMP_TAC[group_coset_pairing; group_coset_sum;
-           GROUP_SUM_RING_ADDITIVE_GROUP]);;
+           GROUP_SUM_RING_ADDITIVE_GROUP_OLD]);;
 
 let GROUP_COSET_PAIRING_POINTWISE = prove
  (`!(G:K group) h (l:A ring) c w w' a.
@@ -535,7 +536,7 @@ let GROUP_COSET_PAIRING_PUSHFORWARD = prove
    [MATCH_MP_TAC GROUP_COSET_SUM_EQ THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `x:K` THEN DISCH_TAC THEN
     ASM_SIMP_TAC[GROUP_COSET_PUSHFORWARD_EXPLICIT;
-                 GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
     CONV_TAC SYM_CONV THEN
     TRANS_TAC EQ_TRANS
      `ring_sum l {left_coset (subgroup_generated G h) u h' | u | u IN h}
@@ -751,7 +752,7 @@ let GROUP_COSET_DELTA_EXPANSION = prove
     `\q. SND(group_coinduced G h (ring_module l) (\y:K x:A. x))
            ((w:K->A)(group_inv G (@y. y IN q)))
            (group_coset_delta G h l (group_inv G (@y. y IN q)))`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [ASM_SMT_TAC[MODULE_IMP_ABELIAN_GROUP_GEN];
@@ -763,7 +764,7 @@ let GROUP_COSET_DELTA_EXPANSION = prove
     REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC] THEN
   ASM_SIMP_TAC[o_DEF; GROUP_COINDUCED_RING_OPERATIONS] THEN
   REWRITE_TAC[ring_module; FST] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   TRANS_TAC EQ_TRANS
    `ring_sum l {left_coset G x h | x | x IN group_carrier G}
      (\q. if q = left_coset G (group_inv G a) h
@@ -922,7 +923,7 @@ let GROUP_COSET_PAIRING_RIESZ = prove
     `\q. SND(group_coinduced G h (ring_module l) (\y:K x:A. x))
            ((w:K->A)(group_inv G (@y. y IN q)))
            (group_coset_delta G h l (group_inv G (@y. y IN q)))`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [ASM_SMT_TAC[MODULE_IMP_ABELIAN_GROUP_GEN];
@@ -932,7 +933,7 @@ let GROUP_COSET_PAIRING_RIESZ = prove
       ASM_SIMP_TAC[]];
     DISCH_THEN SUBST1_TAC] THEN
   REWRITE_TAC[RING_MODULE_FST] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP;
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD;
                GROUP_COSET_PAIRING_RING_SUM] THEN
   MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `q:K->bool` THEN DISCH_TAC THEN
   REWRITE_TAC[o_THM] THEN

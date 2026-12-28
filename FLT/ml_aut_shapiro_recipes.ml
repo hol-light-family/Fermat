@@ -64,6 +64,7 @@ needs "FLT/cohparabolic.ml";;
 type_invention_error := false;;
 needs "FLT/cohcarrier_base.ml";;
 needs "FLT/cohcarrier_matrices.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_shapiro_recipes_saved_interface = !the_interface;;
@@ -1414,7 +1415,7 @@ let MLSHR_COR_NATURAL = prove
     `\q:K->bool. (act:K->B->B) (group_inv G (rr q))
         (fc (group_mul G (group_mul G (rr q) y)
               (group_inv G (rr (hcoh_cls G s2 (group_mul G (rr q) y))))))`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   REWRITE_TAC[] THEN
   ANTS_TAC THENL
    [REWRITE_TAC[GROUP_HOMOMORPHISM; SUBSET; FORALL_IN_IMAGE] THEN
@@ -2586,7 +2587,7 @@ let MLSHR_ORBIT_SUM_TRANSFER_POINTWISE = prove
   (* The sum, for a fixed g.                                                 *)
   CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
   X_GEN_TAC `g:K` THEN DISCH_TAC THEN REWRITE_TAC[ring_module; FST] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   SUBGOAL_THEN
    `!X. X IN cs
         ==> (@y:K. y IN X) IN group_carrier G /\

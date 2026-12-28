@@ -49,6 +49,7 @@ type_invention_error := false;;
 needs "FLT/cohcarrier_commute.ml";;
 type_invention_error := false;;
 needs "FLT/cohcarrier_index.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := cohcarrier_levels_saved_tie;;
 
 let cohcarrier_levels_saved_interface = !the_interface;;
@@ -829,7 +830,7 @@ let COHCARRIER_I_DEG_J_DEG_ONE_SUM_DIAMOND = prove
   MP_TAC(ISPECL [`FST(cohcarrier_h1 M H (V:B group,e:R->B->B))`; `V:B group`;
     `\f:int^2^2->B. f z`; `t:(int->bool)->bool`;
     `\X. cohcarrier_diamond M H (@u. u IN X) (g:int^2^2->B)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN ASM_SIMP_TAC[FINITE_RESTRICT];
     DISCH_THEN(SUBST1_TAC o BETA_RULE o REWRITE_RULE[o_DEF])] THEN

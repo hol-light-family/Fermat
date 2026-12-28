@@ -29,6 +29,7 @@
 needs "FLT/curveconstfibre.ml";;
 needs "FLT/curveconstgenus.ml";;
 needs "FLT/curvegalois.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Conjugates under a group of automorphisms with fixed field k              *)
@@ -136,7 +137,7 @@ let FIXED_FIELD_CONJUGATE_IN_ORBIT = prove
     UNDISCH_TAC
      `minimal_polynomial (k,k') (i:A->C) a IN
       ring_carrier(poly_ring k (:1))` THEN
-    SIMP_TAC[IN_POLY_RING_CARRIER; ring_polynomial; ring_powerseries];
+    SIMP_TAC[IN_POLY_RING_CARRIER_OLD; ring_polynomial; ring_powerseries];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`k':C ring`; `P:(C->C)->bool`; `t:C->bool`]
     RING_PRODUCT_X_MINUS_A_IN_FIXED_FIELD) THEN

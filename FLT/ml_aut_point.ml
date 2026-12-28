@@ -98,6 +98,8 @@ type_invention_error := false;;
 needs "FLT/mf_newformnotions.ml";;
 type_invention_error := false;;
 needs "FLT/mf_heckeperiodint.ml";;
+needs "Library/hol_light_compat.ml";;
+needs "ANT/integral_primes_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_point_saved_interface = !the_interface;;
@@ -126,7 +128,7 @@ let RING_MONOMORPHISM_INTEGRAL_EXTENSION = prove
         (!x. x IN ring_carrier r /\ h(f x) = ring_0 s' ==> f x = ring_0 s)
         ==> ring_monomorphism (s,s') h`,
   REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[RING_MONOMORPHISM] THEN
-  CONV_TAC SYM_CONV THEN MATCH_MP_TAC INTEGRAL_EXTENSION_INCOMPARABLE THEN
+  CONV_TAC SYM_CONV THEN MATCH_MP_TAC INTEGRAL_EXTENSION_INCOMPARABLE_OLD THEN
   MAP_EVERY EXISTS_TAC [`r:A ring`; `s:B ring`; `f:A->B`] THEN
   ASM_SIMP_TAC[PRIME_IDEAL_0; RING_IDEAL_RING_KERNEL; SING_SUBSET;
                RING_KERNEL_0] THEN

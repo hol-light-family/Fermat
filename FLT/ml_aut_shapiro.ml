@@ -60,6 +60,7 @@ needs "FLT/cohdclasscomm.ml";;
 type_invention_error := false;;
 needs "FLT/cohcarrier_base.ml";;
 needs "FLT/cohcarrier_calculus.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_shapiro_saved_interface = !the_interface;;
@@ -1674,7 +1675,7 @@ let MLSHAP_PRODUCT_SUM_EVAL = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`FST(product_module xs (\y:Y. ring_module (k:A ring)))`;
                  `FST(ring_module (k:A ring))`; `\v:Y->A. v x`;
-                 `s:K->bool`; `fz:K->Y->A`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `s:K->bool`; `fz:K->Y->A`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC th2 THEN EXISTS_TAC `k:A ring` THEN

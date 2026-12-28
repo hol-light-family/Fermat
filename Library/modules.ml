@@ -22,6 +22,7 @@
 needs "Library/ringtheory.ml";;
 needs "Library/grouptheory.ml";;
 needs "Library/ring_groups.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Modules over a commutative ring r, represented as pairs (G,e): G is an    *)
@@ -2469,7 +2470,7 @@ let SUM_MODULE_INJECTION_GROUP_SUM = prove
                          (\j. if j = l then a
                               else group_id
                                     (FST((P:num->B group#(A->B->B)) j)))`;
-                 `t:K->bool`; `g:K->B`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `t:K->bool`; `g:K->B`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[ABELIAN_SUM_GROUP; FINITE_RESTRICT; sum_module; o_DEF] THEN
   DISCH_THEN MATCH_MP_TAC THEN
   MP_TAC(ISPECL [`1..m`; `\i. FST((P:num->B group#(A->B->B)) i)`; `l:num`]
@@ -2621,7 +2622,7 @@ let MODULE_HOMOMORPHISM_GROUP_SUM = prove
     ALL_TAC] THEN
   CONV_TAC SYM_CONV THEN
   MP_TAC(ISPECL [`H:C group`; `H:C group`; `(e':A->C->C) a`; `k:K->bool`;
-                 `\i. (f:K->B->C) i (x i)`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `\i. (f:K->B->C) i (x i)`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
   RULE_ASSUM_TAC(REWRITE_RULE[group_homomorphism; SUBSET; FORALL_IN_IMAGE]) THEN
   REPEAT CONJ_TAC THENL
@@ -2736,7 +2737,7 @@ let FREE_MODULE_EXPANSION = prove
                  `ring_additive_group(r:A ring)`; `\z:K->A. z j`; `k:K->bool`;
                  `\i. RESTRICTION k (\j:K. ring_mul (r:A ring) (x i)
                                       (free_module_basis r k i j))`]
-                GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REWRITE_TAC[ABELIAN_SUM_GROUP; ABELIAN_RING_ADDITIVE_GROUP] THEN
     CONJ_TAC THENL
@@ -2801,7 +2802,7 @@ let MODULE_HOMOMORPHISM_FREE_MODULE_EXPANSION = prove
                  `H:C group`; `h:(K->A)->C`; `k:K->bool`;
                  `\i. RESTRICTION k (\j:K. ring_mul (r:A ring) (x i)
                                       (free_module_basis r k i j))`]
-                GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[ABELIAN_SUM_GROUP; ABELIAN_RING_ADDITIVE_GROUP] THEN
     CONJ_TAC THENL [ASM_SMT_TAC[MODULE_IMP_ABELIAN_GROUP]; ALL_TAC] THEN
@@ -2890,7 +2891,7 @@ let FREE_MODULE_ENDOMORPHISM_COORDINATE = prove
                  `j:K`]
     GROUP_SUM_SUM_GROUP_COMPONENT) THEN
   ASM_REWRITE_TAC[ABELIAN_RING_ADDITIVE_GROUP] THEN DISCH_THEN SUBST1_TAC THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; RESTRICTION]);;
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; RESTRICTION]);;
 
 let FREE_MODULE_UNIVERSAL = prove
  (`!r (k:K->bool) (H:C group) (e:A->C->C) v.
@@ -3009,7 +3010,7 @@ let FREE_MODULE_GROUP_SUM_APPLY = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`FST(free_module (r:A ring) (s:S->bool))`;
                  `ring_additive_group (r:A ring)`; `\x:S->A. x y`; `k:K->bool`;
-                 `w:K->S->A`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `w:K->S->A`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT; ABELIAN_RING_ADDITIVE_GROUP] THEN CONJ_TAC
      THENL
@@ -3022,7 +3023,7 @@ let FREE_MODULE_GROUP_SUM_APPLY = prove
                   RING_ADDITIVE_GROUP; CARRIER_FREE_MODULE; IN_ELIM_THM;
                   FREE_MODULE_OPERATIONS; RESTRICTION] THEN
       ASM_SIMP_TAC[]];
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; o_DEF]]);;
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; o_DEF]]);;
 
 let FREE_MODULE_DIV_MUL_REARRANGE = prove
  (`!(r:A ring) (s:I->bool) a b c d.
@@ -5365,7 +5366,7 @@ let DUAL_MODULE_GROUP_SUM_APPLY = prove
     `ring_additive_group (r:A ring)`;
     `\g:B->A. g x`; `tt:K->bool`;
     `\t:K. SND(dual_module r (M:B group#(A->B->B))) (c t) (f t)`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [MP_TAC(ISPECL [`r:A ring`; `FST(dual_module r (M:B group#(A->B->B)))`;
@@ -5394,7 +5395,7 @@ let DUAL_MODULE_GROUP_SUM_APPLY = prove
         can (find_term ((=) `c:K->A`)) (concl th) && is_forall (concl th))) THEN
       ASM_REWRITE_TAC[]];
     REWRITE_TAC[o_DEF] THEN DISCH_THEN SUBST1_TAC THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
     MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `t:K` THEN DISCH_TAC THEN
     ASM_SIMP_TAC[RESTRICTION]]);;
 
@@ -5426,7 +5427,7 @@ let DUAL_MODULE_ALGEBRA_RING_SUM = prove
                  `ring_additive_group (k:A ring)`;
                  `t:B->A`; `S:K->bool`;
                  `\i:K. ring_mul s ((h:A->B)(a i)) (y i)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_REWRITE_TAC[ABELIAN_RING_ADDITIVE_GROUP; RING_ADDITIVE_GROUP] THEN
   ANTS_TAC THENL
    [CONJ_TAC THENL
@@ -5435,7 +5436,7 @@ let DUAL_MODULE_ALGEBRA_RING_SUM = prove
       REPEAT STRIP_TAC THEN MATCH_MP_TAC RING_MUL THEN
       ASM_SMT_TAC[RING_HOMOMORPHISM_IN_CARRIER]];
     ALL_TAC] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; o_DEF] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; o_DEF] THEN
   DISCH_THEN SUBST1_TAC THEN MATCH_MP_TAC RING_SUM_EQ THEN
   X_GEN_TAC `i:K` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
   FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
@@ -7296,7 +7297,7 @@ let MODULE_INDEPENDENT_FREE_MODULE_BASIS = prove
                  `t:(K->A)->bool`;
                  `\x:K->A. RESTRICTION k
                              (\i:K. ring_mul (r:A ring) (c x) (x i))`]
-                GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REWRITE_TAC[ABELIAN_SUM_GROUP; ABELIAN_RING_ADDITIVE_GROUP] THEN
     ASM_SIMP_TAC[GROUP_HOMOMORPHISM_SUM_PROJECTION; FINITE_RESTRICT] THEN
@@ -7396,7 +7397,7 @@ let MODULE_INDEPENDENT_INJECTIVE_PREIMAGE = prove
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`G:B group`; `G':C group`; `f:B->C`; `t:B->bool`;
-                 `\x. (e:A->B->B) (c x) x`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `\x. (e:A->B->B) (c x) x`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   MODULE_ASM_SIMP_TAC[FINITE_RESTRICT] THEN
   DISCH_THEN(SUBST1_TAC o SYM) THEN
   FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [group_homomorphism]) THEN
@@ -7563,7 +7564,7 @@ let SUBRING_BASIS_COORDINATES = prove
                   IN_ELIM_THM] THEN
   STRIP_TAC THEN
   RULE_ASSUM_TAC(REWRITE_RULE[ALGEBRA_MODULE; RING_ADDITIVE_GROUP]) THEN
-  ASM_SIMP_TAC[GSYM GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[GSYM GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   REPEAT CONJ_TAC THEN REPEAT STRIP_TAC THEN
   ASM_SIMP_TAC[RESTRICTION; SUBRING_GENERATED]);;
 
@@ -8180,7 +8181,7 @@ let SUBMODULE_FREE_MODULE_BASIS = prove
                    `\i. (e:A->B->B) ((y:num->A) i)
                           ((h:(num->A)->B)
                              (free_module_basis r {i:num | i < d} i))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[ABELIAN_SUBGROUP_GENERATED; GROUP_HOMOMORPHISM_INCLUSION;
                  FINITE_RESTRICT; FINITE_NUMSEG_LT; o_DEF; ETA_AX] THEN
     DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC[IN_ELIM_THM] THEN
@@ -9420,7 +9421,7 @@ let MODULE_IDEAL_PRODUCT_SPAN_REPRESENTATION = prove
     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`G:B group`; `G:B group`; `(e:A->B->B) s`; `b:B->bool`;
                    `\z:B. (e:A->B->B) (c z) z`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_REWRITE_TAC[] THEN MODULE_ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[o_DEF] THEN
     MATCH_MP_TAC GROUP_SUM_EQ THEN MODULE_ASM_SIMP_TAC[];
@@ -9582,7 +9583,7 @@ let MODULE_IDEAL_PRODUCT_GENERATED_REPRESENTATION = prove
         ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
         MP_TAC(ISPECL [`G:B group`; `G:B group`; `(e:A->B->B) c`; `k:K->bool`;
                        `\i. (e:A->B->B) (a i) ((u:K->B) i)`]
-          GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+          GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
         ASM_REWRITE_TAC[] THEN
         MODULE_ASM_SIMP_TAC[FINITE_RESTRICT] THEN
         DISCH_THEN(fun th -> REWRITE_TAC[th; o_DEF]);
@@ -12293,7 +12294,7 @@ let RESTRICT_SCALARS_BASIS_COEFFICIENTS = prove
     CONJUNCT2 o CONJUNCT1 o REWRITE_RULE[module_basis; module_independent] o
     check (fun th -> rand(concl th) = `c:C->bool`)) THEN
   REWRITE_TAC[SUBSET_REFL] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; RING_ADDITIVE_GROUP]);;
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; RING_ADDITIVE_GROUP]);;
 
 let MODULE_BASIS_RESTRICT_SCALARS = prove
  (`!r s (h:A->C) (M:B group#(C->B->B)) c b.
@@ -12842,7 +12843,7 @@ let MODULE_BASIS_MOD_IDEAL = prove
       MP_TAC(ISPECL [`G:B group`; `quotient_group G (n:B->bool)`;
                      `right_coset G (n:B->bool)`; `t:(B->bool)->bool`;
                      `\z. (e:A->B->B) (a z) ((X:(B->bool)->B) z)`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ASM_SIMP_TAC[ABELIAN_QUOTIENT_GROUP; GROUP_HOMOMORPHISM_RIGHT_COSET;
                    FINITE_RESTRICT; o_DEF] THEN
       ANTS_TAC THENL

@@ -29,6 +29,7 @@ let mg_g6_tq_normmod_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/mg_g6_tq_kummer.ml";;
 needs "FLT/curvelocalplaces.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := mg_g6_tq_normmod_saved_tie;;
 
 let mg_g6_tq_normmod_saved_interface = !the_interface;;
@@ -283,7 +284,7 @@ let G6T_INTEGRAL_RESIDUE_ALGEBRAIC = prove
   MP_TAC(ISPECL
    [`kf:C ring`; `subring_generated (lf:g6rser ring) cf`; `lf:g6rser ring`;
     `laurent_const (kf:C ring)`; `I:g6rser->g6rser`;
-    `(res:g6mser->g6rser) x`] INTEGRAL_ELEMENT_TRANS) THEN
+    `(res:g6mser->g6rser) x`] INTEGRAL_ELEMENT_TRANS_OLD) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(LABEL_TAC "xk") THEN
   USE_THEN "e3" (fun th ->
     REWRITE_TAC[GSYM(MATCH_MP INTEGRAL_OVER_FIELD_EQ_ALGEBRAIC th)]) THEN

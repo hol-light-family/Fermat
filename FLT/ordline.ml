@@ -17,6 +17,7 @@
 
 needs "FLT/levelbounds.ml";;
 needs "FLT/unitkummerflat.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Kummer-data algebra and the DVR lemma.                                    *)
@@ -377,7 +378,7 @@ let PADIC_INERTIA_KUMMER_DATA_LINEAR = prove
                 (\i. group_pow (ring_additive_group A) (a i) (k i)) =
               ring_sum A (1..n) (\i. ring_mul A (ring_of_num A (k i)) (a i))`,
     REPEAT STRIP_TAC THEN
-    SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_NUMSEG] THEN
+    SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_NUMSEG] THEN
     MATCH_MP_TAC RING_SUM_EQ THEN
     ASM_SIMP_TAC[IN_NUMSEG; GROUP_POW_RING_ADDITIVE_GROUP]) in
   let K3_LOCAL_K2 = prove
@@ -390,7 +391,7 @@ let PADIC_INERTIA_KUMMER_DATA_LINEAR = prove
     MP_TAC(ISPECL [`ring_additive_group(A:R ring)`; `n:num`; `n':num`;
                    `f1:num->R`; `f2:num->R`] GROUP_SUM_NUMSEG_CONCAT) THEN
     ASM_SIMP_TAC[ABELIAN_RING_ADDITIVE_GROUP; RING_ADDITIVE_GROUP;
-                 GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_NUMSEG]) in
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_NUMSEG]) in
   let K3_LOCAL_K3 = prove
    (`!(A:R ring) (A':S ring) (f:R->S) n (a:num->R) (k:num->num).
           ring_homomorphism(A,A') f /\

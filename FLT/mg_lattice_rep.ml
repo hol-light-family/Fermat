@@ -35,6 +35,7 @@
 
 needs "FLT/tatemodulefree.ml";;
 needs "FLT/matrixdeformations.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let mg_lattice_rep_saved_interface = !the_interface;;
 let mg_lattice_rep_saved_tie = !type_invention_error;;
@@ -130,7 +131,7 @@ let MODULE_ISOMORPHISM_TENSOR_FINITE_FREE_MODULE = prove
     `t:((B#(K->A)->A)->bool)->K->B`; `k:K->bool`;
     `\j. module_tensor r ((G:B group,e:A->B->B),free_module r (k:K->bool))
                        ((y:K->B) j) (free_module_basis r k j)`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [MP_TAC(ISPECL

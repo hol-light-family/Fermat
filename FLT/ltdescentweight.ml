@@ -72,6 +72,7 @@
 
 needs "FLT/cuspdescent.ml";;
 needs "FLT/dirichletidele.ml";;
+needs "ANT/places_compat.ml";;
 
 let ltdescentweight_saved_interface = !the_interface;;
 prioritize_complex();;
@@ -992,7 +993,7 @@ let LTDW_XI_FIN_UNIFORMIZER_DIRICHLET = prove
    [ASM_SMT_TAC[PRIME_IMP_NZ]; ALL_TAC] THEN
   SUBGOAL_THEN `complex_embeddings rational_field HAS_SIZE 1` ASSUME_TAC THENL
    [REWRITE_TAC[RATIONAL_FIELD_PRIME_SUBFIELD_EQ; REAL_RING_CLAUSES] THEN
-    REWRITE_TAC[RATIONAL_FIELD_COMPLEX_EMBEDDINGS]; ALL_TAC] THEN
+    REWRITE_TAC[RATIONAL_FIELD_COMPLEX_EMBEDDINGS_OLD]; ALL_TAC] THEN
   SUBGOAL_THEN `(&p:real) IN ring_carrier rational_field` ASSUME_TAC THENL
    [REWRITE_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM; RATIONAL_NUM]; ALL_TAC]
        THEN

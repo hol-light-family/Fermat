@@ -83,6 +83,7 @@ type_invention_error := false;;
 needs "FLT/cohh1fg.ml";;
 type_invention_error := false;;
 needs "Library/pidmodules.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_repchi_class_saved_interface = !the_interface;;
@@ -280,7 +281,7 @@ let MLRPA_POLY_INDEPENDENT_DECOMPOSITION = prove
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `c:B->A` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `c:B->A` THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP];
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD];
     DISCH_THEN(X_CHOOSE_THEN `cf:(J->num)->B->A` (LABEL_TAC "CF") o
       REWRITE_RULE[RIGHT_IMP_EXISTS_THM; SKOLEM_THM])] THEN
   SUBGOAL_THEN
@@ -842,7 +843,7 @@ let MLRPA_H1_SUM_APPLY = prove
    [`FST(cohcarrier_h1 M (H:int->bool) (mo:B group#(R->B->B)))`;
     `FST(mo:B group#(R->B->B))`;
     `\x:int^2^2->B. x (z:int^2^2)`; `t:K->bool`; `f:K->int^2^2->B`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC MODULE_IMP_ABELIAN_GROUP_GEN THEN

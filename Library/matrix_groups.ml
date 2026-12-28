@@ -39,6 +39,7 @@ needs "Library/ring_det.ml";;
 needs "Library/ring_groups.ml";;
 needs "Library/modules.ml";;
 needs "Library/symmetric_group.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Matrices over a commutative ring and the matrix groups GL_N(r), SL_N(r).  *)
@@ -3566,7 +3567,7 @@ let MODULE_HOMOMORPHISM_RING_VECTOR_SUM = prove
     MP_TAC(ISPECL [`G:B group`; `G:B group`; `(e:A->B->B) a`;
                    `1..dimindex(:N)`;
                    `\i. (e:A->B->B) ((v:A^N)$i) (b i)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG; IN_NUMSEG] THEN
       ASM_SMT_TAC[MODULE_HOMOMORPHISM_SCALAR;

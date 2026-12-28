@@ -22,6 +22,7 @@ needs "Library/vectorspaces.ml";;
 needs "Library/group_cohomology.ml";;
 needs "Library/linear_algebra.ml";;
 needs "Library/tensor.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Representations of finite groups. A                                       *)
@@ -491,7 +492,7 @@ let GROUP_MODULE_EQUIVARIANT_RETRACTION = prove
     MP_TAC(ISPECL [`V:B group`; `V:B group`; `(e:A->B->B) a`;
                    `group_carrier G:K->bool`;
                    `\g:K. (act:K->B->B) g (p (act (group_inv G g) x))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[GROUP_HOMOMORPHISM; SUBSET; FORALL_IN_IMAGE] THEN
       MODULE_ASM_SIMP_TAC[];
@@ -536,7 +537,7 @@ let GROUP_MODULE_EQUIVARIANT_RETRACTION = prove
     MP_TAC(ISPECL [`V:B group`; `V:B group`; `(act:K->B->B) h`;
                    `group_carrier G:K->bool`;
                    `\g:K. (act:K->B->B) g (p (act (group_inv G g) x))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL [ASM_SIMP_TAC[]; DISCH_THEN SUBST1_TAC] THEN
     MP_TAC(ISPECL [`V:B group`; `group_mul G (h:K)`;
                    `\g:K. (act:K->B->B) g (p (act (group_inv G g)
@@ -1702,7 +1703,7 @@ let GROUP_AVERAGE_INVARIANTS = prove
   DISCH_THEN(fun th -> ASM_SIMP_TAC[th; GROUP_SUM]) THEN AP_TERM_TAC THEN
   MP_TAC(ISPECL [`V:B group`; `V:B group`; `(act:K->B->B) h`;
                  `group_carrier G:K->bool`; `\g:K. (act:K->B->B) g x`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     MATCH_MP_TAC MODULE_HOMOMORPHISM_IMP_GROUP_HOMOMORPHISM THEN
@@ -2409,7 +2410,7 @@ let GROUP_MODULE_HOMOMORPHISM_AVERAGE_MAP = prove
                  `group_carrier G:K->bool`;
                  `\g. (act':K->C->C) g ((f:B->C)
                         ((act:K->B->B) (group_inv G g) x))`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN REWRITE_TAC[o_DEF] THEN
   DISCH_THEN(SUBST1_TAC o SYM) THEN
   CONV_TAC SYM_CONV THEN
@@ -2661,7 +2662,7 @@ let GROUP_AVERAGE_RANK_ONE = prove
                            (\g. ring_mul k ((a:K->B->B->A) (group_inv G g)
                                                              y y0)
                                            ((d:K->C->C->A) g z0 z))) z`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN CONJ_TAC THENL
      [MATCH_MP_TAC MODULE_HOMOMORPHISM_IMP_GROUP_HOMOMORPHISM THEN
@@ -4344,7 +4345,7 @@ let GROUP_MODULE_INTERNAL_SUM_INSERT = prove
     SUBGOAL_THEN
      `(h:B->B)(group_sum V S (y:(B->bool)->B)) = group_sum V S (h o y)`
     SUBST1_TAC THENL
-     [MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE THEN
+     [MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE_OLD THEN
       ASM_SIMP_TAC[FINITE_RESTRICT] THEN
       X_GEN_TAC `u:B->bool` THEN DISCH_TAC THEN
       USE_THEN "car" MATCH_MP_TAC THEN EXISTS_TAC `u:B->bool` THEN
@@ -6065,7 +6066,7 @@ let GROUP_MODULE_SUM_MODULE_COMMUTANT = prove
     MP_TAC(ISPECL
      [`X:(I->B)group`; `X:(I->B)group`; `q:(I->B)->(I->B)`; `k:I->bool`;
       `\j:I. RESTRICTION k (\l. if l = j then (w:I->B) j else group_id V)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
     MP_TAC(ISPECL
      [`k:I->bool`; `\i:I. (V:B group)`; `k:I->bool`;
@@ -6108,7 +6109,7 @@ let GROUP_MODULE_SUM_MODULE_COMMUTANT = prove
     `\j:I. (q:(I->B)->(I->B))
              (RESTRICTION k (\l. if l = j then (x:I->B) j else group_id V))
              z`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `j:I` THEN DISCH_TAC THEN
   REWRITE_TAC[o_THM] THEN ASM_REWRITE_TAC[RESTRICTION] THEN
@@ -6992,7 +6993,7 @@ let GROUP_MODULE_HOMOMORPHISM_INTERNAL_SUMS_ZERO = prove
   DISCH_THEN(X_CHOOSE_THEN `y:(B->bool)->B`
    (CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM))) THEN
   MP_TAC(ISPECL [`V:B group`; `Z:C group`; `f:B->C`; `S:(B->bool)->bool`;
-                 `y:(B->bool)->B`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `y:(B->bool)->B`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN REPEAT CONJ_TAC THENL
      [ASM_SMT_TAC[GROUP_MODULE_IMP_ABELIAN_GROUP; FST];
@@ -7311,7 +7312,7 @@ let GROUP_CHARACTER_EQ_NO_COMMON_CONSTITUENT = prove
       `s:K->bool`;
       `\g. (e:A->B->B) ((c:K->A) g) ((act:K->B->B) g x),
            (e':A->C->C) (c g) ((act':K->C->C) g (group_id Z))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     REWRITE_TAC[GROUP_HOMOMORPHISM_FST; ABELIAN_PROD_GROUP; o_DEF; FST] THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; PROD_GROUP; IN_CROSS; GROUP_ID];
@@ -7335,7 +7336,7 @@ let GROUP_CHARACTER_EQ_NO_COMMON_CONSTITUENT = prove
       `s:K->bool`;
       `\g. (e:A->B->B) ((c:K->A) g) ((act:K->B->B) g (group_id Y)),
            (e':A->C->C) (c g) ((act':K->C->C) g y)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     REWRITE_TAC[GROUP_HOMOMORPHISM_SND; ABELIAN_PROD_GROUP; o_DEF; SND] THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; PROD_GROUP; IN_CROSS; GROUP_ID];
@@ -7924,7 +7925,7 @@ let ABSOLUTELY_IRREDUCIBLE_IMP_IRREDUCIBLE_GROUP_MODULE = prove
     ASM_SIMP_TAC[] THEN
     MP_TAC(ISPECL [`V:B group`; `V:B group`; `h:B->B`; `t:K->bool`;
                    `\g. (e:A->B->B) ((c:K->A) g) ((act:K->B->B) g x)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     SUBGOAL_THEN `!g:K. g IN t ==> g IN group_carrier G` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
@@ -8135,7 +8136,7 @@ let HOM_MODULE_APPLY_GROUP_SUM = prove
   MP_TAC(ISPECL
    [`FST(hom_module r ((G:B group,e:A->B->B),(H:C group,e':A->C->C)))`;
     `H:C group`; `\f:B->C. f x`; `k:K->bool`; `u:K->B->C`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
   ASM_SIMP_TAC[FINITE_RESTRICT; HOM_MODULE_APPLY_HOMOMORPHISM] THEN
   CONJ_TAC THENL
@@ -9295,7 +9296,7 @@ let GROUP_MODULE_ENDOMORPHISMS_SPAN_SCALAR = prove
   ASM_SIMP_TAC[] THEN
   MP_TAC(ISPECL [`V:B group`; `V:B group`; `h:B->B`; `t:K->bool`;
                  `\g. (e:A->B->B) ((c:K->A) g) ((act:K->B->B) g x)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   SUBGOAL_THEN `!g:K. g IN t ==> g IN group_carrier G` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
@@ -9539,7 +9540,7 @@ let GROUP_MODULE_RESIDUAL_SPANNING = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL [`V:B group`; `W:D group`; `q:B->D`; `s:K->bool`;
                  `\g. (e:A->B->B) ((c:K->A) g) ((act:K->B->B) g x)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
   CONV_TAC SYM_CONV THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `g:K` THEN DISCH_TAC THEN
@@ -12347,7 +12348,7 @@ let GROUP_MODULE_TRACE_COMBINATION_PRODUCT = prove
                  (!h. h IN t ==> u h IN group_carrier V)
                  ==> f(group_sum V t u) = group_sum V t (f o u)`
   ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE THEN
+   [REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE_OLD THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     ASM_SMT_TAC[module_homomorphism];
     ALL_TAC] THEN
@@ -14317,7 +14318,7 @@ let GROUP_MODULE_TRACE_COMPOSE_COMBINATION = prove
     MP_TAC(ISPECL [`V:B group`; `V:B group`; `X:B->B`; `t:L->bool`;
                    `\i. (e:A->B->B) ((d:L->A) i)
                           ((act:K->B->B) ((gam:L->K) i) x)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
     MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `i:L` THEN DISCH_TAC THEN
     ASM_SIMP_TAC[o_THM];
@@ -15025,13 +15026,13 @@ let MODULE_HOMOMORPHISM_DOUBLE_SUM = prove
   MP_TAC(ISPECL [`V:B group`; `W:C group`; `f:B->C`; `s:D->bool`;
                  `\z. group_sum V s
                         (\y. (e:A->B->B) ((a:D->D->A) y z) ((X:D->D->B) y z))`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT; GROUP_SUM] THEN DISCH_THEN SUBST1_TAC THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `z:D` THEN DISCH_TAC THEN
   REWRITE_TAC[o_THM] THEN
   MP_TAC(ISPECL [`V:B group`; `W:C group`; `f:B->C`; `s:D->bool`;
                  `\y. (e:A->B->B) ((a:D->D->A) y z) ((X:D->D->B) y z)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `y:D` THEN DISCH_TAC THEN
   ASM_SIMP_TAC[o_THM]);;
@@ -16771,7 +16772,7 @@ let GROUP_COINDUCED_GROUP_SUM_APPLY = prove
   MP_TAC(ISPECL [`FST(group_coinduced (G:K group) h (N:C group#(A->C->C))
                                      (act:K->C->C))`;
                  `FST(N:C group#(A->C->C))`; `\f:K->C. f x`; `k:L->bool`;
-                 `w:L->K->C`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `w:L->K->C`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     ASM_REWRITE_TAC[GROUP_HOMOMORPHISM; SUBSET; FORALL_IN_IMAGE] THEN
@@ -19293,7 +19294,7 @@ let FREE_MODULE_ENDOMORPHISM_SCALAR_STEP = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`FST(free_module (r:A ring) (s:I->bool))`;
                    `ring_additive_group (r:A ring)`; `\x:I->A. x i`;
-                   `s:I->bool`; `w:I->I->A`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                   `s:I->bool`; `w:I->I->A`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; ABELIAN_RING_ADDITIVE_GROUP] THEN
       CONJ_TAC THENL
@@ -19306,7 +19307,7 @@ let FREE_MODULE_ENDOMORPHISM_SCALAR_STEP = prove
                     RING_ADDITIVE_GROUP; CARRIER_FREE_MODULE; IN_ELIM_THM;
                     FREE_MODULE_OPERATIONS; RESTRICTION] THEN
         ASM_SIMP_TAC[]];
-      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; o_DEF]];
+      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; o_DEF]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!w:I->I->C i.
@@ -19317,7 +19318,7 @@ let FREE_MODULE_ENDOMORPHISM_SCALAR_STEP = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`FST(free_module (k:C ring) (s:I->bool))`;
                    `ring_additive_group (k:C ring)`; `\x:I->C. x i`;
-                   `s:I->bool`; `w:I->I->C`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                   `s:I->bool`; `w:I->I->C`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; ABELIAN_RING_ADDITIVE_GROUP] THEN
       CONJ_TAC THENL
@@ -19330,7 +19331,7 @@ let FREE_MODULE_ENDOMORPHISM_SCALAR_STEP = prove
                     RING_ADDITIVE_GROUP; CARRIER_FREE_MODULE; IN_ELIM_THM;
                     FREE_MODULE_OPERATIONS; RESTRICTION] THEN
         ASM_SIMP_TAC[]];
-      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; o_DEF]];
+      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; o_DEF]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!L x i. module_homomorphism r (free_module r s,free_module r s) L /\
@@ -20052,7 +20053,7 @@ let MODULE_BILINEAR_GROUP_SUM_SMUL = prove
     MP_TAC(ISPECL
      [`Q:D group`; `Q:D group`; `(d:A->D->D) ((x:B->A) u)`; `c:C->bool`;
       `\v. (d:A->D->D) ((y:C->A) v) ((h:B->C->D) u v)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT] THEN CONJ_TAC THENL
        [MATCH_MP_TAC GROUP_HOMOMORPHISM_MODULE_SMUL THEN

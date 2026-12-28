@@ -32,6 +32,7 @@ needs "FLT/mf_newform_transport.ml";;
 needs "FLT/mf_weil.ml";;
 needs "FLT/siegelsets.ml";;
 needs "FLT/cuspdescent.ml";;
+needs "ANT/places_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The lemmas of the proof, in the order of the proof. They are top-level    *)
@@ -1302,7 +1303,7 @@ let RAT_HECKE_DIAG_TERM = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `complex_embeddings rational_field HAS_SIZE 1` ASSUME_TAC THENL
    [REWRITE_TAC[RATIONAL_FIELD_PRIME_SUBFIELD_EQ; REAL_RING_CLAUSES] THEN
-    REWRITE_TAC[RATIONAL_FIELD_COMPLEX_EMBEDDINGS]; ALL_TAC] THEN
+    REWRITE_TAC[RATIONAL_FIELD_COMPLEX_EMBEDDINGS_OLD]; ALL_TAC] THEN
   SUBGOAL_THEN `~(&p = &0:real)` ASSUME_TAC THENL
    [REWRITE_TAC[REAL_OF_NUM_EQ] THEN ASM_MESON_TAC[PRIME_IMP_NZ]; ALL_TAC]
        THEN
@@ -2203,7 +2204,7 @@ let RAT_HECKE_UPPER_TERM = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `complex_embeddings rational_field HAS_SIZE 1` ASSUME_TAC THENL
    [REWRITE_TAC[RATIONAL_FIELD_PRIME_SUBFIELD_EQ; REAL_RING_CLAUSES] THEN
-    REWRITE_TAC[RATIONAL_FIELD_COMPLEX_EMBEDDINGS]; ALL_TAC] THEN
+    REWRITE_TAC[RATIONAL_FIELD_COMPLEX_EMBEDDINGS_OLD]; ALL_TAC] THEN
   SUBGOAL_THEN `b IN ring_carrier rational_field` ASSUME_TAC THENL
    [ASM_SMT_TAC[RING_OF_INTEGERS_SUBSET; SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN `rational b /\ ~(&p = &0:real)` STRIP_ASSUME_TAC THENL

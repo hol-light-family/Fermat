@@ -128,6 +128,7 @@
 (* Pruned for this repository: 15 of the 19 theorems of this file are kept.  *)
 
 needs "Library/group_cohomology.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Tate cohomology in degrees 0 and -1 for a finite group: unit groups as    *)
@@ -390,7 +391,7 @@ let GROUP_COINDUCED_SUM = prove
                  `IMAGE (right_coset (G:K group) (h:K->bool))
                    (group_carrier G)`;
                  `\X. (f:K->B)((rep:(K->bool)->K) X)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_IMAGE; FINITE_RESTRICT; FORALL_IN_IMAGE] THEN
   DISCH_THEN SUBST1_TAC THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN REWRITE_TAC[FORALL_IN_IMAGE; o_THM] THEN

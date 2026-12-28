@@ -24,6 +24,7 @@ type_invention_error := false;;
 needs "FLT/mg_jzero_ranktwo.ml";;
 type_invention_error := false;;
 needs "FLT/mg_lat_lindep.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let mg_jzero_lindep_saved_interface = !the_interface;;
 prioritize_int();; prioritize_real();; prioritize_complex();;
@@ -414,7 +415,7 @@ let LINEAR_INDEPENDENT_RATIONAL_HECKE_REP_OF_DESCENT = prove
       `\i:num. SND (rational_tate_module (jzero (k:B ring) h N) p) (c i)
                  (rational_hecke_rep (hecke_module_bar k h N) (t i)
                     (\j. (nm:mgjd_cl->mgjd_cl) ((y:num->mgjd_cl) j)))`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG_LT; IN_ELIM_THM] THEN
       REPEAT STRIP_TAC THEN

@@ -32,6 +32,7 @@ needs "FLT/localfield_duality.ml";;
 needs "Library/representations.ml";;
 needs "FLT/pfiniteness.ml";;
 needs "FLT/sunitgalois.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let MODULE_EXACTNESS_DIMENSION_NINE = prove
  (`!(r:A ring) (A1:X1 group#(A->X1->X1)) (A2:X2 group#(A->X2->X2))
@@ -473,7 +474,7 @@ let MODULE_TENSOR_BASIS_EXPANSION = prove
                                        W:C group#(A->C->C)))`;
                  `module_tensor r (P:B group#(A->B->B),W:C group#(A->C->C)) p`;
                  `b:C->bool`; `\i:C. SND (W:C group#(A->C->C)) ((c:C->A) i) i`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [ASM_MESON_TAC[MODULE_IMP_ABELIAN_GROUP_GEN];
@@ -1997,7 +1998,7 @@ let GROUP_CONTINUOUS_COHOMOLOGY_TRIVIAL_TENSOR = prove
                    (tensor_lift (k:A ring)
                     (X:B group#(A->B->B),W:C group#(A->C->C)) X
                     (\a w. SND X ((cw:C->C->A) w i) a)) y) i`]
-                   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [MESON_TAC[MODULE_IMP_ABELIAN_GROUP_GEN; MODULE_TENSOR_MODULE];

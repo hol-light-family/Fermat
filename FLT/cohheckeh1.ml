@@ -10,6 +10,7 @@
 (* Pruned for this repository: 4 of the 5 theorems of this file are kept.    *)
 
 needs "FLT/cohtransferhecke.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The Hecke operator on the first cohomology module from an arbitrary       *)
@@ -430,7 +431,7 @@ let HCOH_SECTION_SUM_COR_FUN = prove
                          (fc (group_mul G (rr (hcoh_mul_right G y q))
                                (group_inv G (hcoh_rep
                                    (hcoh_mul_right G y q)))))`]
-                  GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                  GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [REWRITE_TAC[group_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
       ASM_SIMP_TAC[FINITE_RESTRICT];
@@ -1019,7 +1020,7 @@ let HCOH_H1_NATURAL = prove
   W(fun (asl,w) -> MP_TAC(ISPECL
     [`FST(M:B group#(A->B->B))`; `FST(N:C group#(A->C->C))`; `u:B->C`;
      `{right_coset G s2 x | x | x IN group_carrier (G:K group)}`;
-     rand(rand(rand w))] GROUP_SUM_HOMOMORPHIC_IMAGE)) THEN
+     rand(rand(rand w))] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN REPEAT STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `i:K->bool`) THEN ASM_SIMP_TAC[];

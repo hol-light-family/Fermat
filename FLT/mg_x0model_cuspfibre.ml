@@ -66,6 +66,7 @@ type_invention_error := false;;
 needs "FLT/normminpoly.ml";;
 type_invention_error := false;;
 needs "FLT/mg_x0model_defs.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let mg_x0model_cuspfibre_saved_interface = !the_interface;;
@@ -416,7 +417,7 @@ let X0NQ_BETA_NORM_ONE_SUB_T_ZERO = prove
   ASSUME_TAC THENL
    [MATCH_MP_TAC POLY_DEG_EQ_FROM_LE THEN ASM_REWRITE_TAC[] THEN
     CONJ_TAC THENL
-     [ASM_SMT_TAC[IN_POLY_RING_CARRIER];
+     [ASM_SMT_TAC[IN_POLY_RING_CARRIER_OLD];
       ASM_SMT_TAC[FIELD_NONTRIVIAL]];
     ALL_TAC] THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP DEDEKIND_PSI_PRIME) THEN

@@ -110,6 +110,7 @@ needs "FLT/cbd_orb_good.ml";;
 (* FUNDAMENTAL_DOMAIN_INTEGRAL_EQ.                                           *)
 type_invention_error := false;;
 needs "FLT/fundomain_unfold.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let cbd_orb_volume_saved_interface = !the_interface;;
@@ -7215,7 +7216,7 @@ let IDELE_NORM_BASECHANGE_IDELIC_NORM = prove
    [`unit_group (adele_ring (l:B ring))`; `rp:real group`;
     `idele_norm (l:B ring)`; `gal:(B->B)->bool`;
     `\f:B->B. adele_transport (l,l) f (y:orbv_al)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[ABELIAN_UNIT_GROUP] THEN CONJ_TAC THENL
      [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `gal:(B->B)->bool` THEN

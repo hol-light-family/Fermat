@@ -197,9 +197,15 @@ let ABELIAN_GALOIS_SUBFIELDS_COMPOSITUM = prove
 (* The maximal abelian extension.                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let maximal_abelian_subfield = new_definition
- `maximal_abelian_subfield (k:A ring,l:B ring) (h:A->B) =
-        UNIONS(abelian_galois_subfields(k,l) h)`;;
+(* Library/galois.ml defines maximal_abelian_subfield as the union of its   *)
+(* finite_abelian_subfields, which are the abelian_galois_subfields here;    *)
+(* the equation with abelian_galois_subfields is bound to the same name.     *)
+
+let maximal_abelian_subfield = prove
+ (`!k l h. maximal_abelian_subfield (k:A ring,l:B ring) (h:A->B) =
+           UNIONS(abelian_galois_subfields(k,l) h)`,
+  REWRITE_TAC[maximal_abelian_subfield; finite_abelian_subfields;
+              abelian_galois_subfields]);;
 
 let MAXIMAL_ABELIAN_SUBFIELD = prove
  (`!(h:A->B) k l.

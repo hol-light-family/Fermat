@@ -18,6 +18,8 @@
 needs "FLT/mf_heckealgeigen.ml";;
 needs "ANT/complex_embeddings.ml";;
 needs "ANT/integral_primes.ml";;
+needs "Library/hol_light_compat.ml";;
+needs "ANT/integral_primes_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* A maximal ideal m of the Hecke algebra: a normalized eigenform with       *)
@@ -152,7 +154,7 @@ let GAMMA0_HECKE_ALGEBRA_MAXIMAL_IDEAL_INTEGRAL_EIGENFORM =
                  `ring_of_integers complex_ring`;
                  `ev:((complex->complex)->complex->complex)->complex`;
                  `m:((complex->complex)->complex->complex)->bool`]
-    INTEGRAL_EXTENSION_LYING_OVER) THEN
+    INTEGRAL_EXTENSION_LYING_OVER_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[MAXIMAL_IMP_PRIME_IDEAL] THEN
     REWRITE_TAC[ring_of_integers; CONJUNCT1(CONJUNCT2 SUBRING_GENERATED);

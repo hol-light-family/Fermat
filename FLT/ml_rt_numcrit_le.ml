@@ -23,6 +23,7 @@
 
 needs "FLT/numcrit.ml";;
 needs "Library/ringtheory_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let ml_rt_numcrit_le_saved_interface = !the_interface;;
 let ml_rt_numcrit_le_saved_tie = !type_invention_error;;
@@ -488,9 +489,9 @@ let FREE_OF_TORSION_EQ_ANNIHILATOR_SMUL_LE = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`G:M group`; `ring_additive_group (l:L ring)`;
                    `\m:M. (Bm:M->M->L) m n`; `bP:M->bool`; `f:M->M`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[ABELIAN_RING_ADDITIVE_GROUP; FINITE_RESTRICT;
-                 GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
     ANTS_TAC THENL
      [USE_THEN "B2" (MP_TAC o C MP (ASSUME `(n:M) IN group_carrier G`) o
         SPEC `n:M`) THEN
@@ -509,9 +510,9 @@ let FREE_OF_TORSION_EQ_ANNIHILATOR_SMUL_LE = prove
     MP_TAC(ISPECL [`ring_additive_group (t:T ring)`;
                    `ring_additive_group (l:L ring)`;
                    `\x:T. (Ct:T->T->L) x u`; `bP:M->bool`; `gh:M->T`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[ABELIAN_RING_ADDITIVE_GROUP; FINITE_RESTRICT;
-                 GROUP_SUM_RING_ADDITIVE_GROUP; RING_ADDITIVE_GROUP] THEN
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD; RING_ADDITIVE_GROUP] THEN
     ANTS_TAC THENL
      [USE_THEN "C2" (MP_TAC o C MP (ASSUME `(u:T) IN ring_carrier t`) o
         SPEC `u:T`) THEN
@@ -1085,7 +1086,7 @@ let FREE_OF_TORSION_EQ_ANNIHILATOR_SMUL_LE = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`G:M group`; `G:M group`; `(smT:T->M->M) a`; `bP:M->bool`;
                    `\q:M. (smT:T->M->M) (v q) (mm q)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT] THEN CONJ_TAC THENL
        [MATCH_MP_TAC GROUP_HOMOMORPHISM_MODULE_SMUL THEN
@@ -1318,7 +1319,7 @@ let FREE_OF_TORSION_EQ_ANNIHILATOR_SMUL_LE = prove
     MP_TAC(ISPECL [`l:L ring`; `algebra_module (l,t) (ht:L->T)`; `s0:T->bool`;
                    `(v:M->T) q`] MODULE_BASIS_COORDINATES) THEN
     ASM_SIMP_TAC[MODULE_ALGEBRA_MODULE; ALGEBRA_MODULE; RING_ADDITIVE_GROUP;
-                 GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
     DISCH_THEN(X_CHOOSE_THEN `c:T->L` STRIP_ASSUME_TAC) THEN
     FIRST_X_ASSUM(SUBST1_TAC o check (fun th ->
       is_eq(concl th) && lhs(concl th) = `(v:M->T) q`)) THEN

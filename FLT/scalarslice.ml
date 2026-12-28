@@ -140,7 +140,7 @@ let slice_relations = new_definition
 let slice_trace = new_definition
  `slice_trace (r:A ring) (d:A) (a:A) (y:num->V) =
     poly_mul r (poly_const r (ring_mul r (ring_of_num r 2) a))
-     (powser_compose r
+     (powser_comp r
        (@u. u IN ring_carrier(powser_ring r (:1)) /\
             ring_pow (powser_ring r (:1)) u 2 =
             ring_add (powser_ring r (:1)) (ring_1 (powser_ring r (:1)))
@@ -158,9 +158,9 @@ let POWSER_SQRT_COMPOSE = prove
                  (poly_var r one) /\
         u monomial_1 = ring_1 r /\
         g IN ring_carrier(powser_ring r s) /\ g monomial_1 = ring_0 r
-        ==> powser_compose r u g IN ring_carrier(powser_ring r s) /\
-            powser_compose r u g monomial_1 = ring_1 r /\
-            ring_pow (powser_ring r s) (powser_compose r u g) 2 =
+        ==> powser_comp r u g IN ring_carrier(powser_ring r s) /\
+            powser_comp r u g monomial_1 = ring_1 r /\
+            ring_pow (powser_ring r s) (powser_comp r u g) 2 =
             ring_add (powser_ring r s) (ring_1 (powser_ring r s)) g`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`r:A ring`; `u:(1->num)->A`; `g:(V->num)->A`; `s:V->bool`]
@@ -174,13 +174,13 @@ let POWSER_SQRT_COMPOSE = prove
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`powser_ring (r:A ring) (:1)`;
                  `powser_ring (r:A ring) (s:V->bool)`;
-                 `\f. powser_compose (r:A ring) f (g:(V->num)->A)`]
+                 `\f. powser_comp (r:A ring) f (g:(V->num)->A)`]
     RING_HOMOMORPHISM_POW) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPECL [`u:(1->num)->A`; `2`]) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
   MP_TAC(ISPECL [`powser_ring (r:A ring) (:1)`;
                  `powser_ring (r:A ring) (s:V->bool)`;
-                 `\f. powser_compose (r:A ring) f (g:(V->num)->A)`]
+                 `\f. powser_comp (r:A ring) f (g:(V->num)->A)`]
     RING_HOMOMORPHISM_ADD) THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(MP_TAC o SPECL [`ring_1(powser_ring (r:A ring) (:1))`;
@@ -188,7 +188,7 @@ let POWSER_SQRT_COMPOSE = prove
   REWRITE_TAC[RING_1; POWSER_VAR; IN_UNIV] THEN DISCH_THEN SUBST1_TAC THEN
   MP_TAC(ISPECL [`powser_ring (r:A ring) (:1)`;
                  `powser_ring (r:A ring) (s:V->bool)`;
-                 `\f. powser_compose (r:A ring) f (g:(V->num)->A)`]
+                 `\f. powser_comp (r:A ring) f (g:(V->num)->A)`]
     RING_HOMOMORPHISM_1) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   AP_TERM_TAC THEN MATCH_MP_TAC POWSER_COMPOSE_VAR THEN
@@ -292,7 +292,7 @@ let SLICE_TRACE =
     MP_TAC(ISPECL [`r:A ring`; `s:V->bool`; `u:(1->num)->A`;
                    `G:(V->num)->A`] POWSER_SQRT_COMPOSE) THEN
     ASM_REWRITE_TAC[] THEN
-    SPEC_TAC(`powser_compose r (u:(1->num)->A) (G:(V->num)->A)`,
+    SPEC_TAC(`powser_comp r (u:(1->num)->A) (G:(V->num)->A)`,
              `w:(V->num)->A`) THEN
     GEN_TAC THEN DISCH_THEN(STRIP_ASSUME_TAC o REWRITE_RULE[]) THEN
     ASM_SIMP_TAC[RING_MUL; POWSER_CONST; RING_OF_NUM] THEN

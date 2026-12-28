@@ -39,6 +39,7 @@ type_invention_error := false;;
 needs "FLT/iaavoid.ml";;
 needs "FLT/ml_q_defs.ml";;
 needs "FLT/qbarunram_reps.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_q_iacore_saved_interface = !the_interface;;
@@ -2920,7 +2921,7 @@ let ML_IAC_RA97_DA_JS = prove
     THEN
   X_GEN_TAC `m:num->num` THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
   MP_TAC(INST [`a:(num->num)->A`,`p:(num->num)->A`]
-    (ISPECL [`r:A ring`; `{i:num | i < rr}`; `m:num->num`] POWSER_MONOMIALS))
+    (ISPECL [`r:A ring`; `{i:num | i < rr}`; `m:num->num`] POWSER_MONOMIALS_OLD))
       THEN
   ASM_REWRITE_TAC[monomial; monomial_vars; SUBSET; IN_ELIM_THM] THEN
     MESON_TAC[]);;
@@ -4918,7 +4919,7 @@ let ML_IAC_RA80_SUM_SMUL = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL [`G:B group`; `G:B group`; `(e:S->B->B) a`; `s:K->bool`;
                  `\z. (e:S->B->B) ((sc:R->S) (c z)) ((w:K->B) z)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT; group_homomorphism; SUBSET;
                  FORALL_IN_IMAGE];
@@ -7104,7 +7105,7 @@ let ML_IAC_RA88_QB_XSUM = prove
   CONJ_TAC THENL
    [MP_TAC(ISPECL [`G:B group`; `G0:C group`; `pq:B->C`; `E:L->bool`;
                    `\k. (er:R->B->B) ((c:L->R) k) ((v:L->B) k)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
     REWRITE_TAC[o_DEF] THEN MATCH_MP_TAC GROUP_SUM_EQ THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
@@ -7112,14 +7113,14 @@ let ML_IAC_RA88_QB_XSUM = prove
   MP_TAC(ISPECL [`G:B group`; `ring_additive_group(r:R ring)`;
                  `(fl:L->B->R) k'`; `E:L->bool`;
                  `\k. (er:R->B->B) ((c:L->R) k) ((v:L->B) k)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT; ABELIAN_RING_ADDITIVE_GROUP] THEN
     REWRITE_TAC[GROUP_HOMOMORPHISM; RING_ADDITIVE_GROUP; SUBSET;
                 FORALL_IN_IMAGE] THEN
     ASM_SIMP_TAC[];
     DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; o_DEF] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; o_DEF] THEN
   TRANS_TAC EQ_TRANS
    `ring_sum (r:R ring) (E:L->bool)
      (\k. if k = k' then (c:L->R) k else ring_0 r)` THEN

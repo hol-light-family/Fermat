@@ -145,6 +145,7 @@ needs "FLT/curvetracediff.ml";;
 needs "FLT/curveintmodel.ml";;
 needs "FLT/integralfinite.ml";;
 needs "Algebra/dimension.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The constant.                                                             *)
@@ -5652,7 +5653,7 @@ let l7clemma = prove
       SUBST1_TAC THENL
        [REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `x:B->A` THEN
         USE_THEN "crd" (fun th -> REWRITE_TAC[th]) THEN
-        ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP];
+        ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD];
         ALL_TAC] THEN
       REWRITE_TAC[algebra_module] THEN
       MP_TAC(ISPECL [`k:A ring`; `e:B->bool`; `ring_additive_group(l:B ring)`;

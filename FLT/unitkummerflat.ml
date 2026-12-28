@@ -39,6 +39,7 @@
 needs "FLT/inertiakummer.ml";;
 needs "FLT/hopforders.ml";;
 needs "FLT/localfield_unrint.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Hopf orders over a Galois-stable subring O: twists, the greatest one, and *)
@@ -2078,7 +2079,7 @@ let HOPF_ORDER_TRACE_DESCENT = prove
     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`r:A ring`; `subring_generated w (O:W->bool)`; `w:W ring`;
                    `u:A->W`; `I:W->W`; `(h:V->W) x`]
-      INTEGRAL_ELEMENT_TRANS) THEN
+      INTEGRAL_ELEMENT_TRANS_OLD) THEN
     REWRITE_TAC[I_O_ID] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC RING_HOMOMORPHISM_INTO_SUBRING THEN ASM_REWRITE_TAC[];

@@ -77,6 +77,7 @@ needs "FLT/localfield_cyclo.ml";;
 prioritize_int();; prioritize_real();;
 prioritize_complex();; prioritize_num();;
 needs "FLT/mg_lat_linear.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let mg_lat_tate_saved_interface = !the_interface;;
@@ -724,7 +725,7 @@ let MODULE_HOMOMORPHISM_GROUP_SUM_SMUL_FAMILY = prove
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP MODULE_IMP_ABELIAN_GROUP) THEN
   MP_TAC(ISPECL
    [`V:B group`; `V:B group`; `h:B->B`; `ks:K->bool`;
-    `\k:K. (e:L->B->B) (a k) (z k)`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    `\k:K. (e:L->B->B) (a k) (z k)`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT; o_DEF] THEN ANTS_TAC THENL
    [CONJ_TAC THENL
      [ASM_MESON_TAC[MODULE_HOMOMORPHISM_IMP_GROUP_HOMOMORPHISM];

@@ -51,7 +51,7 @@ let ec_fglw_slope = new_definition
 let ec_fglw_icept = new_definition
  `ec_fglw_icept (k:A ring) a1 a2 a3 a4 a6 =
         ring_sub (powser_ring k (:num))
-         (powser_compose k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k 0))
+         (powser_comp k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k 0))
          (ring_mul (powser_ring k (:num)) (ec_fglw_slope k a1 a2 a3 a4 a6)
                    (poly_var k 0))`;;
 
@@ -112,7 +112,7 @@ let ec_finv = new_definition
 
 let ec_fglw = new_definition
  `ec_fglw (k:A ring) a1 a2 a3 a4 a6 =
-        powser_compose k (ec_finv k a1 a2 a3 a4 a6)
+        powser_comp k (ec_finv k a1 a2 a3 a4 a6)
                          (ec_fglw_third k a1 a2 a3 a4 a6)`;;
 
 (* ------------------------------------------------------------------------- *)
@@ -235,9 +235,9 @@ let FGG_W0 = prove
         a1 IN ring_carrier k /\ a2 IN ring_carrier k /\
         a3 IN ring_carrier k /\ a4 IN ring_carrier k /\
         a6 IN ring_carrier k
-        ==> powser_compose k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k v) IN
+        ==> powser_comp k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k v) IN
             ring_carrier(powser_ring k (:num)) /\
-            powser_compose k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k v)
+            powser_comp k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k v)
               monomial_1 = ring_0 k`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `ec_wgen (k:A ring) a1 a2 a3 a4 a6`;
@@ -270,9 +270,9 @@ let FGG_ATOMS = prove
             ec_fglw_slope k a1 a2 a3 a4 a6 IN
             ring_carrier(powser_ring k (:num)) /\
             ec_fglw_slope k a1 a2 a3 a4 a6 monomial_1 = ring_0 k /\
-            powser_compose k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k 0) IN
+            powser_comp k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k 0) IN
             ring_carrier(powser_ring k (:num)) /\
-            powser_compose k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k 0)
+            powser_comp k (ec_wgen k a1 a2 a3 a4 a6) (poly_var k 0)
               monomial_1 = ring_0 k`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN
   ASM_SIMP_TAC[FGG_SLOPE; FGG_W0] THEN
@@ -458,9 +458,9 @@ let FGG_COMPOSE_VAR_HOM = prove
         a1 IN ring_carrier R1 /\ a2 IN ring_carrier R1 /\
         a3 IN ring_carrier R1 /\ a4 IN ring_carrier R1 /\
         a6 IN ring_carrier R1
-        ==> h o powser_compose R1 (ec_wgen R1 a1 a2 a3 a4 a6)
+        ==> h o powser_comp R1 (ec_wgen R1 a1 a2 a3 a4 a6)
                                   (poly_var R1 v) =
-            powser_compose R2
+            powser_comp R2
               (ec_wgen R2 (h a1) (h a2) (h a3) (h a4) (h a6))
               (poly_var R2 v)`,
   REPEAT STRIP_TAC THEN
@@ -684,7 +684,7 @@ let FGG_FINV_SHORT = prove
 let FGG_COMPOSE_NEG_VAR = prove
  (`!(k:A ring) (g:(V->num)->A).
         g IN ring_carrier(powser_ring k (:V)) /\ g monomial_1 = ring_0 k
-        ==> powser_compose k (ring_neg (powser_ring k (:1)) (poly_var k one))
+        ==> powser_comp k (ring_neg (powser_ring k (:1)) (poly_var k one))
                            g =
             ring_neg (powser_ring k (:V)) g`,
   REPEAT STRIP_TAC THEN

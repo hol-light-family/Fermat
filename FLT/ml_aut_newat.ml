@@ -104,6 +104,8 @@ needs "Modular/twists.ml";;
 needs "FLT/iatwfreedirect.ml";;
 needs "FLT/iatwcoinvdirect.ml";;
 needs "100/dirichlet_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
+needs "ANT/integral_primes_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_newat_saved_interface = !the_interface;;
@@ -4724,7 +4726,7 @@ let MLNW_POINT_EXTENSION = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`tr:E ring`; `tt:E ring`; `I:E->E`; `ring_kernel (tr:E ring,a:P ring) x`]
-   INTEGRAL_EXTENSION_LYING_OVER) THEN
+   INTEGRAL_EXTENSION_LYING_OVER_OLD) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC PRIME_IDEAL_RING_KERNEL THEN ASM_REWRITE_TAC[];

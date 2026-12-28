@@ -36,6 +36,7 @@
 
 needs "FLT/flatcond.ml";;
 needs "FLT/galrep.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Matrix actions on level modules. matrix_action a r g is a-linear when r g *)
@@ -174,8 +175,8 @@ let FLAT_GALOIS_MODULE_FREE_PUSHFORWARD = prove
       MP_TAC(ISPECL [`FST(free_module (b:B ring) {i:num | i < n})`;
                      `ring_additive_group (b:B ring)`; `\x:num->B. x i`;
                      `ring_carrier(b:B ring)`; `z:B->num->B`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
-      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; o_DEF] THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
+      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; o_DEF] THEN
       DISCH_THEN MATCH_MP_TAC THEN
       ASM_SIMP_TAC[FINITE_RESTRICT; ABELIAN_RING_ADDITIVE_GROUP] THEN
       REWRITE_TAC[FREE_MODULE; ABELIAN_SUM_GROUP;
@@ -294,7 +295,7 @@ let FLAT_GALOIS_MODULE_FREE_PUSHFORWARD = prove
       `ring_carrier(b:B ring)`;
       `\j. SND(free_module (b:B ring) {i:num | i < n}) j
              (residue_vector n (f:A->B) ((x:B->num->A) j))`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
       REWRITE_TAC[FREE_MODULE; ABELIAN_SUM_GROUP; ABELIAN_RING_ADDITIVE_GROUP];

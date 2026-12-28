@@ -98,6 +98,7 @@ type_invention_error := false;;
 needs "FLT/mg_det_inertia_tate.ml";;
 type_invention_error := false;;
 needs "FLT/mg_top_ranktwo.ml";;
+needs "Library/hol_light_compat.ml";;
 prioritize_int();;
 prioritize_num();;
 prioritize_complex();;
@@ -1782,7 +1783,7 @@ let JFH_NORM_FREE_END_NORM = prove
       `diamond_one_bar (k:B ring) (h:real->B) M a`;
       `norm_free_reps_at M q`;
       `\d:num. diamond_one_bar (k:B ring) (h:real->B) M d x`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     JFH_ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
     REWRITE_TAC[o_DEF] THEN MATCH_MP_TAC JFH_DIAMOND_NORM_REINDEX THEN
     ASM_REWRITE_TAC[];

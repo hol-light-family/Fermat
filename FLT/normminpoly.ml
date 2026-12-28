@@ -12,6 +12,7 @@
 needs "Library/fieldtheory.ml";;
 needs "Library/modules.ml";;
 needs "Library/galois.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The norm of c - x for an element x of degree [l:k] is the value at        *)
@@ -184,7 +185,7 @@ let MODULE_SPAN_SEMILINEAR_FIXED_POINTS = prove
     MP_TAC(ISPECL [`G:C group`; `G:C group`; `(rho:(B->B)->C->C) t`;
                    `group_carrier(galois_group(k,l) (h:A->B))`;
                    `\s. (rho:(B->B)->C->C) s w`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
     REWRITE_TAC[o_DEF] THEN
     TRANS_TAC EQ_TRANS
@@ -249,7 +250,7 @@ let MODULE_SPAN_SEMILINEAR_FIXED_POINTS = prove
     MP_TAC(ISPECL [`G:C group`; `G:C group`; `(e:B->C->C) (a(f:B->B))`;
                    `group_carrier(galois_group(k,l) (h:A->B))`;
                    `\s. (rho:(B->B)->C->C) s ((e:B->C->C) (b(f:B->B)) (v:C))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
       ASM_SMT_TAC[GROUP_HOMOMORPHISM_MODULE_SMUL];

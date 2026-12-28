@@ -63,6 +63,7 @@
 needs "FLT/hopfkummer.ml";;
 needs "FLT/localfield_twistkummer.ml";;
 needs "ANT/algmisc_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Cyclic coordinates in finite abelian groups, and sums of powers.          *)
@@ -2699,7 +2700,7 @@ let PADIC_CORNER_KUMMER_VALUATION = prove
           ring_sum A (1..m) (\i. ring_mul A (ring_of_num A (k i)) (f i))`
   (LABEL_TAC "conv") THENL
    [REPEAT STRIP_TAC THEN
-    SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_NUMSEG] THEN
+    SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_NUMSEG] THEN
     MATCH_MP_TAC RING_SUM_EQ THEN
     ASM_SIMP_TAC[IN_NUMSEG; GROUP_POW_RING_ADDITIVE_GROUP];
     ALL_TAC] THEN

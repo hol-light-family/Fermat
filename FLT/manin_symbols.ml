@@ -88,6 +88,7 @@ needs "Library/sl2z.ml";;
 needs "FLT/psl2zpresent.ml";;
 needs "Library/group_cohomology.ml";;
 needs "FLT/sl2crossedlift.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let manin_symbols_saved_interface = !the_interface;;
@@ -1421,7 +1422,7 @@ let GROUP_COSET_PUSHFORWARD_HOMOMORPHISM = prove
       `(SND(M:B group#(A->B->B))) (a:A)`;
       `{left_coset (subgroup_generated G h) u h' | u | u IN (h:K->bool)}`;
       `\c:K->bool. (f1:K->B)(group_mul G (group_inv G (@y. y IN c)) x)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
        [MP_TAC(ISPECL [`r:A ring`; `FST(M:B group#(A->B->B))`;

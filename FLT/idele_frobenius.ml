@@ -70,6 +70,7 @@
 needs "FLT/adele_ring.ml";;
 needs "FLT/adele_basechange.ml";;
 needs "ANT/nf_decomposition.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Frobenius elements at the primes of a Galois extension of number fields,  *)
@@ -1453,7 +1454,7 @@ let IDELE_FROBENIUS_OUTSIDE_RESTRICTION = prove
                  `F':(C->bool)->bool`;
                  `\P. group_zpow (galois_group(k',l') (h':C->D))
                        ((fb':(C->bool)->D->D) P) ((vx:(C->bool)->int) P)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     X_GEN_TAC `P:C->bool` THEN DISCH_TAC THEN MATCH_MP_TAC GROUP_ZPOW THEN

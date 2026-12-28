@@ -12,6 +12,7 @@
 
 needs "FLT/cohheckedclass.ml";;
 needs "FLT/cohheckeh1.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* Every element of H^1(G, M) is the class of a crossed homomorphism.        *)
 let HCOH_H1_SPACE_REPRESENTATIVE = prove
@@ -837,7 +838,7 @@ let HCOH_H1_COMPOSE_MACKEY = prove
       [`FST(M:B group#(A->B->B))`; `FST(M:B group#(A->B->B))`; `t1:B->B`;
        `Q:(K->bool)->bool`;
        `\q. (act:K->B->B) (group_inv G ((c1:K->K) ((sc:(K->bool)->K) q)))
-             ((b:(K->bool)->B) q)`] GROUP_SUM_HOMOMORPHIC_IMAGE)) THEN
+             ((b:(K->bool)->B) q)`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
     MP_TAC(ISPECL
@@ -845,7 +846,7 @@ let HCOH_H1_COMPOSE_MACKEY = prove
        `(act:K->B->B) (group_inv G u)`; `Q:(K->bool)->bool`;
        `(t1:B->B) o (\q. (act:K->B->B) (group_inv G ((c1:K->K)
           ((sc:(K->bool)->K) q))) ((b:(K->bool)->B) q))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; o_THM; GROUP_INV]; DISCH_THEN
          SUBST1_TAC] THEN

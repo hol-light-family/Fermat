@@ -84,6 +84,7 @@ needs "FLT/funspanbasis.ml";;
 needs "FLT/archsplitmatch.ml";;
 needs "FLT/archsplitk3.ml";;
 needs "FLT/convslabassembly.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let convbiisotypic_saved_interface = !the_interface;;
 prioritize_real();;
@@ -642,7 +643,7 @@ let GROUP_SUM_PRODUCT_GROUP_APPLY = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`product_group k (G:K->A group)`; `(G:K->A group) i`;
                  `\x:K->A. x i`; `s:I->bool`; `f:I->K->A`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[GROUP_HOMOMORPHISM_PRODUCT_PROJECTION; ABELIAN_PRODUCT_GROUP;
                FINITE_RESTRICT; o_DEF]);;
 
@@ -739,7 +740,7 @@ let IRREDUCIBLE_MATRIX_REP_SPAN = prove
                     IN_CARTESIAN_PRODUCT; IN_UNIV; RESTRICTION_IN_EXTENSIONAL;
                     REWRITE_RULE[IN] RESTRICTION_IN_EXTENSIONAL];
     DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; COMPLEX_RING_SUM; RESTRICTION;
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; COMPLEX_RING_SUM; RESTRICTION;
                COMPLEX_RING_CLAUSES; VSUM_RESTRICTION_DELTA] THEN
   DISCH_THEN(SUBST1_TAC o SYM) THEN REFL_TAC);;
 

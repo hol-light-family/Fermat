@@ -40,6 +40,7 @@
 
 needs "Algebra/regular.ml";;
 needs "Library/ring_det.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The sign of an index relative to a set; parity of inversions.             *)
@@ -820,7 +821,7 @@ let KOSZUL_DIFFERENTIAL_DIFFERENTIAL = prove
     SUBGOAL_THEN `(k:num->bool) DIFF (i INSERT t) = (k DIFF t) DELETE i`
     SUBST1_TAC THENL [SET_TAC[]; ALL_TAC] THEN
     W(MP_TAC o PART_MATCH (lhand o rand)
-      (ISPECL [`G:B group`; `G:B group`] GROUP_SUM_HOMOMORPHIC_IMAGE) o
+      (ISPECL [`G:B group`; `G:B group`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) o
       lhand o snd) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
@@ -957,7 +958,7 @@ let KOSZUL_DIFFERENTIAL_SMUL = prove
     ASM_SIMP_TAC[INSERT_SUBSET; CARD_CLAUSES];
     ALL_TAC] THEN
   W(MP_TAC o PART_MATCH (lhand o rand)
-      (ISPECL [`G:B group`; `G:B group`] GROUP_SUM_HOMOMORPHIC_IMAGE) o
+      (ISPECL [`G:B group`; `G:B group`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) o
     rand o snd) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
@@ -1144,7 +1145,7 @@ let KOSZUL_DIFFERENTIAL_INSERT = prove
     ASM_SIMP_TAC[INSERT_SUBSET; CARD_CLAUSES; FINITE_INSERT; IN_INSERT];
     ALL_TAC] THEN
   W(MP_TAC o PART_MATCH (lhand o rand)
-      (ISPECL [`G:B group`; `G:B group`] GROUP_SUM_HOMOMORPHIC_IMAGE) o
+      (ISPECL [`G:B group`; `G:B group`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) o
     lhand o snd) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
@@ -2464,7 +2465,7 @@ let KOSZUL_MINORS_CYCLE = prove
   ASSUME_TAC THENL [REWRITE_TAC[koszul_minor; RING_SUM]; ALL_TAC] THEN
   ASM_REWRITE_TAC[koszul_differential; RESTRICTION; IN_ELIM_THM;
                   RING_MODULE_FST_SND] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_DIFF] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_DIFF] THEN
   TRANS_TAC EQ_TRANS
    `ring_sum r (k DIFF v)
       (\l. ring_mul r ((y:num->A) l)
@@ -2686,7 +2687,7 @@ let KOSZUL_DIFFERENTIAL_RING_IDEAL = prove
                   RING_MODULE_FST_SND] THEN
   SUBGOAL_THEN `FINITE(v:num->bool)` ASSUME_TAC THENL
    [ASM_MESON_TAC[FINITE_SUBSET]; ALL_TAC] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_DIFF] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_DIFF] THEN
   MATCH_MP_TAC IN_RING_IDEAL_SUM THEN
   REWRITE_TAC[RING_IDEAL_IDEAL_GENERATED] THEN
   X_GEN_TAC `i:num` THEN REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN

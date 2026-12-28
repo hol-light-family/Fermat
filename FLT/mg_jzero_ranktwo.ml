@@ -44,6 +44,7 @@ type_invention_error := false;;
 needs "FLT/mg_lat_rank.ml";;
 type_invention_error := false;;
 needs "FLT/mg_jzero_descent.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let mg_jzero_ranktwo_saved_interface = !the_interface;;
 prioritize_int();; prioritize_real();; prioritize_complex();;
@@ -944,7 +945,7 @@ let JZERO_JONE_NORM_HECKE_CONORM = prove
    [`jone (k:B ring) h M`; `jone (k:B ring) h M`;
     `hecke_operator_one_along (k:B ring) h M l`; `ds:num->bool`;
     `\d. diamond_one_bar (k:B ring) h M d (z:mgjd_cl)`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
   REWRITE_TAC[o_DEF] THEN MATCH_MP_TAC GROUP_SUM_EQ THEN
   X_GEN_TAC `d:num` THEN DISCH_TAC THEN REWRITE_TAC[] THEN

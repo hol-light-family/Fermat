@@ -18,6 +18,7 @@ needs "Multivariate/complexes.ml";;
 needs "Algebra/completelocal.ml";;
 needs "ANT/different.ml";;
 needs "FLT/semilocal_ideles.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* With F the fixed ring as the image of h : F -> A. Local lets:             *)
@@ -686,9 +687,9 @@ let EXISTS_TENSOR_ADICCOMPLETION_ALGEQUIV_OF_BASECHANGE =
                 (tensor_ring_inl (r,s:B ring,t:C ring) (h:A->B,k:A->C)
                    ((c:num->B) i))
                 (tensor_ring_inr (r,s,t) (h,k) ((w:num->C) i))`]
-         GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+         GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
        ASM_SIMP_TAC[ABELIAN_RING_ADDITIVE_GROUP; RING_ADDITIVE_GROUP;
-                    GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_NUMSEG_LT;
+                    GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_NUMSEG_LT;
                     FINITE_RESTRICT; o_DEF] THEN
        ANTS_TAC THENL
         [REWRITE_TAC[IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN

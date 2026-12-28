@@ -3,6 +3,8 @@
 needs "Algebra/dvr.ml";;
 needs "Algebra/flatness.ml";;
 needs "ANT/integral_primes.ml";;
+needs "Library/hol_light_compat.ml";;
+needs "ANT/integral_primes_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* DVRs from the associated primes of a principal ideal in an integrally     *)
@@ -401,7 +403,7 @@ let FINITE_ALGEBRA_LOCAL_IMAGE_MAXIMAL_SUBSET = prove
   FIRST_ASSUM(MP_TAC o MATCH_MP FINITE_ALGEBRA_IMP_INTEGRAL_EXTENSION) THEN
   REWRITE_TAC[integral_extension] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`r:A ring`; `t:B ring`; `j:A->B`; `mt:B->bool`]
-    INTEGRAL_EXTENSION_MAXIMAL_IDEAL) THEN
+    INTEGRAL_EXTENSION_MAXIMAL_IDEAL_OLD) THEN
   ASM_SIMP_TAC[MAXIMAL_IMP_PRIME_IDEAL] THEN DISCH_TAC THEN
   SUBGOAL_THEN `{x | x IN ring_carrier r /\ (j:A->B) x IN mt} = m` MP_TAC THENL
    [FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [local_ring]) THEN

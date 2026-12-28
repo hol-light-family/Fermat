@@ -38,6 +38,7 @@ needs "Elliptic/elliptic_base.ml";;
 
 needs "Elliptic/ecend.ml";;
 needs "Elliptic/canheight.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* This file's body runs under prioritize_real() and type_invention_error := *)
 (* true, with the caller's interface and flag saved here and restored at the *)
@@ -1678,12 +1679,12 @@ let POLY_WRONSKIAN_EQ_0 = prove
    [ASM_SIMP_TAC[PID_POLY_RING; PID_IMP_UFD]; ALL_TAC] THEN
   CONJ_TAC THEN MATCH_MP_TAC POLY_DERIV_EQ_0 THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC POLY_DIVIDES_DERIV THEN ASM_REWRITE_TAC[] THENL
-   [MATCH_MP_TAC RING_COPRIME_DIVPROD_RIGHT THEN
+   [MATCH_MP_TAC RING_COPRIME_DIVPROD_RIGHT_OLD THEN
     EXISTS_TAC `b:(1->num)->A` THEN
     ONCE_REWRITE_TAC[RING_COPRIME_SYM] THEN
     ASM_SIMP_TAC[POLY_DERIV_IN_CARRIER] THEN
     USE_THEN "w" SUBST1_TAC THEN MATCH_MP_TAC RING_DIVIDES_RMUL;
-    MATCH_MP_TAC RING_COPRIME_DIVPROD_LEFT THEN
+    MATCH_MP_TAC RING_COPRIME_DIVPROD_LEFT_OLD THEN
     EXISTS_TAC `a:(1->num)->A` THEN
     ASM_SIMP_TAC[POLY_DERIV_IN_CARRIER] THEN
     USE_THEN "w" (SUBST1_TAC o SYM) THEN MATCH_MP_TAC RING_DIVIDES_LMUL] THEN

@@ -111,6 +111,7 @@
 
 needs "FLT/ideleclass_fundamental.ml";;
 needs "FLT/zsigmondy.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Groups: images of homomorphisms, equality modulo a killed subset, and     *)
@@ -2917,7 +2918,7 @@ let IDELIC_ARTIN_MAP_PRINCIPAL_LOCAL_PRODUCT = prove
                                             (ring_of_integers k)
                                               Q)))):((A->complex)->complex)#
                             ((A->bool)->(num->A->bool)#(num->A->bool)->bool)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `ts:(A->bool)->bool` THEN

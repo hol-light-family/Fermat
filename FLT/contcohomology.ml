@@ -91,6 +91,7 @@
 needs "FLT/profinite.ml";;
 needs "Library/group_cohomology.ml";;
 needs "Library/vectorspaces.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Discrete G-modules (NSW (1.1.8), p. 7; Serre, Galois Cohomology, I.2.1,   *)
@@ -19594,7 +19595,7 @@ let GROUP_COINDUCED_TRACE = prove
             `{left_coset G g h |g| g IN group_carrier (G:K group)}`;
             `\X. (act:K->B->B) (@g. g IN X)
              ((f:K->B)(group_inv G (@g. g IN X)))`]
-           GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+           GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
           ANTS_TAC THENL
            [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
              [MATCH_MP_TAC GROUP_HOMOMORPHISM_MODULE_SMUL THEN
@@ -19652,7 +19653,7 @@ let GROUP_COINDUCED_TRACE = prove
                         ((f:K->B)(group_inv G (group_mul G (group_inv G g)
                                                   (@x. x IN X))))))` THEN
           CONJ_TAC THENL
-           [CONV_TAC SYM_CONV THEN MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE THEN
+           [CONV_TAC SYM_CONV THEN MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE_OLD THEN
             ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
              [FIRST_X_ASSUM MATCH_MP_TAC THEN SET_TAC[];
               X_GEN_TAC `X:K->bool` THEN DISCH_TAC THEN

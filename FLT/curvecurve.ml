@@ -18,6 +18,7 @@
 needs "FLT/curveprincipal.ml";;
 needs "FLT/curvelspace.ml";;
 needs "FLT/curveseparating.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The constant                                                              *)
@@ -104,14 +105,14 @@ let TRIVIAL_EXTENSION_LIFT_NEWTON = prove
     ASM_REWRITE_TAC[poly_eval] THEN MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `ring_powerseries m (p:(1->num)->A)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[IN_POLY_RING_CARRIER; RING_POLYNOMIAL_IMP_POWERSERIES];
+   [ASM_MESON_TAC[IN_POLY_RING_CARRIER_OLD; RING_POLYNOMIAL_IMP_POWERSERIES];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(lf:A->B#B) o (p:(1->num)->A) IN ring_carrier(poly_ring t (:1))`
   ASSUME_TAC THENL
-   [REWRITE_TAC[IN_POLY_RING_CARRIER; SUBSET_UNIV] THEN
+   [REWRITE_TAC[IN_POLY_RING_CARRIER_OLD; SUBSET_UNIV] THEN
     MATCH_MP_TAC RING_POLYNOMIAL_COMPOSE THEN EXISTS_TAC `m:A ring` THEN
-    ASM_SMT_TAC[IN_POLY_RING_CARRIER];
+    ASM_SMT_TAC[IN_POLY_RING_CARRIER_OLD];
     ASM_REWRITE_TAC[]] THEN
   SUBGOAL_THEN
    `(FST:B#B->B) o (lf:A->B#B) o (p:(1->num)->A) = (j:A->B) o p`
@@ -129,7 +130,7 @@ let TRIVIAL_EXTENSION_LIFT_NEWTON = prove
    [ASM_SMT_TAC[field_extension]; ALL_TAC] THEN
   SUBGOAL_THEN `ring_powerseries t ((lf:A->B#B) o (p:(1->num)->A))`
   ASSUME_TAC THENL
-   [ASM_SMT_TAC[IN_POLY_RING_CARRIER; RING_POLYNOMIAL_IMP_POWERSERIES];
+   [ASM_SMT_TAC[IN_POLY_RING_CARRIER_OLD; RING_POLYNOMIAL_IMP_POWERSERIES];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `poly_deriv t ((lf:A->B#B) o (p:(1->num)->A)) IN

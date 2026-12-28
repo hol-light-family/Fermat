@@ -46,6 +46,8 @@ needs "ANT/integral_primes.ml";;
 needs "ANT/different_exponent.ml";;
 needs "FLT/adele_basechange.ml";;
 needs "FLT/inducedinertia.ml";;
+needs "Library/hol_light_compat.ml";;
+needs "ANT/integral_primes_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Local lemmas: lying over for the fixed ring and the Galois orbit of       *)
@@ -299,7 +301,7 @@ let CODIM_INDUCED_EQ_FACTORIZATION_DISCR_MUL_ABS_NORM_OF_TAME =
       ALL_TAC] THEN
     MP_TAC(ISPECL [`ring_of_integers(subring_generated l e):B ring`;
                    `ring_of_integers l:B ring`; `I:B->B`; `v:B->bool`]
-           INTEGRAL_EXTENSION_LYING_OVER) THEN
+           INTEGRAL_EXTENSION_LYING_OVER_OLD) THEN
     REWRITE_TAC[I_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[RING_HOMOMORPHISM_RING_OF_INTEGERS] THEN CONJ_TAC THENL
      [X_GEN_TAC `y:B` THEN DISCH_TAC THEN

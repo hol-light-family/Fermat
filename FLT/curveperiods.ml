@@ -47,6 +47,7 @@ needs "FLT/curvepathintegral.ml";;
 needs "FLT/curveprincipal.ml";;
 needs "Multivariate/cauchy_lemmas.ml";;
 needs "Multivariate/metric_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The period lattice.                                                       *)
@@ -426,11 +427,11 @@ let COMPLEX_VECTOR_REAL_SPAN_FUNCTIONAL =
                    `k:num->bool`;
                    `\j:num. group_mul G ((e:real->B->B) (a j) (p j)) (e (b j) (q
                      j))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[ABELIAN_RING_ADDITIVE_GROUP; FINITE_RESTRICT; GROUP_MUL];
       DISCH_THEN SUBST1_TAC] THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; REAL_RING_SUM] THEN
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; REAL_RING_SUM] THEN
     MATCH_MP_TAC SUM_EQ THEN X_GEN_TAC `j:num` THEN DISCH_TAC THEN
     REWRITE_TAC[o_THM] THEN
     UNDISCH_TAC `group_homomorphism (G:B group,ring_additive_group real_ring)

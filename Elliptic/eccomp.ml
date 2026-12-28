@@ -25,6 +25,7 @@
 needs "Elliptic/elliptic_base.ml";;
 
 needs "Elliptic/hasse.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* This file's body runs under prioritize_real() and type_invention_error := *)
 (* true, with the caller's interface and flag saved here and restored at the *)
@@ -338,9 +339,9 @@ let RATFUNSUBST_COPRIME = prove
   SUBGOAL_THEN `ring_coprime r (a:A,d)` ASSUME_TAC THENL
    [SUBGOAL_THEN `ring_coprime r (ring_mul r e (ring_pow r c m),d:A)` MP_TAC
     THENL
-     [ASM_SIMP_TAC[RING_COPRIME_LMUL; RING_POW] THEN CONJ_TAC THENL
+     [ASM_SIMP_TAC[RING_COPRIME_LMUL_OLD; RING_POW] THEN CONJ_TAC THENL
        [ASM_MESON_TAC[RING_COPRIME_UNIT];
-        MATCH_MP_TAC RING_COPRIME_LPOW THEN ASM_REWRITE_TAC[]];
+        MATCH_MP_TAC RING_COPRIME_LPOW_OLD THEN ASM_REWRITE_TAC[]];
       ALL_TAC] THEN
     REWRITE_TAC[ring_coprime] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `g:A` THEN STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
@@ -357,7 +358,7 @@ let RATFUNSUBST_COPRIME = prove
       MATCH_MP_TAC RING_DIVIDES_SUB THEN ASM_SIMP_TAC[RING_DIVIDES_RMUL]];
     ALL_TAC] THEN
   SUBGOAL_THEN `ring_coprime r (a:A,ring_pow r d n)` MP_TAC THENL
-   [MATCH_MP_TAC RING_COPRIME_RPOW THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
+   [MATCH_MP_TAC RING_COPRIME_RPOW_OLD THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[ring_coprime] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `g:A` THEN STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
   ASM_REWRITE_TAC[] THEN
@@ -1019,7 +1020,7 @@ let RATFUN_HEIGHT_ZERO = prove
   SUBGOAL_THEN
    `ring_polynomial f (a':(1->num)->A) /\ ring_polynomial f (b':(1->num)->A)`
   STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[IN_POLY_RING_CARRIER]; ALL_TAC] THEN
+   [ASM_SMT_TAC[IN_POLY_RING_CARRIER_OLD]; ALL_TAC] THEN
   MP_TAC(ISPECL [`f:A ring`; `a':(1->num)->A`] POLY_DEG_EQ_0) THEN
   MP_TAC(ISPECL [`f:A ring`; `b':(1->num)->A`] POLY_DEG_EQ_0) THEN
   ASM_REWRITE_TAC[] THEN

@@ -138,6 +138,7 @@ needs "FLT/cbd_gps_domain.ml";;
 (* ADELIC_BOX_PARSEVAL_FINITE_LEVEL, ADELIC_BOX_FOURIER_UNIQUE_FINITE_LEVEL. *)
 type_invention_error := false;;
 needs "FLT/cbd_rs_parseval.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let cbd_rs_whittaker_saved_interface = !the_interface;;
@@ -1679,13 +1680,13 @@ let RS_STANDARD_CHARACTER_RATIONAL = prove
        ==> ~(number_field_different
               (subfield_generated (subfield_generated real_ring {}) {},
                subfield_generated real_ring {}) I SUBSET p)`,
-  REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD] THEN
+  REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_OLD] THEN
   X_GEN_TAC `p:real->bool` THEN STRIP_TAC THEN
   MP_TAC(ISPEC `subfield_generated real_ring {}`
     NUMBER_FIELD_DIFFERENT_EQ_CARRIER) THEN
   MP_TAC(ISPEC `subfield_generated real_ring {}`
     NUMBER_FIELD_DISCRIMINANT_DEGREE_1) THEN
-  REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD;
+  REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_OLD;
               PRIME_SUBFIELD_SUBFIELD_GENERATED] THEN
   SIMP_TAC[EXTENSION_DEGREE_REFL; FIELD_SUBFIELD_GENERATED;
            FIELD_REAL_RING] THEN

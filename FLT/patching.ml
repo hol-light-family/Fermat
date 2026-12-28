@@ -127,6 +127,7 @@ needs "Algebra/completelocal.ml";;
 needs "Algebra/cohenmacaulay.ml";;
 needs "Algebra/flatness.ml";;
 needs "ANT/ideal_norm.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Inverse systems of finite sets indexed by num (generic). The selection    *)
@@ -4345,7 +4346,7 @@ let PATCHING_LEVEL_PR_SUM = prove
                  `\i. SND (N:Y group#(((num->num)->L)->Y->Y))
                         ((ph:((num->num)->L)->(num->num)->L) (c i))
                         ((b:num->Y) i)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[GROUP_EPIMORPHISM_IMP_HOMOMORPHISM] THEN
     REPEAT CONJ_TAC THENL
@@ -5009,7 +5010,7 @@ let PATCHING_LEVEL_QUOTIENT_LIFTS = prove
       `{i:num | i < d}`;
       `\i. SND (M:X group#(R->X->X)) ((s:num->R) i)
          ((prl:Y->X) ((b:num->Y) i))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG_LT] THEN
       ASM_SIMP_TAC[IN_ELIM_THM];
@@ -6591,7 +6592,7 @@ let PATCHING_LEVEL_OF_LEVEL_DATA_GEN = prove
       `\i. SND (Mn:Y group#(S->Y->Y))
              ((io:((num->num)->L)->S) ((c:num->(num->num)->L) i))
              ((b:num->Y) i)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
        [MP_TAC(ISPECL [`S:S ring`; `FST(Mn:Y group#(S->Y->Y))`;
@@ -10355,7 +10356,7 @@ let PATCHING_LEVEL_FREE_AND_KER_EQ_SPAN = prove
                    `FST(M:X group#(R->X->X))`; `pr:Y->X`; `E:Y->bool`;
                    `\x. SND(N:Y group#(((num->num)->L)->Y->Y))
                            ((c:Y->(num->num)->L) x) x`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
        [MP_TAC(ISPECL [`powser_ring (l:L ring) {i:num | i < r}`;

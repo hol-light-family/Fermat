@@ -14,6 +14,7 @@
 needs "FLT/heckediacomm.ml";;
 needs "FLT/heckeinst.ml";;
 needs "FLT/twdiamond.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The operator family (COHCARRIER_OP_FAMILY_COMM): for M nonzero any two    *)
@@ -132,7 +133,7 @@ let COHCARRIER_HECKE_T_COMP_COEFF = prove
            ((c:(int^2^2->bool)->int^2^2) X)))` THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC GROUP_SUM_EQ THEN ASM_SIMP_TAC[o_THM];
-      CONV_TAC SYM_CONV THEN MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE THEN
+      CONV_TAC SYM_CONV THEN MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE_OLD THEN
       ASM_SIMP_TAC[FINITE_RESTRICT]];
     ALL_TAC] THEN
   REWRITE_TAC[cohcarrier_hecke_t; FUN_EQ_THM; RESTRICTION; o_THM] THEN

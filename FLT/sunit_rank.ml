@@ -82,6 +82,7 @@ needs "ANT/unit_theorem.ml";;
 needs "ANT/product_formula.ml";;
 needs "ANT/classgroup_group.ml";;
 needs "ANT/nf_decomposition.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The free part of a finitely generated abelian group.                      *)
@@ -873,7 +874,7 @@ let NUMBER_FIELD_S_UNITS_INDEPENDENT = prove
                    `\x:A. dedekind_valuation (ring_of_integers k,k) I P x`;
                    `t0 UNION IMAGE (w:(A->bool)->A) S'`;
                    `\u:A. group_zpow (s_unit_group k S) u (n u)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[ABELIAN_S_UNIT_GROUP; ABELIAN_INTEGER_GROUP] THEN
       CONJ_TAC THENL
@@ -931,7 +932,7 @@ let NUMBER_FIELD_S_UNITS_INDEPENDENT = prove
                    `s_unit_group k S:A group`; `\x:A. x`; `t0:A->bool`;
                    `\u:A. group_zpow (unit_group(ring_of_integers k)) u
                                      (n u)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[ABELIAN_UNIT_GROUP; ABELIAN_S_UNIT_GROUP] THEN
       CONJ_TAC THENL

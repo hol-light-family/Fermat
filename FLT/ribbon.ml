@@ -31,6 +31,7 @@
 needs "Library/modules.ml";;
 needs "Library/pidmodules.ml";;
 needs "Library/isum.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Generic lemmas: the free Z-module on a set and sums.                      *)
@@ -548,7 +549,7 @@ let FINITE_CHARACTER_COMPONENT_GROUP = prove
                           FORALL_IN_IMAGE] THEN
           ASM_MESON_TAC[]];
         ASM_SIMP_TAC[o_THM] THEN DISCH_THEN SUBST1_TAC THEN
-        ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_DELETE;
+        ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_DELETE;
                      INTEGER_RING_SUM; INTEGER_RING] THEN
         MATCH_MP_TAC ISUM_EQ THEN SIMP_TAC[RESTRICTION; o_THM]];
       ALL_TAC] THEN

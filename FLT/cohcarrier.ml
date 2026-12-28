@@ -19,6 +19,7 @@
 
 needs "FLT/cohlevel.ml";;
 needs "Library/group_cohomology.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The carrier. cohcarrier_h1 M H (A,e): the homomorphisms from Gamma_H(M)   *)
@@ -596,7 +597,7 @@ let GROUP_SUM_ABELIAN_HOM_EQ = prove
    [MATCH_MP_TAC GROUP_SUM_EQ THEN ASM_SIMP_TAC[];
     CONV_TAC SYM_CONV THEN
     MP_TAC(ISPECL [`V:B group`; `V:B group`; `h:B->B`; `k:K->bool`;
-                   `v:K->B`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                   `v:K->B`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[FINITE_RESTRICT]]);;
 

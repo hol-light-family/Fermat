@@ -23,6 +23,7 @@ needs "ANT/complex_embeddings.ml";;
 needs "Library/representations.ml";;
 needs "Algebra/artinian.ml";;
 needs "ANT/integral_primes.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ========================================================================= *)
 (* Generic lemmas.                                                         *)
@@ -376,7 +377,7 @@ let INTEGRAL_ELEMENT_FINITELY_GENERATED_INTEGER_MODULE = prove
     ASM_REWRITE_TAC[RING_ADDITIVE_GROUP] THEN
     DISCH_THEN(MP_TAC o SPEC `y:A` o GEN_REWRITE_RULE I [EXTENSION]) THEN
     ASM_REWRITE_TAC[IN_IMAGE; CARRIER_FREE_MODULE; IN_ELIM_THM] THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN MESON_TAC[];
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN MESON_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC(INST_TYPE [`:B`,`:K`] INTEGRAL_ELEMENT_FINITE_MODULE) THEN
   MAP_EVERY EXISTS_TAC [`s:A->bool`; `\i:A. i`] THEN

@@ -96,6 +96,7 @@ needs "ANT/valuation_ring.ml";;
 needs "ANT/ideal_arith.ml";;
 needs "Algebra/integral.ml";;
 needs "Algebra/completion.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Basic facts; contraction, lying over and the existence of extensions.     *)
@@ -625,7 +626,7 @@ let VALUATION_SUBRING_INTEGRAL_EXTENSIONS = prove
     REWRITE_TAC[] THEN
     SUBGOAL_THEN `(h:A->B) = I o h` SUBST1_TAC THENL
      [REWRITE_TAC[I_O_ID]; ALL_TAC] THEN
-    MATCH_MP_TAC INTEGRAL_ELEMENT_TRANS THEN
+    MATCH_MP_TAC INTEGRAL_ELEMENT_TRANS_OLD THEN
     EXISTS_TAC `subring_generated l (a:B->bool)` THEN
     ASM_REWRITE_TAC[] THEN
     ASM_SIMP_TAC[CARRIER_SUBRING_GENERATED_SUBRING] THEN

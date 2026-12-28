@@ -56,6 +56,7 @@ type_invention_error := false;;
 needs "FLT/galrepfrob.ml";;
 type_invention_error := false;;
 needs "FLT/iatwcoinvdirect.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := iatwfreedirect_saved_tie;;
 
 let iatwfreedirect_saved_interface = !the_interface;;
@@ -378,7 +379,7 @@ let MODULE_DOUBLE_FAMILY_BASIS_TRANSPORT =
                    `IMAGE (\z:J#C. (s0:C->X) (SND z),(bb:J->M) (FST z))
                           (Ix CROSS D)`;
                    `\z:X#M. (act:A->X->M->M) (c z) (FST z) (SND z)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [MATCH_MP_TAC FINITE_RESTRICT THEN
@@ -795,7 +796,7 @@ let MODULE_LOCALEQUIV_GROUP_SUM = prove
                  `FST(module_localization r s (M:B group#(A->B->B)))`;
                  `\x. module_localequiv r s (M:B group#(A->B->B)) (x,d)`;
                  `k:I->bool`; `y:I->B`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[MODULE_LOCALEQUIV_GROUP_HOMOMORPHISM; FINITE_RESTRICT] THEN
   REWRITE_TAC[o_DEF] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN REFL_TAC);;
 

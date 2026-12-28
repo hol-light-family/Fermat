@@ -36,6 +36,7 @@ type_invention_error := false;;
 needs "FLT/modcurve_ffbar.ml";;
 type_invention_error := false;;
 needs "FLT/mg_jzero_descent_geo.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let mg_jzero_descent_saved_interface = !the_interface;;
 prioritize_int();; prioritize_real();; prioritize_complex();;
@@ -318,7 +319,7 @@ let CJ1_KILL = mg_jzero_descent_prove
     MP_TAC(ISPECL
      [`jone (k:B ring) h N`; `jzero (k:B ring) h N`; `n:mgjd_cl->mgjd_cl`;
       `us:num->bool`; `\d. diamond_one_bar (k:B ring) h N d (y:mgjd_cl)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
     REWRITE_TAC[o_DEF] THEN
     TRANS_TAC EQ_TRANS
@@ -358,7 +359,7 @@ let CJ1_KILL = mg_jzero_descent_prove
      [`jone (k:B ring) h N`; `jone (k:B ring) h N`;
       `hecke_module_one_bar (k:B ring) h N P`;
       `ds:num->bool`; `\d. diamond_one_bar (k:B ring) h N d (w:mgjd_cl)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN ANTS_TAC THENL
      [MATCH_MP_TAC GROUP_HOMOMORPHISM_MODULE_SMUL THEN
       EXISTS_TAC `hecke_alg_one` THEN ASM_REWRITE_TAC[];

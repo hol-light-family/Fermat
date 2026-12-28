@@ -65,9 +65,9 @@ let FGC_HOM_COMPOSE = prove
  (`!R1 R2 (h:A->B) (f:(1->num)->A) (g:(V->num)->A).
         ring_homomorphism(R1,R2) h /\ ring_powerseries R1 f /\
         g IN ring_carrier(powser_ring R1 (:V))
-        ==> h o powser_compose R1 f g = powser_compose R2 (h o f) (h o g)`,
+        ==> h o powser_comp R1 f g = powser_comp R2 (h o f) (h o g)`,
   REPEAT STRIP_TAC THEN
-  REWRITE_TAC[FUN_EQ_THM; o_THM; powser_compose] THEN
+  REWRITE_TAC[FUN_EQ_THM; o_THM; powser_comp] THEN
   X_GEN_TAC `m:V->num` THEN
   W(MP_TAC o PART_MATCH (lhand o rand)
     (MATCH_MP RING_HOMOMORPHISM_SUM
@@ -153,8 +153,8 @@ let FGC_COMPOSE_VAR_HOM = prove
  (`!R1 R2 (h:A->B) a b c (v:V).
         ring_homomorphism(R1,R2) h /\
         a IN ring_carrier R1 /\ b IN ring_carrier R1 /\ c IN ring_carrier R1
-        ==> h o powser_compose R1 (ec_wser R1 a b c) (poly_var R1 v) =
-            powser_compose R2 (ec_wser R2 (h a) (h b) (h c)) (poly_var R2 v)`,
+        ==> h o powser_comp R1 (ec_wser R1 a b c) (poly_var R1 v) =
+            powser_comp R2 (ec_wser R2 (h a) (h b) (h c)) (poly_var R2 v)`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`R1:A ring`; `R2:B ring`; `h:A->B`;
                  `ec_wser (R1:A ring) a b c`; `poly_var (R1:A ring) (v:V)`]

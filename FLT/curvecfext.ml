@@ -32,6 +32,7 @@ needs "FLT/curvecurve.ml";;
 needs "FLT/curvekahler.ml";;
 needs "FLT/curvegenus.ml";;
 needs "FLT/curvebcplaces.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Powers of a transcendental element. The local lets: core, a vanishing     *)
@@ -139,7 +140,7 @@ let TRANSCENDENTAL_OVER_POWERS_INDEPENDENT =
    [ASM_SIMP_TAC[SUBSET; FORALL_IN_IMAGE; IN_UNIV; RING_POW]; ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`t:B->bool`; `c:B->A`] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
   REWRITE_TAC[SUBSET_IMAGE; SUBSET_UNIV] THEN
   DISCH_THEN(X_CHOOSE_THEN `i:num->bool` SUBST_ALL_TAC) THEN

@@ -37,6 +37,7 @@
 needs "Library/vectorspaces.ml";;
 needs "Library/tensor.ml";;
 needs "FLT/contcohomology.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Cochains. If b2 (u m) d = b1 m (u' d), then the cup cochain of u o a with *)
@@ -5013,7 +5014,7 @@ let GROUP_CONTINUOUS_COINDUCED_TRACE_CUP_PRODUCT = prove
                    `{left_coset G g (h:K->bool) |g| g IN group_carrier G}`;
                    `\X. (act2:K->C->C) (@g:K. g IN X)
                           ((f:K->C)(group_inv G (@g. g IN X)))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[] THEN CONJ_TAC THENL
        [MATCH_MP_TAC FINITE_SUBSET THEN
@@ -5202,7 +5203,7 @@ let GROUP_CONTINUOUS_COINDUCED_TRACE_CUP_PRODUCT_LEFT = prove
                    `{left_coset G g (h:K->bool) |g| g IN group_carrier G}`;
                    `\X. (act1:K->B->B) (@g:K. g IN X)
                           ((f:K->B)(group_inv G (@g. g IN X)))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[] THEN CONJ_TAC THENL
        [MATCH_MP_TAC FINITE_SUBSET THEN

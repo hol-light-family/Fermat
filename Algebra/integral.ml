@@ -18,6 +18,7 @@ needs "Library/vectorspaces.ml";;
 needs "ANT/integral.ml";;
 needs "Algebra/algebras.ml";;
 needs "Algebra/primes.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Integral elements, from ANT/integral.ml: integral_element (r,s) h x       *)
@@ -43,7 +44,7 @@ let INTEGRAL_ELEMENT_ALT = prove
     RULE_ASSUM_TAC(REWRITE_RULE[monic]) THEN ASM_REWRITE_TAC[] THEN
     CONJ_TAC THENL
      [GEN_TAC THEN MATCH_MP_TAC COEFF_IN_CARRIER_ALT THEN
-      ASM_MESON_TAC[IN_POLY_RING_CARRIER];
+      ASM_MESON_TAC[IN_POLY_RING_CARRIER_OLD];
       MP_TAC(ISPECL [`r:A ring`; `s:B ring`; `h:A->B`; `(\v:1. x):1->B`;
                      `p:(1->num)->A`] POLY_EXTEND_UNIVARIATE) THEN
       ASM_REWRITE_TAC[] THEN DISCH_THEN(ACCEPT_TAC o SYM)];
@@ -228,7 +229,7 @@ let INTEGRAL_EXTENSION_TRANS = prove
         ==> integral_extension (r,t) (g o h)`,
   REWRITE_TAC[integral_extension] THEN REPEAT STRIP_TAC THENL
    [ASM_MESON_TAC[RING_HOMOMORPHISM_COMPOSE];
-    MATCH_MP_TAC INTEGRAL_ELEMENT_TRANS THEN EXISTS_TAC `s:B ring` THEN
+    MATCH_MP_TAC INTEGRAL_ELEMENT_TRANS_OLD THEN EXISTS_TAC `s:B ring` THEN
     ASM_SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -4044,7 +4045,7 @@ let ALGEBRA_FUNCTIONAL_PAIRING_PERFECT = prove
     MP_TAC(ISPECL [`l:L ring`; `algebra_module (l,t) (ht:L->T)`; `s:T->bool`;
                    `x:T`] MODULE_BASIS_COORDINATES) THEN
     ASM_SIMP_TAC[MODULE_ALGEBRA_MODULE; ALGEBRA_MODULE; RING_ADDITIVE_GROUP;
-                 GROUP_SUM_RING_ADDITIVE_GROUP];
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!f. module_homomorphism l (algebra_module (l,t) (ht:L->T),ring_module l) f
@@ -4403,7 +4404,7 @@ let ALGEBRA_FUNCTIONAL_PAIRING_DET_NOT_IN_MAXIMAL = prove
     MP_TAC(ISPECL [`l:L ring`; `algebra_module (l,t) (ht:L->T)`; `s:T->bool`;
                    `x:T`] MODULE_BASIS_COORDINATES) THEN
     ASM_SIMP_TAC[MODULE_ALGEBRA_MODULE; ALGEBRA_MODULE; RING_ADDITIVE_GROUP;
-                 GROUP_SUM_RING_ADDITIVE_GROUP];
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!f. module_homomorphism l (algebra_module (l,t) (ht:L->T),ring_module l) f

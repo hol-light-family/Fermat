@@ -191,6 +191,7 @@ prioritize_complex();;
 type_invention_error := false;;
 (* ia_modular_level *)
 needs "FLT/iaavoid.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_t1_saved_interface = !the_interface;;
@@ -1147,7 +1148,7 @@ let MLT1_HECKEV0 = prove
    (K ALL_TAC) THEN
   ASM_REWRITE_TAC[cohom1_heckeT; cohom1_hecke; RESTRICTION; ring_module; FST]
     THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   TRANS_TAC EQ_TRANS
    `ring_sum O (hecke_matrices l) (\L. ring_sum O (gamma0gens M)
       (\j. ring_mul O (ring_of_int O (e (hcoc M l m L) j)) ((w:mat2->R) j)))`

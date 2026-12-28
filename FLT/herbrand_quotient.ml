@@ -63,6 +63,7 @@ needs "Library/iter.ml";;
 needs "Library/binomial.ml";;
 needs "Library/binomial_lemmas.ml";;
 needs "Library/grouptheory_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Indices of subgroups of abelian groups.                                   *)
@@ -571,7 +572,7 @@ let GROUP_ITER_SUM_IMAGE = prove
             group_sum G {j | j < m} (\j. ITER j s (s x))`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`G:A group`; `G:A group`; `s:A->A`; `{j:num | j < m}`;
-                 `\j. ITER j (s:A->A) x`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `\j. ITER j (s:A->A) x`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG_LT;
                  GROUP_HOMOMORPHISM_ITER_IN];
@@ -674,7 +675,7 @@ let GROUP_ITER_NORM_TELESCOPE = prove
   MP_TAC(ISPECL [`G:A group`; `G:A group`; `\y:A. group_div G y (s y)`;
                  `{m:num | m < n}`;
                  `\m. group_sum G {j | j < m} (\j. ITER j (s:A->A) x)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG_LT; GROUP_SUM];
     REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC] THEN
@@ -745,7 +746,7 @@ let GROUP_ITER_DIV_BINOMIAL = prove
   ASSUME_TAC THENL
    [EXPAND_TAC "A" THEN
     MP_TAC(ISPECL [`G:A group`; `G:A group`; `s:A->A`; `{j:num | j < SUC m}`;
-                   `a:num->A`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                   `a:num->A`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG_LT];
       DISCH_THEN SUBST1_TAC] THEN

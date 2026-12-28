@@ -21,6 +21,8 @@ needs "ANT/prime_split.ml";;
 needs "FLT/inducedinertia.ml";;
 needs "FLT/localfield_units.ml";;
 needs "FLT/artinabelian.ml";;
+needs "Library/hol_light_compat.ml";;
+needs "ANT/integral_primes_compat.ml";;
 type_invention_error := true;;
 
 let NUMBER_FIELD_FROBENIUS_ELEMENT_PROPERTY = prove
@@ -583,7 +585,7 @@ let INV_CARD_INERTIA_MUL_SUM_INDUCED_FROB_POW_MUL_EQ_FINSUM =
         ALL_TAC] THEN
       MP_TAC(ISPECL [`ring_of_integers(subring_generated l e):B ring`;
                      `ring_of_integers l:B ring`; `I:B->B`; `v:B->bool`]
-             INTEGRAL_EXTENSION_LYING_OVER) THEN
+             INTEGRAL_EXTENSION_LYING_OVER_OLD) THEN
       REWRITE_TAC[I_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
       ASM_SIMP_TAC[RING_HOMOMORPHISM_RING_OF_INTEGERS] THEN CONJ_TAC THENL
        [X_GEN_TAC `y:B` THEN DISCH_TAC THEN

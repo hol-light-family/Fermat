@@ -27,6 +27,7 @@
 needs "Library/ringtheory.ml";;
 needs "Library/fieldtheory.ml";;
 needs "Multivariate/realanalysis.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* G o R divides c G^(p+1) with R monic of degree p: G has one root b0 and R *)
 (* = (X - b0)^p + b0.                                                        *)
@@ -100,7 +101,7 @@ let STARBANK_COUNT =
                  (poly_const k b)`,
     REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `ring_polynomial k (R:(1->num)->A)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_POLY_RING_CARRIER]; ALL_TAC] THEN
+     [ASM_MESON_TAC[IN_POLY_RING_CARRIER_OLD]; ALL_TAC] THEN
     SUBGOAL_THEN `field(k:A ring) /\ ~trivial_ring k` STRIP_ASSUME_TAC THENL
      [ASM_MESON_TAC[ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD;
         FIELD_IMP_NONTRIVIAL_RING]; ALL_TAC] THEN
@@ -122,7 +123,7 @@ let STARBANK_COUNT =
        `ring_polynomial k (ring_product (poly_ring k (:1)) (1..p)
           (\i. poly_sub k (poly_var k one) (poly_const k ((r:num->A) i))))`
        (fun th -> ASM_SIMP_TAC[th; POLY_MUL_0; POLY_DEG_0]) THEN
-      MESON_TAC[IN_POLY_RING_CARRIER; RING_PRODUCT];
+      MESON_TAC[IN_POLY_RING_CARRIER_OLD; RING_PRODUCT];
       ALL_TAC] THEN
     SUBGOAL_THEN `!i. 1 <= i /\ i <= p ==> (r:num->A) i = a` ASSUME_TAC THENL
      [REPEAT STRIP_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[] THEN
@@ -145,7 +146,7 @@ let STARBANK_COUNT =
       CONJ_TAC THENL
        [MATCH_MP_TAC RING_PRODUCT_EQ THEN ASM_SIMP_TAC[IN_NUMSEG]; ALL_TAC] THEN
       ASM_SIMP_TAC[RING_PRODUCT_CONST; FINITE_NUMSEG; CARD_NUMSEG_1;
-        IN_POLY_RING_CARRIER; SUBSET_UNIV; RING_POLYNOMIAL_X_MINUS_A;
+        IN_POLY_RING_CARRIER_OLD; SUBSET_UNIV; RING_POLYNOMIAL_X_MINUS_A;
         CONJUNCT2 POLY_RING_CLAUSES];
       ALL_TAC] THEN
     DISCH_TAC THEN
@@ -191,7 +192,7 @@ let STARBANK_COUNT =
       RING_EQ_SUB_RADD) THEN
     REWRITE_TAC[CONJUNCT2 POLY_RING_CLAUSES] THEN
     ANTS_TAC THENL
-     [ASM_SIMP_TAC[POLY_CONST; IN_POLY_RING_CARRIER; SUBSET_UNIV;
+     [ASM_SIMP_TAC[POLY_CONST; IN_POLY_RING_CARRIER_OLD; SUBSET_UNIV;
         RING_POLYNOMIAL_CONST];
       MESON_TAC[]]) in
   let sbk_sub_coeff = prove
@@ -228,7 +229,7 @@ let STARBANK_COUNT =
     REPEAT GEN_TAC THEN STRIP_TAC THEN
     SUBGOAL_THEN `field(k:A ring) /\ ring_polynomial k (R:(1->num)->A)`
     STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD; IN_POLY_RING_CARRIER];
+     [ASM_MESON_TAC[ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD; IN_POLY_RING_CARRIER_OLD];
       ALL_TAC] THEN
     ABBREV_TAC `S = {x | x IN ring_carrier k /\
                          poly_eval k (G:(1->num)->A) x = ring_0 k}` THEN

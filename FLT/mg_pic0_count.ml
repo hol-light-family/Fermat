@@ -60,6 +60,7 @@ prioritize_int();;
 prioritize_real();;
 prioritize_num();;
 needs "FLT/curvefiniteformdiv.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let mg_pic0_count_saved_interface = !the_interface;;
@@ -575,7 +576,7 @@ let ABELIAN_GROUP_TORSIONBY_FINITE_FROM_FIXED_PRIMARY =
     DISCH_THEN SUBST1_TAC THEN
     MP_TAC(ISPECL [`G:A group`; `G:A group`; `sg:A->A`; `0..n`;
       `\i. group_pow G (ITER i (\z. group_div G (sg z) z) (y:A))
-                       (binom(n,i))`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                       (binom(n,i))`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG; GROUP_POW] THEN
     DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[o_DEF] THEN BETA_TAC THEN
     SUBGOAL_THEN

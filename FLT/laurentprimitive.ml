@@ -218,6 +218,7 @@ needs "FLT/modcurve_eqfull.ml";;
 needs "FLT/jzerohecke.ml";;
 needs "FLT/modcurve_charpred.ml";;
 needs "FLT/qexpresfield_int.ml";;
+needs "Library/hol_light_compat.ml";;
 let laurentprimitive_saved_interface = !the_interface;;
 type_invention_error := true;;
 
@@ -508,7 +509,7 @@ let LAURENT_SUBRING_GENERATED_COEFFS_FINITE_SPAN = prove
      [ASM_REWRITE_TAC[] THEN CONJ_TAC THEN X_GEN_TAC `j:int` THEN
       DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_INT_ARITH_TAC;
       DISCH_THEN SUBST1_TAC] THEN
-    SIMP_TAC[GSYM GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_INT_SEG] THEN
+    SIMP_TAC[GSYM GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_INT_SEG] THEN
     EXPAND_TAC "sg" THEN MATCH_MP_TAC IN_SUBGROUP_SUM THEN
     REWRITE_TAC[SUBGROUP_SUBGROUP_GENERATED] THEN
     X_GEN_TAC `j:int` THEN DISCH_THEN(K ALL_TAC) THEN

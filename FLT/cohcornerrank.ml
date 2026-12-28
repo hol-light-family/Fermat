@@ -12,6 +12,7 @@ needs "FLT/cohcornerbasis.ml";;
 needs "FLT/twdiamond.ml";;
 needs "FLT/cohh1free.ml";;
 needs "FLT/heckedata.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Coinvariants of a finite p-group acting on a finitely generated torsion-  *)
@@ -689,7 +690,7 @@ let QH_MODULE_MOD_IDEAL_GROUP_SUM = prove
       (group_carrier P))`;
     `right_coset P (module_ideal_product (r:A ring) (P,(e:A->B->B)) j
       (group_carrier P))`;
-    `s:B->bool`; `\x:B. (e:A->B->B) (d x) x`] GROUP_SUM_HOMOMORPHIC_IMAGE)
+    `s:B->bool`; `\x:B. (e:A->B->B) (d x) x`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)
         THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[GROUP_HOMOMORPHISM_RIGHT_COSET; ABELIAN_QUOTIENT_GROUP;
@@ -1254,7 +1255,7 @@ let GROUP_MODULE_DIMENSION_COINVARIANTS_PGROUP =
                    `\z:K#B. (e:A->C->C) ((f:K#B->A) z)
                        ((act:K->C->C) (group_inv (G:K group) (FST z))
                         ((l:B->C) (SND z)))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_CROSS; o_DEF] THEN
     DISCH_THEN SUBST1_TAC) THEN
     (SUBGOAL_THEN
@@ -1354,7 +1355,7 @@ let GROUP_MODULE_DIMENSION_COINVARIANTS_PGROUP =
       MP_TAC(ISPECL [`V:C group`; `V:C group`;
                      `(act:K->C->C) (group_inv G g)`; `b:B->bool`;
                      `\i:B. (e:A->C->C) ((c:B->A) i) ((l:B->C) i)`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ASM_SIMP_TAC[GROUP_INV; o_DEF; FINITE_RESTRICT] THEN
       ANTS_TAC THENL [ASM_SMT_TAC[MODULE_SMUL]; DISCH_THEN SUBST1_TAC] THEN
       MATCH_MP_TAC GROUP_SUM_EQ THEN ASM_SIMP_TAC[GROUP_INV];
@@ -1763,7 +1764,7 @@ let GROUP_MODULE_DIMENSION_COINVARIANTS_PGROUP =
     MP_TAC(ISPECL [`V:C group`; `quotient_group V (n:C->bool)`;
                    `right_coset V (n:C->bool)`; `b:(C->bool)->bool`;
                    `\i. (e:A->C->C) ((c:(C->bool)->A) i) ((l:(C->bool)->C) i)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[ABELIAN_QUOTIENT_GROUP; GROUP_HOMOMORPHISM_RIGHT_COSET;
                  FINITE_RESTRICT] THEN
     ANTS_TAC THENL
@@ -1895,7 +1896,7 @@ let GROUP_MODULE_DIMENSION_COINVARIANTS_PGROUP =
       `right_coset P (module_ideal_product (r:A ring) (P,(e:A->B->B)) j
         (group_carrier P))`;
       `group_carrier (G:K group)`; `\g:K. (act:K->B->B) g x`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[GROUP_HOMOMORPHISM_RIGHT_COSET; ABELIAN_QUOTIENT_GROUP;
         FINITE_RESTRICT];
@@ -3776,7 +3777,7 @@ let QH_DVR_SPANNING_RELATION_DIVISIBLE = prove
       `right_coset (P:B group) (module_ideal_product (l:A ring)
          (P,e:A->B->B) (ideal_generated l {w:A}) (group_carrier P))`;
       `ix:C->bool`; `\i. (e:A->B->B) ((c:C->A) i) ((f:C->B) i)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[GROUP_HOMOMORPHISM_RIGHT_COSET; ABELIAN_QUOTIENT_GROUP;
                  FINITE_RESTRICT] THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN
@@ -3831,7 +3832,7 @@ let QH_DVR_SPANNING_RELATION_DIVISIBLE = prove
   ASM_SIMP_TAC[GROUP_SUM; GROUP_ID; MODULE_SMUL_ID] THEN
   MP_TAC(ISPECL [`P:B group`; `P:B group`; `(e:A->B->B) w`;
       `ix:C->bool`; `\i. (e:A->B->B) ((d:C->A) i) ((f:C->B) i)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN
   DISCH_THEN SUBST1_TAC THEN
   REWRITE_TAC[MATCH_MP (MATCH_MP MODULE_SMUL_ID
@@ -4488,7 +4489,7 @@ let QH_COHCARRIER_H1_GROUP_SUM_APPLY = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`FST(cohcarrier_h1 M H (V:B group,e:R->B->B))`; `V:B group`;
     `\f:int^2^2->B. f z`; `k:K->bool`; `a:K->int^2^2->B`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN
   SUBGOAL_THEN `module (r:R ring) (cohcarrier_h1 M H (V:B group,e:R->B->B))`

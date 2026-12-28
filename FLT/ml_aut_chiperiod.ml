@@ -98,6 +98,7 @@ prioritize_complex();;
 prioritize_int();;
 type_invention_error := false;;
 needs "FLT/cohperiodmap.ml";;
+needs "Library/hol_light_compat.ml";;
 prioritize_int();;
 prioritize_num();;
 prioritize_real();;
@@ -1740,7 +1741,7 @@ let MLCHP_HECKE_T_PERIOD_APPLY = prove
     ALL_TAC] THEN
   ASM_SIMP_TAC[COHCARRIER_HECKE_T_APPLY] THEN
   REWRITE_TAC[ring_module; FST; GSYM modular_group] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; COMPLEX_RING_SUM] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; COMPLEX_RING_SUM] THEN
   MATCH_MP_TAC VSUM_EQ THEN X_GEN_TAC `c:int^2^2->bool` THEN DISCH_TAC THEN
   REWRITE_TAC[] THEN
   MP_TAC(SPECL

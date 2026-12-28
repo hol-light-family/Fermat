@@ -69,6 +69,7 @@
 let ml_aut_mult_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/ml_aut_esbasis.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_mult_saved_interface = !the_interface;;
@@ -587,7 +588,7 @@ let MLMU_GROUP_SUM_APPLY = prove
   MP_TAC(ISPECL
    [`gf:(P->R)group`; `ring_additive_group (k:R ring)`;
     `\x:P->R. x (p:P)`; `s:N->bool`; `f:N->P->R`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_REWRITE_TAC[ABELIAN_RING_ADDITIVE_GROUP; o_DEF] THEN
   ANTS_TAC THENL
    [CONJ_TAC THENL
@@ -596,7 +597,7 @@ let MLMU_GROUP_SUM_APPLY = prove
       ASM_SIMP_TAC[RESTRICTION];
       ASM_SIMP_TAC[FINITE_RESTRICT]];
     DISCH_THEN SUBST1_TAC THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP]]);;
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD]]);;
 
 (* ========================================================================= *)
 (* 1. COORDINATES. The parabolic homs of a subgroup G of SL2(Z) into a ring  *)
@@ -998,7 +999,7 @@ let MLMU_HECKE_T_COMB = prove
             (cohcarrier_gamma_h M H INTER cohcarrier_gamma0_upper t) |y|
            y IN cohcarrier_gamma_h M H}` THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (ASSUME_TAC o SPEC `h:int^2^2`)) THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   TRANS_TAC EQ_TRANS
    `ring_sum fl cst
      (\co. ring_sum fl s

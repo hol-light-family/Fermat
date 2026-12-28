@@ -122,6 +122,7 @@ let endomorphism_algebras_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "Library/representations.ml";;
 needs "Library/iter_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := endomorphism_algebras_saved_tie;;
 
 let endomorphism_algebras_saved_interface = !the_interface;;
@@ -2431,7 +2432,7 @@ let MODULE_ENDOMORPHISM_GROUP_SUM = prove
         ==> f(group_sum vs t y) = group_sum vs t (\i. f(y i))`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`vs:B group`; `vs:B group`; `f:B->B`; `t:K->bool`;
-                 `y:K->B`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `y:K->B`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN
   ASM_MESON_TAC[MODULE_IMP_ABELIAN_GROUP;

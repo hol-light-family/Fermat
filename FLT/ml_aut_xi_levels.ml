@@ -45,6 +45,7 @@ type_invention_error := false;;
 needs "FLT/ml_aut_xi.ml";;
 type_invention_error := false;;
 needs "FLT/ml_aut_shapiro_sums.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_xi_levels_saved_interface = !the_interface;;
@@ -577,7 +578,7 @@ let MLXL_J_DEG_COMBINATION = prove
    (MESON[RESTRICTION]
      `x IN s ==> !f:int^2^2->A. RESTRICTION s f x = f x`)
    (ASSUME `(g:int^2^2) IN cohcarrier_gamma_h M H`)] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   MATCH_MP_TAC MLXL_RING_SUM_COMBINATION THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `X:int^2^2->bool` THEN DISCH_TAC THEN
   USE_THEN "cu" (fun th ->

@@ -15,6 +15,7 @@
 
 needs "FLT/curveabelthm.ml";;
 needs "FLT/curvetatepair.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The rational Tate module as a module over the p-adic numbers.             *)
@@ -602,7 +603,7 @@ let RATIONAL_TATE_MODULE_GROUP_SUM_COMPONENT = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`FST(rational_tate_module (g:A group) p)`; `g:A group`;
                  `\y:num->A. y n`; `k:K->bool`; `f:K->num->A`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
   ASM_SIMP_TAC[RATIONAL_TATE_MODULE_ABELIAN; FINITE_RESTRICT] THEN
   REWRITE_TAC[GROUP_HOMOMORPHISM; RATIONAL_TATE_MODULE_MUL_ID; SUBSET;

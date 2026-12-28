@@ -14,6 +14,7 @@ needs "Library/tensor.ml";;
 needs "Library/vectorspaces.ml";;
 needs "Library/pidmodules.ml";;
 needs "Algebra/algebras.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Sums of pure tensors with independent right factors. The local lets:      *)
@@ -245,7 +246,7 @@ let MODULE_TENSOR_SUM_INDEPENDENT_EQ_0 =
   W(MP_TAC o PART_MATCH (lhand o rand)
     (ISPECL [`FST(tensor_module r ((G:B group,e:A->B->B),
                                    (H:C group,f:A->C->C)))`;
-             `G:B group`] GROUP_SUM_HOMOMORPHIC_IMAGE) o
+             `G:B group`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) o
      lhand o lhand o snd) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
@@ -301,7 +302,7 @@ let TENSOR_RING_SUM_INDEPENDENT_EQ_0 = prove
                  `y:K->C`] MODULE_TENSOR_SUM_INDEPENDENT_EQ_0) THEN
   ASM_SIMP_TAC[MODULE_ALGEBRA_MODULE; ALGEBRA_MODULE; RING_ADDITIVE_GROUP;
                GSYM RING_ADDITIVE_GROUP_TENSOR_RING;
-               GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+               GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   DISCH_THEN MATCH_MP_TAC THEN FIRST_ASSUM ACCEPT_TAC);;
 
 (* ------------------------------------------------------------------------- *)

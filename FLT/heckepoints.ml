@@ -20,6 +20,7 @@
 
 needs "FLT/heckereduced.ml";;
 needs "FLT/dvrpoints.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Free bases as module bases (FREE_BASIS_IMP_MODULE_BASIS; generic, the     *)
@@ -95,7 +96,7 @@ let FREE_BASIS_IMP_MODULE_BASIS = prove
       UNDISCH_TAC
        `group_sum (ring_additive_group s) t
           (\x. ring_mul s ((h:A->B) ((c:B->A) x)) x) = ring_0 s` THEN
-      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
       DISCH_THEN(SUBST1_TAC o SYM) THEN MATCH_MP_TAC RING_SUM_EQ THEN
       ASM_SIMP_TAC[o_THM];
       ALL_TAC] THEN

@@ -20,6 +20,7 @@
 needs "Algebra/completion.ml";;
 needs "Algebra/regular.ml";;
 needs "Algebra/artinian.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Complete Noetherian local rings: the complete form of Nakayama's lemma,   *)
@@ -3555,7 +3556,7 @@ let ADICALLY_COMPLETE_FINITE_ALGEBRA = prove
       `\a x. ring_mul (s:B ring) ((h:A->B) a) x`; `j:A->bool`;
       `gs:B->bool`; `n:num`; `ring_sub s ((u:num->B) (SUC n)) (u n)`]
       MODULE_IDEAL_POW_SPAN_REPRESENTATION) THEN
-    ASM_SIMP_TAC[RING_ADDITIVE_GROUP; GROUP_SUM_RING_ADDITIVE_GROUP];
+    ASM_SIMP_TAC[RING_ADDITIVE_GROUP; GROUP_SUM_RING_ADDITIVE_GROUP_OLD];
     ALL_TAC] THEN
   SUBGOAL_THEN `!n z. (c:num->B->A) n z IN ring_carrier r` ASSUME_TAC THENL
    [REPEAT GEN_TAC THEN

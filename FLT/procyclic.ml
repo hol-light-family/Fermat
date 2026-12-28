@@ -36,6 +36,7 @@
 (* Pruned for this repository: 17 of the 31 theorems of this file are kept.  *)
 
 needs "FLT/contcohomology.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Procyclic presentations. procyclic_presentation G top s p says that G is  *)
@@ -1123,7 +1124,7 @@ let GROUP_PERIODICITY_SUM_TRANSITION = prove
                           (\j:num. if j = 0
                                    then group_pow (quotient_group G U) w' i
                                    else w')`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[ABELIAN_SUBGROUP_GENERATED; GROUP_HOMOMORPHISM_INCLUSION;
                  FINITE_RESTRICT; FINITE_NUMSEG_LT;
                  CARRIER_SUBGROUP_GENERATED_SUBGROUP] THEN

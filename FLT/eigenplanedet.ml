@@ -94,6 +94,7 @@ needs "Library/linear_algebra.ml";;
 needs "Library/pidmodules.ml";;
 needs "ANT/dedekind_struct.ml";;
 needs "FLT/galrepfrob.ml";;
+needs "Library/hol_light_compat.ml";;
 
 prioritize_num();;
 
@@ -448,7 +449,7 @@ let BASE_CHANGE_MODULE_UNIT_INDEPENDENT = prove
         `t0:B->bool`;
         `\y. (bs:C->((C#B->A)->bool)->(C#B->A)->bool)
                ((c:((C#B->A)->bool)->C) (u y)) ((u:B->(C#B->A)->bool) y)`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       REWRITE_TAC[o_DEF] THEN
       DISCH_THEN(fun th -> CONV_TAC SYM_CONV THEN MATCH_MP_TAC th) THEN
       REPEAT CONJ_TAC THENL

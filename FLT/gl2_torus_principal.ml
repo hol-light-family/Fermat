@@ -38,6 +38,7 @@
 (* ========================================================================= *)
 
 needs "FLT/gl2_torus_spherical.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let gl2_torus_principal_saved_interface = !the_interface;;
 let gl2_torus_principal_saved_invention = !type_invention_error;;
@@ -196,7 +197,7 @@ let MODULE_DUAL_FAMILY_LATTICE = prove
       REWRITE_TAC[FST; SND] THEN ANTS_TAC THENL
        [ASM_SIMP_TAC[MODULE_RING_MODULE]; DISCH_THEN SUBST1_TAC] THEN
       REWRITE_TAC[ring_module; FST; SND] THEN
-      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
       TRANS_TAC EQ_TRANS
        `ring_sum k ix
          (\i:P. if i = j then (ph:P->C->A) j y else ring_0 k)` THEN
@@ -248,7 +249,7 @@ let MODULE_DUAL_FAMILY_LATTICE = prove
       REWRITE_TAC[FST; SND] THEN ANTS_TAC THENL
        [ASM_SIMP_TAC[MODULE_RING_MODULE]; DISCH_THEN SUBST1_TAC] THEN
       REWRITE_TAC[ring_module; FST; SND] THEN
-      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
       SUBGOAL_THEN
        `ring_sum k t (\i:C. ring_mul k (c i) ((ph:P->C->A) j i)) =
         ring_sum k t (\i:C. if i = yv j then c (yv j) else ring_0 k)`

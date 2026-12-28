@@ -34,6 +34,8 @@ type_invention_error := false;;
 needs "ANT/integral_primes.ml";;
 type_invention_error := false;;
 needs "FLT/mg_g6_defs.ml";;
+needs "Library/hol_light_compat.ml";;
+needs "ANT/integral_primes_compat.ml";;
 
 let mg_g6_s3_place_saved_interface = !the_interface;;
 prioritize_num();;
@@ -65,7 +67,7 @@ let FIELD_SUBRING_ALGEBRAIC_EXTENSION = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`k:A ring`; `subring_generated l (t:B->bool)`; `h:A->B`;
-    `{ring_0 l:B}`] INTEGRAL_EXTENSION_MAXIMAL_IDEAL) THEN
+    `{ring_0 l:B}`] INTEGRAL_EXTENSION_MAXIMAL_IDEAL_OLD) THEN
   ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
    [CONJ_TAC THENL
      [X_GEN_TAC `y:B` THEN DISCH_TAC THEN

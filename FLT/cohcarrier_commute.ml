@@ -57,6 +57,7 @@ let cohcarrier_commute_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/cohcarrier_calculus.ml";;
 needs "FLT/cohcarrier_matrices.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := cohcarrier_commute_saved_tie;;
 
 let cohcarrier_commute_saved_interface = !the_interface;;
@@ -607,7 +608,7 @@ let COHCARRIER_J_DEG_COMP_COEFF = prove
   W(fun (asl,w) ->
     let k = rand(rator(lhs w)) and v = rand(rand(rhs w)) in
     MP_TAC(ISPECL [`V:B group`; `W:C group`; `g:B->C`; k; v]
-      GROUP_SUM_HOMOMORPHIC_IMAGE)) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `X:int^2^2->bool` THEN

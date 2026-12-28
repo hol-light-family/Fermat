@@ -68,6 +68,7 @@ needs "ANT/dedekind_struct.ml";;
 type_invention_error := false;;
 needs "FLT/ml_aut_defs.ml";;
 needs "FLT/cohcarrier_base.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_coeff_saved_interface = !the_interface;;
@@ -2203,7 +2204,7 @@ let MLCOEFF_Z1_NATURAL = prove
     `{right_coset G s2 x | x | x IN group_carrier (G:K group)}`;
     `\q:K->bool. (act:K->B->B) (group_inv G (hcoh_rep q))
                    ((tphiA:B->B) (f ((c:K->K) (hcoh_slip G s2 q s))))`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     ASM_SMT_TAC[GROUP_MODULE_IMP_ABELIAN_GROUP; group_module_homomorphism;
@@ -2264,7 +2265,7 @@ let MLCOEFF_NORM0_NATURAL = prove
    [`FST(M:B group#(A->B->B))`; `FST(N:C group#(A->C->C))`; `u:B->C`;
     `{right_coset G s2 x | x | x IN group_carrier (G:K group)}`;
     `\q:K->bool. (act:K->B->B) (group_inv G (hcoh_rep q)) ((tphiA:B->B) b)`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     ASM_SMT_TAC[GROUP_MODULE_IMP_ABELIAN_GROUP; group_module_homomorphism;

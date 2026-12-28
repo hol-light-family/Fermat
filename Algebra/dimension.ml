@@ -7,6 +7,7 @@
 needs "Algebra/artinian.ml";;
 needs "Algebra/integral.ml";;
 needs "Algebra/nullstellensatz.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Chains of prime ideals c 0 PSUBSET c 1 PSUBSET ... PSUBSET c n, of length *)
@@ -2837,7 +2838,7 @@ let KRULL_DIM_POLY_RING_QUOTIENT_LE = prove
    [MAP_EVERY X_GEN_TAC [`m:num->num`; `i:num`] THEN DISCH_TAC THEN
     REWRITE_TAC[ARITH_RULE `a < b + 1 <=> a <= b`] THEN
     SUBGOAL_THEN `ring_polynomial k (f:(num->num)->A)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[IN_POLY_RING_CARRIER]; ALL_TAC] THEN
+     [ASM_MESON_TAC[IN_POLY_RING_CARRIER_OLD]; ALL_TAC] THEN
     ASM_CASES_TAC `i IN monomial_vars(m:num->num)` THENL
      [MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `monomial_deg(m:num->num)` THEN
       ASM_SIMP_TAC[MONOMIAL_DEG_LE_POLY_DEG] THEN

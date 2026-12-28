@@ -24,6 +24,7 @@ needs "FLT/modcurve_sbnorm.ml";;
 needs "FLT/modcurve_sbclosure.ml";;
 needs "FLT/modcurve_sbhasse.ml";;
 needs "FLT/modcurve_jqnadjoin.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* SBM_INPUT: the Hasse input over k, promoted from STARBANK_STARBANK. *)
 let SBM_INPUT =
@@ -1114,7 +1115,7 @@ let STARBANK_STARBANK =
           ==> poly_sub k (poly_var k one) (poly_const k ((a:num->A) i)) IN
               ring_carrier(poly_ring k (:1))`
     ASSUME_TAC THENL
-     [REWRITE_TAC[IN_NUMSEG; IN_POLY_RING_CARRIER] THEN REPEAT STRIP_TAC THEN
+     [REWRITE_TAC[IN_NUMSEG; IN_POLY_RING_CARRIER_OLD] THEN REPEAT STRIP_TAC THEN
       ASM_SIMP_TAC[RING_POLYNOMIAL_SUB; RING_POLYNOMIAL_VAR;
                    RING_POLYNOMIAL_CONST] THEN
       REWRITE_TAC[SUBSET_UNIV];
@@ -1127,7 +1128,7 @@ let STARBANK_STARBANK =
       W(MP_TAC o PART_MATCH (lhand o rand) POLY_EVAL_MUL o lhand o snd) THEN
       ANTS_TAC THENL
        [ASM_SIMP_TAC[RING_POLYNOMIAL_CONST] THEN
-        MATCH_MP_TAC(MESON[IN_POLY_RING_CARRIER]
+        MATCH_MP_TAC(MESON[IN_POLY_RING_CARRIER_OLD]
          `(p:(1->num)->A) IN ring_carrier(poly_ring (k:A ring) (:1))
           ==> ring_polynomial k p`) THEN
         REWRITE_TAC[RING_PRODUCT];

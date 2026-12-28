@@ -13,6 +13,7 @@ needs "Algebra/kahler.ml";;
 needs "Algebra/artinian.ml";;
 needs "Algebra/flatness.ml";;
 needs "Algebra/hopf.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let two_chart_chart_alg = new_definition
  `two_chart_chart_alg (r:A ring,f:B ring) (h:A->B) (s:B->bool) =
@@ -82,7 +83,7 @@ let TWO_CHART_CHART_ALGS_INTER = prove
       MP_TAC(ISPECL [`r:A ring`;
                      `subring_generated f (IMAGE (h:A->B) (ring_carrier r))`;
                      `f:B ring`; `h:A->B`; `I:B->B`; `x:B`]
-       INTEGRAL_ELEMENT_TRANS) THEN
+       INTEGRAL_ELEMENT_TRANS_OLD) THEN
       ASM_REWRITE_TAC[tc_hinc; I_O_ID; RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN;
                       SUBSET_REFL; FORALL_IN_IMAGE] THEN
       DISCH_THEN MATCH_MP_TAC THEN REPEAT STRIP_TAC THEN

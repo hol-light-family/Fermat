@@ -84,6 +84,7 @@ type_invention_error := false;;
    ML_IAC_RA93_TB, ML_IAC_RA94_BOX_FACTS, ML_IAC_RA96_DE_MODULE_SUM,
    ML_IAC_RA96_DM_POW, ML_IAC_RA97_GEN, ML_IAC_RA81_FRAC_FACTS *)
 needs "FLT/ml_q_iacore.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_aut_t3_free_saved_interface = !the_interface;;
@@ -1039,7 +1040,7 @@ let MLT3D_FREE_ABSTRACT = prove
     MP_TAC(ISPECL
      [`G:X group`; `quotient_group (G:X group) W`;
       `right_coset (G:X group) W`; `{i:num | i < n}`; `y:num->X`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[ABELIAN_QUOTIENT_GROUP; GROUP_HOMOMORPHISM_RIGHT_COSET] THEN
       REWRITE_TAC[IN_ELIM_THM] THEN FIRST_ASSUM ACCEPT_TAC;

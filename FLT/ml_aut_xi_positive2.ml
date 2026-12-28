@@ -109,6 +109,7 @@
 let ml_aut_xi_positive2_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/ml_aut_xi_positive.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let ml_aut_xi_positive2_saved_interface = !the_interface;;
 prioritize_int();;
@@ -1171,7 +1172,7 @@ let MLXQ_PERMUTATION_SUM_POINT = prove
    [`xs:P->bool`; `\x:P. ring_additive_group (k:A ring)`; `s:I->bool`;
     `u:I->P->A`; `y:P`] GROUP_SUM_PRODUCT_GROUP_COMPONENT) THEN
   ASM_REWRITE_TAC[ABELIAN_RING_ADDITIVE_GROUP] THEN
-  DISCH_THEN SUBST1_TAC THEN ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP]);;
+  DISCH_THEN SUBST1_TAC THEN ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD]);;
 
 let MLXQ_PERMUTATION_POW_POINT = prove
  (`!(k:A ring) (xs:P->bool) (fn:P->A) n y.

@@ -44,6 +44,7 @@ needs "FLT/qbarclosure.ml";;
 needs "FLT/matrixdeformations.ml";;
 needs "FLT/galrep.ml";;
 needs "FLT/ltcond.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The e-th coefficient of the inverse of the Euler factor at p, i.e. h_e    *)
@@ -451,7 +452,7 @@ let TRACE_RESTRICT_INVARIANTS_EQ_INV_CARD_MUL_SUM_TRACE =
                      `FST(V:(num->R)group#(R->(num->R)->(num->R)))`;
                      `matrix_action (a:R ring) (r:K->R^N^N) g`; `h:K->bool`;
                      `\t. matrix_action (a:R ring) (r:K->R^N^N) t x`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ASM_SIMP_TAC[FINITE_RESTRICT; MODULE_HOMOMORPHISM_IMP_GROUP_HOMOMORPHISM]
     THEN ANTS_TAC THENL
        [CONJ_TAC THENL

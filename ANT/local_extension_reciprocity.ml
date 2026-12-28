@@ -39,6 +39,7 @@
 
 needs "ANT/local_reciprocity_unique.ml";;
 needs "ANT/local_extension_class.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let local_extension_reciprocity_saved_interface = !the_interface;;
 prioritize_int();;
@@ -767,7 +768,7 @@ let LOCAL_EXTENSION_ARTIN_MAP_EMBEDDED_COCYCLE = prove
    [`unit_group(l:B ring)`; `unit_group(E:C ring)`; `ph:B->C`;
     `group_carrier(G:(B->B)group)`;
     `\t:B->B. (f:(num->B->B)->B) (\n. if n = 0 then t else s)`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REWRITE_TAC[ABELIAN_UNIT_GROUP] THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC GROUP_HOMOMORPHISM_UNIT_GROUP THEN

@@ -30,6 +30,7 @@ let ectateeval_hide =
 type_invention_error := false;;
 do_list hide_constant ectateeval_hide;;
 needs "FLT/localfield_tate.ml";;
+needs "Library/hol_light_compat.ml";;
 do_list unhide_constant ectateeval_hide;;
 type_invention_error := ectateeval_tie;;
 
@@ -1070,11 +1071,11 @@ let EVP_PSI_CONST = prove
   ASM_CASES_TAC `m1:V->num = monomial_1` THEN
   ASM_REWRITE_TAC[MONOMIAL_1; MONOMIAL_MUL_LID; COND_ID] THENL
    [COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[POWSER_MONOMIALS];
+    ASM_MESON_TAC[POWSER_MONOMIALS_OLD];
     ALL_TAC] THEN
   COND_CASES_TAC THEN REWRITE_TAC[] THEN
   FIRST_X_ASSUM(CONJUNCTS_THEN ASSUME_TAC) THEN
-  MATCH_MP_TAC(MESON[POWSER_MONOMIALS]
+  MATCH_MP_TAC(MESON[POWSER_MONOMIALS_OLD]
    `!p:(V->num)->A m. p IN ring_carrier(powser_ring r u) /\ ~monomial u m
           ==> p m = ring_0 r`) THEN
   ASM_REWRITE_TAC[] THEN
@@ -1347,7 +1348,7 @@ let TATE_EVAL_PLAIN_SWAP = prove
         REWRITE_TAC[SUBSET; monomial_vars; IN_ELIM_THM; IN_INSERT;
                     NOT_IN_EMPTY] THEN
         ASM_SMT_TAC[]];
-      MATCH_MP_TAC(MESON[POWSER_MONOMIALS]
+      MATCH_MP_TAC(MESON[POWSER_MONOMIALS_OLD]
        `!p:(num->num)->int m.
             p IN ring_carrier(powser_ring integer_ring {0,1}) /\
             ~monomial {0,1} m

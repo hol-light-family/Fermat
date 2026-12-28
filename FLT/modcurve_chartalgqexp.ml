@@ -215,6 +215,7 @@ needs "FLT/modcurve_mazurff.ml";;
 needs "FLT/modcurve_heckefinite.ml";;
 needs "FLT/modcurve_heckeprime.ml";;
 needs "FLT/modcurve_phi.ml";;
+needs "Library/hol_light_compat.ml";;
 
 prioritize_real();;
 
@@ -287,7 +288,7 @@ let INTEGRAL_ELEMENT_ADJOIN_INTEGRAL_TRANS = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL [`subring_generated r (t:B->bool)`;
                  `subring_generated r (cl:B->bool)`; `r:B ring`;
-                 `I:B->B`; `I:B->B`; `x:B`] INTEGRAL_ELEMENT_TRANS) THEN
+                 `I:B->B`; `I:B->B`; `x:B`] INTEGRAL_ELEMENT_TRANS_OLD) THEN
   REWRITE_TAC[I_O_ID] THEN DISCH_THEN MATCH_MP_TAC THEN
   ASM_SIMP_TAC[CARRIER_SUBRING_GENERATED_SUBRING;
                REWRITE_RULE[GSYM I_DEF] RING_HOMOMORPHISM_INCLUSION;
@@ -1048,7 +1049,7 @@ let CHART_ALG_FIN_IFF_AND_COMAP_NE_OF_AUT_J_QEXPAND =
       ALL_TAC] THEN
     SUBGOAL_THEN `!d. (P:(1->num)->B) d IN ring_carrier a` ASSUME_TAC THENL
      [UNDISCH_TAC `(P:(1->num)->B) IN ring_carrier(poly_ring a (:1))` THEN
-      SIMP_TAC[IN_POLY_RING_CARRIER; ring_polynomial; ring_powerseries];
+      SIMP_TAC[IN_POLY_RING_CARRIER_OLD; ring_polynomial; ring_powerseries];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `!c. c IN ring_carrier a ==> laurent_const l ((h:B->C) c) IN kc`

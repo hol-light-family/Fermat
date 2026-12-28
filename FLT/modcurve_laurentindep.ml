@@ -14,6 +14,7 @@
 
 needs "Multivariate/transcendentals.ml";;
 needs "FLT/modcurve_laurent.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Coefficient extension along a field homomorphism preserves linear         *)
@@ -403,7 +404,7 @@ let LAURENT_COEFFMAP_RING_INDEPENDENT =
         THEN STRIP_TAC THEN X_GEN_TAC
             `c:(((1->num)->B)#((1->num)->B)->bool)->B` THEN
     REWRITE_TAC[FORALL_IN_IMAGE; IMP_CONJ] THEN DISCH_TAC THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; FINITE_IMAGE] THEN
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; FINITE_IMAGE] THEN
     W(MP_TAC o PART_MATCH (lhand o rand) RING_SUM_IMAGE o
       find_term (can (PART_MATCH (lhand o rand) RING_SUM_IMAGE)) o snd) THEN
     ANTS_TAC THENL
@@ -428,7 +429,7 @@ let LAURENT_COEFFMAP_RING_INDEPENDENT =
       X_GEN_TAC `e:(((1->num)->A)#((1->num)->A)->bool)->A`
           THEN STRIP_TAC THEN
       MATCH_MP_TAC qi THEN ASM_REWRITE_TAC[] THEN
-      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+      ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
       MATCH_MP_TAC LAURENT_COEFF_EQ THEN EXISTS_TAC `k:A ring` THEN
       REWRITE_TAC[ASSUME `field(k:A ring)`; RING_SUM; RING_0] THEN
       X_GEN_TAC `i:int` THEN

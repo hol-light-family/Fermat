@@ -92,6 +92,7 @@
 needs "Library/isum.ml";;
 needs "Library/representations.ml";;
 needs "FLT/wedderburn.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* G-sets. The integers b_D, the fixed-point count on G/D for p-regular      *)
@@ -3561,7 +3562,7 @@ let GROUP_SUM_ACTION_COMPOSE = prove
   (LABEL_TAC "hsum") THENL
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`V:B group`; `V:B group`; `f:B->B`; `t:K->bool`;
-                   `y:K->B`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                   `y:K->B`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT; o_DEF];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -3947,7 +3948,7 @@ let GROUP_MODULE_DENSITY_SEPARATE_PAIR = prove
       `s:K->bool`;
       `\g. (e:A->B->B) ((c:K->A) g) ((act:K->B->B) g x),
            (e':A->C->C) (c g) ((act':K->C->C) g (group_id W))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     REWRITE_TAC[GROUP_HOMOMORPHISM_FST; ABELIAN_PROD_GROUP; o_DEF; FST] THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; PROD_GROUP; IN_CROSS; GROUP_ID];
@@ -3964,7 +3965,7 @@ let GROUP_MODULE_DENSITY_SEPARATE_PAIR = prove
       `s:K->bool`;
       `\g. (e:A->B->B) ((c:K->A) g) ((act:K->B->B) g (group_id V)),
            (e':A->C->C) (c g) ((act':K->C->C) g y)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     REWRITE_TAC[GROUP_HOMOMORPHISM_SND; ABELIAN_PROD_GROUP; o_DEF; SND] THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT; PROD_GROUP; IN_CROSS; GROUP_ID];

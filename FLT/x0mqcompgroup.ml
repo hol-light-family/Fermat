@@ -12,6 +12,7 @@ needs "Library/isum.ml";;
 needs "Library/modules.ml";;
 needs "Library/pidmodules.ml";;
 needs "FLT/ribbon.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let x0mqcompgroup_saved_interface = !the_interface;;
 prioritize_num();;
@@ -135,7 +136,7 @@ let CHARACTER_LATTICE_DUAL_AS_DOT = prove
                 REWRITE_RULE[IN] RESTRICTION_IN_EXTENSIONAL] THEN
     MATCH_MP_TAC FINITE_RESTRICT THEN ASM_SIMP_TAC[FINITE_DELETE];
     DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[RING_MODULE_FST_SND; GROUP_SUM_RING_ADDITIVE_GROUP;
+  ASM_SIMP_TAC[RING_MODULE_FST_SND; GROUP_SUM_RING_ADDITIVE_GROUP_OLD;
                INTEGER_RING_SUM; FINITE_DELETE; INTEGER_RING; o_THM] THEN
   MATCH_MP_TAC EQ_TRANS THEN
   EXISTS_TAC

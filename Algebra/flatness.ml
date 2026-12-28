@@ -32,6 +32,7 @@
 needs "Algebra/algebras.ml";;
 needs "Algebra/localization.ml";;
 needs "Algebra/artinian.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Faithfully flat modules and algebras (Waterhouse, chapter 13; Matsumura,  *)
@@ -9225,7 +9226,7 @@ let FLAT_MODULE_EQUATIONAL_CRITERION = prove
                    `\i. SND (free_module (r:A ring) (group_carrier (G:B
                      group))) ((a:K->A) i) ((free_module_basis (r:A ring)
                      (group_carrier (G:B group))) ((x:K->B) i))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
     REWRITE_TAC[o_DEF] THEN
     TRANS_TAC EQ_TRANS

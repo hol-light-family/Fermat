@@ -19,6 +19,7 @@ needs "FLT/mf_parlattice.ml";;
 needs "FLT/mf_heckealgebra.ml";;
 needs "FLT/cohparabolic.ml";;
 needs "FLT/mf_unitroot.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* A. The matrices of congruence_subgroup_0 M written out by their entries,  *)
@@ -1920,7 +1921,7 @@ let GAMMA0_HECKE_ALGEBRA_POINT_OF_PARABOLIC_EIGENVECTOR =
      (K ALL_TAC) THEN
     ASM_REWRITE_TAC[cohom1_heckeT; cohom1_hecke; RESTRICTION; ring_module; FST]
       THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
     TRANS_TAC EQ_TRANS
      `ring_sum O (hecke_matrices l) (\K. ring_sum O (gamma0gens M)
         (\j. ring_mul O (ring_of_int O (e (hcoc M l m K) j)) ((w:mat2->R) j)))`

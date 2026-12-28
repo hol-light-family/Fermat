@@ -13,6 +13,7 @@ needs "Library/iter.ml";;
 needs "Library/binomial.ml";;
 needs "Library/products.ml";;
 needs "Library/ring_groups.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The l-primary part of a finite abelian group has order the l-part         *)
@@ -155,7 +156,7 @@ let ABELIAN_GROUP_TORSIONBY_FINITE_CARD_LE_FROM_FIXED_PRIMARY =
     DISCH_THEN SUBST1_TAC THEN
     MP_TAC(ISPECL [`G:A group`; `G:A group`; `sg:A->A`; `0..n`;
       `\i. group_pow G (ITER i (\z. group_div G (sg z) z) (y:A))
-                       (binom(n,i))`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                       (binom(n,i))`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG; GROUP_POW] THEN
     DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[o_DEF] THEN BETA_TAC THEN
     SUBGOAL_THEN

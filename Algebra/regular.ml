@@ -16,6 +16,7 @@ needs "Library/vectorspaces.ml";;
 needs "Algebra/completion.ml";;
 needs "Algebra/dimension.ml";;
 needs "Permutation/permuted.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* M-regular sequences. In the Noetherian case, for M finitely generated     *)
@@ -1660,7 +1661,7 @@ let MODULE_BASIS_MOD_FROM_QUOTIENT = prove
       ALL_TAC] THEN
     MP_TAC(ISPECL
      [`G:B group`; `quotient_group G (N:B->bool)`; `right_coset G (N:B->bool)`;
-      `t:B->bool`; `\x. (e:A->B->B) (c x) x`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      `t:B->bool`; `\x. (e:A->B->B) (c x) x`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[GROUP_HOMOMORPHISM_RIGHT_COSET; FINITE_RESTRICT] THEN
     ANTS_TAC THENL
      [ASM_SMT_TAC[MODULE_IMP_ABELIAN_GROUP; MODULE_SMUL];

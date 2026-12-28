@@ -28,6 +28,7 @@
 
 needs "FLT/curvekahler.ml";;
 needs "Library/galois.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Finite and separable extensions under a compositum                        *)
@@ -350,7 +351,7 @@ let POLY_PREIMAGE_MONOMORPHISM = prove
     ALL_TAC] THEN
   ASM_REWRITE_TAC[FUN_EQ_THM; o_THM] THEN
   UNDISCH_TAC `(q:(1->num)->B) IN ring_carrier(poly_ring l (:1))` THEN
-  ASM_REWRITE_TAC[IN_POLY_RING_CARRIER; SUBSET_UNIV; ring_polynomial;
+  ASM_REWRITE_TAC[IN_POLY_RING_CARRIER_OLD; SUBSET_UNIV; ring_polynomial;
                   ring_powerseries] THEN
   SIMP_TAC[]);;
 
@@ -541,7 +542,7 @@ let MINIMAL_POLYNOMIAL_DEG_CONSTANTS_LE = prove
   REWRITE_TAC[IN_INTER; IN_ELIM_THM; o_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `!m. (q:(1->num)->B) m IN ring_carrier l` ASSUME_TAC THENL
    [UNDISCH_TAC `(q:(1->num)->B) IN ring_carrier(poly_ring l (:1))` THEN
-    SIMP_TAC[IN_POLY_RING_CARRIER; ring_polynomial; ring_powerseries];
+    SIMP_TAC[IN_POLY_RING_CARRIER_OLD; ring_polynomial; ring_powerseries];
     ALL_TAC] THEN
   SUBGOAL_THEN `!m. (q:(1->num)->B) m IN IMAGE (h:A->B) (ring_carrier k)`
   ASSUME_TAC THENL
@@ -563,7 +564,7 @@ let MINIMAL_POLYNOMIAL_DEG_CONSTANTS_LE = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `(p:(1->num)->A) IN ring_carrier(poly_ring k (:1))` THEN
-    SIMP_TAC[IN_POLY_RING_CARRIER];
+    SIMP_TAC[IN_POLY_RING_CARRIER_OLD];
     DISCH_THEN SUBST1_TAC] THEN
   MATCH_MP_TAC MINIMAL_POLYNOMIAL_DEG_LE THEN ASM_REWRITE_TAC[] THEN
   CONJ_TAC THENL

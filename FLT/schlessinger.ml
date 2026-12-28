@@ -3,6 +3,7 @@
 needs "FLT/deformation.ml";;
 needs "Algebra/completelocal.ml";;
 needs "FLT/defcondbase.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The power series ring and its morphisms to objects. powser_residue pl f = *)
@@ -986,7 +987,7 @@ let TANGENT_COMBINATION = prove
     SUBST1_TAC THENL [REWRITE_TAC[FREE_MODULE]; ALL_TAC] THEN
     ASM_SIMP_TAC[ABELIAN_RING_ADDITIVE_GROUP; IN_ELIM_THM] THEN
     DISCH_THEN SUBST1_TAC THEN
-    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+    ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
     MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `v:V` THEN DISCH_TAC THEN
     ASM_SIMP_TAC[FREE_MODULE; RESTRICTION; IN_ELIM_THM]]);;
 
@@ -1304,7 +1305,7 @@ let TANGENT_COMBINATION_PRODUCT = prove
                              (free_module k {i:num | i < n},free_module k
                                 {i | i < n}))) ((a:V->K) v)
                     ((c:V->H->(num->K)->num->K) v)`
-                   ] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                   ] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC(ISPECL [`k:K ring`;
@@ -1381,7 +1382,7 @@ let TANGENT_COMBINATION_PRODUCT = prove
                             (free_module k {i:num | i < n},free_module k
                                {i | i < n})) ((a:V->K) v)
                       ((c:V->H->(num->K)->num->K) v g)`
-                     ] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                     ] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [REPEAT CONJ_TAC THENL
        [MATCH_MP_TAC(ISPECL [`k:K ring`;

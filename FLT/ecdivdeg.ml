@@ -11,6 +11,7 @@
 (* Pruned for this repository: 29 of the 48 theorems of this file are kept.  *)
 
 needs "FLT/ecdivtors.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Degrees and leading coefficients of prePsi, PsiSq and Phi.                *)
@@ -539,7 +540,7 @@ let EC_PREPSI_DEG_EQ = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(STRIP_ASSUME_TAC o MATCH_MP POLY_LEAD_IMP) THEN
   FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[EC_PREPSI_IN_POLY; IN_POLY_RING_CARRIER]);;
+  ASM_MESON_TAC[EC_PREPSI_IN_POLY; IN_POLY_RING_CARRIER_OLD]);;
 
 let EC_PREPSI_MAP_EVAL = prove
  (`!(r:A ring) (s:B ring) (h:A->B) a1 a2 a3 a4 a6 (n:int) (z:B).

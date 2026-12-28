@@ -176,6 +176,7 @@ needs "Algebra/cohenmacaulay.ml";;
 needs "FLT/patching.ml";;
 needs "FLT/koszul.ml";;
 needs "Library/ringtheory_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* The cotangent module of a pointed algebra.                                *)
@@ -1012,7 +1013,7 @@ let MODULE_LENGTH_RELATIONS_DET_STEP = prove
     MP_TAC(ISPECL [`G:B group`; `G:B group`;
                    `(e:L->B->B) (ring_neg l ((q:num->L) i))`; `s:num->bool`;
                    `\j. (e:L->B->B) ((w:num->num->L) c j) (m j)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
       MATCH_MP_TAC(ISPECL [`l:L ring`; `G:B group`; `e:L->B->B`;
@@ -1459,7 +1460,7 @@ let MODULE_LENGTH_KERNEL_LE_DET = prove
       n)`;
                    `right_coset G (n:B->bool)`; `s:num->bool`;
                    `\j. (e:L->B->B) ((v:num->num->L) i j) ((m:num->B) j)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT] THEN REPEAT STRIP_TAC THEN
       MATCH_MP_TAC(MP (ISPECL [`l:L ring`; `G:B group`; `e:L->B->B`]
@@ -1647,7 +1648,7 @@ let DIAGONAL_RELATIONS_SYZYGY_MATRIX = prove
                    `ring_mul r ((h:L->A)((d:K->L) i)) ((g:K->A) i)`]
       MODULE_IDEAL_PRODUCT_GENERATED_REPRESENTATION) THEN
     ASM_SIMP_TAC[MODULE_RING_MODULE; SUBMODULE_RING_MODULE; RING_MODULE_FST_SND;
-                 GROUP_SUM_RING_ADDITIVE_GROUP;
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD;
                  MODULE_IDEAL_PRODUCT_RING_MODULE] THEN
     DISCH_THEN MATCH_MP_TAC THEN CONJ_TAC THENL
      [ASM_MESON_TAC[RING_IDEAL_IMP_SUBSET; SUBSET]; ALL_TAC] THEN
@@ -8767,7 +8768,7 @@ let GORENSTEIN_PAIRING_OF_PRESENTATION = prove
     MP_TAC(ISPECL [`l:L ring`; `algebra_module (l,t) (ht:L->T)`; `s:T->bool`;
                    `x:T`] MODULE_BASIS_COORDINATES) THEN
     ASM_SIMP_TAC[MODULE_ALGEBRA_MODULE; ALGEBRA_MODULE; RING_ADDITIVE_GROUP;
-                 GROUP_SUM_RING_ADDITIVE_GROUP];
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!c d. (!b. b IN s ==> c b IN ring_carrier l /\ d b IN ring_carrier l) /\
@@ -8779,7 +8780,7 @@ let GORENSTEIN_PAIRING_OF_PRESENTATION = prove
     MP_TAC(ISPECL [`l:L ring`; `algebra_module (l,t) (ht:L->T)`; `s:T->bool`;
                    `c:T->L`; `d:T->L`] MODULE_BASIS_COORDINATES_UNIQUE) THEN
     ASM_SIMP_TAC[MODULE_ALGEBRA_MODULE; ALGEBRA_MODULE; RING_ADDITIVE_GROUP;
-                 GROUP_SUM_RING_ADDITIVE_GROUP];
+                 GROUP_SUM_RING_ADDITIVE_GROUP_OLD];
     ALL_TAC] THEN
   SUBGOAL_THEN `ring_ideal P (jf:((num->num)->L)->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "jf" THEN REWRITE_TAC[RING_IDEAL_IDEAL_GENERATED]; ALL_TAC] THEN
@@ -9259,7 +9260,7 @@ let GORENSTEIN_PAIRING_OF_PRESENTATION = prove
                  `b0:T`] MODULE_BASIS_COORDINATE_FUNCTIONAL) THEN
   REWRITE_TAC[GSYM(ISPECL [`l:L ring`; `t:T ring`; `ht:L->T`]
     algebra_module)] THEN
-  ASM_SIMP_TAC[MODULE_ALGEBRA_MODULE; GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[MODULE_ALGEBRA_MODULE; GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   DISCH_THEN(X_CHOOSE_THEN `lam:T->L` (CONJUNCTS_THEN2 ASSUME_TAC
     (LABEL_TAC "LC"))) THEN
   SUBGOAL_THEN `(lam:T->L) dl = d (b0:T)` (LABEL_TAC "LD") THENL

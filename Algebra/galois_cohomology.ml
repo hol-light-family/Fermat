@@ -49,6 +49,7 @@
 needs "Library/galois.ml";;
 needs "Library/group_cohomology.ml";;
 needs "FLT/kummer.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Names for the cohomology of the multiplicative group of a Galois          *)
@@ -1916,7 +1917,7 @@ let GALOIS_COCYCLE_SUM_TRANSPORT = prove
                  `unit_group(subfield_generated c' (IMAGE (h:B->C) e))`;
                  `h:B->C`; `group_carrier(G:(B->B)group)`;
                  `\t. (f:(num->B->B)->B)(\i. if i = 0 then t else s)`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[ABELIAN_UNIT_GROUP; FINITE_RESTRICT] THEN CONJ_TAC THENL
      [MATCH_MP_TAC GROUP_HOMOMORPHISM_UNIT_GROUP THEN

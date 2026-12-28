@@ -72,6 +72,7 @@ needs "FLT/cbd_ann_cutoff.ml";;
 (* D12_TWIST.                                                                *)
 type_invention_error := false;;
 needs "FLT/cbd_twist.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let cbd_end_real_saved_interface = !the_interface;;
@@ -582,7 +583,7 @@ let END_TWIST3 = prove
                    b'(lt_rat_prime real_ring p) =
                    b(lt_rat_prime real_ring p)`,
   REPEAT GEN_TAC THEN
-  DISCH_THEN(fun th -> MP_TAC(CONJ NUMBER_FIELD_RATIONAL_FIELD th)) THEN
+  DISCH_THEN(fun th -> MP_TAC(CONJ NUMBER_FIELD_RATIONAL_FIELD_OLD th)) THEN
   CBD_END_TWIST3_TAC);;
 
 

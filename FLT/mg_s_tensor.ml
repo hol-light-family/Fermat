@@ -53,6 +53,7 @@ type_invention_error := false;;
 needs "Library/vectorspaces.ml";;
 type_invention_error := false;;
 needs "Library/linear_algebra.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := mg_s_tensor_saved_tie;;
 
 let mg_s_tensor_saved_interface = !the_interface;;
@@ -272,7 +273,7 @@ let FUNCTION_MODULE_SUM = prove
     X_GEN_TAC `z:X` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
     MATCH_MP_TAC RING_MUL THEN ASM_SIMP_TAC[];
     DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   MATCH_MP_TAC RING_SUM_EQ THEN ASM_SIMP_TAC[RESTRICTION]);;
 
 let FUNCTION_PAIRING_FUNCTIONAL = prove
@@ -417,7 +418,7 @@ let FUNCTION_FUNCTIONAL_PAIRING = prove
    [`FST(product_module s (\x:X. ring_module (r:A ring)))`;
     `ring_additive_group (r:A ring)`; `fn:(X->A)->A`; `s:X->bool`;
     `\z:X. SND(product_module s (\x:X. ring_module (r:A ring))) (f z)
-              ((dl:X->X->A) z)`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+              ((dl:X->X->A) z)`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_REWRITE_TAC[ABELIAN_RING_ADDITIVE_GROUP] THEN ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [REWRITE_TAC[FUNCTION_MODULE_GROUP; ABELIAN_PRODUCT_GROUP;
@@ -431,7 +432,7 @@ let FUNCTION_FUNCTIONAL_PAIRING = prove
       MATCH_MP_TAC RING_MUL THEN ASM_SIMP_TAC[] THEN
       ASM_MESON_TAC[FUNCTION_MODULE_CARRIER]];
     DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP; function_pairing; o_DEF] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; function_pairing; o_DEF] THEN
   MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `z:X` THEN DISCH_TAC THEN
   ASM_SIMP_TAC[RESTRICTION] THEN MATCH_MP_TAC RING_MUL_SYM THEN
   ASM_SIMP_TAC[]);;
@@ -542,7 +543,7 @@ let MODULE_DUAL_FAMILY_COEFFICIENT = prove
    MODULE_HOMOMORPHISM_GROUP_SUM_SMUL) THEN
   ASM_REWRITE_TAC[REWRITE_RULE[ring_module] MODULE_RING_MODULE] THEN
   ANTS_TAC THENL [ASM SET_TAC[]; DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
   TRANS_TAC EQ_TRANS
    `ring_sum r t
      (\y:B. if y = (h:J->B) i then (c:B->A) (h i) else ring_0 r)` THEN

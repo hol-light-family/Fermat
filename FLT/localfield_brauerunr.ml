@@ -38,6 +38,7 @@
 needs "FLT/localfield_euler.ml";;
 needs "FLT/localfield_solvable.ml";;
 needs "Library/pocklington_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Generic lemmas on orders, cyclic groups and norms.                        *)
@@ -150,7 +151,7 @@ let GROUP_MODULE_NORM_COMPATIBLE = prove
   REWRITE_TAC[group_module_norm] THEN
   MP_TAC(ISPECL [`FST(M:B group#(A->B->B))`; `FST(N:C group#(A->C->C))`;
                  `f:B->C`; `group_carrier(G:K group)`; `\g. (act:K->B->B) g x`]
-    GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+    GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT];
     DISCH_THEN SUBST1_TAC] THEN

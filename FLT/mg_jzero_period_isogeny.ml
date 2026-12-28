@@ -69,6 +69,7 @@ prioritize_num();;
 type_invention_error := false;;
 needs "FLT/mg_lift_bundle1.ml";;
 needs "FLT/module_scalars_lemmas.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let mg_jzero_period_isogeny_saved_interface = !the_interface;;
 prioritize_num();;
@@ -936,7 +937,7 @@ let JZERO_HECKE_REP_BASIS_COMBINATION = prove
   USE_THEN "ce" (fun th ->
     GEN_REWRITE_TAC (LAND_CONV o RATOR_CONV o RAND_CONV) [th]) THEN
   USE_THEN "fin" (fun th ->
-    REWRITE_TAC[MATCH_MP GROUP_SUM_RING_ADDITIVE_GROUP th]) THEN
+    REWRITE_TAC[MATCH_MP GROUP_SUM_RING_ADDITIVE_GROUP_OLD th]) THEN
   MP_TAC(ISPECL
    [`gamma0_hecke_algebra N {}`;
     `FST(Vq:(num->mgz_cl)group#(mgz_qp->(num->mgz_cl)->num->mgz_cl))`;
@@ -1137,7 +1138,7 @@ let JZERO_HECKE_REP_BASIS_INDEPENDENT = prove
     REWRITE_TAC[SUBSET_REFL] THEN ANTS_TAC THENL
      [CONJ_TAC THENL [USE_THEN "fin" ACCEPT_TAC; ALL_TAC] THEN
       USE_THEN "fin" (fun th ->
-        REWRITE_TAC[MATCH_MP GROUP_SUM_RING_ADDITIVE_GROUP th]) THEN
+        REWRITE_TAC[MATCH_MP GROUP_SUM_RING_ADDITIVE_GROUP_OLD th]) THEN
       USE_THEN "bim" (fun th ->
         GEN_REWRITE_TAC (LAND_CONV o RATOR_CONV o RAND_CONV) [th]) THEN
       W(MP_TAC o PART_MATCH (lhand o rand) RING_SUM_IMAGE o lhand o snd) THEN
@@ -1917,7 +1918,7 @@ let JZERO_TATE_MODULE_PERIOD_LATTICE_ISOGENY = prove
       `bT:mgz_tt->bool`;
       `\s:mgz_tt. SND(Xm:mgz_xm) ((c:mgz_tt->mgz_zp) s)
                                  ((gf:mgz_tt->mgz_xt) s)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [REPEAT CONJ_TAC THENL
        [USE_THEN "mxp" (ACCEPT_TAC o MATCH_MP MODULE_IMP_ABELIAN_GROUP);
@@ -1993,7 +1994,7 @@ let JZERO_TATE_MODULE_PERIOD_LATTICE_ISOGENY = prove
     REWRITE_TAC[algebra_module; FST; SND; RING_ADDITIVE_GROUP; INTEGER_RING;
                 IN_UNIV] THEN
     USE_THEN "fin" (fun th ->
-      REWRITE_TAC[MATCH_MP GROUP_SUM_RING_ADDITIVE_GROUP th]) THEN
+      REWRITE_TAC[MATCH_MP GROUP_SUM_RING_ADDITIVE_GROUP_OLD th]) THEN
     DISCH_THEN(X_CHOOSE_THEN `c:mgz_tt->int` SUBST1_TAC) THEN
     MP_TAC(ISPECL
      [`Th:mgz_tt ring`; `Lg:mgz_la group`; `he:mgz_tt->mgz_la->mgz_la`;
@@ -2014,7 +2015,7 @@ let JZERO_TATE_MODULE_PERIOD_LATTICE_ISOGENY = prove
       `bT:mgz_tt->bool`;
       `\i:mgz_tt. (he:mgz_tt->mgz_la->mgz_la)
                    (ring_mul Th (ring_of_int Th ((c:mgz_tt->int) i)) i) x`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [REPEAT CONJ_TAC THENL
        [USE_THEN "ml" (ACCEPT_TAC o MATCH_MP MODULE_IMP_ABELIAN_GROUP);
@@ -2341,7 +2342,7 @@ let JZERO_TATE_MODULE_PERIOD_LATTICE_ISOGENY = prove
       `bT:mgz_tt->bool`;
       `\s:mgz_tt. SND(Vq:mgz_vq) ((q:mgz_tt->mgz_qp) s)
                                  ((ef:mgz_tt->mgz_tv) s)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [REPEAT CONJ_TAC THENL
        [USE_THEN "mvp" (ACCEPT_TAC o MATCH_MP MODULE_IMP_ABELIAN_GROUP);

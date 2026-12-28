@@ -130,6 +130,7 @@
 
 needs "FLT/gl2_projective_line.ml";;
 needs "Library/mat2_algebra.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let gl2_central_sums_saved_interface = !the_interface;;
 let gl2_central_sums_saved_invention = !type_invention_error;;
@@ -203,7 +204,7 @@ let GROUP_MODULE_ACTION_GROUP_SUM = prove
   MP_TAC(ISPECL
    [`FST(M:B group#(A->B->B))`; `FST(M:B group#(A->B->B))`;
     `(act:K->B->B) gm`; `s:I->bool`; `x:I->B`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT; o_DEF]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -298,7 +299,7 @@ let GROUP_MODULE_HOMOMORPHISM_GROUP_SUM = prove
   MP_TAC(ISPECL
    [`FST(M:B group#(A->B->B))`; `FST(N:C group#(A->C->C))`; `f:B->C`;
     `s:K->bool`; `\h:K. (act:K->B->B) h x`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `h:K` THEN DISCH_TAC THEN
@@ -1523,7 +1524,7 @@ let GL2_AFFINE_SUM_NATURAL = prove
     `h DELETE ring_1 (f:B ring)`;
     `\a:B. group_sum (FST(M:C group#(A->C->C))) (gl2_split_class f a)
             (\m. (act:B^2^2->C->C) m x)`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   REWRITE_TAC[] THEN ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_DELETE; GROUP_SUM];
     DISCH_THEN SUBST1_TAC] THEN

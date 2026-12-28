@@ -67,6 +67,7 @@ type_invention_error := false;;
 needs "FLT/ml_aut_xi_pos.ml";;
 type_invention_error := false;;
 needs "FLT/ml_aut_cornermult_ln.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let ml_aut_xi_positive_saved_interface = !the_interface;;
 prioritize_int();;
@@ -158,7 +159,7 @@ let MLXP_KILLED_IN_NONUNITS = prove
     USE_THEN "yeq" SUBST1_TAC THEN
     MP_TAC(ISPECL
      [`G:B group`; `G:B group`; `(e:A->B->B) a`; `b:B->bool`;
-      `\v:B. (e:A->B->B) ((c:B->A) v) v`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      `\v:B. (e:A->B->B) ((c:B->A) v) v`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     REWRITE_TAC[] THEN ANTS_TAC THENL
      [REPEAT CONJ_TAC THENL
        [ASM_SMT_TAC[MODULE_IMP_ABELIAN_GROUP];

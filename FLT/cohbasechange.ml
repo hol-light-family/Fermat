@@ -33,6 +33,7 @@ needs "FLT/cohh1fg.ml";;
 needs "FLT/cohh1free.ml";;
 needs "FLT/cohparabolic.ml";;
 needs "FLT/heckeopcomm.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ========================================================================= *)
 (* Coordinates in a base change: for a ring homomorphism h from r to s and a *)
@@ -677,7 +678,7 @@ let COHCARRIER_BASE_CHANGE_COEFF_MAP =
             ASM_REWRITE_TAC[PAIR; MODULE_RING_MODULE];
             DISCH_THEN SUBST1_TAC] THEN
           REWRITE_TAC[ring_module; RING_ADDITIVE_GROUP; FST; SND] THEN
-          ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP]];
+          ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD]];
         ALL_TAC] THEN
       DISCH_THEN(MP_TAC o SPEC `d:(int^2^2->R)->E`) THEN ASM_REWRITE_TAC[] THEN
       DISCH_THEN MATCH_MP_TAC THEN X_GEN_TAC `g:int^2^2` THEN DISCH_TAC THEN
@@ -728,7 +729,7 @@ let COHCARRIER_BASE_CHANGE_COEFF_MAP =
                 ((d:(int^2^2->R)->E) y) (module_tensor ro (algebra_module (ro:R
                     ring,kf:E ring) h,cohcarrier_h1 M (H:int->bool)
                         (ring_module ro)) (ring_1 kf) y)`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ANTS_TAC THENL
        [REPEAT CONJ_TAC THENL
          [MP_TAC(ISPECL [`kf:E ring`; `FST(base_change_module (ro:R ring,kf:E
@@ -775,7 +776,7 @@ let COHCARRIER_BASE_CHANGE_COEFF_MAP =
       SUBST1_TAC THENL
        [SUBGOAL_THEN `FST(ring_module(kf:E ring)) = ring_additive_group kf`
         SUBST1_TAC THENL [REWRITE_TAC[ring_module]; ALL_TAC] THEN
-        ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP] THEN
+        ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD] THEN
         MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `x:int^2^2->R` THEN
         DISCH_TAC THEN BETA_TAC THEN
         SUBGOAL_THEN `(x:int^2^2->R) IN group_carrier(FST(cohcarrier_h1 M

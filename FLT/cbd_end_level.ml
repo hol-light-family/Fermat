@@ -95,6 +95,7 @@ needs "FLT/cbd_gps_class.ml";;
 (* RS_WHITTAKER_CUTOFF.                                                      *)
 type_invention_error := false;;
 needs "FLT/cbd_rs_cutoff.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let cbd_end_level_saved_interface = !the_interface;;
@@ -4512,7 +4513,7 @@ let END_LVL_LEVEL_ONE_VECTOR = prove
       map (e2_fv gl) ["alpha"; "beta"; "s0"; "xc"; "U"; "s"; "tb"])
      E2_LEVEL_ONE_VECTOR)) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD] THEN
+   [ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_OLD] THEN
     X_GEN_TAC `v:real->bool` THEN DISCH_TAC THEN
     MATCH_MP_TAC(CONJUNCT2 RS_STANDARD_CHARACTER_RATIONAL) THEN
     MATCH_MP_TAC E2_LEVEL_PRIMES THEN
@@ -5139,7 +5140,7 @@ let END_LVL_REALIZATION = prove
   REPEAT STRIP_TAC THEN
   MATCH_MP_TAC(INST_TYPE [`:real`,`:A`] E2_REALIZATION) THEN
   E2_EXISTS_FV ["s0"; "N"; "chi"; "cht"] THEN
-  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD; E2_GSD_RATIONAL] THEN
+  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_OLD; E2_GSD_RATIONAL] THEN
   MATCH_MP_TAC(INST_TYPE [`:real`,`:A`] E2_CLASS_SPACE_L2_SIEGEL) THEN
   W(fun gl -> MAP_EVERY EXISTS_TAC
      [e2_fv gl "alpha"; e2_fv gl "beta"; e2_fv gl "s0"; e2_fv gl "xc";
@@ -5150,7 +5151,7 @@ let END_LVL_REALIZATION = prove
       e2_fv gl "s";
       mk_pair(e2_fv gl "N",mk_pair(e2_fv gl "a",e2_fv gl "b"));
       e2_fv gl "chi"; e2_fv gl "cht"]) THEN
-  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD] THEN
+  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_OLD] THEN
   CONV_TAC REAL_RAT_REDUCE_CONV);;
 
 (* ========================================================================= *)
@@ -5169,7 +5170,7 @@ let END_LVL_UNIT_EIGENSYSTEM = prove
     RING_1) THEN
   ASM_REWRITE_TAC[RING_OF_INTEGERS; IN_SING] THEN
   MATCH_MP_TAC FIELD_NONTRIVIAL THEN MATCH_MP_TAC NUMBER_FIELD_IMP_FIELD THEN
-  REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD]);;
+  REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_OLD]);;
 
 (* Choice of the witnesses of ?x1 .. xn. P with given names.                 *)
 
@@ -5242,7 +5243,7 @@ let END_LVL = prove
            (M:real->bool) INTER
          finite_adelic_gl_subgroup (subfield_generated real_ring {})`;
         v "s'"; v "N"; v "a"; v "b"; v "cht"] THEN
-      ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD]]));;
+      ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_OLD]]));;
 
 (* ------------------------------------------------------------------------- *)
 (* The parsing devices of this file are removed and the interface restored.  *)

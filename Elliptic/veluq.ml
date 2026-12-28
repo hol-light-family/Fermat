@@ -24,6 +24,7 @@
 needs "Elliptic/elliptic_base.ml";;
 
 needs "Elliptic/ecgalq.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* This file's body runs under prioritize_real() and type_invention_error := *)
 (* true, with the caller's interface and flag saved here and restored at the *)
@@ -1250,7 +1251,7 @@ let VLB_SQUARES_DIVIDE = prove
    [`poly_ring (f:A ring) (:1)`;
     `\c. ring_pow (poly_ring f (:1))
            (poly_sub f (poly_var f one) (poly_const f (c:A))) 2`;
-    `s:A->bool`; `Q:(1->num)->A`] RING_COPRIME_PRODUCT_DIVIDES) THEN
+    `s:A->bool`; `Q:(1->num)->A`] RING_COPRIME_PRODUCT_DIVIDES_OLD) THEN
   ASM_SIMP_TAC[RING_POW] THEN ANTS_TAC THENL
    [REWRITE_TAC[pairwise] THEN
     MAP_EVERY X_GEN_TAC [`c1:A`; `c2:A`] THEN STRIP_TAC THEN
@@ -1300,9 +1301,9 @@ let VLB_POLY_ROOTS_SQUARES = prove
    `ring_coprime (poly_ring (f:A ring) (:1))
       (ring_pow (poly_ring f (:1)) p0 2,l)`
   ASSUME_TAC THENL
-   [MATCH_MP_TAC RING_COPRIME_LPOW THEN ASM_SIMP_TAC[] THEN
+   [MATCH_MP_TAC RING_COPRIME_LPOW_OLD THEN ASM_SIMP_TAC[] THEN
     ONCE_REWRITE_TAC[RING_COPRIME_SYM] THEN EXPAND_TAC "p0" THEN
-    MATCH_MP_TAC RING_COPRIME_PRODUCT THEN ASM_SIMP_TAC[] THEN
+    MATCH_MP_TAC RING_COPRIME_PRODUCT_OLD THEN ASM_SIMP_TAC[] THEN
     X_GEN_TAC `c:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(c:A) IN ring_carrier f` ASSUME_TAC THENL
      [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
@@ -1317,7 +1318,7 @@ let VLB_POLY_ROOTS_SQUARES = prove
   MP_TAC(ISPECL [`poly_ring (f:A ring) (:1)`;
                  `ring_pow (poly_ring (f:A ring) (:1)) p0 2`;
                  `q2:(1->num)->A`; `l:(1->num)->A`]
-    RING_COPRIME_DIVPROD_LEFT) THEN
+    RING_COPRIME_DIVPROD_LEFT_OLD) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[RING_POW] THEN
     FIRST_X_ASSUM(SUBST1_TAC o SYM o check (is_var o lhs o concl)) THEN

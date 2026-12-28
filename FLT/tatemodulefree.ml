@@ -80,6 +80,7 @@ needs "ANT/integrality.ml";;
 needs "ANT/dedekind_kummer.ml";;
 needs "Algebra/kahler.ml";;
 needs "FLT/curvetatepair.ml";;
+needs "Library/hol_light_compat.ml";;
 
 prioritize_num();;
 
@@ -241,7 +242,7 @@ let FINITELY_GENERATED_TATE_MODULE_FINITE_TORSION = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`tate_module (g:A group) p`; `g:A group`;
                    `\y:num->A. y n`; `k:(num->A)->bool`;
-                   `f:(num->A)->num->A`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                   `f:(num->A)->num->A`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     REWRITE_TAC[o_DEF] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN
     REWRITE_TAC[GROUP_HOMOMORPHISM; TATE_MODULE_MUL_ID; TATE_MODULE_INV;

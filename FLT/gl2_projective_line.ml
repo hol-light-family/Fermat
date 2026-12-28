@@ -96,6 +96,7 @@
 needs "FLT/dsresidualrep.ml";;
 needs "FLT/cohshapiroind.ml";;
 needs "Library/representations.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let gl2_projective_line_saved_interface = !the_interface;;
 let gl2_projective_line_saved_invention = !type_invention_error;;
@@ -356,7 +357,7 @@ let MODULE_TRACE_SHORT_EXACT = prove
       MP_TAC(ISPECL
        [`Mb:C group`; `Mc:D group`; `v:C->D`; `bc:D->bool`;
         `\z. (eb:A->C->C) ((d:D->A) z) ((w:D->C) z)`]
-       GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+       GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ANTS_TAC THENL
        [ASM_SIMP_TAC[FINITE_RESTRICT] THEN X_GEN_TAC `z:D` THEN
         DISCH_TAC THEN MODULE_ASM_SIMP_TAC[];
@@ -595,7 +596,7 @@ let GROUP_MODULE_SUBGROUP_SUM_FIXED = prove
   MP_TAC(ISPECL
    [`FST(M:B group#(A->B->B))`; `FST(M:B group#(A->B->B))`;
     `(act:K->B->B) s`; `u:K->bool`; `\t:K. (act:K->B->B) t x`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN
   MP_TAC(ISPECL
    [`subgroup_generated G (u:K->bool)`; `FST(M:B group#(A->B->B))`;
@@ -722,7 +723,7 @@ let GROUP_MODULE_NORM_LINE_ABSOLUTELY_IRREDUCIBLE = prove
      [ASM_REWRITE_TAC[]; DISCH_THEN(SUBST1_TAC o SYM)] THEN
     MP_TAC(ISPECL
      [`Ma:B group`; `Mb:C group`; `p:B->C`; `s:K->bool`;
-      `\gm:K. (act:K->B->B) gm x`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      `\gm:K. (act:K->B->B) gm x`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
     MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `gm:K` THEN DISCH_TAC THEN
@@ -876,7 +877,7 @@ let GROUP_MODULE_NORM_LINE_ABSOLUTELY_IRREDUCIBLE = prove
       MP_TAC(ISPECL
        [`Mb:C group`; `Mb:C group`; `h:C->C`; `s:K->bool`;
         `\gm:K. (act':K->C->C) gm ((p:B->C) xa)`]
-       GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+       GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ANTS_TAC THENL
        [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
       MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `hm:K` THEN DISCH_TAC THEN

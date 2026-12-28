@@ -50,6 +50,7 @@ type_invention_error := false;;
 needs "FLT/curveresiduedisc.ml";;
 type_invention_error := false;;
 needs "FLT/mg_powser_expansion.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let mg_disc_expansion_saved_interface = !the_interface;;
 prioritize_num();;
@@ -129,7 +130,7 @@ let POWSER_TRUNC_POLYNOMIAL = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`r:A ring`; `d:num`; `p:(V->num)->A`; `s:V->bool`]
     POWSER_TRUNC_IN_CARRIER) THEN
-  ASM_REWRITE_TAC[IN_POLY_RING_CARRIER] THEN
+  ASM_REWRITE_TAC[IN_POLY_RING_CARRIER_OLD] THEN
   DISCH_THEN(fun th -> REWRITE_TAC[th]) THEN
   UNDISCH_TAC `(p:(V->num)->A) IN ring_carrier(powser_ring r s)` THEN
   SIMP_TAC[POWSER_RING; IN_ELIM_THM]);;

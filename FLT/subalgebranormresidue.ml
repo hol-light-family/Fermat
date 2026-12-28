@@ -21,6 +21,7 @@ needs "ANT/valuation_ring.ml";;
 needs "ANT/trace_form.ml";;
 needs "Library/pidmodules.ml";;
 needs "FLT/finitefreemodule.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let subalgebranormresidue_saved_interface = !the_interface;;
@@ -111,7 +112,7 @@ let VALUATION_RING_TORSION_FREE_FINITE_FREE = prove
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`G:B group`; `G:B group`; `(e:A->B->B) (c(j:B))`;
                    `t:B->bool`; `\x:B. (e:A->B->B) (d x) x`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT] THEN CONJ_TAC THENL
        [MP_TAC(ISPECL [`r:A ring`; `G:B group`; `e:A->B->B`; `(c:B->A) j`]

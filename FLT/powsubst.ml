@@ -36,6 +36,7 @@
 needs "Library/ringtheory.ml";;
 needs "Algebra/completelocal.ml";;
 needs "Algebra/powseries.ml";;
+needs "Library/hol_light_compat.ml";;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -605,7 +606,7 @@ let POWSER_SUBST_AGREE = prove
    [MAP_EVERY X_GEN_TAC [`m:V->num`; `n:W->num`] THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC) THEN
     SUBGOAL_THEN `monomial (t:V->bool) (m:V->num)` MP_TAC THENL
-     [ASM_MESON_TAC[POWSER_MONOMIALS]; ALL_TAC] THEN
+     [ASM_MESON_TAC[POWSER_MONOMIALS_OLD]; ALL_TAC] THEN
     REWRITE_TAC[monomial] THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`r:A ring`; `a:V->(W->num)->A`; `a':V->(W->num)->A`;
                    `k:num`; `m:V->num`;
@@ -641,7 +642,7 @@ let POWSER_SUBST_AGREE = prove
     ASM_SIMP_TAC[FINITE_MONOMIALS_DEG_LT] THEN EXPAND_TAC "S" THEN
     REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN X_GEN_TAC `m:V->num` THEN
     STRIP_TAC THEN
-    CONJ_TAC THENL [ASM_MESON_TAC[POWSER_MONOMIALS];
+    CONJ_TAC THENL [ASM_MESON_TAC[POWSER_MONOMIALS_OLD];
                     ASM_ARITH_TAC];
     ALL_TAC] THEN
   SUBGOAL_THEN `!m:V->num. (g:(V->num)->A) m IN ring_carrier r /\
@@ -719,7 +720,7 @@ let POWSER_SUBST_AGREE = prove
         REWRITE_TAC[IN_ELIM_THM] THEN
         STRIP_TAC THEN
         SUBGOAL_THEN `monomial (t:V->bool) (x:V->num)` ASSUME_TAC THENL
-         [ASM_MESON_TAC[POWSER_MONOMIALS]; ALL_TAC] THEN
+         [ASM_MESON_TAC[POWSER_MONOMIALS_OLD]; ALL_TAC] THEN
         ASM_MESON_TAC[MONOMIAL_DEG_EQ_1_VAR; IN_IMAGE];
         ASM_SIMP_TAC[RING_SUB_REFL]]];
     ALL_TAC] THEN
@@ -1259,7 +1260,7 @@ let POWSER_SUBST_LINEAR = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `m:V->num` THEN STRIP_TAC THEN
     SUBGOAL_THEN `monomial (s:V->bool) (m:V->num)` ASSUME_TAC THENL
-     [ASM_MESON_TAC[POWSER_MONOMIALS]; ALL_TAC] THEN
+     [ASM_MESON_TAC[POWSER_MONOMIALS_OLD]; ALL_TAC] THEN
     FIRST_X_ASSUM(DISJ_CASES_TAC o MATCH_MP
                   (ARITH_RULE `n <= 1 ==> n = 0 \/ n = 1`)) THENL
      [SUBGOAL_THEN `m:V->num = monomial_1` SUBST_ALL_TAC THENL

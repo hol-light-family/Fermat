@@ -3,6 +3,7 @@
 needs "FLT/twochart.ml";;
 needs "Algebra/dvr.ml";;
 needs "FLT/curveplace.ml";;
+needs "Library/hol_light_compat.ml";;
 
 let TWO_CHART_CHART_ALG_VALUATION_PRIME_MINIMAL =
   let pe_ideal = prove
@@ -281,7 +282,7 @@ let TWO_CHART_CHART_ALG_POWER_BASIS_UNIT_DISCRIMINANT =
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`R0:B ring`; `R1:C ring`; `f':C ring`; `g:B->C`; `I:C->C`;
-                   `y:C`] INTEGRAL_ELEMENT_TRANS) THEN
+                   `y:C`] INTEGRAL_ELEMENT_TRANS_OLD) THEN
     ASM_REWRITE_TAC[I_O_ID] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[FORALL_IN_IMAGE] THEN REPEAT STRIP_TAC THEN
     MATCH_MP_TAC INTEGRAL_ELEMENT_IMAGE THEN ASM_REWRITE_TAC[];

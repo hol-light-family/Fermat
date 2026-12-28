@@ -307,6 +307,7 @@ type_invention_error := false;;
 needs "FLT/xhdiamondcomm.ml";;
 type_invention_error := false;;
 needs "FLT/jonehecke_diamondcomm.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := mg_g6_end_base_saved_tie;;
 
 let mg_g6_end_base_saved_interface = !the_interface;;
@@ -1255,7 +1256,7 @@ let NORM_FREE_END_COMMUTES = prove
    `group_sum (jone (k:B ring) (h:real->B) M) s
       (f o (\d. diamond_one_bar k h M d x))` THEN
   CONJ_TAC THENL
-   [MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE THEN
+   [MATCH_MP_TAC GROUP_SUM_HOMOMORPHIC_IMAGE_OLD THEN
     ASM_SIMP_TAC[FINITE_RESTRICT; G6E_DIAMOND_ONE_BAR_ENDOMORPHISM];
     MATCH_MP_TAC GROUP_SUM_EQ THEN REWRITE_TAC[o_THM] THEN ASM_SIMP_TAC[]]);;
 

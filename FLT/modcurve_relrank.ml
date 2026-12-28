@@ -39,6 +39,7 @@ needs "FLT/mf_gamma0.ml";;
 needs "FLT/mf_newform_transport.ml";;
 needs "FLT/mf_parhoms.ml";;
 needs "FLT/mf_arith.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* For G' <= G <= SL(2,Z) with T IN G' and G' of finite index in G, the      *)
 (* field of q-expansion quotients for G' has relative rank at most the index *)
@@ -1198,7 +1199,7 @@ let RELRANK_ADJOIN_QEXPANSION_DIV_LE_REL_INDEX =
           FINITE_1]];
       ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [REWRITE_TAC[IN_POLY_RING_CARRIER; SUBSET_UNIV; ring_polynomial] THEN
+     [REWRITE_TAC[IN_POLY_RING_CARRIER_OLD; SUBSET_UNIV; ring_polynomial] THEN
       ASM_REWRITE_TAC[] THEN MATCH_MP_TAC FINITE_SUBSET THEN
       EXISTS_TAC `IMAGE (\i:num. \v:1. i) (0..n)` THEN
       SIMP_TAC[FINITE_IMAGE; FINITE_NUMSEG] THEN EXPAND_TAC "p" THEN

@@ -26,6 +26,7 @@
 (* ========================================================================= *)
 
 needs "Library/modules.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Tensor products of modules over a commutative ring r. The tensor product  *)
@@ -3932,7 +3933,7 @@ let MODULE_MONOMORPHISM_TENSOR_FREE_MODULE = prove
       `k:K->bool`;
       `\i. SND(free_module (r:A ring) (k:K->bool)) ((y:K->A) i)
               (free_module_basis r k i)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[FREE_MODULE_EXPANSION; o_DEF] THEN
     ANTS_TAC THENL
      [ASSUME_TAC(ISPECL [`r:A ring`; `k:K->bool`] MODULE_FREE_MODULE) THEN

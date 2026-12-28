@@ -57,6 +57,7 @@
 let ml_q_psiquot_saved_tie = !type_invention_error;;
 type_invention_error := false;;
 needs "FLT/ml_q_iacore.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let ml_q_psiquot_saved_interface = !the_interface;;
@@ -527,7 +528,7 @@ let ML_PSI_QB_BASIS = prove
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`G:B group`; `G0:C group`; `pq:B->C`; `s:K->bool`;
                    `\z. (er:R->B->B) ((cy:K->R) z) ((w:K->B) z)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
     MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `z:K` THEN DISCH_TAC THEN
     REWRITE_TAC[o_THM] THEN

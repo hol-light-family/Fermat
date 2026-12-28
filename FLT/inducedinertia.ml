@@ -44,6 +44,8 @@ needs "ANT/relative_split.ml";;
 needs "ANT/prime_split.ml";;
 needs "ANT/integral_primes.ml";;
 needs "FLT/adele_basechange.ml";;
+needs "Library/hol_light_compat.ml";;
+needs "ANT/integral_primes_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Local lemmas: characters summed over subgroups and Galois orbits,         *)
@@ -486,7 +488,7 @@ let INV_CARD_INERTIA_MUL_SUM_INDUCED_EQ_FINSUM_UNRAMIFIED =
       ALL_TAC] THEN
     MP_TAC(ISPECL [`ring_of_integers(subring_generated l e):B ring`;
                    `ring_of_integers l:B ring`; `I:B->B`; `v:B->bool`]
-           INTEGRAL_EXTENSION_LYING_OVER) THEN
+           INTEGRAL_EXTENSION_LYING_OVER_OLD) THEN
     REWRITE_TAC[I_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[RING_HOMOMORPHISM_RING_OF_INTEGERS] THEN CONJ_TAC THENL
      [X_GEN_TAC `y:B` THEN DISCH_TAC THEN

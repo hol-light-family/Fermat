@@ -68,6 +68,7 @@
 
 needs "FLT/gstatenakayama.ml";;
 needs "Library/grouptheory.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Cohomological triviality in degrees 0 and -1. Sums in a subgroup, the     *)
@@ -82,7 +83,7 @@ let GROUP_SUM_SUBGROUP_GENERATED_EQ = prove
         ==> group_sum (subgroup_generated G h) k f = group_sum G k f`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`subgroup_generated G (h:A->bool)`; `G:A group`; `\x:A. x`;
-                 `k:K->bool`; `f:K->A`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                 `k:K->bool`; `f:K->A`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ASM_SIMP_TAC[ABELIAN_SUBGROUP_GENERATED; GROUP_HOMOMORPHISM_INCLUSION;
                FINITE_RESTRICT; CARRIER_SUBGROUP_GENERATED_SUBGROUP] THEN
   REWRITE_TAC[o_DEF; ETA_AX]);;
@@ -1399,7 +1400,7 @@ let GROUP_SPLITTING_MODULE_EXPLICIT = prove
       MP_TAC(ISPECL [`integer_group`; `V:B group`; `\a:int. (sm:int->B->B) a y`;
                      `group_carrier G:K->bool`;
                      `\s:K. (n:K->int) (group_inv G s)`]
-        GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+        GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
       ANTS_TAC THENL
        [ASM_SIMP_TAC[ABELIAN_INTEGER_GROUP; FINITE_RESTRICT; GROUP_HOMOMORPHISM;
                      INTEGER_GROUP; IN_UNIV; SUBSET; FORALL_IN_IMAGE;
@@ -2125,10 +2126,10 @@ let GROUP_SUM_PROD_GROUP_PAIR = prove
   REWRITE_TAC[PAIR_EQ] THEN CONJ_TAC THENL
    [MP_TAC(ISPECL [`prod_group (G:A group) (H:B group)`; `G:A group`;
                    `FST:A#B->A`; `k:K->bool`; `f:K->A#B`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE);
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD);
     MP_TAC(ISPECL [`prod_group (G:A group) (H:B group)`; `H:B group`;
                    `SND:A#B->B`; `k:K->bool`; `f:K->A#B`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE)] THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD)] THEN
   ASM_SIMP_TAC[ABELIAN_PROD_GROUP; GROUP_HOMOMORPHISM_FST;
                GROUP_HOMOMORPHISM_SND; FINITE_RESTRICT; o_DEF]);;
 
@@ -2254,7 +2255,7 @@ let GROUP_MODULE_NORM_AUGMENTATION_KERNEL = prove
     MP_TAC(ISPECL [`FST(KM:(K->int)group#(int->(K->int)->(K->int)))`;
                    `integer_group`; `\n:K->int. n y`;
                    `group_carrier(G:K group)`; `ff:K->(K->int)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[ABELIAN_INTEGER_GROUP; FINITE_RESTRICT; o_DEF] THEN
     DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[GROUP_HOMOMORPHISM; INTEGER_GROUP; SUBSET; IN_UNIV;
@@ -3159,7 +3160,7 @@ let AUGMENTATION_KERNEL_ABELIANIZATION = prove
       `group_zpow (abelianization G)
          (right_coset G (derived_subgroup G) (g:K))`;
       `group_carrier(G:K group)`; `\t:K. (n:K->int) (group_inv G t)`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[ABELIAN_INTEGER_GROUP; GROUP_HOMOMORPHISM_GROUP_ZPOW;
                  FINITE_RESTRICT; INTEGER_GROUP; IN_UNIV; o_DEF] THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN
@@ -3485,7 +3486,7 @@ let TATE_NAKAYAMA = prove
                    `\s:K. group_zpow (abelianization G)
                             (right_coset G (derived_subgroup G) s)
                             ((n:K->int) (group_inv G s))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[ABELIAN_ABELIANIZATION] THEN
       ASM_SIMP_TAC[FINITE_RESTRICT] THEN REPEAT STRIP_TAC THEN
@@ -3529,7 +3530,7 @@ let TATE_NAKAYAMA = prove
               (group_sum (FST M) (group_carrier G)
                  (\t. (f0:(num->K)->B) (\i. if i = 0 then t else s)))
               ((n:K->int) (group_inv G s))`]
-     GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+     GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[GROUP_HOMOMORPHISM_RIGHT_COSET; FINITE_RESTRICT] THEN
       CONJ_TAC THENL
@@ -3975,7 +3976,7 @@ let AUGMENTATION_KERNEL_SPAN_DELTA = prove
     MP_TAC(ISPECL [`FST(KM:(K->int)group#(int->(K->int)->(K->int)))`;
                    `integer_group`; `\n:K->int. n y`;
                    `group_carrier(G:K group)`; `ff:K->(K->int)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ASM_SIMP_TAC[ABELIAN_INTEGER_GROUP; FINITE_RESTRICT; o_DEF] THEN
     DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[GROUP_HOMOMORPHISM; INTEGER_GROUP; SUBSET; IN_UNIV;
@@ -4234,14 +4235,14 @@ let GROUP_TATE_COHOMOLOGY_MINUS1_AUGMENTATION_KERNEL = prove
   W(MP_TAC o PART_MATCH (lhand o rand)
     (ISPECL [`FST(KM:(K->int)group#(int->(K->int)->(K->int)))`;
              `quotient_group (FST(KM:(K->int)group#(int->(K->int)->(K->int))))
-                (A:(K->int)->bool)`] GROUP_SUM_HOMOMORPHIC_IMAGE) o
+                (A:(K->int)->bool)`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) o
     lhand o snd) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT; GROUP_ZPOW]; DISCH_THEN SUBST1_TAC] THEN
   W(MP_TAC o PART_MATCH (lhand o rand)
     (ISPECL [`abelianization(G:K group)`;
              `quotient_group (FST(KM:(K->int)group#(int->(K->int)->(K->int))))
-                (A:(K->int)->bool)`] GROUP_SUM_HOMOMORPHIC_IMAGE) o
+                (A:(K->int)->bool)`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) o
     rand o snd) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[FINITE_RESTRICT; GROUP_ZPOW; ABELIAN_ABELIANIZATION];
@@ -4649,7 +4650,7 @@ let GROUP_TATE_CORESTRICTION_CHARACTER_CARRY = prove
     CONJ_TAC THENL [ALL_TAC; ASM_SIMP_TAC[]] THEN
     MP_TAC(ISPECL [`FST(M:B group#(A->B->B))`; `FST(M:B group#(A->B->B))`;
                    `(act:K->B->B) g`; `Xs:(K->bool)->bool`;
-                   `FR:(K->bool)->B`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+                   `FR:(K->bool)->B`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT] THEN
       REWRITE_TAC[group_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
@@ -4984,7 +4985,7 @@ let GROUP_TATE_CORESTRICTION_CHARACTER_CARRY = prove
                    `\X. group_zpow (FST(M:B group#(A->B->B)))
                           ((FR:(K->bool)->B) (left_coset G ((t:num->K) 1) X))
                           ((eps:K->(K->bool)->int) (t 1) X)`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT] THEN MEMB_TAC; DISCH_THEN SUBST1_TAC] THEN
     MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `X:K->bool` THEN DISCH_TAC THEN

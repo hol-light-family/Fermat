@@ -90,6 +90,7 @@ type_invention_error := false;;
 needs "FLT/ml_aut_defs.ml";;
 type_invention_error := false;;
 needs "FLT/sl2transferexact.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := ml_aut_coeffquot_saved_tie;;
 
 let ml_aut_coeffquot_saved_interface = !the_interface;;
@@ -334,7 +335,7 @@ let MLQUOT_COR_FUN_NATURAL = prove
     `{right_coset G h y | y | y IN group_carrier (G:K group)}`;
     `\q:K->bool. (act2:K->B->B) (group_inv G (hcoh_rep q))
                    ((f:K->B) (hcoh_slip G h q x))`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC FINITE_RESTRICT THEN FIRST_ASSUM ACCEPT_TAC;
@@ -595,7 +596,7 @@ let MLQUOT_COR_FUN_RESTRICTION = prove
     `(act:K->B->B) x`;
     `{right_coset G h y | y | y IN group_carrier (G:K group)}`;
     `\q:K->bool. (f:K->B)(group_inv G (hcoh_rep q))`]
-   GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+   GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC FINITE_RESTRICT THEN FIRST_ASSUM ACCEPT_TAC;

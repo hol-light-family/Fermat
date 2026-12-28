@@ -48,6 +48,7 @@ type_invention_error := false;;
 needs "FLT/idele_local_maps.ml";;
 type_invention_error := false;;
 needs "FLT/idele_class_basechange_maps.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := idele_invariant_pgroup_saved_tie;;
 
 let idele_invariant_pgroup_saved_interface = !the_interface;;
@@ -2289,7 +2290,7 @@ let SEMILOCAL_TRACE_COMPONENTS = prove
                                      (ring_of_integers l) Q)))))
               (group_inv (galois_group(k:A ring,l:B ring) (h:A->B))
                (@g. g IN X)))`]
-      GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[ABELIAN_UNIT_GROUP] THEN CONJ_TAC THENL
        [MATCH_MP_TAC FINITE_RESTRICT THEN ASM_REWRITE_TAC[];

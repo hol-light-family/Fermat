@@ -68,6 +68,7 @@ needs "FLT/curverestrict.ml";;
 prioritize_num();;
 type_invention_error := false;;
 needs "FLT/mg_cover_div.ml";;
+needs "Library/hol_light_compat.ml";;
 type_invention_error := true;;
 
 let mg_cover_gp_end_saved_interface = !the_interface;;
@@ -761,7 +762,7 @@ let GROUP_ACTION_AVERAGE_PRIME = prove
    [X_GEN_TAC `g:X` THEN DISCH_THEN(LABEL_TAC "gG") THEN
     MP_TAC(ISPECL
      [`J:B group`; `J:B group`; `(act:X->B->B) g`; `orb:B->bool`;
-      `\c:B. c`] GROUP_SUM_HOMOMORPHIC_IMAGE) THEN
+      `\c:B. c`] GROUP_SUM_HOMOMORPHIC_IMAGE_OLD) THEN
     REWRITE_TAC[] THEN ANTS_TAC THENL
      [ASM_SIMP_TAC[FINITE_RESTRICT]; DISCH_THEN SUBST1_TAC] THEN
     MP_TAC(ISPECL

@@ -89,6 +89,7 @@ needs "Library/ring_det.ml";;
 needs "Library/representations.ml";;
 needs "ANT/unramified_outside.ml";;
 needs "ANT/cyclotomic_split.ml";;
+needs "Library/hol_light_compat.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Homomorphisms from a topological group into a discrete group are          *)
@@ -2053,7 +2054,7 @@ let GALOIS_REP_ADIC_CHARPOLY_EQ_OF_FROBENIUS = prove
                    `\i j. ((r1:(A->A)->R^2^2) g)$i$j`] RING_CHARPOLY) THEN
     MP_TAC(ISPECL [`a:R ring`; `1..dimindex(:2)`;
                    `\i j. ((r2:(A->A)->R^2^2) g)$i$j`] RING_CHARPOLY) THEN
-    REWRITE_TAC[IN_POLY_RING_CARRIER; ring_polynomial; ring_powerseries] THEN
+    REWRITE_TAC[IN_POLY_RING_CARRIER_OLD; ring_polynomial; ring_powerseries] THEN
     SIMP_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`a:R ring`;
