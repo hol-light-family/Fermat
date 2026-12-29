@@ -5,7 +5,7 @@
 
 needs "Library/galois.ml";;
 
-let GALOIS_GROUP_PRIME_DEGREE_NONTRIVIAL = prove
+let GALOIS_GROUP_PRIME_DEGREE_NONTRIVIAL_ALT = prove
  (`!(h:A->B) k l p.
         galois_extension (k,l) h /\ finite_extension (k,l) h /\
         prime p /\ extension_degree (k,l) h = p

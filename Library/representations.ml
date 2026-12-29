@@ -1536,7 +1536,7 @@ let GROUP_CHARACTER_DIRECT_SUM = prove
       check (fun th -> can (find_term ((=) `au:B->B->A`)) (concl th) &&
                        can (find_term (fun t -> is_const t &&
                          fst(dest_const t) = "group_sum")) (concl th))) THEN
-    MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED THEN ASM_SIMP_TAC[];
+    MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED_ALT THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!y. y IN bw
@@ -1548,7 +1548,7 @@ let GROUP_CHARACTER_DIRECT_SUM = prove
       check (fun th -> can (find_term ((=) `aw:B->B->A`)) (concl th) &&
                        can (find_term (fun t -> is_const t &&
                          fst(dest_const t) = "group_sum")) (concl th))) THEN
-    MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED THEN ASM_SIMP_TAC[];
+    MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED_ALT THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   REPEAT(FIRST_X_ASSUM(K ALL_TAC o check (fun th ->
     can (find_term (fun t -> is_const t &&
@@ -4493,7 +4493,7 @@ let GROUP_MODULE_INTERNAL_SUM_INSERT = prove
     DISCH_THEN(fun th -> USE_THEN "sin" (MP_TAC o C MATCH_MP th)) THEN
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `y:(B->bool)->B` THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM)) THEN
-    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED THEN
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED_ALT THEN
     ASM_REWRITE_TAC[] THEN X_GEN_TAC `t:B->bool` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(t:B->bool) SUBSET s` MP_TAC THENL
      [ASM_SIMP_TAC[];
@@ -4501,7 +4501,7 @@ let GROUP_MODULE_INTERNAL_SUM_INSERT = prove
     X_GEN_TAC `y:(B->bool)->B` THEN STRIP_TAC THEN
     SUBGOAL_THEN `group_sum V S (y:(B->bool)->B) = group_id V` ASSUME_TAC THENL
      [FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN CONV_TAC SYM_CONV THEN
-      MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED THEN
+      MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED_ALT THEN
       ASM_REWRITE_TAC[] THEN X_GEN_TAC `t:B->bool` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(t:B->bool) SUBSET s` MP_TAC THENL
        [ASM_SIMP_TAC[];
@@ -14990,7 +14990,7 @@ let GROUP_MODULE_MATRIX_UNITS_TRANSFER = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Matrix units and isomorphisms. A sum of a delta function is its value     *)
-(* (GROUP_SUM_DELTA of modules.ml). Linear maps commute with double          *)
+(* (GROUP_SUM_DELTA_ALT of modules.ml). Linear maps commute with double      *)
 (* combinations (MODULE_HOMOMORPHISM_DOUBLE_SUM), and x |-> l(x) y is linear *)
 (* for a linear functional l (MODULE_HOMOMORPHISM_FUNCTIONAL_SMUL). Every    *)
 (* endomorphism of a module with a finite basis is a combination of the      *)
@@ -15115,7 +15115,7 @@ let MODULE_MATRIX_UNITS_EXPANSION = prove
   TRANS_TAC EQ_TRANS
    `group_sum V b (\z. if z = u then (L:B->B) u else group_id V)` THEN
   CONJ_TAC THENL
-   [CONV_TAC SYM_CONV THEN MATCH_MP_TAC GROUP_SUM_DELTA THEN ASM_SIMP_TAC[];
+   [CONV_TAC SYM_CONV THEN MATCH_MP_TAC GROUP_SUM_DELTA_ALT THEN ASM_SIMP_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `z:B` THEN DISCH_TAC THEN
   REWRITE_TAC[] THEN ASM_CASES_TAC `z:B = u` THEN ASM_REWRITE_TAC[] THENL
@@ -15318,7 +15318,7 @@ let GROUP_MODULE_MATRIX_UNITS_ISOMORPHISM = prove
     CONJ_TAC THENL
      [MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `y:B` THEN DISCH_TAC THEN
       ASM_SIMP_TAC[] THEN COND_CASES_TAC THEN ASM_SIMP_TAC[];
-      MATCH_MP_TAC GROUP_SUM_DELTA THEN ASM_SIMP_TAC[]];
+      MATCH_MP_TAC GROUP_SUM_DELTA_ALT THEN ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!y z x. y IN b /\ z IN b /\ x IN group_carrier V'
@@ -15335,7 +15335,7 @@ let GROUP_MODULE_MATRIX_UNITS_ISOMORPHISM = prove
       CONJ_TAC THENL
        [MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `u:B` THEN DISCH_TAC THEN
         ASM_SIMP_TAC[] THEN COND_CASES_TAC THEN ASM_SIMP_TAC[];
-        MATCH_MP_TAC GROUP_SUM_DELTA THEN ASM_SIMP_TAC[]];
+        MATCH_MP_TAC GROUP_SUM_DELTA_ALT THEN ASM_SIMP_TAC[]];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`r:A ring`; `V:B group`; `e:A->B->B`; `V:B group`;
                    `e:A->B->B`; `(E:B->B->B->B) y z`; `b:B->bool`;
@@ -15351,7 +15351,7 @@ let GROUP_MODULE_MATRIX_UNITS_ISOMORPHISM = prove
     CONJ_TAC THENL
      [MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `u:B` THEN DISCH_TAC THEN
       ASM_SIMP_TAC[] THEN COND_CASES_TAC THEN ASM_SIMP_TAC[];
-      MATCH_MP_TAC GROUP_SUM_DELTA THEN ASM_SIMP_TAC[]];
+      MATCH_MP_TAC GROUP_SUM_DELTA_ALT THEN ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   (* Equivariance of f and h *)
   SUBGOAL_THEN
@@ -18756,7 +18756,7 @@ let GROUP_COINDUCED_TRANSVERSAL_ISOMORPHISM = prove
      [MATCH_MP_TAC GROUP_SUM_EQ THEN X_GEN_TAC `j:K#C` THEN DISCH_TAC THEN
       ASM_REWRITE_TAC[free_module_basis; RESTRICTION] THEN
       COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN MODULE_NORM_TAC[];
-      MATCH_MP_TAC GROUP_SUM_DELTA THEN ASM_SIMP_TAC[]];
+      MATCH_MP_TAC GROUP_SUM_DELTA_ALT THEN ASM_SIMP_TAC[]];
     (* Evaluation at the points of t *)
     MAP_EVERY X_GEN_TAC [`c:K#C->A`; `z:K`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `!i. i IN t CROSS b ==> (c:K#C->A) i IN ring_carrier r`

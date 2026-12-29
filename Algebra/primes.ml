@@ -97,7 +97,7 @@ let MODULE_NAKAYAMA_JACOBSON = prove
 (* ------------------------------------------------------------------------- *)
 (* Prime avoidance (Atiyah-Macdonald 1.11). Part (i) is PRIME_AVOIDANCE in   *)
 (* ANT/ideal_arith.ml; part (ii), for intersections, follows.                *)
-(* PRIME_AVOIDANCE_ADD: for an ideal i in none of finitely many pairwise     *)
+(* PRIME_AVOIDANCE_ADD_ALT: for an ideal i in none of finitely many pairwise *)
 (* incomparable primes, some y + w with w IN i lies in none of them.         *)
 (* ------------------------------------------------------------------------- *)
 
@@ -134,7 +134,7 @@ let PRIME_AVOIDANCE_INTERS_EQ = prove
   MESON_TAC[SUBSET_ANTISYM;
             SET_RULE `!a t:(A->bool)->bool. a IN t ==> INTERS t SUBSET a`]);;
 
-let PRIME_AVOIDANCE_ADD = prove
+let PRIME_AVOIDANCE_ADD_ALT = prove
  (`!r i s (y:A).
         ring_ideal r i /\ FINITE s /\ (!p. p IN s ==> prime_ideal r p) /\
         (!p q. p IN s /\ q IN s /\ p SUBSET q ==> p = q) /\
@@ -196,23 +196,6 @@ let PRIME_AVOIDANCE_ADD = prove
 (* maximal ideals, each of them, m, has an element c m that is 1 modulo m    *)
 (* and 0 modulo the others (CHINESE_REMAINDER_MAXIMAL_IDEALS).               *)
 (* ------------------------------------------------------------------------- *)
-
-let IDEAL_PRODUCT_POW = prove
- (`!r s (f:K->A->bool) n.
-        FINITE s /\ (!i. i IN s ==> ring_ideal r (f i))
-        ==> ideal_product r s (\i. ideal_pow r (f i) n) =
-            ideal_pow r (ideal_product r s f) n`,
-  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN STRIP_TAC THENL
-   [REWRITE_TAC[ideal_pow] THEN
-    MP_TAC(ISPECL [`r:A ring`; `{}:K->bool`; `s:K->bool`;
-                   `\i:K. ring_carrier r:A->bool`] IDEAL_PRODUCT_SUPERSET) THEN
-    ASM_REWRITE_TAC[EMPTY_SUBSET; RING_IDEAL_CARRIER; IDEAL_PRODUCT_EMPTY;
-                    NOT_IN_EMPTY];
-    REWRITE_TAC[IDEAL_POW_SUC] THEN
-    MP_TAC(ISPECL [`r:A ring`; `s:K->bool`; `f:K->A->bool`;
-                   `\i. ideal_pow r ((f:K->A->bool) i) n`]
-      IDEAL_PRODUCT_MUL) THEN
-    ASM_SIMP_TAC[RING_IDEAL_IDEAL_POW]]);;
 
 let LOCAL_QUOTIENT_RING_MAXIMAL_POW = prove
  (`!r m:A->bool n.

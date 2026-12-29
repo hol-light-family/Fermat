@@ -1150,7 +1150,7 @@ let MIXED_SHAPE_FOURIER_SCHWARTZ =
    (`!(f:num->real) j. (!i. &0 <= f i) /\ real_summable (from 0) f
        ==> f j <= real_infsum (from 0) f`,
     (* Multivariate/realanalysis.ml *)
-    ACCEPT_TAC REAL_TERM_LE_INFSUM) in
+    ACCEPT_TAC REAL_TERM_LE_INFSUM_ALT) in
 
   let ADH_L198_MIXINT = prove
    (`!(rpl:I->bool) (cpl:I->bool) m (G:(I->real)#(I->complex)->complex) n C.

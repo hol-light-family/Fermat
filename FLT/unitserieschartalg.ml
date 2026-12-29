@@ -539,7 +539,7 @@ let MODULAR_UNIT_SERIES_MEM_CHART_ALG_FIN_INT = prove
       SUBGOAL_THEN
        `(&p:real) pow 12 =
         ring_pow rational_field (ring_of_num rational_field p) 12`
-      SUBST1_TAC THENL [REWRITE_TAC[RATIONAL_FIELD_OPS]; ALL_TAC] THEN
+      SUBST1_TAC THENL [REWRITE_TAC[RATIONAL_FIELD_OPS_ALT]; ALL_TAC] THEN
       FIRST_ASSUM(fun th ->
         SIMP_TAC[MATCH_MP RING_HOMOMORPHISM_POW th;
                  MATCH_MP RING_HOMOMORPHISM_RING_OF_NUM th; RING_OF_NUM]);

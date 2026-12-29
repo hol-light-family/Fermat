@@ -1,7 +1,6 @@
 (* ========================================================================== *)
 (* The node-localized coefficient descent statement (stacked on              *)
 (* FLT/laurentratfamily.ml).                                                 *)
-(*                                                                            *)
 (* The main statement:                                                       *)
 (* NODE_EXISTS_MEM_FIELD_OVER_COEFFMAP_EQ_OF_RED_RESTRICT_EQ_INTEGRAL. Two   *)
 (* helpers and one general lemma; no new definitions; one local copy: the    *)
@@ -538,10 +537,10 @@ let NODE_EXISTS_MEM_FIELD_OVER_COEFFMAP_EQ_OF_RED_RESTRICT_EQ_INTEGRAL = prove
   SUBGOAL_THEN `galois_extension(rational_field,l) (h:real->B)` ASSUME_TAC
   THENL
    [MATCH_MP_TAC NUMBER_FIELD_ALGEBRAIC_CLOSURE_GALOIS THEN
-    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT];
+    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD];
     ALL_TAC] THEN
   SUBGOAL_THEN `ring_char rational_field = 0` ASSUME_TAC THENL
-   [REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT;
                 REAL_OF_NUM_EQ];
     ALL_TAC] THEN
   SUBGOAL_THEN `(v:B->bool) subring_of l /\ (K:B->bool) subring_of l`
@@ -658,7 +657,7 @@ let NODE_EXISTS_MEM_FIELD_OVER_COEFFMAP_EQ_OF_RED_RESTRICT_EQ_INTEGRAL = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `~(ring_of_num rational_field D = ring_0 rational_field)`
   ASSUME_TAC THENL
-   [REWRITE_TAC[RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES; REAL_OF_NUM_EQ] THEN
+   [REWRITE_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT; REAL_OF_NUM_EQ] THEN
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -947,7 +946,7 @@ let NODE_EXISTS_MEM_FIELD_OVER_COEFFMAP_EQ_OF_RED_RESTRICT_EQ_INTEGRAL = prove
         RING_HOMOMORPHISM_1);
       MP_TAC(ISPECL [`rational_field`; `l:B ring`; `h:real->B`]
         RING_HOMOMORPHISM_0)] THEN
-    ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS];
+    ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!b i. (!m. m < (n:num) ==> b m IN ring_carrier l)

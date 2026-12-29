@@ -445,7 +445,7 @@ let COMPLETE_DVR_INTEGRAL_CLOSURE_RELATIVE_RAMIFICATION_INERTIA = prove
                    `(h:(A#A->bool)->B) o (j:A->A#A->bool)`;
                    `((g:B->C) o (h:(A#A->bool)->B)) o (j:A->A#A->bool)`;
                    `I:A->A`; `g:B->C`; `x:B`]
-      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[I_THM; o_THM] THEN
     REWRITE_TAC[I_DEF; RING_HOMOMORPHISM_ID];
     ALL_TAC] THEN
@@ -473,7 +473,7 @@ let COMPLETE_DVR_INTEGRAL_CLOSURE_RELATIVE_RAMIFICATION_INERTIA = prove
                    `((g:B->C) o (h:(A#A->bool)->B)) o (j:A->A#A->bool)`;
                    `g:B->C`;
                    `(h:(A#A->bool)->B) o (j:A->A#A->bool)`; `I:C->C`; `z:C`]
-      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     REWRITE_TAC[I_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[RING_HOMOMORPHISM_INTO_SUBRING; o_THM; I_THM;
                  RING_MONOMORPHISM_IMP_HOMOMORPHISM;
@@ -647,7 +647,7 @@ let COMPLETE_DVR_INTEGRAL_CLOSURE_RELATIVE_RAMIFICATION_INERTIA = prove
 
 (* ------------------------------------------------------------------------- *)
 (* Conjugates. Integrality is preserved by homomorphisms compatible with the *)
-(* structure maps (INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN), so an            *)
+(* structure maps (INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT), so an        *)
 (* automorphism s of l fixing the image of r, and its inverse, map integral  *)
 (* elements to integral elements (INTEGRAL_ELEMENT_AUTOMORPHISM).            *)
 (* ------------------------------------------------------------------------- *)
@@ -670,7 +670,7 @@ let INTEGRAL_ELEMENT_AUTOMORPHISM = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`r:A ring`; `l:B ring`; `r:A ring`; `l:B ring`;
                    `f:A->B`; `f:A->B`; `I:A->A`; `g:B->B`; `y:B`]
-      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[I_THM] THEN REWRITE_TAC[I_DEF; RING_HOMOMORPHISM_ID];
     ALL_TAC] THEN

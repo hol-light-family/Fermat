@@ -24,7 +24,7 @@ prioritize_num();;
 
 let FFK_RING_CHAR_RATIONAL_FIELD = prove
  (`ring_char rational_field = 0`,
-  REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES;
+  REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT;
               REAL_OF_NUM_EQ]);;
 
 (* The operations of the q-expansion function field.                         *)

@@ -5878,7 +5878,7 @@ let RING_IDEAL_EQ_BY_QUOTIENT_DIMENSION = prove
   SUBGOAL_THEN `ring_homomorphism(k,s) (h:A->B)` ASSUME_TAC THENL
    [ASM_MESON_TAC[finite_algebra]; ALL_TAC] THEN
   MP_TAC(ISPECL [`s:B ring`; `quotient_ring s (J2:B->bool)`; `J1:B->bool`;
-                 `ring_coset s (J2:B->bool)`] RING_QUOTIENT_LIFT) THEN
+                 `ring_coset s (J2:B->bool)`] RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[RING_HOMOMORPHISM_RING_COSET; QUOTIENT_RING_0] THEN
     X_GEN_TAC `x:B` THEN DISCH_TAC THEN

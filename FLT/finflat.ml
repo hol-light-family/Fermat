@@ -619,20 +619,20 @@ let HOPF_QUOTIENT_MAPS = prove
     `tensor_ring_map (r,s,s,quotient_ring s j,quotient_ring s j)
        (h:A->B,h,ring_coset s j o h,ring_coset s j o h)
        (ring_coset s j,ring_coset s j) o (d:B->(B#B->A)->bool)`]
-   RING_QUOTIENT_LIFT) THEN
+   RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[o_THM] THEN MATCH_MP_TAC RING_HOMOMORPHISM_COMPOSE THEN
     EXISTS_TAC `tensor_ring (r,s,s) (h:A->B,h)` THEN
     RULE_ASSUM_TAC(REWRITE_RULE[algebra_homomorphism]) THEN ASM_REWRITE_TAC[];
     STRIP_TAC] THEN
   MP_TAC(ISPECL [`s:B ring`; `r:A ring`; `j:B->bool`; `e:B->A`]
-   RING_QUOTIENT_LIFT) THEN
+   RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [RULE_ASSUM_TAC(REWRITE_RULE[algebra_homomorphism]) THEN ASM_SIMP_TAC[];
     STRIP_TAC] THEN
   MP_TAC(ISPECL [`s:B ring`; `quotient_ring s (j:B->bool)`; `j:B->bool`;
                  `ring_coset s j o (i:B->B)`]
-   RING_QUOTIENT_LIFT) THEN
+   RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[o_THM] THEN MATCH_MP_TAC RING_HOMOMORPHISM_COMPOSE THEN
     EXISTS_TAC `s:B ring` THEN
@@ -753,7 +753,7 @@ let HOPF_POINTS_QUOTIENT_RING = prove
   EXISTS_TAC `RESTRICTION (ring_carrier(quotient_ring s (j:B->bool)))
                 (ring_quotient_lift s j (q:B->W))` THEN
   MP_TAC(ISPECL [`s:B ring`; `w:W ring`; `j:B->bool`; `q:B->W`]
-    RING_QUOTIENT_LIFT) THEN
+    RING_QUOTIENT_LIFT_VANISHING) THEN
   RULE_ASSUM_TAC(REWRITE_RULE[IN_HOPF_POINTS; algebra_homomorphism]) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN CONJ_TAC THENL
    [MATCH_MP_TAC EXTENSIONAL_EQ THEN EXISTS_TAC `ring_carrier s:B->bool` THEN
@@ -1430,7 +1430,7 @@ let HOPF_POINT_ACTION_COMPOSE = prove
 (* (FUNCTIONS_INDEPENDENT_CARD_LE), and when CARD N <= CARD k every delta    *)
 (* function on N is a combination of the f i (FUNCTIONS_INDEPENDENT_DUAL).   *)
 (* In the same way CARD N independent functions span all functions N -> w    *)
-(* (FUNCTIONS_INDEPENDENT_SPAN): some CARD N x CARD N minor is nonzero       *)
+(* (FUNCTIONS_INDEPENDENT_SPAN_ALT): some CARD N x CARD N minor is nonzero   *)
 (* (RING_DET_MINOR_SELECTION), and Cramer's rule, through the adjugate       *)
 (* (RING_DET_ADJUGATE_COLUMNS), gives the coefficients. A monomorphism u     *)
 (* from a field k into a field c preserves independence: if functions f i: N *)
@@ -1779,7 +1779,7 @@ let FREE_BASIS_TRACE_DUAL = prove
 (* CARD N independent equivariant functions can be found one at a time       *)
 (* (EQUIVARIANT_FUNCTIONS_INDEPENDENT_FAMILY), and CARD N of them are a      *)
 (* basis of the functions N -> w (EQUIVARIANT_FUNCTIONS_BASIS, by            *)
-(* FUNCTIONS_INDEPENDENT_SPAN). The coefficients a and b of a twisted        *)
+(* FUNCTIONS_INDEPENDENT_SPAN_ALT). The coefficients a and b of a twisted    *)
 (* identity sum_i a_i f_i(act x) = g(sum_i b_i f_i(x)), for independent      *)
 (* functions f_i with f_i(act x) = g(f_i(x)), satisfy a_i = g(b_i)           *)
 (* (EQUIVARIANT_FUNCTIONS_COEFFICIENTS). So the coefficients of an           *)
@@ -2558,7 +2558,7 @@ let EQUIVARIANT_FUNCTIONS_BASIS = prove
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(MP_TAC o SPEC `CARD(N:X->bool)`) THEN REWRITE_TAC[LE_REFL] THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `e:num->X->W` THEN STRIP_TAC THEN
-  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC FUNCTIONS_INDEPENDENT_SPAN THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC FUNCTIONS_INDEPENDENT_SPAN_ALT THEN
   ASM_REWRITE_TAC[]);;
 
 let EQUIVARIANT_FUNCTIONS_COEFFICIENTS = prove
@@ -4110,8 +4110,9 @@ let HOPF_POINTS_CARD_LE = prove
    `!P. FINITE P /\ P SUBSET hopf_points (r,s,w) (h:A->B,u:A->W)
         ==> CARD P <= CARD(g:B->bool)`
   ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC FUNCTIONS_INDEPENDENT_CARD_LE THEN
-    MAP_EVERY EXISTS_TAC [`w:W ring`; `\(p:B->W) (y:B). p y`] THEN
+   [REPEAT STRIP_TAC THEN
+    MATCH_MP_TAC(ISPECL [`w:W ring`; `\(p:B->W) (y:B). p y`]
+      FUNCTIONS_INDEPENDENT_CARD_LE) THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [RULE_ASSUM_TAC(REWRITE_RULE[SUBSET; IN_HOPF_POINTS;
                                   algebra_homomorphism; ring_spanning]) THEN
@@ -4441,8 +4442,8 @@ let HOPF_POINTS_DESCENT = prove
         FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[GROUP_INV]]];
     ALL_TAC] THEN
   SUBGOAL_THEN `CARD(b:B->bool) <= CARD(X:(B->W)->bool)` ASSUME_TAC THENL
-   [MATCH_MP_TAC FUNCTIONS_INDEPENDENT_CARD_LE THEN
-    MAP_EVERY EXISTS_TAC [`w:W ring`; `\(y:B) (p:B->W). p y`] THEN
+   [MATCH_MP_TAC(ISPECL [`w:W ring`; `\(y:B) (p:B->W). p y`]
+      FUNCTIONS_INDEPENDENT_CARD_LE) THEN
     ASM_SIMP_TAC[] THEN REWRITE_TAC[ind];
     ALL_TAC] THEN
   CONJ_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
@@ -5604,9 +5605,9 @@ let HOPF_VANISHING_IDEAL_CLOSURE = prove
   ASSUME_TAC THENL
    [SUBGOAL_THEN `!z:B->bool. z IN b ==> z IN ring_carrier(quotient_ring s j)`
       ASSUME_TAC THENL [ASM_SMT_TAC[ring_spanning; SUBSET]; ALL_TAC] THEN
-      MATCH_MP_TAC FUNCTIONS_INDEPENDENT_CARD_LE THEN
-      MAP_EVERY EXISTS_TAC
-       [`w:W ring`; `\(z:B->bool) (p:B->W). p((lft:(B->bool)->B) z)`] THEN
+      MATCH_MP_TAC(ISPECL
+        [`w:W ring`; `\(z:B->bool) (p:B->W). p((lft:(B->bool)->B) z)`]
+      FUNCTIONS_INDEPENDENT_CARD_LE) THEN
       ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN
        `!z p. z IN b /\ p IN N
@@ -6582,8 +6583,8 @@ let HOPF_INVARIANTS_POINTS = prove
    `CARD(c:B->bool) <=
     CARD(IMAGE (RESTRICTION t) (hopf_points (r,s,w) (h:A->B,u:A->W)))`
   ASSUME_TAC THENL
-   [MATCH_MP_TAC FUNCTIONS_INDEPENDENT_CARD_LE THEN
-    MAP_EVERY EXISTS_TAC [`w:W ring`; `\(y:B) (q:B->W). q y`] THEN
+   [MATCH_MP_TAC(ISPECL [`w:W ring`; `\(y:B) (q:B->W). q y`]
+      FUNCTIONS_INDEPENDENT_CARD_LE) THEN
     ASM_SIMP_TAC[FINITE_IMAGE] THEN
     REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE] THEN
     CONJ_TAC THENL

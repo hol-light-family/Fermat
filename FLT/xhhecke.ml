@@ -8,19 +8,16 @@
 (* generic lemma on divisor correspondences along commuting field            *)
 (* endomorphisms). H is a set of integers read modulo M, a subgroup of the   *)
 (* units by zmod_unit_subgroup M {n | &n IN H}, as in FLT/mf_levelhgauss.ml. *)
-(*                                                                            *)
 (* Theorems proved here:                                                     *)
 (*   HECKE_OPERATOR_H_ALONG_EQ                                               *)
 (*   HECKE_OPERATOR_H_ALONG_OF_NOT                                           *)
 (*   RELFINRANK_XH_HECKE_COMPOSITUM_EQ_MUL                                   *)
 (*   HECKE_OPERATOR_H_ALONG_COMM                                             *)
-(*                                                                            *)
 (* Definitions (each in its own box below): xh_top_function_field_c,         *)
 (* hecke_alpha_h_bar, hecke_beta_h_defined, hecke_beta_h_bar_ring_hom_of,    *)
 (* hecke_beta_h_bar_of, hecke_beta_h_bar, hecke_div_h_bar, hecke_pic0_h_bar, *)
 (* hecke_div_h_bar_transpose, hecke_pic0_h_bar_transpose,                    *)
 (* hecke_inputs_h_along, hecke_operator_h_along.                             *)
-(*                                                                            *)
 (* General lemmas and helpers (top-level): GAMMA0_STRETCH_INTER,             *)
 (* GAMMAH_INTER_GAMMA0_STRETCH_INTER,                                        *)
 (* GAMMAH_EQ_MUL_GAMMAH_INTER_GAMMA0_COPRIME,                                *)
@@ -730,7 +727,7 @@ let FORM_RATIO_FIELD_GAMMAH_SUBSET_QEXP_FUNCTION_FIELD_C = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL];
     ALL_TAC] THEN
@@ -1393,7 +1390,7 @@ let LAURENT_BASE_CHANGE_XH_HECKE_DEGREES = prove
 let RELFINRANK_XH_HECKE_COMPOSITUM_EQ_MUL =
   let CXHOM = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_IMAGE; IN_UNIV; CX_ADD;
                 CX_MUL; CX_NEG] THEN
     REWRITE_TAC[]) in
@@ -1678,7 +1675,7 @@ let HECKE_DIV_H_BAR_COMM = prove
     ASM_SIMP_TAC[FIELD_RATIONAL_FIELD; FIELD_IMP_NONTRIVIAL_RING] THEN
     DISCH_THEN(MP_TAC o MATCH_MP RING_CHAR_MONOMORPHIC_IMAGE) THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN
-    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT;
                 REAL_OF_NUM_EQ];
     ALL_TAC] THEN
   CONJ_TAC THENL

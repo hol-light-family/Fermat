@@ -471,7 +471,7 @@ let FFK_JQ_E4CUBE_DELTA =
 let FFK_FIELD_EXTENSION_RATIONAL_COMPLEX = prove
  (`field_extension (rational_field,complex_ring) Cx`,
   REWRITE_TAC[field_extension; FIELD_RATIONAL_FIELD; FIELD_COMPLEX_RING;
-              ring_monomorphism; ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+              ring_monomorphism; ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
               COMPLEX_RING_CLAUSES; SUBSET_UNIV; CX_ADD; CX_MUL; CX_NEG;
               CX_INJ] THEN
   MESON_TAC[]);;
@@ -1737,7 +1737,7 @@ let FFK_RING_CHAR_QEXP_FUNCTION_FIELD_C_RAT = prove
     MATCH_MP_TAC FIELD_RING_HOMOMORPHISM_MONOMORPHISM THEN
     SIMP_TAC[LAURENT_CONST; FIELD_RATIONAL_FIELD] THEN
     MESON_TAC[LAURENT_FIELD; field; TRIVIAL_RING_10; FIELD_RATIONAL_FIELD];
-    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT;
                 REAL_OF_NUM_EQ]]);;
 
 prioritize_int();; prioritize_real();; prioritize_complex();;

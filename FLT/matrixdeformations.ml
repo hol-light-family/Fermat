@@ -923,7 +923,7 @@ let MATRIX_ACTION_QUOTIENT_MAP = prove
                            (ring_quotient_lift a ia (ring_coset b jb o f)) v))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`a:A ring`; `quotient_ring (b:B ring) jb`; `ia:A->bool`;
-                 `ring_coset (b:B ring) jb o (f:A->B)`] RING_QUOTIENT_LIFT) THEN
+                 `ring_coset (b:B ring) jb o (f:A->B)`] RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[o_THM] THEN CONJ_TAC THENL
      [MATCH_MP_TAC RING_HOMOMORPHISM_COMPOSE THEN EXISTS_TAC `b:B ring` THEN

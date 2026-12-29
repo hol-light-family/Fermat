@@ -161,7 +161,7 @@ let RING_HOMOMORPHISM_EXTEND_INTEGRAL_ALGEBRAICALLY_CLOSED = prove
                        ->bool)`;
                    `\a:A. (psi:B->((B->bool)#(B->bool)->bool)) ((i:A->B) a)`;
                        `psi:B->((B->bool)#(B->bool)->bool)`; `y:B`]
-      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[I_THM] THEN
     REPEAT CONJ_TAC THENL
      [REWRITE_TAC[I_DEF; RING_HOMOMORPHISM_INCLUSION];

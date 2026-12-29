@@ -96,7 +96,7 @@ let ALGEBRA_HOMOMORPHISM_FINITE_INTEGRAL = prove
   DISCH_TAC THEN
   MP_TAC(ISPECL [`r:A ring`; `s:B ring`; `r:A ring`; `w:W ring`; `h:A->B`;
                  `u:A->W`; `\a:A. a`; `f:B->W`; `x:B`]
-    INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+    INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
   ANTS_TAC THENL [ALL_TAC; REWRITE_TAC[]] THEN
   UNDISCH_TAC `algebra_homomorphism (r,s,w) (h:A->B,u:A->W) f` THEN
   REWRITE_TAC[algebra_homomorphism] THEN STRIP_TAC THEN

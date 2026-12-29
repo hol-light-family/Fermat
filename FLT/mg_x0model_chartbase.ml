@@ -82,7 +82,7 @@ let INTEGRAL_ELEMENT_SUBRING_HOMOMORPHIC_IMAGE = prove
   MATCH_MP_TAC(ISPECL
    [`subring_generated r (gs:A->bool)`; `subring_generated r (s:A->bool)`;
     `subring_generated r' (gs':B->bool)`; `r':B ring`; `I:A->A`; `I:B->B`;
-    `f:A->B`; `f:A->B`; `b:A`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+    `f:A->B`; `f:A->B`; `b:A`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
   ASM_REWRITE_TAC[I_THM] THEN REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC RING_HOMOMORPHISM_INTO_SUBRING THEN
     ASM_REWRITE_TAC[IMAGE_I];

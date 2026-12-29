@@ -6812,7 +6812,7 @@ let CBDRST_ADH_L198_MIXINT = prove
                           v) <= &2 pow j) /\
                    (!w. w IN (cpl:I->bool) ==> norm(SND y w) <=
                      &2 pow j)
-                then &1 else &0)`; `j:num`] REAL_TERM_LE_INFSUM) THEN
+                then &1 else &0)`; `j:num`] REAL_TERM_LE_INFSUM_ALT) THEN
     REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
     GEN_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[] THEN
     COND_CASES_TAC THEN REAL_ARITH_TAC];

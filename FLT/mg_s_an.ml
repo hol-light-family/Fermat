@@ -940,7 +940,7 @@ let MGSN_GROUP_SUM_AT = prove
   MP_TAC(ISPECL
    [`FST(product_module xs (\x:P. ring_module complex_ring))`;
     `h:(P->complex)->bool`; `bs:I->bool`; `f:I->P->complex`]
-   GROUP_SUM_SUBGROUP_GENERATED) THEN
+   GROUP_SUM_SUBGROUP_GENERATED_ALT) THEN
   ASM_REWRITE_TAC[MGSN_FUN_MODULE] THEN DISCH_THEN SUBST1_TAC THEN
   SUBGOAL_THEN
    `!i. i IN bs

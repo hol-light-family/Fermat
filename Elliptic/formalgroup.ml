@@ -592,9 +592,9 @@ let SVW_WSER_COMPOSE_EQ = prove
                    `poly_const k a:(1->num)->A`; `poly_const k b:(1->num)->A`;
                    `poly_const k c:(1->num)->A`; `poly_var k one:(1->num)->A`;
                    `ec_wser (k:A ring) a b c`] SVW_TSFORM_HOM) THEN
-    ASM_SIMP_TAC[POWSER_COMPOSE_HOMOMORPHISM; POWSER_CONST; POWSER_VAR_UNIV;
-                 EC_WSER_IN_CARRIER; POWSER_COMPOSE_CONST;
-                 POWSER_COMPOSE_VAR];
+    ASM_SIMP_TAC[POWSER_COMP_HOMOMORPHISM; POWSER_CONST; POWSER_VAR_UNIV;
+                 EC_WSER_IN_CARRIER; POWSER_COMP_CONST;
+                 POWSER_COMP_VAR];
     AP_THM_TAC THEN AP_TERM_TAC THEN CONV_TAC SYM_CONV THEN
     MATCH_MP_TAC EC_WSER_EQ THEN ASM_REWRITE_TAC[]]);;
 
@@ -610,7 +610,7 @@ let EC_WSER_UNIQUE = prove
   FIRST_X_ASSUM(ASSUME_TAC o SYM o
     check (fun th -> is_eq(concl th) && is_var(lhs(concl th)))) THEN
   MP_TAC(ISPECL [`k:A ring`; `ec_wser (k:A ring) a b c`; `Z:(V->num)->A`;
-                 `(:V)`] POWSER_COMPOSE_IN_CARRIER) THEN
+                 `(:V)`] POWSER_COMP_IN_CARRIER) THEN
   ASM_SIMP_TAC[EC_WSER_IN_CARRIER; EC_WSER_LOW] THEN STRIP_TAC THEN
   MATCH_MP_TAC SVW_TSFORM_UNIQUE THEN
   MAP_EVERY EXISTS_TAC
@@ -936,7 +936,7 @@ let SVF_W0 = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `ec_wser (k:A ring) a b c`;
                  `poly_var (k:A ring) v:(num->num)->A`; `{0,1}`]
-    POWSER_COMPOSE_IN_CARRIER) THEN
+    POWSER_COMP_IN_CARRIER) THEN
   ASM_SIMP_TAC[EC_WSER_IN_CARRIER; EC_WSER_LOW; POWSER_VAR;
                POLY_VAR_MONOMIAL_1]);;
 
@@ -2279,7 +2279,7 @@ let SVL_COMPOSE_FDIFF = prove
   DISCH_THEN(X_CHOOSE_THEN `d:(1->num)->A` (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 SUBST1_TAC STRIP_ASSUME_TAC))) THEN
   MP_TAC(ISPECL [`k:A ring`; `Z:(V->num)->A`; `(:V)`]
-    POWSER_COMPOSE_HOMOMORPHISM) THEN
+    POWSER_COMP_HOMOMORPHISM) THEN
   ANTS_TAC THENL [ASM_REWRITE_TAC[]; DISCH_TAC] THEN
   SUBGOAL_THEN
    `ring_sub (powser_ring k (:V)) (ring_1 (powser_ring k (:V)))
@@ -2308,7 +2308,7 @@ let SVL_COMPOSE_FDIFF = prove
     ASM_SIMP_TAC[POWSER_CONST; POWSER_VAR_UNIV; EC_WSER_IN_CARRIER; RING_MUL;
                  RING_OF_NUM] THEN
     DISCH_THEN SUBST1_TAC THEN
-    ASM_SIMP_TAC[POWSER_COMPOSE_CONST; POWSER_COMPOSE_VAR; RING_MUL;
+    ASM_SIMP_TAC[POWSER_COMP_CONST; POWSER_COMP_VAR; RING_MUL;
                  RING_OF_NUM;
                  ISPECL [`k:A ring`; `(:V)`] SVL_POLY_CONST_NUM_MUL];
     ALL_TAC] THEN
@@ -2676,7 +2676,7 @@ let EC_FDIFF_INVARIANT = prove
    [REWRITE_TAC[POWSER_RING] THEN CONV_TAC SYM_CONV THEN
     MP_TAC(ISPECL [`k:A ring`; `ec_fdiff (k:A ring) a b c`;
                    `ec_fgl (k:A ring) a b c`]
-      (INST_TYPE [`:num`,`:V`] POWSER_COMPOSE_NEG_ARG)) THEN
+      (INST_TYPE [`:num`,`:V`] POWSER_COMP_NEG_ARG)) THEN
     ASM_SIMP_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[GSYM(ISPECL [`k:A ring`; `(:num)`]
@@ -2756,14 +2756,14 @@ let EC_FLOG_FGL = prove
    [ALL_TAC;
     ASM_SIMP_TAC[RING_SUB_EQ_0; RING_ADD] THEN REWRITE_TAC[POWSER_RING]] THEN
   W(fun (asl,w) -> MP_TAC(ISPECL [`k:A ring`; `0`; lhand w]
-     (INST_TYPE [`:num`,`:V`] POWSER_PDERIV_EQ_0))) THEN
+     (INST_TYPE [`:num`,`:V`] POWSER_PDERIV_EQ_0_ALT))) THEN
   ASM_SIMP_TAC[FIELD_IMP_INTEGRAL_DOMAIN; RING_SUB; RING_ADD] THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[SVL_PDERIV_SUB; RING_ADD] THEN
     MP_TAC(ISPECL [`k:A ring`; `0`]
       (INST_TYPE [`:num`,`:V`] SVL_PDERIV_DERIVATION)) THEN
     STRIP_TAC THEN ASM_SIMP_TAC[] THEN
-    ASM_SIMP_TAC[POWSER_PDERIV_COMPOSE; POLY_VAR_MONOMIAL_1] THEN
+    ASM_SIMP_TAC[POWSER_PDERIV_COMP; POLY_VAR_MONOMIAL_1] THEN
     REWRITE_TAC[SVL_PDERIV_VARS] THEN
     REWRITE_TAC[GSYM(ISPECL [`k:A ring`; `(:num)`]
       (last(CONJUNCTS POWSER_RING)))] THEN
@@ -2785,7 +2785,7 @@ let EC_FLOG_FGL = prove
   DISCH_THEN(fun hth ->
     ASM_SIMP_TAC[MATCH_MP RING_HOMOMORPHISM_SUB hth;
                  MATCH_MP RING_HOMOMORPHISM_ADD hth; RING_ADD]) THEN
-  ASM_SIMP_TAC[POWSER_ZERO_VAR_COMPOSE; POLY_VAR_MONOMIAL_1;
+  ASM_SIMP_TAC[POWSER_ZERO_VAR_COMP; POLY_VAR_MONOMIAL_1;
                POWSER_ZERO_VAR_VAR; ARITH_EQ] THEN
   ASM_SIMP_TAC[SVL_COMPOSE_ZERO] THEN
   REWRITE_TAC[GSYM(ISPECL [`k:A ring`; `(:num)`]
@@ -3320,7 +3320,7 @@ let SVB_COMPOSE_WSER = prove
               (poly_const k c) g (powser_comp k (ec_wser k a b c) g)`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `g:(V->num)->A`; `(:V)`]
-    POWSER_COMPOSE_HOMOMORPHISM) THEN
+    POWSER_COMP_HOMOMORPHISM) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `a:A`; `b:A`; `c:A`] EC_WSER_IN_CARRIER) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
@@ -3337,7 +3337,7 @@ let SVB_COMPOSE_WSER = prove
     SVW_TSFORM_HOM) THEN
   ASM_REWRITE_TAC[POWSER_CONST; POWSER_VAR; IN_UNIV] THEN
   DISCH_THEN(SUBST1_TAC o BETA_RULE) THEN
-  ASM_SIMP_TAC[POWSER_COMPOSE_CONST; POWSER_COMPOSE_VAR]);;
+  ASM_SIMP_TAC[POWSER_COMP_CONST; POWSER_COMP_VAR]);;
 
 let SVB_LINE_FIRST = prove
  (`!r l t s:A.
@@ -3388,7 +3388,7 @@ let SVB_FGL_CARRIERS = prove
     EXISTS_TAC `{0,1}` THEN FIRST_ASSUM ACCEPT_TAC) THEN
   W(fun (_,w) -> MP_TAC(ISPECL [`k:A ring`;
     `ec_wser k a b c:(1->num)->A`; rand(lhand w); `(:num)`]
-    POWSER_COMPOSE_IN_CARRIER)) THEN
+    POWSER_COMP_IN_CARRIER)) THEN
   ASM_SIMP_TAC[EC_WSER_IN_CARRIER; POWSER_VAR; IN_UNIV;
                POLY_VAR_MONOMIAL_1]);;
 
@@ -3633,7 +3633,7 @@ let SVB_TRUNC_FACTS = prove
   MAP_EVERY (fun v ->
     MP_TAC(ISPECL [`k:A ring`;
       `powser_trunc k N (ec_wser k a b c):(1->num)->A`;
-      v; `(:num)`; `x:num->A`] POWSER_COMPOSE_POLY_EVALUATE) THEN
+      v; `(:num)`; `x:num->A`] POWSER_COMP_POLY_EVALUATE) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[POLY_VAR_UNIV; POLY_VAR_MONOMIAL_1; IN_UNIV]; ALL_TAC] THEN
     ASM_SIMP_TAC[POLY_EVALUATE_VAR] THEN STRIP_TAC)
@@ -5025,7 +5025,7 @@ let SVA_FLOG_FGL_TRUNC = prove
                          (poly_var k 1)))`
   MP_TAC THENL
    [MP_TAC(ISPECL [`k:A ring`; `K:num`; `ec_flog k a b c:(1->num)->A`;
-                   `ec_fgl k a b c:(num->num)->A`] POWSER_COMPOSE_TRUNC) THEN
+                   `ec_fgl k a b c:(num->num)->A`] POWSER_COMP_TRUNC) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
     MP_TAC(ISPECL [`k:A ring`; `a:A`; `b:A`; `c:A`] EC_FLOG_FGL) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
@@ -5069,13 +5069,13 @@ let SVA_COMPOSE_ORDER = prove
   STRIP_ASSUME_TAC THENL
    [REWRITE_TAC[POLY_VAR; IN_INSERT]; ALL_TAC] THEN
   MP_TAC(ISPECL [`k:A ring`; `L:(1->num)->A`; `G:(num->num)->A`; `{0,1}`;
-                 `x:num->A`] POWSER_COMPOSE_POLY_EVALUATE) THEN
+                 `x:num->A`] POWSER_COMP_POLY_EVALUATE) THEN
   MP_TAC(ISPECL [`k:A ring`; `L:(1->num)->A`;
                  `poly_var k 0:(num->num)->A`; `{0,1}`;
-                 `x:num->A`] POWSER_COMPOSE_POLY_EVALUATE) THEN
+                 `x:num->A`] POWSER_COMP_POLY_EVALUATE) THEN
   MP_TAC(ISPECL [`k:A ring`; `L:(1->num)->A`;
                  `poly_var k 1:(num->num)->A`; `{0,1}`;
-                 `x:num->A`] POWSER_COMPOSE_POLY_EVALUATE) THEN
+                 `x:num->A`] POWSER_COMP_POLY_EVALUATE) THEN
   ASM_REWRITE_TAC[POLY_VAR_MONOMIAL_1] THEN
   REPEAT(DISCH_THEN(CONJUNCTS_THEN ASSUME_TAC)) THEN
   ABBREV_TAC `C = powser_comp k (L:(1->num)->A) (G:(num->num)->A)` THEN

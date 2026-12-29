@@ -212,7 +212,7 @@ let EC_TORSION_REDUCTION_DIVIDES_ODD = prove
    [MP_TAC(ISPECL [`rational_field`; `a1:real`; `a2:real`; `a3:real`;
                    `a4:real`; `a6:real`; `s:real`; `t:real`] EC_COV_SHEAR) THEN
     ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                    RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS];
+                    RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`rational_field`; `a1:real`; `a2:real`; `a3:real`;
                  `a4:real`; `a6:real`; `&0`; `s:real`; `t:real`]
@@ -221,7 +221,7 @@ let EC_TORSION_REDUCTION_DIVIDES_ODD = prove
                  `a4:real`; `a6:real`; `&1`; `&0`; `s:real`; `t:real`]
     EC_COV_ISOMORPHIC_GROUP) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD; RATIONAL_NUM;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   CONV_TAC(ONCE_DEPTH_CONV REAL_RAT_EQ_CONV) THEN REWRITE_TAC[] THEN
   REPEAT DISCH_TAC THEN
   MP_TAC(SPECL [`p:num`; `a2 - s * a1 - s pow 2`;
@@ -481,8 +481,8 @@ let EC_37A_TORSION = prove
   ASM_SIMP_TAC[RAT_PINT_NUM; RAT_PINT_NEG; ARITH_EQ] THEN
   SUBGOAL_THEN `ec_disc(rational_field,&0,&0,&1,--(&1),&0) = real_of_int(&37)`
   SUBST1_TAC THENL
-   [REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-                RATIONAL_FIELD_OPS; int_of_num_th] THEN
+   [REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+                RATIONAL_FIELD_OPS_ALT; int_of_num_th] THEN
     CONV_TAC REAL_RAT_REDUCE_CONV;
     ALL_TAC] THEN
   ASM_SIMP_TAC[RAT_PMULT_INT; GSYM num_divides] THEN
@@ -527,10 +527,10 @@ let EC_11A_ADD = prove
          (SOME(&16,&60)) = SOME(&5,--(&6)) /\
    ec_add(rational_field,&0,--(&1),&1,--(&10),--(&20)) (SOME(&5,&5))
          (SOME(&5,--(&6))) = NONE`,
-  REWRITE_TAC[ec_add; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_add; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
   CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  SIMP_TAC[RATIONAL_FIELD_OPS; RATIONAL_CLOSED] THEN
+  SIMP_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_CLOSED] THEN
   CONV_TAC REAL_RAT_REDUCE_CONV);;
 
 let EC_11A_CURVE_MOD3 = prove
@@ -548,8 +548,8 @@ let EC_11A_TORSION = prove
    `ec_disc(rational_field,&0,--(&1),&1,--(&10),--(&20)) =
     real_of_int(--(&161051))`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-                RATIONAL_FIELD_OPS; int_of_num_th; int_neg_th] THEN
+   [REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+                RATIONAL_FIELD_OPS_ALT; int_of_num_th; int_neg_th] THEN
     CONV_TAC REAL_RAT_REDUCE_CONV;
     ALL_TAC] THEN
   SUBGOAL_THEN `prime 3` ASSUME_TAC THENL [CONV_TAC PRIME_CONV; ALL_TAC] THEN

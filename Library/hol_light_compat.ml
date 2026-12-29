@@ -21,10 +21,6 @@
 (*   ring_carrier s ==> integral_element (r,s) f y;                          *)
 (*   ISOMORPHIC_PRIME_SUBFIELD_RATIONAL_FIELD, NUMBER_FIELD_RATIONAL_FIELD:  *)
 (*   rational_field for subfield_generated real_ring {}.                     *)
-(*                                                                           *)
-(* The definition of rational_field of Library/fieldtheory.ml is bound to    *)
-(* RATIONAL_FIELD_EQ_PRIME_SUBFIELD here, before Library/rational_field.ml   *)
-(* binds the name rational_field to another equation.                        *)
 (* ========================================================================= *)
 
 needs "Library/grouptheory.ml";;
@@ -33,8 +29,6 @@ needs "Library/ring_groups.ml";;
 needs "Library/fieldtheory.ml";;
 needs "ANT/integral.ml";;
 needs "ANT/numfield.ml";;
-
-let RATIONAL_FIELD_EQ_PRIME_SUBFIELD = rational_field;;
 
 let GROUP_SUM_HOMOMORPHIC_IMAGE_OLD = prove
  (`!G H (f:A->B) k (g:K->A).
@@ -133,12 +127,12 @@ let ISOMORPHIC_PRIME_SUBFIELD_RATIONAL_FIELD_OLD = prove
         ==> (subfield_generated k {} isomorphic_ring
              subfield_generated real_ring {} <=>
              ring_char k = 0)`,
-  REWRITE_TAC[GSYM RATIONAL_FIELD_EQ_PRIME_SUBFIELD;
+  REWRITE_TAC[GSYM rational_field;
               ISOMORPHIC_PRIME_SUBFIELD_RATIONAL_FIELD]);;
 
 let NUMBER_FIELD_RATIONAL_FIELD_OLD = prove
  (`number_field (subfield_generated real_ring {})`,
-  REWRITE_TAC[GSYM RATIONAL_FIELD_EQ_PRIME_SUBFIELD;
+  REWRITE_TAC[GSYM rational_field;
               NUMBER_FIELD_RATIONAL_FIELD]);;
 
 let INTEGRAL_ELEMENT_TRANS_OLD = prove

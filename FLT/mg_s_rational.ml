@@ -3333,7 +3333,7 @@ let MG_S_PROP_C = prove
   SUBGOAL_THEN `field_extension (rational_field,complex_ring) Cx`
   ASSUME_TAC THENL
    [REWRITE_TAC[field_extension; FIELD_RATIONAL_FIELD; FIELD_COMPLEX_RING;
-                ring_monomorphism; ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+                ring_monomorphism; ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET_UNIV; IN_UNIV; CX_ADD; CX_MUL;
                 CX_NEG; CX_INJ] THEN
     SIMP_TAC[];
@@ -3349,7 +3349,7 @@ let MG_S_PROP_C = prove
     FIRST_ASSUM(ACCEPT_TAC o CONJUNCT2 o CONJUNCT2 o
       GEN_REWRITE_RULE I [field_extension]);
     FIRST_X_ASSUM(MP_TAC o check (is_neg o concl)) THEN
-    REWRITE_TAC[IN_IMAGE; RATIONAL_FIELD_CLAUSES; IN_ELIM_THM] THEN
+    REWRITE_TAC[IN_IMAGE; RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM] THEN
     MESON_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `s0:complex->complex` STRIP_ASSUME_TAC) THEN

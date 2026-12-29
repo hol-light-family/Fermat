@@ -448,8 +448,8 @@ let LAURENT_ZPOLY2_TRANSFER =
      (`!k. ring_of_int rational_field k = real_of_int k`,
       GEN_TAC THEN
       DISJ_CASES_THEN (CHOOSE_THEN SUBST1_TAC) (SPEC `k:int` INT_IMAGE) THEN
-      REWRITE_TAC[RING_OF_INT_OF_NUM; RING_OF_INT_NEG; RATIONAL_FIELD_OPS;
-                  RATIONAL_FIELD_CLAUSES; int_neg_th; int_of_num_th]) in
+      REWRITE_TAC[RING_OF_INT_OF_NUM; RING_OF_INT_NEG; RATIONAL_FIELD_OPS_ALT;
+                  RATIONAL_FIELD_CLAUSES_ALT; int_neg_th; int_of_num_th]) in
     REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`integer_ring`; `rational_field`;
                    `ring_of_int rational_field`; `(:1)`]
@@ -1146,7 +1146,7 @@ let MODULAR_JQ_PHI_QEXPAND_SYM =
 let MODULAR_POLYNOMIAL_DATA_CX_COEFF =
   let mp1_cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES; COMPLEX_RING_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT; COMPLEX_RING_CLAUSES;
                 SUBSET; IN_IMAGE; IN_UNIV; CX_ADD; CX_MUL; CX_NEG] THEN
     REWRITE_TAC[]) in
   let mp1_ev_const = prove
@@ -1650,8 +1650,8 @@ let MODULAR_POLYNOMIAL_DATA_RATIONAL_OF_COMPLEX =
      (`!k. ring_of_int rational_field k = real_of_int k`,
       GEN_TAC THEN
       DISJ_CASES_THEN (CHOOSE_THEN SUBST1_TAC) (SPEC `k:int` INT_IMAGE) THEN
-      REWRITE_TAC[RING_OF_INT_OF_NUM; RING_OF_INT_NEG; RATIONAL_FIELD_OPS;
-                  RATIONAL_FIELD_CLAUSES; int_neg_th; int_of_num_th]) in
+      REWRITE_TAC[RING_OF_INT_OF_NUM; RING_OF_INT_NEG; RATIONAL_FIELD_OPS_ALT;
+                  RATIONAL_FIELD_CLAUSES_ALT; int_neg_th; int_of_num_th]) in
     REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`integer_ring`; `rational_field`;
                    `ring_of_int rational_field`; `(:1)`]
@@ -2027,7 +2027,7 @@ let MODULAR_POLYNOMIAL_DATA_RATIONAL_OF_COMPLEX =
 let MODULAR_POLYNOMIAL_DATA_COMPLEX_ID =
   let mp2_cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES; COMPLEX_RING_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT; COMPLEX_RING_CLAUSES;
                 SUBSET; IN_IMAGE; IN_UNIV; CX_ADD; CX_MUL; CX_NEG] THEN
     REWRITE_TAC[]) in
   let mp2_ev_const = prove

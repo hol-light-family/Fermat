@@ -749,7 +749,7 @@ let COMPLETE_DVR_ABSOLUTE_VALUE_EXTENSION = prove
     MP_TAC(ISPECL [`r:A ring`; `l:B ring`; `subring_generated l (bb:B->bool)`;
                    `l:B ring`; `(h:(A#A->bool)->B) o (j:A->A#A->bool)`;
                    `I:B->B`; `(h:(A#A->bool)->B) o (j:A->A#A->bool)`;
-                   `I:B->B`; `x:B`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+                   `I:B->B`; `x:B`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     REWRITE_TAC[I_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[I_DEF; RING_HOMOMORPHISM_INCLUSION;
                     RING_HOMOMORPHISM_ID] THEN

@@ -599,7 +599,7 @@ let MLCHT_I_DEG_J_DEG_INVARIANT = prove
   MP_TAC(ISPECL [`FST(cohcarrier_h1 M H (vg:B group,e:R->B->B))`;
     `{left_coset (unit_group(integer_mod_ring M)) u H |u|
       u IN group_carrier(unit_group(integer_mod_ring M))}`;
-    `f:int^2^2->B`] GROUP_SUM_CONST) THEN
+    `f:int^2^2->B`] GROUP_SUM_CONST_ALT) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MP_TAC(ISPECL [`r:R ring`;

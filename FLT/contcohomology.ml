@@ -19667,7 +19667,7 @@ let GROUP_COINDUCED_TRACE = prove
                 ASM_SMT_TAC[GROUP_INV]];
             AP_TERM_TAC] THEN
           MP_TAC(ISPECL [`G:K group`; `h:K->bool`; `group_inv G (g:K)`]
-            LEFT_COSETS_LEFT_MUL) THEN
+            LEFT_COSETS_LEFT_MUL_ALT) THEN
           ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
           MP_TAC(ISPECL
            [`FST(M:B group#(A->B->B))`;
@@ -19721,7 +19721,7 @@ let GROUP_COINDUCED_TRACE = prove
          [CONV_TAC SYM_CONV THEN FIRST_ASSUM MATCH_MP_TAC THEN
           ASM_SIMP_TAC[GROUP_INV];
           ASM_SIMP_TAC[GROUP_MUL_RINV]];
-      MATCH_MP_TAC GROUP_SUM_CONST THEN ASM_REWRITE_TAC[]]]);;
+      MATCH_MP_TAC GROUP_SUM_CONST_ALT THEN ASM_REWRITE_TAC[]]]);;
 
 let GROUP_COHOMOLOGY_RESTRICTION_SHAPIRO = prove
  (`!r G (M:B group#(A->B->B)) (act:K->B->B) h n x.

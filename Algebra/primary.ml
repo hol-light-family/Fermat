@@ -851,7 +851,7 @@ let FINITE_MINIMAL_PRIMES_OVER = prove
                FINITELY_GENERATED_QUOTIENT_RING_MODULE;
                MODULE_ANNIHILATOR_QUOTIENT_RING]);;
 
-let MINIMAL_PRIME_OVER_REGULAR_ELEMENT = prove
+let MINIMAL_PRIME_OVER_REGULAR_ELEMENT_ALT = prove
  (`!r j p (a:A).
         noetherian_ring r /\ ring_ideal r j /\ minimal_prime_over r j p /\
         a IN ring_carrier r /\

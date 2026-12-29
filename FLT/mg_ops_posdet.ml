@@ -515,7 +515,7 @@ let FORM_RATIO_SLASH_PULL_NEG_INV_POSDET = prove
 let QEXP_FUNCTION_FIELD_C_SLASH_PULL_RATIONAL_POSDET =
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -720,7 +720,7 @@ let QEXP_FUNCTION_FIELD_C_SLASH_PULL_RATIONAL_POSDET =
 let QEXP_FUNCTION_FIELD_C_SLASH_PULL_HOM_POSDET =
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -1002,7 +1002,7 @@ let FORM_RATIO_SLASH_PULL_ADJ_INVERSE_POSDET = prove
 let QEXP_FUNCTION_FIELD_C_SLASH_AUTOMORPHISM_POSDET =
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -1239,7 +1239,7 @@ let QEXP_FUNCTION_FIELD_C_SLASH_AUTOMORPHISM_POSDET =
 let FORM_RATIO_SLASH_RATIONAL_OF_CMUL_POSDET =
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove

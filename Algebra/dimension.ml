@@ -3158,7 +3158,7 @@ let KRULL_DIM_POLY_RING_FIELD_FINITE = prove
 (* Dimension drops of quotients. A regular element of m modulo (t) lowers    *)
 (* the dimension of r/(t) by at least 1                                      *)
 (* (KRULL_DIM_QUOTIENT_REGULAR_ELEMENT): it lies in no minimal prime over    *)
-(* (t) (MINIMAL_PRIME_OVER_REGULAR_ELEMENT, primary.ml), so a chain of       *)
+(* (t) (MINIMAL_PRIME_OVER_REGULAR_ELEMENT_ALT, primary.ml), so a chain of   *)
 (* primes in r/(a,t) is extended by a minimal prime below its bottom. In     *)
 (* general, for ideals j SUBSET k SUBSET m, if a IN k lies in no minimal     *)
 (* prime over j then dim r/k + 1 <= dim r/j (KRULL_DIM_QUOTIENT_AVOIDING). A *)
@@ -3254,7 +3254,7 @@ let KRULL_DIM_QUOTIENT_REGULAR_ELEMENT = prove
     UNDISCH_TAC `(m:A->bool) SUBSET ring_carrier r` THEN SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `~((a:A) IN q)` ASSUME_TAC THENL
-   [MATCH_MP_TAC MINIMAL_PRIME_OVER_REGULAR_ELEMENT THEN
+   [MATCH_MP_TAC MINIMAL_PRIME_OVER_REGULAR_ELEMENT_ALT THEN
     MAP_EVERY EXISTS_TAC [`r:A ring`; `P:A->bool`] THEN
     ASM_REWRITE_TAC[];
     ALL_TAC] THEN

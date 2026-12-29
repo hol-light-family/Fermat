@@ -6060,7 +6060,7 @@ let POLY_QUOTIENT_LIFT = prove
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`poly_ring (r:A ring) (v:V->bool)`; `w:D ring`;
                  `ideal_generated (poly_ring (r:A ring) (v:V->bool)) ps`;
-                 `poly_extend (r,w) (u:A->D) (x:V->D)`] RING_QUOTIENT_LIFT) THEN
+                 `poly_extend (r,w) (u:A->D) (x:V->D)`] RING_QUOTIENT_LIFT_VANISHING) THEN
   ASM_REWRITE_TAC[RING_IDEAL_IDEAL_GENERATED; GSYM poly_quotient_lift] THEN
   ANTS_TAC THENL
    [MP_TAC(ISPECL [`poly_ring (r:A ring) (v:V->bool)`;

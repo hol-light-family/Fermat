@@ -4519,7 +4519,7 @@ let GROUP_TATE_CORESTRICTION_CHARACTER_CARRY = prove
               group_sum (FST M) Xs P`
   ASSUME_TAC THENL
    [REPEAT STRIP_TAC THEN
-    MP_TAC(ISPECL [`G:K group`; `h:K->bool`; `g:K`] LEFT_COSETS_LEFT_MUL) THEN
+    MP_TAC(ISPECL [`G:K group`; `h:K->bool`; `g:K`] LEFT_COSETS_LEFT_MUL_ALT) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`FST(M:B group#(A->B->B))`; `left_coset (G:K group) g`;
                    `P:(K->bool)->B`; `Xs:(K->bool)->bool`] GROUP_SUM_IMAGE) THEN

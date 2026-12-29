@@ -585,7 +585,7 @@ let X1_COMPLEX_FUNCTION_FIELD_FACTS = prove
   SUBGOAL_THEN `4 <= M` ASSUME_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL];
     ALL_TAC] THEN
@@ -1292,7 +1292,7 @@ let GAMMA1_DIM_FORMULA_OF_HALF_DIVISOR = prove
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL];
     ALL_TAC] THEN

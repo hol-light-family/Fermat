@@ -9407,7 +9407,7 @@ let EC_RATIONAL_TORSION_SUBGROUP = prove
   MP_TAC(ISPECL [`rational_field`; `a1:real`; `a2:real`; `a3:real`;
                  `a4:real`; `a6:real`] ABELIAN_EC_GROUP) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES; ec_nonsingular] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT; ec_nonsingular] THEN
   ABBREV_TAC `G = ec_group(rational_field,a1,a2,a3,a4,a6)` THEN
   REPEAT STRIP_TAC THENL
    [MP_TAC(ISPEC `G:((real#real)option)group` SUBGROUP_OF_TORSION) THEN
@@ -9450,7 +9450,7 @@ let EC_RATIONAL_TORSION_WEIL = prove
   MP_TAC(ISPECL [`rational_field`; `a1:real`; `a2:real`; `a3:real`;
                  `a4:real`; `a6:real`] EC_GROUP_CURVE) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   ABBREV_TAC
    `t = {P | ec_curve(rational_field,a1,a2,a3,a4,a6) P /\
              ?k. ~(k = 0) /\
@@ -9492,15 +9492,15 @@ let EC_RATIONAL_TORSION_WEIL = prove
                  `a4:real`; `a6:real`; `m:num`; `x:(real#real)option`;
                  `y:(real#real)option`] EC_FULL_TORSION_ROOT) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   DISCH_THEN(X_CHOOSE_THEN `c:real` STRIP_ASSUME_TAC) THEN
   FIRST_ASSUM(SUBST1_TAC o SYM o check (fun th ->
     is_eq(concl th) && rand(concl th) = `m:num`)) THEN
   MP_TAC(ISPECL [`rational_field`; `c:real`; `2`] RING_POW_EQ_1) THEN
   ASM_REWRITE_TAC[IN_RATIONAL_FIELD] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
   MP_TAC(ISPECL [`rational_field`; `c:real`] RING_POW_RING_ORDER) THEN
-  ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_OPS;
-                  RATIONAL_FIELD_CLAUSES; REAL_POW_EQ_1] THEN
+  ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_OPS_ALT;
+                  RATIONAL_FIELD_CLAUSES_ALT; REAL_POW_EQ_1] THEN
   CONV_TAC NUM_REDUCE_CONV THEN SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)

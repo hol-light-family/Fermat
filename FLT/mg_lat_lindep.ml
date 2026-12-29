@@ -246,7 +246,7 @@ let LINEAR_INDEPENDENT_RATIONAL_HECKE_REP_ONE = mg_lat_lindep_prove
      (MATCH_MP ABELIAN_CURVE_PIC0 fl)) in
   let rh = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV; CX_NEG; CX_ADD;
                 CX_MUL]) in
   let ruleC = REWRITE_RULE[FIELD_COMPLEX_RING; rh; mnz]

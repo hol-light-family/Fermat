@@ -138,12 +138,3 @@ let HOMEOMORPHIC_MAP_IRREDUCIBLE_CHAIN = prove
     FIRST_ASSUM(MP_TAC o MATCH_MP HOMEOMORPHIC_IMP_INJECTIVE_MAP) THEN
     SET_TAC[]]);;
 
-let CLOSURE_OF_SING_OPEN_IN = prove
- (`!top x y w:A->bool.
-        y IN top closure_of {x} /\ open_in top w /\ y IN w ==> x IN w`,
-  REWRITE_TAC[IN_CLOSURE_OF] THEN SET_TAC[]);;
-
-let CLOSURE_OF_SING_TOPSPACE = prove
- (`!top x y:A.
-        y IN top closure_of {x} ==> x IN topspace top /\ y IN topspace top`,
-  REWRITE_TAC[IN_CLOSURE_OF] THEN MESON_TAC[OPEN_IN_TOPSPACE; IN_SING]);;

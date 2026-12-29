@@ -6694,7 +6694,7 @@ let NF_EC_CONDUCTOR_EXPONENT = prove
 let EC_RATIONAL_MODEL_NF = prove
  (`!a b. ec_rational_model a b <=> nf_ec_model rational_field a b`,
   REWRITE_TAC[FORALL_PAIR_THM; ec_rational_model; nf_ec_model;
-              IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES]);;
+              IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let EC_GOOD_REDUCTION_NF = prove
  (`!p a1 a2 a3 a4 a6.
@@ -6720,7 +6720,7 @@ let EC_PMINIMAL_NF = prove
         ==> (ec_pminimal p (a1,a2,a3,a4,a6) <=>
              nf_pminimal rational_field (rat_prime p) (a1,a2,a3,a4,a6))`,
   SIMP_TAC[ec_pminimal; nf_pminimal; RAT_PINT_NF; RAT_PMULT_NF;
-           IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES]);;
+           IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let EC_GOOD_AT_NF = prove
  (`!p a. prime p

@@ -90,10 +90,10 @@ let IN_LOCAL_ARTIN_MAP = prove
 let LOCAL_ARTIN_MAP_ABELIAN = prove
  (`!(k:A ring) (c:B ring) j e x.
         local_field k /\ ring_char k = 0 /\ algebraic_closure (k,c) j /\
-        e IN abelian_galois_subfields (k,c) j /\ ring_unit k x
+        e IN finite_abelian_subfields (k,c) j /\ ring_unit k x
         ==> ?s. s IN group_carrier(galois_group(k,subfield_generated c e) j) /\
                 local_artin_map (k,c) j e x = {s}`,
-  REWRITE_TAC[IN_ABELIAN_GALOIS_SUBFIELDS] THEN REPEAT STRIP_TAC THEN
+  REWRITE_TAC[IN_FINITE_ABELIAN_SUBFIELDS] THEN REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `c:B ring`; `j:A->B`; `e:B->bool`; `x:A`]
     LOCAL_ARTIN_MAP_COSET) THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
@@ -129,7 +129,7 @@ let LOCAL_ARTIN_MAP_RESTRICTION = prove
    [ASM_MESON_TAC[IN_FINITE_GALOIS_SUBFIELDS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `subfield_generated c (e':B->bool)`;
                  `e:B->bool`] GALOIS_GROUP_RESTRICTION_FINITE_GALOIS) THEN
-  ASM_SIMP_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED] THEN
+  ASM_SIMP_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED_ALT] THEN
   ASM_SIMP_TAC[SUBFIELD_GENERATED_SUBFIELD_GENERATED;
                SET_RULE `(e:B->bool) SUBSET s ==> s INTER e = e`] THEN
   REWRITE_TAC[group_epimorphism] THEN
@@ -147,7 +147,7 @@ let local_reciprocity_map = new_definition
     @f. f IN group_carrier
               (galois_group(k,subfield_generated c
                                (maximal_abelian_subfield(k,c) j)) j) /\
-        !e. e IN abelian_galois_subfields(k,c) j
+        !e. e IN finite_abelian_subfields(k,c) j
             ==> (\y. if y IN e then f y else y) IN
                 local_artin_map (k,c) j e x`;;
 let LOCAL_ARTIN_MAP_IN_GALOIS_GROUP = prove
@@ -172,7 +172,7 @@ let LOCAL_RECIPROCITY_MAP_EXISTS = prove
         ==> ?f. f IN group_carrier
                   (galois_group(k,subfield_generated c
                                    (maximal_abelian_subfield(k,c) j)) j) /\
-                !e. e IN abelian_galois_subfields(k,c) j
+                !e. e IN finite_abelian_subfields(k,c) j
                     ==> (\y. if y IN e then f y else y) IN
                         local_artin_map (k,c) j e x`,
   REPEAT STRIP_TAC THEN
@@ -182,7 +182,7 @@ let LOCAL_RECIPROCITY_MAP_EXISTS = prove
    [ASM_MESON_TAC[GALOIS_IMP_FIELD_EXTENSION; field_extension];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`]
-    MAXIMAL_ABELIAN_SUBFIELD) THEN
+    MAXIMAL_ABELIAN_SUBFIELD_ALT) THEN
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `m = maximal_abelian_subfield(k,c) (j:A->B)` THEN STRIP_TAC THEN
   SUBGOAL_THEN
@@ -196,7 +196,7 @@ let LOCAL_RECIPROCITY_MAP_EXISTS = prove
      [FIRST_X_ASSUM(MP_TAC o CONJUNCT1 o
         GEN_REWRITE_RULE I [IN_FINITE_GALOIS_SUBFIELDS]) THEN
       ASM_SIMP_TAC[SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ];
-      ASM_MESON_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED]];
+      ASM_MESON_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED_ALT]];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `subfield_generated c (m:B->bool)`;
                  `\e:B->bool. local_artin_map (k,c) (j:A->B) e x`]
@@ -232,8 +232,8 @@ let LOCAL_RECIPROCITY_MAP_EXISTS = prove
    [EXPAND_TAC "m" THEN REWRITE_TAC[maximal_abelian_subfield] THEN
     ASM SET_TAC[];
     ALL_TAC] THEN
-  ASM_SIMP_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED] THEN
-  ASM_MESON_TAC[IN_ABELIAN_GALOIS_SUBFIELDS]);;
+  ASM_SIMP_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED_ALT] THEN
+  ASM_MESON_TAC[IN_FINITE_ABELIAN_SUBFIELDS]);;
 
 let LOCAL_RECIPROCITY_MAP_UNIQUE = prove
  (`!(k:A ring) (c:B ring) j x f g.
@@ -245,10 +245,10 @@ let LOCAL_RECIPROCITY_MAP_UNIQUE = prove
         g IN group_carrier
               (galois_group(k,subfield_generated c
                                (maximal_abelian_subfield(k,c) j)) j) /\
-        (!e. e IN abelian_galois_subfields(k,c) j
+        (!e. e IN finite_abelian_subfields(k,c) j
              ==> (\y. if y IN e then f y else y) IN
                  local_artin_map (k,c) j e x) /\
-        (!e. e IN abelian_galois_subfields(k,c) j
+        (!e. e IN finite_abelian_subfields(k,c) j
              ==> (\y. if y IN e then g y else y) IN
                  local_artin_map (k,c) j e x)
         ==> f = g`,
@@ -256,13 +256,13 @@ let LOCAL_RECIPROCITY_MAP_UNIQUE = prove
   SUBGOAL_THEN `galois_extension(k,c) (j:A->B)` ASSUME_TAC THENL
    [ASM_MESON_TAC[ALGEBRAIC_CLOSURE_IMP_GALOIS_EXTENSION]; ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`]
-    MAXIMAL_ABELIAN_SUBFIELD) THEN
+    MAXIMAL_ABELIAN_SUBFIELD_ALT) THEN
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `m = maximal_abelian_subfield(k,c) (j:A->B)` THEN STRIP_TAC THEN
   REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `y:B` THEN
   ASM_CASES_TAC `(y:B) IN m` THENL
    [SUBGOAL_THEN
-     `?e. e IN abelian_galois_subfields(k,c) (j:A->B) /\ (y:B) IN e`
+     `?e. e IN finite_abelian_subfields(k,c) (j:A->B) /\ (y:B) IN e`
     STRIP_ASSUME_TAC THENL
      [UNDISCH_TAC `(y:B) IN m` THEN EXPAND_TAC "m" THEN
       REWRITE_TAC[maximal_abelian_subfield; IN_UNIONS] THEN MESON_TAC[];
@@ -273,11 +273,11 @@ let LOCAL_RECIPROCITY_MAP_UNIQUE = prove
     DISCH_THEN(X_CHOOSE_THEN `s:B->B` STRIP_ASSUME_TAC) THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `e:B->bool` o check (fun th ->
       can (term_match []
-        `!e. e IN abelian_galois_subfields(k,c) (j:A->B) ==> P e`)
+        `!e. e IN finite_abelian_subfields(k,c) (j:A->B) ==> P e`)
         (concl th))) THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `e:B->bool` o check (fun th ->
       can (term_match []
-        `!e. e IN abelian_galois_subfields(k,c) (j:A->B) ==> P e`)
+        `!e. e IN finite_abelian_subfields(k,c) (j:A->B) ==> P e`)
         (concl th))) THEN
     ASM_REWRITE_TAC[IN_SING] THEN
     DISCH_THEN(MP_TAC o C AP_THM `y:B`) THEN ASM_REWRITE_TAC[] THEN
@@ -299,7 +299,7 @@ let LOCAL_RECIPROCITY_MAP_PROPERTY = prove
             group_carrier
               (galois_group(k,subfield_generated c
                                (maximal_abelian_subfield(k,c) j)) j) /\
-            !e. e IN abelian_galois_subfields(k,c) j
+            !e. e IN finite_abelian_subfields(k,c) j
                 ==> (\y. if y IN e then local_reciprocity_map (k,c) j x y
                          else y) IN local_artin_map (k,c) j e x`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[local_reciprocity_map] THEN
@@ -309,7 +309,7 @@ let LOCAL_RECIPROCITY_MAP_PROPERTY = prove
 let LOCAL_ARTIN_MAP_RESTRICTION_MUL = prove
  (`!(k:A ring) (c:B ring) j e x y f1 f2.
         local_field k /\ ring_char k = 0 /\ algebraic_closure (k,c) j /\
-        e IN abelian_galois_subfields(k,c) j /\
+        e IN finite_abelian_subfields(k,c) j /\
         ring_unit k x /\ ring_unit k y /\
         f1 IN group_carrier
               (galois_group(k,subfield_generated c
@@ -325,11 +325,11 @@ let LOCAL_ARTIN_MAP_RESTRICTION_MUL = prove
   SUBGOAL_THEN `galois_extension(k,c) (j:A->B)` ASSUME_TAC THENL
    [ASM_MESON_TAC[ALGEBRAIC_CLOSURE_IMP_GALOIS_EXTENSION]; ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`]
-    MAXIMAL_ABELIAN_SUBFIELD) THEN
+    MAXIMAL_ABELIAN_SUBFIELD_ALT) THEN
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `m = maximal_abelian_subfield(k,c) (j:A->B)` THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o
-    GEN_REWRITE_RULE I [IN_ABELIAN_GALOIS_SUBFIELDS]) THEN
+    GEN_REWRITE_RULE I [IN_FINITE_ABELIAN_SUBFIELDS]) THEN
   SUBGOAL_THEN `(e:B->bool) SUBSET m /\ e subfield_of c` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
      [EXPAND_TAC "m" THEN REWRITE_TAC[maximal_abelian_subfield] THEN
@@ -361,7 +361,7 @@ let LOCAL_ARTIN_MAP_RESTRICTION_MUL = prove
   SUBST1_TAC THENL
    [MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `subfield_generated c (m:B->bool)`;
                    `e:B->bool`] GALOIS_GROUP_RESTRICTION_FINITE_GALOIS) THEN
-    ASM_SIMP_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED;
+    ASM_SIMP_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED_ALT;
                  SUBFIELD_GENERATED_SUBFIELD_GENERATED;
                  SET_RULE `(e:B->bool) SUBSET s ==> s INTER e = e`] THEN
     DISCH_THEN(MP_TAC o MATCH_MP GROUP_EPIMORPHISM_IMP_HOMOMORPHISM o
@@ -381,7 +381,7 @@ let LOCAL_RECIPROCITY_MAP = prove
               galois_group(k,subfield_generated c
                                (maximal_abelian_subfield(k,c) j)) j)
              (local_reciprocity_map (k,c) j) /\
-            (!e x. e IN abelian_galois_subfields(k,c) j /\ ring_unit k x
+            (!e x. e IN finite_abelian_subfields(k,c) j /\ ring_unit k x
                    ==> local_artin_map (k,c) j e x =
                        {\y. if y IN e then local_reciprocity_map (k,c) j x y
                             else y}) /\
@@ -390,7 +390,7 @@ let LOCAL_RECIPROCITY_MAP = prove
                      galois_group(k,subfield_generated c
                                       (maximal_abelian_subfield(k,c) j)) j)
                     f /\
-                   (!e x. e IN abelian_galois_subfields(k,c) j /\
+                   (!e x. e IN finite_abelian_subfields(k,c) j /\
                           ring_unit k x
                           ==> (\y. if y IN e then f x y else y) IN
                               local_artin_map (k,c) j e x)
@@ -458,7 +458,7 @@ let LOCAL_RECIPROCITY_MAP_ACTION = prove
   SUBGOAL_THEN `galois_extension(k:A ring,c:B ring) j` ASSUME_TAC THENL
    [ASM_MESON_TAC[ALGEBRAIC_CLOSURE_IMP_GALOIS_EXTENSION]; ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`]
-    MAXIMAL_ABELIAN_SUBFIELD) THEN
+    MAXIMAL_ABELIAN_SUBFIELD_ALT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `c:B ring`; `j:A->B`; `x:A`]
     LOCAL_RECIPROCITY_MAP_PROPERTY) THEN
@@ -493,7 +493,7 @@ let LOCAL_RECIPROCITY_MAP_DENSE = prove
   SUBGOAL_THEN `galois_extension(k,c) (j:A->B)` ASSUME_TAC THENL
    [ASM_MESON_TAC[ALGEBRAIC_CLOSURE_IMP_GALOIS_EXTENSION]; ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`]
-    MAXIMAL_ABELIAN_SUBFIELD) THEN
+    MAXIMAL_ABELIAN_SUBFIELD_ALT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   W(MP_TAC o PART_MATCH (lhand o rand) CLOSURE_OF_POINTWISE_TOPOLOGY o
     lhand o snd) THEN
@@ -511,10 +511,10 @@ let LOCAL_RECIPROCITY_MAP_DENSE = prove
                INTER_SUBSET] THEN
   DISCH_THEN(X_CHOOSE_THEN `e:B->bool` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`; `e:B->bool`]
-    FINITE_GALOIS_SUBFIELDS_MAXIMAL_ABELIAN) THEN
+    FINITE_GALOIS_SUBFIELDS_MAXIMAL_ABELIAN_ALT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(e:B->bool) subfield_of c` ASSUME_TAC THENL
-   [ASM_MESON_TAC[IN_ABELIAN_GALOIS_SUBFIELDS; IN_FINITE_GALOIS_SUBFIELDS];
+   [ASM_MESON_TAC[IN_FINITE_ABELIAN_SUBFIELDS; IN_FINITE_GALOIS_SUBFIELDS];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(\y:B. if y IN e then f y else y) IN
@@ -532,7 +532,7 @@ let LOCAL_RECIPROCITY_MAP_DENSE = prove
   MP_TAC(ISPECL [`k:A ring`; `c:B ring`; `j:A->B`; `e:B->bool`]
     LOCAL_ARTIN_MAP) THEN
   ASM_REWRITE_TAC[] THEN
-  ANTS_TAC THENL [ASM_SMT_TAC[IN_ABELIAN_GALOIS_SUBFIELDS]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_SMT_TAC[IN_FINITE_ABELIAN_SUBFIELDS]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o CONJUNCT2 o GEN_REWRITE_RULE I [group_epimorphism] o
              CONJUNCT1) THEN
   REWRITE_TAC[EXTENSION; IN_IMAGE] THEN
@@ -561,7 +561,7 @@ let LOCAL_RECIPROCITY_MAP_DENSE = prove
     {group_id(galois_group(k,subfield_generated c e) j)}`
   SUBST1_TAC THENL
    [REWRITE_TAC[DERIVED_SUBGROUP_EQ_TRIVIAL] THEN
-    ASM_SMT_TAC[IN_ABELIAN_GALOIS_SUBFIELDS];
+    ASM_SMT_TAC[IN_FINITE_ABELIAN_SUBFIELDS];
     ASM_SIMP_TAC[RIGHT_COSET_TRIVIAL]] THEN
   REWRITE_TAC[SET_RULE `{a:B->B} = {b} <=> a = b`] THEN DISCH_TAC THEN
   EXISTS_TAC `local_reciprocity_map (k,c) (j:A->B) x` THEN
@@ -592,14 +592,14 @@ let LOCAL_RECIPROCITY_MAP_DENSE = prove
 let LOCAL_RECIPROCITY_MAP_NORM_GROUP = prove
  (`!(k:A ring) (c:B ring) j e x.
         local_field k /\ ring_char k = 0 /\ algebraic_closure (k,c) j /\
-        e IN abelian_galois_subfields(k,c) j /\ ring_unit k x
+        e IN finite_abelian_subfields(k,c) j /\ ring_unit k x
         ==> (x IN norm_group (k,subfield_generated c e) j <=>
              !y. y IN e ==> local_reciprocity_map (k,c) j x y = y)`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `c:B ring`; `j:A->B`; `e:B->bool`]
     LOCAL_ARTIN_MAP) THEN
   ASM_REWRITE_TAC[] THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[IN_ABELIAN_GALOIS_SUBFIELDS]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_MESON_TAC[IN_FINITE_ABELIAN_SUBFIELDS]; ALL_TAC] THEN
   DISCH_THEN(SUBST1_TAC o SYM o CONJUNCT1 o CONJUNCT2) THEN
   REWRITE_TAC[group_kernel; IN_ELIM_THM; UNIT_GROUP] THEN
   ASM_REWRITE_TAC[ABELIANIZATION] THEN
@@ -614,7 +614,7 @@ let LOCAL_RECIPROCITY_MAP_NORM_GROUP = prove
     {group_id(galois_group(k,subfield_generated c e) j)}`
   SUBST1_TAC THENL
    [REWRITE_TAC[DERIVED_SUBGROUP_EQ_TRIVIAL] THEN
-    ASM_MESON_TAC[IN_ABELIAN_GALOIS_SUBFIELDS];
+    ASM_MESON_TAC[IN_FINITE_ABELIAN_SUBFIELDS];
     REWRITE_TAC[GALOIS_GROUP; SET_RULE `{a:B->B} = {b} <=> a = b`] THEN
     REWRITE_TAC[FUN_EQ_THM; I_THM] THEN AP_TERM_TAC THEN ABS_TAC THEN
     COND_CASES_TAC THEN ASM_REWRITE_TAC[]]);;
@@ -632,7 +632,7 @@ let LOCAL_RECIPROCITY_MAP_KERNEL = prove
                                (maximal_abelian_subfield(k,c) j)) j)
               (local_reciprocity_map (k,c) j) =
             {x | ring_unit k x /\
-                 !e. e IN abelian_galois_subfields(k,c) j
+                 !e. e IN finite_abelian_subfields(k,c) j
                      ==> x IN norm_group (k,subfield_generated c e) j}`,
   REPEAT STRIP_TAC THEN
   REWRITE_TAC[group_kernel; EXTENSION; IN_ELIM_THM; UNIT_GROUP;
@@ -640,7 +640,7 @@ let LOCAL_RECIPROCITY_MAP_KERNEL = prove
   X_GEN_TAC `x:A` THEN ASM_CASES_TAC `ring_unit k (x:A)` THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
-   `!e. e IN abelian_galois_subfields(k,c) (j:A->B)
+   `!e. e IN finite_abelian_subfields(k,c) (j:A->B)
         ==> ((x:A) IN norm_group (k,subfield_generated c e) j <=>
              (\y:B. if y IN e then local_reciprocity_map (k,c) j x y else y) =
              I)`
@@ -659,7 +659,7 @@ let LOCAL_RECIPROCITY_MAP_KERNEL = prove
   SUBGOAL_THEN `galois_extension(k,c) (j:A->B)` ASSUME_TAC THENL
    [ASM_MESON_TAC[ALGEBRAIC_CLOSURE_IMP_GALOIS_EXTENSION]; ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`]
-    MAXIMAL_ABELIAN_SUBFIELD) THEN
+    MAXIMAL_ABELIAN_SUBFIELD_ALT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   REWRITE_TAC[FUN_EQ_THM; I_THM] THEN X_GEN_TAC `y:B` THEN
   ASM_CASES_TAC `(y:B) IN maximal_abelian_subfield(k,c) (j:A->B)` THENL
@@ -687,13 +687,13 @@ let LOCAL_UNRAMIFIED_EXTENSION_ABELIAN = prove
         local_field k /\ ring_char k = 0 /\ algebraic_closure (k,c) j /\
         0 < d
         ==> ring_carrier(local_unramified_extension (k,c) j d) IN
-            abelian_galois_subfields (k,c) j /\
+            finite_abelian_subfields (k,c) j /\
             ring_carrier(local_unramified_extension (k,c) j d) SUBSET
             maximal_abelian_subfield (k,c) j`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MATCH_MP_TAC(SET_RULE
    `(e:B->bool) IN u /\ m = UNIONS u ==> e IN u /\ e SUBSET m`) THEN
-  REWRITE_TAC[maximal_abelian_subfield; IN_ABELIAN_GALOIS_SUBFIELDS] THEN
+  REWRITE_TAC[maximal_abelian_subfield; IN_FINITE_ABELIAN_SUBFIELDS] THEN
   ASM_SIMP_TAC[LOCAL_UNRAMIFIED_EXTENSION] THEN
   REWRITE_TAC[local_unramified_extension;
               SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED] THEN
@@ -718,7 +718,7 @@ let LOCAL_RECIPROCITY_MAP_UNRAMIFIED = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `c:B ring`; `j:A->B`; `d:num`]
     LOCAL_UNRAMIFIED_EXTENSION_ABELIAN) THEN
-  ASM_REWRITE_TAC[IN_ABELIAN_GALOIS_SUBFIELDS] THEN
+  ASM_REWRITE_TAC[IN_FINITE_ABELIAN_SUBFIELDS] THEN
   SUBGOAL_THEN
    `subfield_generated c
      (ring_carrier(local_unramified_extension (k,c) (j:A->B) d)) =
@@ -732,7 +732,7 @@ let LOCAL_RECIPROCITY_MAP_UNRAMIFIED = prove
   DISCH_THEN(MP_TAC o SPECL
    [`ring_carrier(local_unramified_extension (k,c) (j:A->B) d)`; `x:A`] o
    CONJUNCT1 o CONJUNCT2) THEN
-  ASM_REWRITE_TAC[IN_ABELIAN_GALOIS_SUBFIELDS] THEN
+  ASM_REWRITE_TAC[IN_FINITE_ABELIAN_SUBFIELDS] THEN
   ASM_SIMP_TAC[LOCAL_ARTIN_MAP_UNRAMIFIED] THEN
   SUBGOAL_THEN
    `derived_subgroup
@@ -765,7 +765,7 @@ let LOCAL_NORM_LIMITATION = prove
    [ASM_MESON_TAC[GALOIS_IMP_FIELD_EXTENSION; field_extension];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`; `e:B->bool`]
-    ABELIAN_GALOIS_SUBFIELDS_FIXED_FIELD_DERIVED) THEN
+    FINITE_ABELIAN_SUBFIELDS_FIXED_FIELD_DERIVED_ALT) THEN
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `G = galois_group(k,subfield_generated c e) (j:A->B)` THEN
   ABBREV_TAC `D = derived_subgroup(G:(B->B)group)` THEN
@@ -773,7 +773,7 @@ let LOCAL_NORM_LIMITATION = prove
   STRIP_TAC THEN
   SUBGOAL_THEN `(kd:B->bool) IN finite_galois_subfields (k,c) (j:A->B)`
   ASSUME_TAC THENL
-   [ASM_MESON_TAC[IN_ABELIAN_GALOIS_SUBFIELDS]; ALL_TAC] THEN
+   [ASM_MESON_TAC[IN_FINITE_ABELIAN_SUBFIELDS]; ALL_TAC] THEN
   MAP_EVERY (fun t -> MP_TAC(ISPECL [`k:A ring`; `c:B ring`; `j:A->B`; t]
       LOCAL_ARTIN_MAP) THEN ASM_REWRITE_TAC[] THEN
       DISCH_THEN(SUBST1_TAC o SYM o CONJUNCT1 o CONJUNCT2))
@@ -814,7 +814,7 @@ let LOCAL_NORM_LIMITATION = prove
     {group_id(galois_group(k,subfield_generated c kd) j)}`
   SUBST1_TAC THENL
    [REWRITE_TAC[DERIVED_SUBGROUP_EQ_TRIVIAL] THEN
-    ASM_SMT_TAC[IN_ABELIAN_GALOIS_SUBFIELDS];
+    ASM_SMT_TAC[IN_FINITE_ABELIAN_SUBFIELDS];
     ALL_TAC] THEN
   REWRITE_TAC[IN_SING; GALOIS_GROUP] THEN
   FIRST_X_ASSUM(SUBST1_TAC o SYM o check (fun th ->
@@ -862,10 +862,10 @@ let LOCAL_RECIPROCITY_MAP_KERNEL_UNIVERSAL = prove
   EQ_TAC THEN DISCH_TAC THEN X_GEN_TAC `e:B->bool` THEN DISCH_TAC THENL
    [ASM_SIMP_TAC[LOCAL_NORM_LIMITATION] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
     MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`; `e:B->bool`]
-      ABELIAN_GALOIS_SUBFIELDS_FIXED_FIELD_DERIVED) THEN
+      FINITE_ABELIAN_SUBFIELDS_FIXED_FIELD_DERIVED_ALT) THEN
     ASM_SIMP_TAC[];
     FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[IN_ABELIAN_GALOIS_SUBFIELDS]]);;
+    ASM_MESON_TAC[IN_FINITE_ABELIAN_SUBFIELDS]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Norm compatibility: for a finite extension k' of k in c and y IN k'^x,    *)
@@ -914,7 +914,7 @@ let LOCAL_RECIPROCITY_MAP_NORM = prove
   REWRITE_TAC[maximal_abelian_subfield; IN_UNIONS] THEN
   DISCH_THEN(X_CHOOSE_THEN `e:B->bool` STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `(e:B->bool) IN finite_galois_subfields(k,c) (j:A->B)`
-  ASSUME_TAC THENL [ASM_MESON_TAC[IN_ABELIAN_GALOIS_SUBFIELDS]; ALL_TAC] THEN
+  ASSUME_TAC THENL [ASM_MESON_TAC[IN_FINITE_ABELIAN_SUBFIELDS]; ALL_TAC] THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`; `e':B->bool`;
                  `e:B->bool`] FINITE_GALOIS_SUBFIELDS_ENVELOPE) THEN
   ASM_REWRITE_TAC[] THEN
@@ -959,7 +959,7 @@ let LOCAL_RECIPROCITY_MAP_NORM = prove
     ASM_REWRITE_TAC[] THEN SIMP_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`I:B->B`; `kk:B ring`; `c:B ring`; `E:B->bool`]
-    ABELIAN_GALOIS_SUBFIELDS_FIXED_FIELD_DERIVED) THEN
+    FINITE_ABELIAN_SUBFIELDS_FIXED_FIELD_DERIVED_ALT) THEN
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `D' = derived_subgroup
                 (galois_group(kk,subfield_generated c E) (I:B->B))` THEN
@@ -984,7 +984,7 @@ let LOCAL_RECIPROCITY_MAP_NORM = prove
     SUBGOAL_THEN `(e:B->bool) subfield_of c /\ (E:B->bool) subfield_of c`
     STRIP_ASSUME_TAC THENL
      [ASM_SMT_TAC[IN_FINITE_GALOIS_SUBFIELDS]; ALL_TAC] THEN
-    ASM_SIMP_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED;
+    ASM_SIMP_TAC[FINITE_GALOIS_SUBFIELDS_SUBFIELD_GENERATED_ALT;
                  SUBFIELD_GENERATED_SUBFIELD_GENERATED;
                  SET_RULE `(e:B->bool) SUBSET s ==> s INTER e = e`] THEN
     ANTS_TAC THENL [ASM_SMT_TAC[IN_FINITE_GALOIS_SUBFIELDS]; ALL_TAC] THEN
@@ -1010,7 +1010,7 @@ let LOCAL_RECIPROCITY_MAP_NORM = prove
       `\f:B->B w. if w IN e then f w else w`]
       DERIVED_SUBGROUP_SUBSET_KERNEL) THEN
     ASM_REWRITE_TAC[] THEN
-    ANTS_TAC THENL [ASM_SMT_TAC[IN_ABELIAN_GALOIS_SUBFIELDS]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_SMT_TAC[IN_FINITE_ABELIAN_SUBFIELDS]; ALL_TAC] THEN
     REWRITE_TAC[SUBSET; group_kernel; IN_ELIM_THM; GALOIS_GROUP] THEN
     DISCH_THEN(MP_TAC o SPEC `t:B->B`) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(MP_TAC o C AP_THM `w:B` o CONJUNCT2) THEN
@@ -1021,7 +1021,7 @@ let LOCAL_RECIPROCITY_MAP_NORM = prove
                    THEN
   ASM_REWRITE_TAC[] THEN
   ANTS_TAC THENL
-   [ASM_SMT_TAC[IN_LOCAL_ARTIN_MAP; IN_ABELIAN_GALOIS_SUBFIELDS]; ALL_TAC]
+   [ASM_SMT_TAC[IN_LOCAL_ARTIN_MAP; IN_FINITE_ABELIAN_SUBFIELDS]; ALL_TAC]
      THEN
   MP_TAC(ISPECL [`kk:B ring`; `c:B ring`; `I:B->B`] LOCAL_RECIPROCITY_MAP) THEN
   ASM_REWRITE_TAC[] THEN
@@ -1032,7 +1032,7 @@ let LOCAL_RECIPROCITY_MAP_NORM = prove
    [ASM SET_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN MESON_TAC[];
     MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`]
-    MAXIMAL_ABELIAN_SUBFIELD) THEN
+    MAXIMAL_ABELIAN_SUBFIELD_ALT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `c:B ring`; `j:A->B`; `x:A`]
     LOCAL_RECIPROCITY_MAP_PROPERTY) THEN
@@ -1257,13 +1257,13 @@ let LOCAL_RECIPROCITY_MAP_TRANSPORT = prove
   ABBREV_TAC `m = maximal_abelian_subfield(k:A ring,c:B ring) j` THEN
   ABBREV_TAC `r = local_reciprocity_map (k:A ring,c:B ring) j x` THEN
   MP_TAC(ISPECL [`j:A->B`; `k:A ring`; `c:B ring`]
-    MAXIMAL_ABELIAN_SUBFIELD) THEN
+    MAXIMAL_ABELIAN_SUBFIELD_ALT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `c:B ring`; `j:A->B`; `x:A`]
     LOCAL_RECIPROCITY_MAP_PROPERTY) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`c:B ring`; `c':C ring`; `h:B->C`; `h':C->B`; `m:B->bool`]
-    SUBFIELD_GENERATED_TRANSPORT_ISOMORPHISMS) THEN
+    SUBFIELD_GENERATED_TRANSPORT_ISOMORPHISMS_ALT) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `c':C ring`; `(h:B->C) o (j:A->B)`; `x:A`;
                  `local_reciprocity_map (k:A ring,c':C ring) ((h:B->C) o j) x`;
@@ -1284,14 +1284,14 @@ let LOCAL_RECIPROCITY_MAP_TRANSPORT = prove
   X_GEN_TAC `e':C->bool` THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `c:B ring`; `c':C ring`; `j:A->B`; `h:B->C`;
                  `h':C->B`; `e':C->bool`]
-    ABELIAN_GALOIS_SUBFIELDS_TRANSPORT_INV) THEN
+    FINITE_ABELIAN_SUBFIELDS_TRANSPORT_INV) THEN
   ASM_REWRITE_TAC[] THEN
   ABBREV_TAC `e = IMAGE (h':C->B) e'` THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (SUBST_ALL_TAC o SYM)) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I
-    [IN_ABELIAN_GALOIS_SUBFIELDS] o
+    [IN_FINITE_ABELIAN_SUBFIELDS] o
     check (fun th -> concl th =
-      `(e:B->bool) IN abelian_galois_subfields (k:A ring,c:B ring) j`)) THEN
+      `(e:B->bool) IN finite_abelian_subfields (k:A ring,c:B ring) j`)) THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I
     [IN_FINITE_GALOIS_SUBFIELDS] o
     check (fun th -> concl th =
@@ -1309,7 +1309,7 @@ let LOCAL_RECIPROCITY_MAP_TRANSPORT = prove
   ANTS_TAC THENL
    [REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
-      can (term_match [] `!e:B->bool. e IN abelian_galois_subfields
+      can (term_match [] `!e:B->bool. e IN finite_abelian_subfields
              (k:A ring,c:B ring) j ==> Q e`) (concl th))) THEN
     FIRST_ASSUM ACCEPT_TAC;
     ALL_TAC] THEN

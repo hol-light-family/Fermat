@@ -4717,7 +4717,7 @@ let MLNW_POINT_EXTENSION = prove
     MP_TAC(ISPECL
      [`r:R ring`; `tt:E ring`; `tr:E ring`; `tt:E ring`; `hco:R->E`;
       `I:E->E`; `hco:R->E`; `I:E->E`; `y:E`]
-     INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+     INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     ASM_REWRITE_TAC[I_THM; MLLIFT_RING_HOMOMORPHISM_I] THEN
     DISCH_THEN MATCH_MP_TAC THEN
     MP_TAC(ISPECL [`r:R ring`; `tt:E ring`; `hco:R->E`]

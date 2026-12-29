@@ -3589,12 +3589,6 @@ let LST_ISO_RING = prove
 (* PRIME_FIBRE_SPLIT_SIGMA of FLT/splitfibre.ml).                            *)
 (* ------------------------------------------------------------------------- *)
 
-let GROUP_HOMOMORPHISM_IN_CARRIER = prove
- (`!(G:A group) (H:B group) (f:A->B) x.
-     group_homomorphism(G,H) f /\ x IN group_carrier G
-     ==> f x IN group_carrier H`,
-  REWRITE_TAC[group_homomorphism] THEN SET_TAC[]);;
-
 let LST_ISO_GL = prove
  (`!(k:A ring) (l:B ring) (h:A->B) (v:A->bool) (q:B->bool)
     (e:((num->B->bool)#(num->B->bool)->bool)

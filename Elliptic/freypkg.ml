@@ -318,7 +318,7 @@ let FPA_DISC_RAT = prove
         (A * B * (A + B)) pow 2 / &256`,
   REPEAT GEN_TAC THEN
   REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8;
-              RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+              RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC REAL_FIELD);;
 
 let FREY_CURVE_DISC = prove
@@ -500,8 +500,8 @@ let FPB_EC_C4_INT = prove
         ec_c4(rational_field,real_of_int A1,real_of_int A2,real_of_int A3,
               real_of_int A4,real_of_int A6) =
         real_of_int(ec_c4(integer_ring,A1,A2,A3,A4,A6))`,
-  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS; INTEGER_RING; INTEGER_RING_POW;
+  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT; INTEGER_RING; INTEGER_RING_POW;
               INTEGER_RING_OF_NUM; ring_sub] THEN
   REWRITE_TAC[int_sub_th; int_add_th; int_mul_th; int_neg_th;
               int_of_num_th; int_pow_th] THEN

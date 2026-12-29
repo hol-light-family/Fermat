@@ -69,7 +69,7 @@ needs "Multivariate/complex_ring.ml";;
 
 (* ------------------------------------------------------------------------- *)
 (* Linear algebra of real functions on a finite set: the real forms of       *)
-(* FUNCTIONS_INDEPENDENT_CARD_LE and FUNCTIONS_INDEPENDENT_SPAN.             *)
+(* FUNCTIONS_INDEPENDENT_CARD_LE and FUNCTIONS_INDEPENDENT_SPAN_ALT.         *)
 (* ------------------------------------------------------------------------- *)
 
 let REAL_FUNCTIONS_INDEPENDENT_CARD_LE = prove
@@ -96,7 +96,7 @@ let REAL_FUNCTIONS_INDEPENDENT_SPAN = prove
                 !x. x IN s ==> f x = sum {i | i < CARD s} (\i. a i * e i x)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`real_ring`; `e:num->K->real`; `s:K->bool`]
-    FUNCTIONS_INDEPENDENT_SPAN) THEN
+    FUNCTIONS_INDEPENDENT_SPAN_ALT) THEN
   ASM_REWRITE_TAC[FIELD_REAL_RING; REAL_RING_CLAUSES; IN_UNIV;
                   REAL_RING_SUM]);;
 

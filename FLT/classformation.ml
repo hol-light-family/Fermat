@@ -37,7 +37,7 @@
 (* >= 1 (GROUP_COHOMOLOGY_RESTRICTION_SYLOW_EQ, by cor o res = index, as in  *)
 (* degree 1), so H^2(S, M) embeds in the product of the H^2(P_p, M), which   *)
 (* has at most the product of the |P_p| = p^(index p |S|) elements, that is  *)
-(* |S| (CARD_CARTESIAN_PRODUCT and the Library's PRIME_FACTORIZATION).       *)
+(* |S| (CARD_CARTESIAN_PRODUCT_ALT and the Library's PRIME_FACTORIZATION).   *)
 (*                                                                           *)
 (* If u in H^2(G, M) has order |G| and |H^2(S, M)| <= |S| for every subgroup *)
 (* S, then |H^2(S, M)| = |S| and the restriction of u generates H^2(S, M)    *)
@@ -695,7 +695,7 @@ let GROUP_COHOMOLOGY_2_BOUND_SUBGROUPS = prove
       `\p. group_carrier(FST(group_cohomology
              (subgroup_generated G ((P:num->K->bool) p))
              (M:B group#(A->B->B)) (act:K->B->B) 2))`]
-      CARD_CARTESIAN_PRODUCT) THEN
+      CARD_CARTESIAN_PRODUCT_ALT) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN EXPAND_TAC "k" THEN REWRITE_TAC[IN_ELIM_THM] THEN
       ASM_SIMP_TAC[];

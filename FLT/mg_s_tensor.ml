@@ -600,7 +600,7 @@ let MODULE_BASIS_DUAL_FAMILY = prove
        `group_sum (subgroup_generated G hs) t (\x:B. (e:A->B->B) (c x) x) =
         group_id G` THEN
       MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-      MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED THEN
+      MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED_ALT THEN
       ASM_REWRITE_TAC[] THEN X_GEN_TAC `y:B` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(y:B) IN hs` ASSUME_TAC THENL
        [ASM SET_TAC[]; ASM_SIMP_TAC[]];
@@ -638,7 +638,7 @@ let MODULE_BASIS_DUAL_FAMILY = prove
        `group_sum G u (\j:J. (e:A->B->B) ((cf:J->B->A) j (x:B)) (h j)) =
         group_sum (subgroup_generated G hs) u (\j. e (cf j x) (h j))`
       SUBST1_TAC THENL
-       [CONV_TAC SYM_CONV THEN MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED THEN
+       [CONV_TAC SYM_CONV THEN MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED_ALT THEN
         ASM_REWRITE_TAC[] THEN X_GEN_TAC `j:J` THEN DISCH_TAC THEN
         FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[];
         MATCH_MP_TAC IN_SUBGROUP_SUM THEN ASM_REWRITE_TAC[] THEN
@@ -3236,7 +3236,7 @@ let FUNCTION_BASIS_DUAL_SYSTEM = prove
    [`FST(product_module s (\x:X. ring_module (r:A ring)))`;
     `w:(X->A)->bool`; `b:(X->A)->bool`;
     `\i:X->A. SND(product_module s (\x:X. ring_module (r:A ring)))
-                 ((cc:(X->A)->A) i) i`] GROUP_SUM_SUBGROUP_GENERATED) THEN
+                 ((cc:(X->A)->A) i) i`] GROUP_SUM_SUBGROUP_GENERATED_ALT) THEN
   ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
    [CONJ_TAC THENL
      [MESON_TAC[MODULE_IMP_ABELIAN_GROUP_GEN; FUNCTION_MODULE]; ALL_TAC] THEN

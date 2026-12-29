@@ -113,7 +113,7 @@ let ML_RT_REDUCTION_LIFT = prove
                   GENERAL_LINEAR_GROUP; IN_ELIM_THM] THEN
       ASM_SIMP_TAC[];
       MP_TAC(ISPECL [`a:A ring`; `k:K ring`; `j:A->bool`; `p:A->K`]
-        RING_QUOTIENT_LIFT) THEN
+        RING_QUOTIENT_LIFT_VANISHING) THEN
       ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
        [MP_TAC(ASSUME
          `(j:A->bool) SUBSET ring_kernel (a:A ring,k:K ring) p`) THEN

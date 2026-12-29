@@ -323,7 +323,7 @@ let DEDEKIND_FUNDAMENTAL_IDENTITY_EXISTS = prove
     MP_TAC(ISPECL [`r:A ring`; `l:D ring`; `subring_generated k (vp:C->bool)`;
                    `l:D ring`; `(g:C->D) o (i:A->C)`; `g:C->D`; `i:A->C`;
                    `I:D->D`; `(j:B->D) y`]
-      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     REWRITE_TAC[I_THM; o_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[RING_HOMOMORPHISM_I; RING_MONOMORPHISM_IMP_HOMOMORPHISM;
                  RING_HOMOMORPHISM_FROM_SUBRING_GENERATED] THEN

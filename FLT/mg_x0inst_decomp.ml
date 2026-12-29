@@ -72,7 +72,7 @@ let JZERO_DECOMPOSITION_GROUP_CLASS_FROBENIUS_POW = prove
                  FIELD_SUBFIELD_GENERATED] THEN
     ONCE_REWRITE_TAC[GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
     MATCH_MP_TAC RING_MONOMORPHISM_INTO_SUBRING THEN
-    ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES; SUBSET_REFL];
+    ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT; SUBSET_REFL];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `galois_extension(subfield_generated k0 {},k0) (I:B->B)`
@@ -117,7 +117,7 @@ let JZERO_DECOMPOSITION_GROUP_CLASS_FROBENIUS_POW = prove
                    `subfield_generated (k0:B ring) e`]
       FINITE_EXTENSION_EQ_IMAGE) THEN
     FIRST_ASSUM(ASSUME_TAC o MATCH_MP FINITE_IMP_FIELD_EXTENSION) THEN
-    ASM_REWRITE_TAC[IMAGE_I; RATIONAL_FIELD_CLAUSES] THEN
+    ASM_REWRITE_TAC[IMAGE_I; RATIONAL_FIELD_CLAUSES_ALT] THEN
     DISCH_THEN MATCH_MP_TAC THEN
     ASM_SIMP_TAC[field_extension; FIELD_SUBFIELD_GENERATED] THEN
     MP_TAC(ISPECL [`subfield_generated (k0:B ring) {}`; `k0:B ring`;
@@ -130,7 +130,7 @@ let JZERO_DECOMPOSITION_GROUP_CLASS_FROBENIUS_POW = prove
        `field_extension (rational_field,subfield_generated k0 e)
                         (hq:real->B)` THEN
       REWRITE_TAC[field_extension; ring_monomorphism; ring_homomorphism] THEN
-      ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES] THEN SIMP_TAC[]];
+      ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT] THEN SIMP_TAC[]];
     ALL_TAC] THEN
   (* Everything over the prime subfield.                                   *)
   UNDISCH_TAC `is_frobenius_at (rational_field,k0) hq (v,m) q (fr:B->B)` THEN

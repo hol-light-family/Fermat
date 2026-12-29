@@ -190,7 +190,7 @@ let LEFT_COSETS_LEFT_MUL_INV = prove
             left_coset G g (left_coset G (group_inv G g) X) = X`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`G:A group`; `h:A->bool`; `group_inv G (g:A)`]
-    LEFT_COSETS_LEFT_MUL) THEN
+    LEFT_COSETS_LEFT_MUL_ALT) THEN
   ASM_SIMP_TAC[GROUP_INV] THEN STRIP_TAC THEN CONJ_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   UNDISCH_TAC `X IN {left_coset G x h |x| x IN group_carrier (G:A group)}` THEN
@@ -477,7 +477,7 @@ let COHCARRIER_HECKE_T_EQ_FAMT = prove
       (cohcarrier_gamma_h M (H:int->bool)):(int^2^2)group`;
     `cohcarrier_gamma_h M (H:int->bool) INTER cohcarrier_gamma0_upper l`;
     `group_inv (special_linear_group integer_ring) (g:int^2^2)`]
-   LEFT_COSETS_LEFT_MUL) THEN
+   LEFT_COSETS_LEFT_MUL_ALT) THEN
   ASM_SIMP_TAC[COHCARRIER_GAMMA_H_UPPER_SUBGROUP_OF] THEN
   REWRITE_TAC[CONJUNCT2 SUBGROUP_GENERATED] THEN
   ANTS_TAC THENL

@@ -750,7 +750,7 @@ let MORDELL_WEIL_DESCENT2 = prove
   MP_TAC(ISPECL [`rational_field`; `a:real`; `b:real`; `c:real`;
                  `D:real#real#real->bool`] EC_DESCENT2_WEAK) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   DISCH_THEN(X_CHOOSE_THEN `s:(real#real)option->bool` STRIP_ASSUME_TAC) THEN
   MATCH_MP_TAC EC_CANHEIGHT_MORDELL_WEIL THEN
   MAP_EVERY EXISTS_TAC [`2`; `s:(real#real)option->bool`] THEN

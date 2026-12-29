@@ -251,7 +251,7 @@ let IS_DIAMOND_AUT_UNIQUE = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_IMAGE; IN_UNIV; CX_ADD;
                 CX_MUL; CX_NEG] THEN
     REWRITE_TAC[];
@@ -661,11 +661,11 @@ let IS_DIAMOND_AUT_TRANS =
       AP_TERM_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
       COND_CASES_TAC THEN
       REWRITE_TAC[FORALL_INT_CASES; RING_OF_INT_OF_NUM; RING_OF_INT_NEG;
-                  RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES; int_of_num_th;
+                  RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT; int_of_num_th;
                   int_neg_th] THEN
       SPEC_TAC(`a:int`,`a:int`) THEN
       REWRITE_TAC[FORALL_INT_CASES; RING_OF_INT_OF_NUM; RING_OF_INT_NEG;
-                  RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES; int_of_num_th;
+                  RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT; int_of_num_th;
                   int_neg_th];
       REWRITE_TAC[IS_INTEGRAL_QEXP] THEN
       SIMP_TAC[QCOEFF_CONST; REAL_LT_01; monomial_1; FUN_EQ_THM] THEN
@@ -681,7 +681,7 @@ let IS_DIAMOND_AUT_TRANS =
            ==> laurent_const rational_field c IN
                int_form_ratios_c rational_field (congruence_subgroup_1 M)`,
     REPEAT GEN_TAC THEN DISCH_TAC THEN
-    FIRST_ASSUM(MP_TAC o REWRITE_RULE[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM;
+    FIRST_ASSUM(MP_TAC o REWRITE_RULE[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM;
                                       rational]) THEN
     DISCH_THEN(X_CHOOSE_THEN `m:real` (X_CHOOSE_THEN `n:real`
       STRIP_ASSUME_TAC)) THEN
@@ -693,7 +693,7 @@ let IS_DIAMOND_AUT_TRANS =
     SUBGOAL_THEN `m IN ring_carrier rational_field /\
                   n IN ring_carrier rational_field /\
                   &0 IN ring_carrier rational_field` STRIP_ASSUME_TAC THENL
-     [ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM; RATIONAL_INTEGER;
+     [ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM; RATIONAL_INTEGER;
                    RATIONAL_NUM];
       ALL_TAC] THEN
     SUBGOAL_THEN `~(laurent_const rational_field n =
@@ -704,7 +704,7 @@ let IS_DIAMOND_AUT_TRANS =
        [ASM_REWRITE_TAC[] THEN
         MP_TAC(ISPECL [`rational_field`; `laurent_field rational_field`;
                        `laurent_const rational_field`] RING_HOMOMORPHISM_0) THEN
-        ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES] THEN MESON_TAC[];
+        ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT] THEN MESON_TAC[];
         DISCH_THEN(MP_TAC o AP_TERM `laurent_coeff rational_field (&0)`) THEN
         ASM_SIMP_TAC[]];
       ALL_TAC] THEN
@@ -722,7 +722,7 @@ let IS_DIAMOND_AUT_TRANS =
     ASM_REWRITE_TAC[] THEN
     DISCH_THEN(MP_TAC o SPECL [`n:real`; `m / n:real`]) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
-    REWRITE_TAC[RATIONAL_FIELD_CLAUSES] THEN ASM_SIMP_TAC[REAL_DIV_LMUL]) in
+    REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT] THEN ASM_SIMP_TAC[REAL_DIV_LMUL]) in
   let QH503_MEM_INT_FORM_RATIOS_C_OF_MEM = prove
    (`!M y. y IN ring_carrier(x1_function_field M)
            ==> y IN
@@ -935,7 +935,7 @@ let IS_DIAMOND_AUT_TRANS =
     REPEAT GEN_TAC THEN STRIP_TAC THEN
     SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
     ASSUME_TAC THENL
-     [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+     [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                   COMPLEX_RING_CLAUSES; SUBSET; IN_IMAGE; IN_UNIV; CX_ADD;
                   CX_MUL; CX_NEG] THEN
       REWRITE_TAC[];
@@ -1198,7 +1198,7 @@ let IS_DIAMOND_AUT_TRANS =
     ring_carrier(laurent_field complex_ring)` MP_TAC THENL
    [SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
     ASSUME_TAC THENL
-     [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+     [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                   COMPLEX_RING_CLAUSES; SUBSET; IN_IMAGE; IN_UNIV; CX_ADD;
                   CX_MUL; CX_NEG] THEN
       REWRITE_TAC[];

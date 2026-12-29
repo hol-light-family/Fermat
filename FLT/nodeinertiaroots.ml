@@ -1,7 +1,6 @@
 (* ========================================================================== *)
 (* One general lemma: the image of the rationals under a ring homomorphism   *)
 (* lies in every subfield.                                                   *)
-(*                                                                            *)
 (* No new definitions, overloads or infix; no copies. Numeral priority:      *)
 (* real, pinned after the needs; prioritize_real at the end, then the        *)
 (* interface is restored.                                                    *)
@@ -176,8 +175,8 @@ let RATIONAL_FIELD_HOMOMORPHISM_IMAGE_SUBSET_SUBFIELD = prove
    [ASM_MESON_TAC[subfield_of]; ALL_TAC] THEN
   SUBGOAL_THEN `!c. ring_of_int rational_field c = real_of_int c`
   ASSUME_TAC THENL
-   [REWRITE_TAC[FORALL_INT_CASES; RING_OF_INT_CASES; RATIONAL_FIELD_OPS;
-                RATIONAL_FIELD_CLAUSES; int_of_num_th; int_neg_th];
+   [REWRITE_TAC[FORALL_INT_CASES; RING_OF_INT_CASES; RATIONAL_FIELD_OPS_ALT;
+                RATIONAL_FIELD_CLAUSES_ALT; int_of_num_th; int_neg_th];
     ALL_TAC] THEN
   REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_RATIONAL_FIELD; RATIONAL_INT_FRAC;
               LEFT_IMP_EXISTS_THM] THEN
@@ -190,13 +189,13 @@ let RATIONAL_FIELD_HOMOMORPHISM_IMAGE_SUBSET_SUBFIELD = prove
     ring_mul rational_field (ring_of_int rational_field a)
       (ring_inv rational_field (ring_of_int rational_field b))`
   SUBST1_TAC THENL
-   [ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS; RATIONAL_INTEGER;
+   [ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT; RATIONAL_INTEGER;
                  INTEGER_REAL_OF_INT; real_div];
     ALL_TAC] THEN
   SUBGOAL_THEN `ring_unit rational_field (ring_of_int rational_field b)`
   ASSUME_TAC THENL
    [ASM_SIMP_TAC[FIELD_UNIT; FIELD_RATIONAL_FIELD; RING_OF_INT;
-                 RATIONAL_FIELD_CLAUSES];
+                 RATIONAL_FIELD_CLAUSES_ALT];
     ALL_TAC] THEN
   FIRST_ASSUM(fun th ->
     ASM_SIMP_TAC[MATCH_MP RING_HOMOMORPHISM_MUL th; RING_OF_INT; RING_INV;

@@ -5,7 +5,6 @@
 (* that intertwines both Hecke embeddings (twin of the J_1 theorem of        *)
 (* FLT/jonediamondaut.ml), over the J_H definitions of FLT/xhhecke.ml and    *)
 (* FLT/xhoperators.ml.                                                       *)
-(*                                                                            *)
 (* Theorems proved here:                                                     *)
 (*   HECKE_OPERATOR_ONE_BAR_COMM_DIAMOND_ONE_BAR                              *)
 (*   EXISTS_ALG_EQUIV_INTERTWINES_ALONG_DIAMOND_AUT_H_BAR                     *)
@@ -542,7 +541,7 @@ let SLASH_AUT_QEXPAND_DIAMOND_AUT_XH =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -923,7 +922,7 @@ let DIAMOND_AUT_H_BAR_EQ_BASE_CHANGE =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -1163,7 +1162,7 @@ let SLASH_AUT_IN_XH_FUNCTION_FIELD =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove

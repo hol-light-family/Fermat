@@ -997,7 +997,7 @@ let EC_VELU_DESCENT_RATIONAL = prove
                  `a1:real`; `a2:real`; `a3:real`; `a4:real`; `a6:real`]
     GRA_CURVE_IMAGE) THEN
   ANTS_TAC THENL
-   [ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES]; STRIP_TAC] THEN
+   [ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT]; STRIP_TAC] THEN
   MP_TAC(ISPECL [`k:A ring`; `(h:real->A) a1`; `(h:real->A) a2`;
                  `(h:real->A) a3`; `(h:real->A) a4`; `(h:real->A) a6`;
                  `q:(A#A)option`; `n:num`] EC_VELU_QUOTIENT_SUMMING_SET) THEN

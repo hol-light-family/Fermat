@@ -49,7 +49,7 @@ let ARTINIAN_LOCAL_ALGEBRA_ARTINIAN_QUOTIENT = prove
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[residue_map; ring_epimorphism] o
     check (fun th -> concl th = `residue_map (a:A ring,k:K ring) p`)) THEN
   MP_TAC(ISPECL [`a:A ring`; `k:K ring`; `j:A->bool`; `p:A->K`]
-    RING_QUOTIENT_LIFT) THEN
+    RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `(j:A->bool) SUBSET ring_kernel (a,k) (p:A->K)` THEN
@@ -197,9 +197,9 @@ let RING_QUOTIENT_LIFT_RESIDUE = prove
     ASM_SIMP_TAC[o_THM] THEN ASM_SMT_TAC[RING_HOMOMORPHISM_COMPOSE];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`r:R ring`; `a:A ring`; `j:R->bool`; `u:R->A`]
-    RING_QUOTIENT_LIFT) THEN
+    RING_QUOTIENT_LIFT_VANISHING) THEN
   MP_TAC(ISPECL [`r:R ring`; `k:K ring`; `j:R->bool`; `q:R->K`]
-    RING_QUOTIENT_LIFT) THEN
+    RING_QUOTIENT_LIFT_VANISHING) THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `!x:R. x IN j ==> x IN ring_carrier r /\ (u:R->A) x = ring_0 a`
   ASSUME_TAC THENL
@@ -233,7 +233,7 @@ let RESIDUE_MAP_QUOTIENT = prove
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[residue_map; ring_epimorphism] o
     check (fun th -> concl th = `residue_map (r:R ring,k:K ring) p`)) THEN
   MP_TAC(ISPECL [`r:R ring`; `k:K ring`; `j:R->bool`; `p:R->K`]
-    RING_QUOTIENT_LIFT) THEN
+    RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN
     UNDISCH_TAC `(j:R->bool) SUBSET ring_kernel (r,k) (p:R->K)` THEN

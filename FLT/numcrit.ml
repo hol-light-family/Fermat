@@ -1131,7 +1131,7 @@ let MODULE_LENGTH_RELATIONS_DET_STEP = prove
       REWRITE_TAC[SUBGROUP_GENERATED] THEN
       MP_TAC(ISPECL [`G:B group`; `M1:B->bool`; `(s:num->bool) DELETE c`;
                      `\j. (e:L->B->B) ((w2:num->num->L) i j) (m j)`]
-        GROUP_SUM_SUBGROUP_GENERATED) THEN
+        GROUP_SUM_SUBGROUP_GENERATED_ALT) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[] THEN X_GEN_TAC `j:num` THEN DISCH_TAC THEN
         FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [submodule] o check (fun th ->

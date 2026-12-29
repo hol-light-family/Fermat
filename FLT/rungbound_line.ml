@@ -349,7 +349,7 @@ let COTANGENT_LINE_SHAPE_REP =
     (!x. x IN ring_carrier l
          ==> ring_quotient_lift l j0 pl (ring_coset l j0 x) = pl x)`
   STRIP_ASSUME_TAC THENL
-   [MATCH_MP_TAC RING_QUOTIENT_LIFT THEN ASM_REWRITE_TAC[] THEN
+   [MATCH_MP_TAC RING_QUOTIENT_LIFT_VANISHING THEN ASM_REWRITE_TAC[] THEN
     USE_THEN "jsub" MP_TAC THEN
     REWRITE_TAC[SUBSET; ring_kernel; IN_ELIM_THM] THEN MESON_TAC[];
     ALL_TAC] THEN

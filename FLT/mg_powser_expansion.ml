@@ -80,10 +80,10 @@
 (* POWSER_TRUNC_EVALUATE_IN_IDEAL; POWSER_TRUNC_EVALUATE_SUBST,              *)
 (* POWSER_TRUNC_EVALUATE_ROOT, POWSER_FAMILY_VAR_SLOT,                       *)
 (* POWSER_SUBST_INVERSE_VAR, POWSER_FORMAL_ROOT_INVERSE, POWSER_FORMAL_ROOT, *)
-(* POWSER_SUBST_SUBRING_GENERATED;                                           *)
-(* POWSER_TRUNC_0; POLY_EVALUATE_CONGRUENT_IDEAL,                            *)
-(* POLY_EVALUATE_VAR_COMPONENT_ZERO, POLY_EVALUATE_ALL_ZERO,                 *)
-(* POLY_EVALUATE_HOMOGENEOUS; VALUATION_RING_FINITE_DIVIDES.                 *)
+(* POWSER_SUBST_SUBRING_GENERATED; POWSER_TRUNC_0_ALT;                       *)
+(* POLY_EVALUATE_CONGRUENT_IDEAL, POLY_EVALUATE_VAR_COMPONENT_ZERO,          *)
+(* POLY_EVALUATE_ALL_ZERO, POLY_EVALUATE_HOMOGENEOUS;                        *)
+(* VALUATION_RING_FINITE_DIVIDES.                                            *)
 (*                                                                           *)
 (* The file needs FLT/powsubst.ml and ANT/valuation_ring.ml.                 *)
 (* ========================================================================= *)
@@ -1402,7 +1402,7 @@ let POWSER_EXPANSION_EQ = prove
         ==> powser_expansion r s u f' p`,
   REWRITE_TAC[powser_expansion] THEN REPEAT STRIP_TAC THEN ASM_SIMP_TAC[]);;
 
-let POWSER_TRUNC_0 = prove
+let POWSER_TRUNC_0_ALT = prove
  (`!(r:A ring) (s:V->bool) p.
         p IN ring_carrier(powser_ring r s)
         ==> powser_trunc r 0 p = poly_const r (p monomial_1)`,
@@ -1423,7 +1423,7 @@ let POWSER_EXPANSION_CONSTANT_TERM = prove
   REWRITE_TAC[powser_expansion] THEN REPEAT STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`x:V->A`; `0`]) THEN
   MP_TAC(ISPECL [`r:A ring`; `s:V->bool`; `p:(V->num)->A`]
-    POWSER_TRUNC_0) THEN
+    POWSER_TRUNC_0_ALT) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   SUBGOAL_THEN `(p:(V->num)->A) monomial_1 IN ring_carrier r`
   ASSUME_TAC THENL

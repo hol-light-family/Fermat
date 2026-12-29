@@ -1905,7 +1905,7 @@ let EXISTS_CUSP_FORM_QEXP_EQ_MUL_THETAL_POW_OF_ISINTEGRAL_QEXP_FIELD = prove
               (qexp_function_field_c rational_field G))` THEN
     SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
     ASSUME_TAC THENL
-     [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+     [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                   COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                   CX_NEG; CX_ADD; CX_MUL];
       ALL_TAC] THEN

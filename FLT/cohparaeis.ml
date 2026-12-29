@@ -1056,7 +1056,7 @@ let COHCARRIER_HECKE_T_SIGN_UNIP_DIVIDES = prove
                        (group_mul (special_linear_group integer_ring)
                          (ring_mat2 s (&0) (&0) s)
                          (cohcarrier_unip_mat p q (h div &l)))`]
-        GROUP_SUM_CONST) THEN
+        GROUP_SUM_CONST_ALT) THEN
       ASM_SIMP_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN
@@ -1336,7 +1336,7 @@ let COHCARRIER_HECKE_T_NEG_ONE = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL [`V:B group`; `cs:(int^2^2->bool)->bool`;
                  `(f:int^2^2->B)(ring_mat2 (-- &1) (&0) (&0) (-- &1))`]
-    GROUP_SUM_CONST) THEN
+    GROUP_SUM_CONST_ALT) THEN
   ASM_SIMP_TAC[]);;
 
 let COHCARRIER_HECKE_T_APPLY_PARABOLIC = prove

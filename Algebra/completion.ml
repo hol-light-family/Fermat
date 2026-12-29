@@ -2088,7 +2088,7 @@ let ADICALLY_COMPLETE_HENSELIAN = prove
   ANTS_TAC THENL [ALL_TAC; MESON_TAC[]] THEN ASM_REWRITE_TAC[] THEN
   ASM_MESON_TAC[RING_UNIT_NOT_IN_PRIME_IDEAL; MAXIMAL_IMP_PRIME_IDEAL]);;
 
-let HENSEL_ROOT_UNIQUE_DOMAIN = prove
+let HENSEL_ROOT_UNIQUE_DOMAIN_ALT = prove
  (`!r m f a b:A.
         integral_domain r /\ ring_ideal r m /\
         f IN ring_carrier(poly_ring r (:1)) /\
@@ -2147,7 +2147,7 @@ let HENSEL_LEMMA_COMPLETE_UNIQUE = prove
    [MATCH_MP_TAC HENSEL_LEMMA_COMPLETE THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   FIRST_ASSUM(ASSUME_TAC o MATCH_MP MAXIMAL_IMP_RING_IDEAL) THEN
   MAP_EVERY X_GEN_TAC [`b:A`; `c:A`] THEN STRIP_TAC THEN
-  CONV_TAC SYM_CONV THEN MATCH_MP_TAC HENSEL_ROOT_UNIQUE_DOMAIN THEN
+  CONV_TAC SYM_CONV THEN MATCH_MP_TAC HENSEL_ROOT_UNIQUE_DOMAIN_ALT THEN
   MAP_EVERY EXISTS_TAC [`r:A ring`; `m:A->bool`; `f:(1->num)->A`] THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [SUBGOAL_THEN
@@ -2337,7 +2337,7 @@ let ADICALLY_COMPLETE_TEICHMULLER = prove
     ASM_SIMP_TAC[MATCH_MP RING_HOMOMORPHISM_MUL
      (ASSUME `ring_homomorphism(r:A ring,k:B ring) h`)];
     X_GEN_TAC `x:A` THEN STRIP_TAC THEN
-    MATCH_MP_TAC HENSEL_ROOT_UNIQUE_DOMAIN THEN
+    MATCH_MP_TAC HENSEL_ROOT_UNIQUE_DOMAIN_ALT THEN
     MAP_EVERY EXISTS_TAC
      [`r:A ring`; `{x:A | x IN ring_carrier r /\ (h:A->B) x = ring_0 k}`;
       `q:(1->num)->A`] THEN
@@ -2786,53 +2786,6 @@ let ADICALLY_COMPLETE_IDEMPOTENT_LIFT = prove
       USE_THEN "c" (MP_TAC o REWRITE_RULE[GSYM ONE; MATCH_MP IDEAL_POW_1
         (ASSUME `ring_ideal r (j:A->bool)`)] o SPEC `0:num`) THEN
       ASM_REWRITE_TAC[]]]);;
-
-let RING_IDEMPOTENT_COMAXIMAL_NILPOTENT = prove
- (`!r a b:A.
-        a IN ring_carrier r /\ b IN ring_carrier r /\
-        ring_add r a b = ring_1 r /\ ring_nilpotent r (ring_mul r a b)
-        ==> ?e. e IN ring_carrier r /\ ring_mul r e e = e /\
-                e IN ideal_generated r {a} /\
-                ring_sub r (ring_1 r) e IN ideal_generated r {b}`,
-  REWRITE_TAC[ring_nilpotent] THEN REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`r:A ring`; `ideal_generated r {ring_mul r a b:A}`; `a:A`]
-    ADICALLY_COMPLETE_IDEMPOTENT_LIFT) THEN
-  ASM_REWRITE_TAC[RING_IDEAL_IDEAL_GENERATED] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL
-     [MATCH_MP_TAC ADICALLY_COMPLETE_NILPOTENT THEN EXISTS_TAC `n:num` THEN
-      ASM_SIMP_TAC[RING_IDEAL_IDEAL_GENERATED; IDEAL_POW_PRINCIPAL; RING_MUL;
-                   IDEAL_GENERATED_0];
-      SUBGOAL_THEN
-       `ring_sub r (ring_mul r a a) a = ring_neg r (ring_mul r a b):A`
-      SUBST1_TAC THENL
-       [UNDISCH_TAC `ring_add r a b = ring_1 r:A` THEN RING_TAC; ALL_TAC] THEN
-      MATCH_MP_TAC IN_RING_IDEAL_NEG THEN
-      REWRITE_TAC[RING_IDEAL_IDEAL_GENERATED] THEN
-      MATCH_MP_TAC IDEAL_GENERATED_INC THEN
-      ASM_SIMP_TAC[IN_SING; SING_SUBSET; RING_MUL]];
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `e:A` THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[]] THEN
-  SUBGOAL_THEN
-   `ideal_generated r {ring_mul r a b} SUBSET ideal_generated r {a:A} /\
-    ideal_generated r {ring_mul r a b} SUBSET ideal_generated r {b:A}`
-  STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THEN MATCH_MP_TAC IDEAL_GENERATED_MINIMAL THEN
-    ASM_SIMP_TAC[RING_IDEAL_IDEAL_GENERATED; SING_SUBSET;
-                 IDEAL_GENERATED_SING_ALT; IN_ELIM_THM] THENL
-     [EXISTS_TAC `b:A`; EXISTS_TAC `a:A`] THEN
-    ASM_MESON_TAC[RING_MUL_SYM];
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [SUBGOAL_THEN `e:A = ring_add r a (ring_sub r e a)` SUBST1_TAC THENL
-     [RING_TAC; MATCH_MP_TAC IN_RING_IDEAL_ADD];
-    SUBGOAL_THEN
-     `ring_sub r (ring_1 r) e:A = ring_sub r b (ring_sub r e a)`
-    SUBST1_TAC THENL
-     [UNDISCH_TAC `ring_add r a b = ring_1 r:A` THEN RING_TAC;
-      MATCH_MP_TAC IN_RING_IDEAL_SUB]] THEN
-  ASM_SIMP_TAC[RING_IDEAL_IDEAL_GENERATED; IDEAL_GENERATED_INC; IN_SING;
-               SING_SUBSET] THEN
-  ASM SET_TAC[]);;
 
 let ADICALLY_COMPLETE_FROM_IDEAL_POW = prove
  (`!r j:A->bool e.

@@ -316,7 +316,7 @@ let MLRK_HECKE_VALUE_INTEGRAL = prove
     `ring_of_int (Ar:P ring)`;
     `x1:((complex->complex)->complex->complex)->W`;
     `t:(complex->complex)->complex->complex`]
-   INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+   INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
   ASM_REWRITE_TAC[RING_HOMOMORPHISM_INTEGER_RING_OF_INT] THEN
   CONJ_TAC THENL
    [X_GEN_TAC `a:int` THEN DISCH_TAC THEN

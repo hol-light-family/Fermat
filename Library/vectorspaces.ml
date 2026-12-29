@@ -70,51 +70,6 @@ let MODULE_SPAN_ALGEBRA_MODULE = prove
     MATCH_MP_TAC ring_span_INDUCT THEN ASM_SIMP_TAC[] THEN
     ASM SET_TAC[]]);;
 
-let RING_SPAN_SUBRING_GENERATED = prove
- (`!r s (h:A->B) t b.
-        IMAGE h (ring_carrier r) SUBSET ring_carrier(subring_generated s t) /\
-        b SUBSET ring_carrier(subring_generated s t)
-        ==> ring_span (r,subring_generated s t) h b = ring_span (r,s) h b`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN STRIP_TAC THEN
-  MP_TAC(ISPECL [`h:A->B`; `r:A ring`; `subring_generated s t:B ring`;
-                 `b:B->bool`] ring_span_RULES) THEN
-  MP_TAC(ISPECL [`h:A->B`; `r:A ring`; `s:B ring`; `b:B->bool`]
-    ring_span_RULES) THEN
-  REWRITE_TAC[CONJUNCT2 SUBRING_GENERATED] THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC SUBSET_ANTISYM THEN REWRITE_TAC[SUBSET] THEN CONJ_TAC THEN
-  MATCH_MP_TAC ring_span_INDUCT THEN
-  REWRITE_TAC[CONJUNCT2 SUBRING_GENERATED] THEN
-  ASM_SMT_TAC[RING_CARRIER_SUBRING_GENERATED_SUBSET; SUBSET]);;
-
-let RING_SPAN_MUL_SUBRING_GENERATED = prove
- (`!r s (h:A->B) b t.
-        ring_homomorphism(r,s) h /\
-        (!x y. x IN t /\ x IN ring_carrier s /\ y IN ring_span (r,s) h b
-               ==> ring_mul s x y IN ring_span (r,s) h b)
-        ==> !x y. x IN ring_carrier
-                         (subring_generated s
-                            (t UNION IMAGE h (ring_carrier r))) /\
-                  y IN ring_span (r,s) h b
-                  ==> ring_mul s x y IN ring_span (r,s) h b`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN
-   `!x. x IN ring_carrier
-              (subring_generated s (t UNION IMAGE (h:A->B) (ring_carrier r)))
-        ==> x IN ring_carrier s /\
-            !y. y IN ring_span (r,s) h b
-                ==> ring_mul s x y IN ring_span (r,s) h b`
-   (fun th -> MESON_TAC[th]) THEN
-  MATCH_MP_TAC SUBRING_GENERATED_INDUCT THEN
-  MP_TAC(ISPECL [`h:A->B`; `r:A ring`; `s:B ring`; `b:B->bool`]
-    RING_SPAN_SUBSET) THEN
-  REWRITE_TAC[SUBSET] THEN DISCH_TAC THEN
-  ASM_SIMP_TAC[RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL;
-               RING_MUL_LZERO; RING_MUL_LID; RING_SPAN_0; RING_MUL_LNEG;
-               RING_SPAN_NEG; RING_ADD_RDISTRIB; RING_SPAN_ADD;
-               GSYM RING_MUL_ASSOC] THEN
-  REWRITE_TAC[IN_UNION; IN_IMAGE] THEN REPEAT STRIP_TAC THEN
-  ASM_SIMP_TAC[] THEN ASM_MESON_TAC[RING_SPAN_MUL]);;
-
 let FINITELY_GENERATED_SUBRING_RING_SPAN = prove
  (`!r s (h:A->B) t.
         ring_homomorphism(r,s) h /\
@@ -3329,15 +3284,16 @@ let ISOMORPHIC_FREE_MODULES_CARD_EQ = prove
 (* points g j of N, for j in k, can be chosen with coefficients a such that  *)
 (* sum_j a(y,j) f i (g j) is 1 if i = y and 0 otherwise                      *)
 (* (FUNCTIONS_INDEPENDENT_DUAL_POINTS). In the same way CARD N independent   *)
-(* functions span all functions N -> w (FUNCTIONS_INDEPENDENT_SPAN): some    *)
-(* CARD N x CARD N minor is nonzero (RING_DET_MINOR_SELECTION), and Cramer's *)
-(* rule, through the adjugate (RING_DET_ADJUGATE_COLUMNS), gives the         *)
-(* coefficients. A monomorphism u from a field k into a field c preserves    *)
-(* independence: if functions f i: N -> k are independent over k, the u o f  *)
-(* i are independent over c (FUNCTIONS_INDEPENDENT_MONOMORPHIC_IMAGE), since *)
-(* a nonzero minor of the f i stays nonzero under u. If functions d_j and    *)
-(* b_k on N are dual, sum_x d_j(x) b_k(x) = 1 if j = k and 0 otherwise, then *)
-(* every combination f of the b_k is sum_j (sum_x d_j(x) f(x)) b_j           *)
+(* functions span all functions N -> w (FUNCTIONS_INDEPENDENT_SPAN_ALT):     *)
+(* some CARD N x CARD N minor is nonzero (RING_DET_MINOR_SELECTION), and     *)
+(* Cramer's rule, through the adjugate (RING_DET_ADJUGATE_COLUMNS), gives    *)
+(* the coefficients. A monomorphism u from a field k into a field c          *)
+(* preserves independence: if functions f i: N -> k are independent over k,  *)
+(* the u o f i are independent over c                                        *)
+(* (FUNCTIONS_INDEPENDENT_MONOMORPHIC_IMAGE), since a nonzero minor of the f *)
+(* i stays nonzero under u. If functions d_j and b_k on N are dual, sum_x    *)
+(* d_j(x) b_k(x) = 1 if j = k and 0 otherwise, then every combination f of   *)
+(* the b_k is sum_j (sum_x d_j(x) f(x)) b_j                                  *)
 (* (FUNCTIONS_DUAL_BASIS_EXPANSION). In the same way, over any ring, if      *)
 (* functionals t in a finite set tt and vectors x_t are dual, t'(x_t) = 1 if *)
 (* t' = t and 0 otherwise, then each l in the span of tt is l y = sum_t      *)
@@ -3488,174 +3444,7 @@ let FUNCTIONS_INDEPENDENT_FREE_MODULE = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `i:I`) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN MATCH_MP_TAC THEN ASM SET_TAC[]]);;
 
-let FUNCTIONS_INDEPENDENT_CARD_LE = prove
- (`!w (f:I->X->W) k N.
-        field w /\ FINITE k /\ FINITE N /\
-        (!i x. i IN k /\ x IN N ==> f i x IN ring_carrier w) /\
-        (!c. (!i. i IN k ==> c i IN ring_carrier w) /\
-             (!x. x IN N
-                  ==> ring_sum w k (\i. ring_mul w (c i) (f i x)) =
-                      ring_0 w)
-             ==> !i. i IN k ==> c i = ring_0 w)
-        ==> CARD k <= CARD N`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MP_TAC(ISPECL [`w:W ring`; `f:I->X->W`; `k:I->bool`; `N:X->bool`]
-    FUNCTIONS_INDEPENDENT_FREE_MODULE) THEN
-  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  SUBGOAL_THEN
-   `CARD(IMAGE (\i. RESTRICTION N ((f:I->X->W) i)) k) = CARD(k:I->bool)`
-  (SUBST1_TAC o SYM) THENL
-   [MATCH_MP_TAC CARD_IMAGE_INJ THEN REWRITE_TAC[] THEN ASM_SMT_TAC[];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL [`w:W ring`; `FST(free_module (w:W ring) (N:X->bool))`;
-                 `SND(free_module (w:W ring) (N:X->bool))`;
-                 `IMAGE (\i. RESTRICTION N ((f:I->X->W) i)) k`]
-    MODULE_INDEPENDENT_CARD_LE_DIMENSION) THEN
-  ASM_SIMP_TAC[PAIR; MODULE_FREE_MODULE; FINITELY_GENERATED_FREE_MODULE;
-               MODULE_DIMENSION_FREE_MODULE]);;
-
-let FUNCTIONS_INDEPENDENT_DUAL = prove
- (`!w (f:I->X->W) k N.
-        field w /\ FINITE k /\ FINITE N /\ CARD N <= CARD k /\
-        (!i x. i IN k /\ x IN N ==> f i x IN ring_carrier w) /\
-        (!c. (!i. i IN k ==> c i IN ring_carrier w) /\
-             (!x. x IN N
-                  ==> ring_sum w k (\i. ring_mul w (c i) (f i x)) =
-                      ring_0 w)
-             ==> !i. i IN k ==> c i = ring_0 w)
-        ==> !y. y IN N
-                ==> ?c. (!i. i IN k ==> c i IN ring_carrier w) /\
-                        !x. x IN N
-                            ==> ring_sum w k
-                                  (\i. ring_mul w (c i) (f i x)) =
-                                if x = y then ring_1 w else ring_0 w`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MP_TAC(ISPECL [`w:W ring`; `f:I->X->W`; `k:I->bool`; `N:X->bool`]
-    FUNCTIONS_INDEPENDENT_FREE_MODULE) THEN
-  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  ABBREV_TAC `V = IMAGE (\i. RESTRICTION N ((f:I->X->W) i)) k` THEN
-  SUBGOAL_THEN `CARD(V:(X->W)->bool) = CARD(k:I->bool)` ASSUME_TAC THENL
-   [EXPAND_TAC "V" THEN MATCH_MP_TAC CARD_IMAGE_INJ THEN REWRITE_TAC[] THEN
-    ASM_SMT_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `module_span w (free_module w N) V =
-    group_carrier(FST(free_module (w:W ring) (N:X->bool)))`
-  ASSUME_TAC THENL
-   [MP_TAC(ISPECL [`w:W ring`; `FST(free_module (w:W ring) (N:X->bool))`;
-                   `SND(free_module (w:W ring) (N:X->bool))`;
-                   `V:(X->W)->bool`] MODULE_INDEPENDENT_EXTENDS_TO_BASIS) THEN
-    REWRITE_TAC[module_basis] THEN REWRITE_TAC[PAIR] THEN
-    ASM_REWRITE_TAC[MODULE_FREE_MODULE] THEN
-    DISCH_THEN(X_CHOOSE_THEN `b:(X->W)->bool` STRIP_ASSUME_TAC) THEN
-    MP_TAC(ISPECL [`w:W ring`; `FST(free_module (w:W ring) (N:X->bool))`;
-                   `SND(free_module (w:W ring) (N:X->bool))`;
-                   `b:(X->W)->bool`] MODULE_INDEPENDENT_CARD_LE_DIMENSION) THEN
-    ASM_SIMP_TAC[PAIR; MODULE_FREE_MODULE; FINITELY_GENERATED_FREE_MODULE;
-                 MODULE_DIMENSION_FREE_MODULE] THEN
-    STRIP_TAC THEN
-    SUBGOAL_THEN `V:(X->W)->bool = b` (fun th -> ASM_REWRITE_TAC[th]) THEN
-    MATCH_MP_TAC CARD_SUBSET_LE THEN ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC;
-    ALL_TAC] THEN
-  X_GEN_TAC `y:X` THEN DISCH_TAC THEN
-  SUBGOAL_THEN
-   `free_module_basis (w:W ring) N (y:X) IN
-    module_span w (free_module w N) (V:(X->W)->bool)`
-  MP_TAC THENL [ASM_SIMP_TAC[FREE_MODULE_BASIS_IN_FREE_MODULE]; ALL_TAC] THEN
-  MP_TAC(ISPECL [`w:W ring`; `FST(free_module (w:W ring) (N:X->bool))`;
-                 `SND(free_module (w:W ring) (N:X->bool))`;
-                 `V:(X->W)->bool`] MODULE_SPAN_FREE_MODULE_IMAGE) THEN
-  REWRITE_TAC[PAIR; MODULE_FREE_MODULE] THEN ANTS_TAC THENL
-   [EXPAND_TAC "V" THEN REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC RESTRICTION_IN_FREE_MODULE THEN
-    ASM_SIMP_TAC[];
-    DISCH_THEN SUBST1_TAC] THEN
-  REWRITE_TAC[IN_IMAGE; CARRIER_FREE_MODULE; IN_ELIM_THM] THEN
-  DISCH_THEN(X_CHOOSE_THEN `c:(X->W)->W` STRIP_ASSUME_TAC) THEN
-  EXISTS_TAC `\i. (c:(X->W)->W)(RESTRICTION N ((f:I->X->W) i))` THEN
-  REWRITE_TAC[] THEN CONJ_TAC THENL
-   [X_GEN_TAC `i:I` THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    EXPAND_TAC "V" THEN REWRITE_TAC[IN_IMAGE] THEN ASM_SMT_TAC[];
-    ALL_TAC] THEN
-  X_GEN_TAC `x:X` THEN DISCH_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o C AP_THM `x:X` o check (fun th ->
-    is_eq(concl th) &&
-    lhs(concl th) = `free_module_basis (w:W ring) N (y:X)`)) THEN
-  REWRITE_TAC[free_module_basis] THEN ASM_REWRITE_TAC[RESTRICTION] THEN
-  DISCH_THEN SUBST1_TAC THEN EXPAND_TAC "V" THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) GROUP_SUM_IMAGE o
-    rator o rand o snd) THEN
-  ANTS_TAC THENL
-   [REWRITE_TAC[FREE_MODULE; ABELIAN_SUM_GROUP;
-                ABELIAN_RING_ADDITIVE_GROUP] THEN
-    ASM_SMT_TAC[];
-    DISCH_THEN SUBST1_TAC] THEN
-  REWRITE_TAC[FREE_MODULE; FST; SND] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) GROUP_SUM_SUM_GROUP_COMPONENT o
-    rand o snd) THEN
-  ANTS_TAC THENL
-   [ASM_REWRITE_TAC[ABELIAN_RING_ADDITIVE_GROUP; o_THM] THEN
-    X_GEN_TAC `i:I` THEN DISCH_TAC THEN
-    MATCH_MP_TAC(REWRITE_RULE[FREE_MODULE; FST]
-      RESTRICTION_IN_FREE_MODULE) THEN
-    ASM_REWRITE_TAC[] THEN X_GEN_TAC `z:X` THEN DISCH_TAC THEN
-    MATCH_MP_TAC RING_MUL THEN ASM_SIMP_TAC[RESTRICTION] THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN
-    EXPAND_TAC "V" THEN REWRITE_TAC[IN_IMAGE] THEN ASM_SMT_TAC[];
-    DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[GROUP_SUM_RING_ADDITIVE_GROUP_OLD; RESTRICTION; o_THM]);;
-
-let FUNCTIONS_INDEPENDENT_DUAL_POINTS = prove
- (`!w (f:I->X->W) u t.
-        field w /\ FINITE u /\
-        (!i j. i IN u /\ j IN t ==> f i j IN ring_carrier w) /\
-        (!c. (!i. i IN u ==> c i IN ring_carrier w) /\
-             (!j. j IN t
-                  ==> ring_sum w u (\i. ring_mul w (c i) (f i j)) = ring_0 w)
-             ==> !i. i IN u ==> c i = ring_0 w)
-        ==> ?g a. (!j. j IN u ==> g j IN t) /\
-                  (!y j. y IN u /\ j IN u ==> a y j IN ring_carrier w) /\
-                  (!y i. y IN u /\ i IN u
-                         ==> ring_sum w u (\j. ring_mul w (a y j) (f i (g j))) =
-                             if i = y then ring_1 w else ring_0 w)`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MP_TAC(ISPECL [`w:W ring`; `u:I->bool`; `t:X->bool`; `f:I->X->W`]
-    RING_DET_MINOR_SELECTION) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `g:I->X` STRIP_ASSUME_TAC) THEN
-  FIRST_X_ASSUM(K ALL_TAC o check (fun th -> aconv (concl th)
-   `!c. (!i. i IN u ==> c i IN ring_carrier w) /\
-        (!j. j IN t
-             ==> ring_sum w u (\i. ring_mul w (c i) ((f:I->X->W) i j)) =
-                 ring_0 w)
-        ==> !i. i IN u ==> c i = ring_0 w`)) THEN
-  SUBGOAL_THEN `!i j. i IN u /\ j IN u ==> (f:I->X->W) i ((g:I->X) j) IN
-                ring_carrier w`
-  ASSUME_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
-  EXISTS_TAC `g:I->X` THEN ASM_REWRITE_TAC[] THEN
-  MP_TAC(ISPECL [`w:W ring`; `\j:I i:I. (f:I->X->W) i ((g:I->X) j)`;
-                 `u:I->bool`; `u:I->bool`] FUNCTIONS_INDEPENDENT_DUAL) THEN
-  ASM_REWRITE_TAC[LE_REFL] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
-    X_GEN_TAC `c:I->W` THEN STRIP_TAC THEN X_GEN_TAC `j0:I` THEN DISCH_TAC THEN
-    MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
-    UNDISCH_TAC
-     `~(ring_det w u (\i j. (f:I->X->W) i ((g:I->X) j)) = ring_0 w)` THEN
-    REWRITE_TAC[] THEN MATCH_MP_TAC RING_DET_DEPENDENT_COLUMNS THEN
-    EXISTS_TAC `c:I->W` THEN ASM_SIMP_TAC[FIELD_IMP_INTEGRAL_DOMAIN] THEN
-    CONJ_TAC THENL [EXISTS_TAC `j0:I` THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    X_GEN_TAC `i:I` THEN DISCH_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `i:I` o check (fun th ->
-      can (find_term (fun t -> t = `ring_0 (w:W ring)`)) (concl th) &&
-      is_forall(concl th))) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
-    MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `j:I` THEN DISCH_TAC THEN
-    REWRITE_TAC[] THEN MATCH_MP_TAC RING_MUL_SYM THEN ASM_SIMP_TAC[];
-    DISCH_THEN(X_CHOOSE_TAC `a:I->I->W` o
-      REWRITE_RULE[RIGHT_IMP_EXISTS_THM; SKOLEM_THM]) THEN
-    EXISTS_TAC `a:I->I->W` THEN ASM_SIMP_TAC[]]);;
-
-let FUNCTIONS_INDEPENDENT_SPAN = prove
+let FUNCTIONS_INDEPENDENT_SPAN_ALT = prove
  (`!w (e:num->X->W) N.
         field w /\ FINITE N /\
         (!i x. i < CARD N /\ x IN N ==> e i x IN ring_carrier w) /\
@@ -3868,69 +3657,6 @@ let FUNCTIONS_INDEPENDENT_MONOMORPHIC_IMAGE = prove
     ASM_REWRITE_TAC[RING_DET];
     ALL_TAC] THEN
   ASM_SIMP_TAC[INTEGRAL_DOMAIN_MUL_EQ_0; FIELD_IMP_INTEGRAL_DOMAIN]);;
-
-let FUNCTIONS_DUAL_BASIS_EXPANSION = prove
- (`!(w:W ring) (N:X->bool) n (b:num->X->W) (d:num->X->W) ff.
-        FINITE N /\
-        (!i x. i < n /\ x IN N
-               ==> b i x IN ring_carrier w /\ d i x IN ring_carrier w) /\
-        (!j k. j < n /\ k < n
-               ==> ring_sum w N (\x. ring_mul w (d j x) (b k x)) =
-                   if j = k then ring_1 w else ring_0 w) /\
-        (?a. (!i. i < n ==> a i IN ring_carrier w) /\
-             !x. x IN N
-                 ==> ff x =
-                     ring_sum w {i:num | i < n} (\i. ring_mul w (a i) (b i x)))
-        ==> !x. x IN N
-                ==> ff x =
-                    ring_sum w {j:num | j < n}
-                     (\j. ring_mul w
-                           (ring_sum w N (\y. ring_mul w (d j y) (ff y)))
-                           (b j x))`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
-   (CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `a:num->W` STRIP_ASSUME_TAC))))
-  THEN
-  SUBGOAL_THEN
-   `!j. j < n
-        ==> ring_sum w N (\y. ring_mul w ((d:num->X->W) j y) (ff y)) =
-            (a:num->W) j`
-  ASSUME_TAC THENL
-   [X_GEN_TAC `j:num` THEN DISCH_TAC THEN
-    TRANS_TAC EQ_TRANS
-     `ring_sum w (N:X->bool)
-        (\y. ring_sum w {i:num | i < n}
-               (\i. ring_mul w ((a:num->W) i)
-                      (ring_mul w ((d:num->X->W) j y) ((b:num->X->W) i y))))`
-    THEN CONJ_TAC THENL
-     [MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `y:X` THEN DISCH_TAC THEN
-      ASM_SIMP_TAC[] THEN
-      ASM_SIMP_TAC[GSYM RING_SUM_LMUL; FINITE_NUMSEG_LT; IN_ELIM_THM;
-                   RING_MUL] THEN
-      MATCH_MP_TAC RING_SUM_EQ THEN REWRITE_TAC[IN_ELIM_THM] THEN
-      REPEAT STRIP_TAC THEN ASM_SIMP_TAC[RING_MUL_AC];
-      ALL_TAC] THEN
-    W(MP_TAC o PART_MATCH (lhand o rand) RING_SUM_SWAP o lhand o snd) THEN
-    ASM_SIMP_TAC[FINITE_NUMSEG_LT; IN_ELIM_THM; RING_MUL] THEN
-    DISCH_THEN SUBST1_TAC THEN
-    TRANS_TAC EQ_TRANS
-     `ring_sum w {i:num | i < n}
-        (\i. if i = j then (a:num->W) j else ring_0 w)` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC RING_SUM_EQ THEN REWRITE_TAC[IN_ELIM_THM] THEN
-      X_GEN_TAC `i:num` THEN DISCH_TAC THEN
-      ASM_SIMP_TAC[RING_SUM_LMUL; RING_MUL] THEN
-      ASM_CASES_TAC `i:num = j` THEN ASM_SIMP_TAC[RING_MUL_RID] THEN
-      ASM_SIMP_TAC[RING_MUL_RZERO] THEN
-      FIRST_X_ASSUM(MP_TAC o SPECL [`j:num`; `i:num`] o check (fun th ->
-        is_forall(concl th) &&
-        can (find_term (fun t -> is_const t &&
-               fst(dest_const t) = "ring_1")) (concl th))) THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
-      ASM_SIMP_TAC[RING_SUM_DELTA; IN_ELIM_THM]];
-    ALL_TAC] THEN
-  X_GEN_TAC `x:X` THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
-  MATCH_MP_TAC RING_SUM_EQ THEN ASM_SIMP_TAC[IN_ELIM_THM]);;
 
 let DUAL_MODULE_SPAN_EXPANSION = prove
  (`!k (M:B group#(A->B->B)) tt (x:(B->A)->B) l y.

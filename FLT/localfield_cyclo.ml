@@ -1741,7 +1741,7 @@ let PADIC_MINIMAL_POLYNOMIAL_ROOTS_FROBENIUS = prove
       `((j:B->C) o (h:((num->int->bool)#(num->int->bool)->bool)->B)) o
        padic_integer_inclusion p`;
       `I:(num->int->bool)->(num->int->bool)`;
-      `j:B->C`; `y:B`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+      `j:B->C`; `y:B`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     DISCH_THEN MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[RING_HOMOMORPHISM_I; I_THM; o_THM];
     ALL_TAC] THEN
@@ -1769,7 +1769,7 @@ let PADIC_MINIMAL_POLYNOMIAL_ROOTS_FROBENIUS = prove
       `j:B->C`;
       `(h:((num->int->bool)#(num->int->bool)->bool)->B) o
        padic_integer_inclusion p`;
-      `I:C->C`; `y:C`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+      `I:C->C`; `y:C`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     DISCH_THEN MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[RING_HOMOMORPHISM_I; I_THM; o_THM] THEN
     CONJ_TAC THENL

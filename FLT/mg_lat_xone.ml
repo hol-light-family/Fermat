@@ -189,7 +189,7 @@ let X1_COMPLEX_FUNCTION_FIELD_CURVE = prove
    `field complex_ring /\ ring_homomorphism(rational_field,complex_ring) Cx`
   STRIP_ASSUME_TAC THENL
    [REWRITE_TAC[FIELD_COMPLEX_RING] THEN
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV; CX_NEG; CX_ADD;
                 CX_MUL];
     ALL_TAC] THEN

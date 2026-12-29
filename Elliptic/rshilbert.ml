@@ -1841,8 +1841,8 @@ let PSI3_REAL_BRANCHES = prove
 let HTA_PSI3_REAL = prove
  (`!A B x. ec_psi3 (rational_field,&0,&0,&0,A,B) x =
            &3 * x pow 4 + &6 * A * x pow 2 + &12 * B * x - A pow 2`,
-  REWRITE_TAC[ec_psi3; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_psi3; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC REAL_RING);;
 
 let HTA_RATIONAL_DENOM = prove

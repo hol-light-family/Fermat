@@ -436,8 +436,8 @@ let EC_REDUCE_DISC = prove
                     rat_reduce p a3,rat_reduce p a4,rat_reduce p a6) =
             rat_reduce p (ec_disc(rational_field,a1,a2,a3,a4,a6))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   W(fun (asl,w) ->
     MP_TAC(RAT_REDUCE_RULE (ASSUME `prime p`)
      (map ASSUME [`rat_pint p a1`; `rat_pint p a2`; `rat_pint p a3`;
@@ -457,7 +457,7 @@ let EC_REDUCE_CURVE_POINT = prove
         ==> ec_curve(integer_mod_ring p,rat_reduce p a1,rat_reduce p a2,
                      rat_reduce p a3,rat_reduce p a4,rat_reduce p a6)
                     (SOME(rat_reduce p x,rat_reduce p y))`,
-  REWRITE_TAC[ec_curve; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS;
+  REWRITE_TAC[ec_curve; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT;
               IN_ELIM_THM] THEN
   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[RAT_REDUCE_IN_CARRIER] THEN
   FIRST_X_ASSUM(MP_TAC o AP_TERM `rat_reduce p` o check (is_eq o concl)) THEN
@@ -492,7 +492,7 @@ let EC_REDUCE_NEG = prove
   SPEC_TAC(`P:(real#real)option`,`P:(real#real)option`) THEN
   REWRITE_TAC[FORALL_OPTION_THM; FORALL_PAIR_THM; ec_reduce; ec_neg] THEN
   MAP_EVERY X_GEN_TAC [`x:real`; `y:real`] THEN
-  REWRITE_TAC[RATIONAL_FIELD_CLAUSES] THEN
+  REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT] THEN
   ASM_CASES_TAC `rat_pint p x` THEN ASM_REWRITE_TAC[ec_neg] THEN
   ASM_CASES_TAC `rat_pint p y` THEN ASM_REWRITE_TAC[ec_neg] THENL
    [SUBGOAL_THEN `rat_pint p (--(y + a1 * x + a3))` ASSUME_TAC THENL
@@ -591,7 +591,7 @@ let EC_CURVE_RATIONAL_SOME = prove
         rational x /\ rational y /\
         y pow 2 + a1 * x * y + a3 * y =
         x pow 3 + a2 * x pow 2 + a4 * x + a6`,
-  REWRITE_TAC[ec_curve; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS;
+  REWRITE_TAC[ec_curve; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT;
               IN_ELIM_THM]);;
 
 let EC_CHORD_SLOPE_IDENTITY = prove
@@ -657,14 +657,14 @@ let EC_REDUCE_ADD_INTEGRAL = prove
        `ec_add(rational_field,a1,a2,a3,a4,a6) (SOME(x1,y1)) (SOME(x2,y2)) =
         NONE`
       SUBST1_TAC THENL
-       [ASM_REWRITE_TAC[EC_ADD_EQ_NONE; RATIONAL_FIELD_CLAUSES];
+       [ASM_REWRITE_TAC[EC_ADD_EQ_NONE; RATIONAL_FIELD_CLAUSES_ALT];
         REWRITE_TAC[ec_reduce]];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`rational_field`; `a1:real`; `a2:real`; `a3:real`;
                    `a4:real`; `a6:real`; `x1:real`; `y1:real`; `x2:real`;
                    `y2:real`] EC_ADD_EXPLICIT) THEN
     ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                    RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+                    RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
     DISCH_THEN(X_CHOOSE_THEN `l:real` (CONJUNCTS_THEN2 ASSUME_TAC
      (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC))) THEN
     SUBGOAL_THEN `~rat_pint p l` ASSUME_TAC THENL
@@ -746,7 +746,7 @@ let EC_REDUCE_ADD_INTEGRAL = prove
                  `a4:real`; `a6:real`; `x1:real`; `y1:real`; `x2:real`;
                  `y2:real`] EC_ADD_EXPLICIT) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   DISCH_THEN(X_CHOOSE_THEN `l:real` (CONJUNCTS_THEN2 ASSUME_TAC
    (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC))) THEN
   MP_TAC(ISPECL [`integer_mod_ring p`; `rat_reduce p a1`; `rat_reduce p a2`;
@@ -1491,8 +1491,8 @@ let EC_X3_MINUS_X_TORSION = prove
   ASSUME_TAC THENL
    [REWRITE_TAC[CONV_RULE(RAND_CONV PRIME_CONV) (REFL `prime 3`)] THEN
     SIMP_TAC[RAT_PINT_NUM; RAT_PINT_NEG; ARITH_EQ] THEN
-    REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-                RATIONAL_FIELD_OPS] THEN
+    REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+                RATIONAL_FIELD_OPS_ALT] THEN
     CONV_TAC REAL_RAT_REDUCE_CONV THEN
     MP_TAC(SPECL [`3`; `&64:int`] RAT_PMULT_INT) THEN
     REWRITE_TAC[int_of_num_th; GSYM num_divides] THEN
@@ -1539,7 +1539,7 @@ let EC_X3_MINUS_X_TORSION = prove
     ANTS_TAC THENL
      [REWRITE_TAC[RATIONAL_NUM; RATIONAL_NEG_EQ] THEN
       REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8;
-                  RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
       CONV_TAC REAL_RAT_REDUCE_CONV;
       STRIP_TAC] THEN
     GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
@@ -1549,7 +1549,7 @@ let EC_X3_MINUS_X_TORSION = prove
        CONV_TAC REAL_RAT_REDUCE_CONV;
        DISCH_TAC THEN EXISTS_TAC `2` THEN
        ASM_SIMP_TAC[ARITH_EQ; GROUP_POW_2; IN] THEN
-       REWRITE_TAC[EC_ADD_EQ_NONE; ec_add; RATIONAL_FIELD_CLAUSES] THEN
+       REWRITE_TAC[EC_ADD_EQ_NONE; ec_add; RATIONAL_FIELD_CLAUSES_ALT] THEN
        CONV_TAC REAL_RAT_REDUCE_CONV]);
     DISCH_TAC THEN
     MP_TAC(ISPECL

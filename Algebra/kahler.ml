@@ -2890,55 +2890,6 @@ let SUBFIELD_OF_DERIVATION_EQUALITIES = prove
 (* is free on the dx, x IN s (Matsumura, section 26).                        *)
 (* ------------------------------------------------------------------------- *)
 
-let FRACTION_RING_SUBFIELD_GENERATED = prove
- (`!r l (f:A->B).
-        field l /\ ring_monomorphism(r,l) f /\
-        subfield_generated l (IMAGE f (ring_carrier r)) = l
-        ==> ?g. ring_isomorphism(fraction_ring r,l) g /\
-                !x. x IN ring_carrier r
-                    ==> g(ring_fractionate r {a | ring_regular r a} x) = f x`,
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `integral_domain(r:A ring)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[INTEGRAL_DOMAIN_MONOMORPHIC_PREIMAGE;
-                  FIELD_IMP_INTEGRAL_DOMAIN];
-    ALL_TAC] THEN
-  FIRST_ASSUM(STRIP_ASSUME_TAC o
-    GEN_REWRITE_RULE I [RING_MONOMORPHISM_ALT_EQ]) THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP RING_HOMOMORPHISM_1) THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP
-   (REWRITE_RULE[IMP_CONJ] RING_HOMOMORPHISM_IN_CARRIER)) THEN
-  MP_TAC(ISPECL [`r:A ring`; `l:B ring`; `f:A->B`] FRACTION_RING_UNIVERSAL) THEN
-  ANTS_TAC THENL
-   [ASM_SIMP_TAC[INTEGRAL_DOMAIN_REGULAR; FIELD_UNIT];
-    DISCH_THEN(X_CHOOSE_THEN `g:(A#A->bool)->B` STRIP_ASSUME_TAC)] THEN
-  EXISTS_TAC `g:(A#A->bool)->B` THEN ASM_REWRITE_TAC[] THEN
-  REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
-   [MP_TAC(ISPECL [`fraction_ring(r:A ring)`; `l:B ring`; `g:(A#A->bool)->B`]
-      FIELD_HOMOMORPHISM_IMP_MONOMORPHISM) THEN
-    ASM_REWRITE_TAC[FRACTION_FIELD] THEN
-    MATCH_MP_TAC(TAUT `~p ==> p \/ q ==> q`) THEN
-    DISCH_THEN(MP_TAC o SPEC
-     `ring_fractionate r {a | ring_regular r a} (ring_1 r:A)`) THEN
-    ASM_SIMP_TAC[RING_1; FIELD_NONTRIVIAL; fraction_ring;
-                 RING_FRACTIONATE_IN_CARRIER; RING_MULTSYS_REGULAR];
-    DISCH_TAC THEN REWRITE_TAC[ring_epimorphism] THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
-     [FIRST_ASSUM(MP_TAC o CONJUNCT1 o GEN_REWRITE_RULE I [ring_homomorphism] o
-        check (fun th -> rand(concl th) = `g:(A#A->bool)->B`)) THEN
-      REWRITE_TAC[];
-      ALL_TAC] THEN
-    FIRST_ASSUM(fun th -> GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [SYM th]) THEN
-    MATCH_MP_TAC SUBFIELD_GENERATED_MINIMAL THEN CONJ_TAC THENL
-     [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_IMAGE] THEN
-      X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-      EXISTS_TAC `ring_fractionate r {a | ring_regular r a} (x:A)` THEN
-      ASM_SIMP_TAC[fraction_ring; RING_FRACTIONATE_IN_CARRIER;
-                   RING_MULTSYS_REGULAR];
-      MATCH_MP_TAC SUBFIELD_OF_MONOMORPHIC_IMAGE THEN
-      EXISTS_TAC `fraction_ring(r:A ring)` THEN
-      ASM_REWRITE_TAC[CARRIER_SUBFIELD_OF; FRACTION_FIELD]]]);;
-
 let KAHLER_MODULE_PURELY_TRANSCENDENTAL = prove
  (`!k l (h:A->B) s.
         field_extension (k,l) h /\ algebraically_independent (k,l) h s /\

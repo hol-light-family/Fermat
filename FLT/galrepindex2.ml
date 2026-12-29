@@ -590,7 +590,7 @@ let RING_MATRIX_LINE_DEFECT_TRACE_2 = prove
 (* matrices over a (RING_MATRIX_SPAN_DESCENT): the n^2 entry functions of    *)
 (* the r(g) are then independent over a, so some n^2 x n^2 minor of them is  *)
 (* nonzero (RING_DET_MINOR_SELECTION) and its n^2 matrices span              *)
-(* (FUNCTIONS_INDEPENDENT_SPAN). Hence, for any group, r is absolutely       *)
+(* (FUNCTIONS_INDEPENDENT_SPAN_ALT). Hence, for any group, r is absolutely   *)
 (* irreducible exactly when its base change to b is                          *)
 (* (ABSOLUTELY_IRREDUCIBLE_MATRIX_ACTION_BASE_CHANGE_EQ; one direction holds *)
 (* over any nontrivial rings,                                                *)
@@ -902,7 +902,7 @@ let RING_MATRIX_SPAN_DESCENT = prove
   MP_TAC(ISPECL [`a:A ring`;
                  `\i x. ((r:H->A^N^N) ((g0:num->H) i))$(x DIV n + 1)$
                         (x MOD n + 1)`;
-                 `{k:num | k < n * n}`] FUNCTIONS_INDEPENDENT_SPAN) THEN
+                 `{k:num | k < n * n}`] FUNCTIONS_INDEPENDENT_SPAN_ALT) THEN
   REWRITE_TAC[CARD_NUMSEG_LT; FINITE_NUMSEG_LT; IN_ELIM_THM] THEN
   SUBGOAL_THEN
    `!i x. i < n * n /\ x < n * n

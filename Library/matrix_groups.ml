@@ -598,29 +598,6 @@ let FORALL_1_2_2 = prove
         ==> !j. 1 <= j /\ j <= 2 ==> (P:num->num->bool) i j` THEN
   CONJ_TAC THENL [MESON_TAC[]; REWRITE_TAC[FORALL_1_2] THEN CONV_TAC TAUT]);;
 
-let RING_DET_NUMSEG_2 = prove
- (`!r (f:num->num->A).
-        f 1 1 IN ring_carrier r /\ f 1 2 IN ring_carrier r /\
-        f 2 1 IN ring_carrier r /\ f 2 2 IN ring_carrier r
-        ==> ring_det r (1..2) f =
-            ring_sub r (ring_mul r (f 1 1) (f 2 2))
-                       (ring_mul r (f 1 2) (f 2 1))`,
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `1..2 = 1 INSERT {2}` SUBST1_TAC THENL
-   [REWRITE_TAC[NUMSEG_CONV `1..2`]; ALL_TAC] THEN
-  MP_TAC(ISPECL [`r:A ring`; `{2}`; `f:num->num->A`; `1`]
-                RING_DET_LAPLACE_INSERT) THEN
-  ANTS_TAC THENL
-   [REWRITE_TAC[FINITE_SING; IN_SING; ARITH_EQ; IN_INSERT] THEN
-    REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[];
-    DISCH_THEN SUBST1_TAC] THEN
-  REWRITE_TAC[GSYM(NUMSEG_CONV `1..2`)] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) RING_SUM_1_2 o lhand o snd) THEN
-  ANTS_TAC THENL
-   [ASM_SIMP_TAC[RING_MUL; RING_SIGN; RING_DET]; DISCH_THEN SUBST1_TAC] THEN
-  REWRITE_TAC[SWAP_REFL; I_THM; RING_SIGN_SWAP; ARITH_EQ] THEN
-  ASM_SIMP_TAC[RING_DET_SING; swap; ARITH_EQ] THEN RING_TAC);;
-
 let RING_MATRIX_MUL_2 = prove
  (`!(k:A ring) (m:A^2^2) (n:A^2^2).
         ring_matrix k m /\ ring_matrix k n
@@ -6787,114 +6764,12 @@ let PROJECTIVE_SPECIAL_LINEAR_GROUP_2_MOD_3_NOT_SIMPLE = prove
 (* quotient has order 2, 4 or 3.                                             *)
 (* ------------------------------------------------------------------------- *)
 
-let GROUP_ORDER_4_ABELIAN = prove
- (`!G:A group.
-        FINITE(group_carrier G) /\ CARD(group_carrier G) = 4
-        ==> abelian_group G`,
-  REPEAT STRIP_TAC THEN
-  ASM_CASES_TAC
-   `?a:A. a IN group_carrier G /\ group_element_order G a = 4`
-  THENL
-   [MATCH_MP_TAC CYCLIC_IMP_ABELIAN_GROUP THEN
-    ASM_SIMP_TAC[CYCLIC_GROUP_ELEMENT_ORDER];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `!x:A. x IN group_carrier G ==> group_inv G x = x`
-  ASSUME_TAC THENL
-   [X_GEN_TAC `x:A` THEN DISCH_TAC THEN ASM_SIMP_TAC[GROUP_LINV_EQ] THEN
-    MP_TAC(ISPECL [`G:A group`; `x:A`; `2`] GROUP_POW_EQ_ID) THEN
-    ASM_SIMP_TAC[GROUP_POW_2] THEN DISCH_THEN SUBST1_TAC THEN
-    MATCH_MP_TAC(MESON[]
-     `(!d. d divides 4 /\ ~(d = 4) ==> d divides 2) /\
-      e divides 4 /\ ~(e = 4) ==> e divides 2`) THEN
-    CONJ_TAC THENL
-     [GEN_TAC THEN ASM_CASES_TAC `d <= 4` THENL
-       [POP_ASSUM MP_TAC THEN SPEC_TAC(`d:num`,`d:num`) THEN
-        REWRITE_TAC[ARITH_RULE `d <= 4 <=> d < 5`] THEN
-        CONV_TAC EXPAND_CASES_CONV THEN
-        CONV_TAC(ONCE_DEPTH_CONV DIVIDES_CONV) THEN
-        CONV_TAC NUM_REDUCE_CONV;
-        DISCH_THEN(MP_TAC o MATCH_MP DIVIDES_LE o CONJUNCT1) THEN
-        ASM_ARITH_TAC];
-      ASM_MESON_TAC[GROUP_ELEMENT_ORDER_DIVIDES_GROUP_ORDER]];
-    ALL_TAC] THEN
-  REWRITE_TAC[GSYM ABELIAN_GROUP_HOMOMORPHISM_INVERSION] THEN
-  REWRITE_TAC[GROUP_HOMOMORPHISM; SUBSET; FORALL_IN_IMAGE] THEN
-  ASM_SIMP_TAC[GROUP_MUL; GROUP_ID; GROUP_INV]);;
-
 let GROUP_PRIME_ORDER_ABELIAN = prove
  (`!G:A group p.
         FINITE(group_carrier G) /\ CARD(group_carrier G) = p /\ prime p
         ==> abelian_group G`,
   REPEAT STRIP_TAC THEN MATCH_MP_TAC CYCLIC_IMP_ABELIAN_GROUP THEN
   MATCH_MP_TAC PRIME_ORDER_IMP_CYCLIC_GROUP THEN ASM_REWRITE_TAC[]);;
-
-let GROUP_ORDER_6_SOLVABLE = prove
- (`!G:A group.
-        FINITE(group_carrier G) /\ CARD(group_carrier G) = 6
-        ==> solvable_group G`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPEC `G:A group` GROUP_ORDER_6_NORMAL_SUBGROUP) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `n:A->bool` STRIP_ASSUME_TAC) THEN
-  MATCH_MP_TAC SOLVABLE_GROUP_SOLVABLE_QUOTIENT THEN
-  EXISTS_TAC `n:A->bool` THEN ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `(n:A->bool) subgroup_of G` ASSUME_TAC THENL
-   [ASM_SIMP_TAC[NORMAL_SUBGROUP_IMP_SUBGROUP]; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `FINITE(group_carrier(subgroup_generated G (n:A->bool))) /\
-    group_carrier(subgroup_generated G n) = n /\
-    FINITE(group_carrier(quotient_group G n)) /\
-    CARD(group_carrier(quotient_group G n)) * 3 = 6`
-  STRIP_ASSUME_TAC THENL
-   [ASM_SIMP_TAC[FINITE_QUOTIENT_GROUP;
-                 CARRIER_SUBGROUP_GENERATED_SUBGROUP] THEN
-    CONJ_TAC THENL
-     [ASM_MESON_TAC[FINITE_SUBSET; SUBGROUP_OF_IMP_SUBSET]; ALL_TAC] THEN
-    MP_TAC(ISPECL [`G:A group`; `n:A->bool`] LAGRANGE_THEOREM_RIGHT) THEN
-    ASM_SIMP_TAC[QUOTIENT_GROUP];
-    ALL_TAC] THEN
-  CONJ_TAC THEN MATCH_MP_TAC ABELIAN_IMP_SOLVABLE_GROUP THEN
-  MATCH_MP_TAC GROUP_PRIME_ORDER_ABELIAN THENL
-   [EXISTS_TAC `3` THEN ASM_REWRITE_TAC[PRIME_3];
-    EXISTS_TAC `2` THEN ASM_REWRITE_TAC[PRIME_2] THEN ASM_ARITH_TAC]);;
-
-let GROUP_ORDER_12_SOLVABLE = prove
- (`!G:A group.
-        FINITE(group_carrier G) /\ CARD(group_carrier G) = 12
-        ==> solvable_group G`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPEC `G:A group` GROUP_ORDER_12_NORMAL_SUBGROUP) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `n:A->bool`
-    (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC)) THEN
-  MATCH_MP_TAC SOLVABLE_GROUP_SOLVABLE_QUOTIENT THEN
-  EXISTS_TAC `n:A->bool` THEN ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `(n:A->bool) subgroup_of G` ASSUME_TAC THENL
-   [ASM_SIMP_TAC[NORMAL_SUBGROUP_IMP_SUBGROUP]; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `FINITE(group_carrier(subgroup_generated G (n:A->bool))) /\
-    group_carrier(subgroup_generated G n) = n /\
-    FINITE(group_carrier(quotient_group G n)) /\
-    CARD(group_carrier(quotient_group G n)) * CARD n =
-    CARD(group_carrier G)`
-  STRIP_ASSUME_TAC THENL
-   [ASM_SIMP_TAC[FINITE_QUOTIENT_GROUP;
-                 CARRIER_SUBGROUP_GENERATED_SUBGROUP] THEN
-    CONJ_TAC THENL
-     [ASM_MESON_TAC[FINITE_SUBSET; SUBGROUP_OF_IMP_SUBSET]; ALL_TAC] THEN
-    MP_TAC(ISPECL [`G:A group`; `n:A->bool`] LAGRANGE_THEOREM_RIGHT) THEN
-    ASM_SIMP_TAC[QUOTIENT_GROUP];
-    ALL_TAC] THEN
-  CONJ_TAC THEN MATCH_MP_TAC ABELIAN_IMP_SOLVABLE_GROUP THEN
-  FIRST_ASSUM(DISJ_CASES_THEN (fun th ->
-    RULE_ASSUM_TAC(REWRITE_RULE[th]) THEN ASSUME_TAC th) o
-    check (is_disj o concl)) THEN
-  ASM_REWRITE_TAC[] THEN
-  FIRST
-   [MATCH_MP_TAC GROUP_ORDER_4_ABELIAN THEN ASM_REWRITE_TAC[] THEN
-    ASM_ARITH_TAC;
-    MATCH_MP_TAC GROUP_PRIME_ORDER_ABELIAN THEN EXISTS_TAC `3` THEN
-    ASM_REWRITE_TAC[PRIME_3] THEN ASM_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Solvability of linear groups over a ring: GL_N/SL_N is abelian, since     *)
@@ -6978,24 +6853,6 @@ let SOLVABLE_LINEAR_GROUPS_FROM_PROJECTIVE_SPECIAL = prove
 (* embeds in the symmetric group of the lines, by the map induced by the     *)
 (* action.                                                                   *)
 (* ------------------------------------------------------------------------- *)
-
-let GROUP_ACTION_SYMMETRIC_GROUP_HOMOMORPHISM = prove
- (`!G s (a:A->X->X).
-        group_action G s a
-        ==> group_homomorphism (G,symmetric_group s)
-              (\g y. if y IN s then a g y else y)`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [group_action]) THEN
-  REWRITE_TAC[GROUP_HOMOMORPHISM; SUBSET; FORALL_IN_IMAGE; SYMMETRIC_GROUP] THEN
-  REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
-   [X_GEN_TAC `g:A` THEN DISCH_TAC THEN
-    REWRITE_TAC[PERMUTES_INVERSE_FUNCTION] THEN
-    EXISTS_TAC `(a:A->X->X) (group_inv G g)` THEN
-    ASM_SIMP_TAC[GROUP_INV] THEN
-    ASM_SMT_TAC[GROUP_ACTION_LINV; GROUP_ACTION_RINV];
-    MAP_EVERY X_GEN_TAC [`g:A`; `h:A`] THEN STRIP_TAC THEN
-    REWRITE_TAC[FUN_EQ_THM; o_THM] THEN X_GEN_TAC `y:X` THEN
-    ASM_CASES_TAC `(y:X) IN s` THEN ASM_SIMP_TAC[]]);;
 
 let GENERAL_LINEAR_GROUP_LINES_KERNEL = prove
  (`!f:A ring.
@@ -7489,7 +7346,7 @@ let PROJECTIVE_GENERAL_LINEAR_GROUP_2_MOD_2_SYMMETRIC = prove
 (* at most 3, and isomorphic to PGL_2(F_3) when s has 4.                     *)
 (* ------------------------------------------------------------------------- *)
 
-let ISOMORPHIC_SYMMETRIC_GROUPS = prove
+let ISOMORPHIC_SYMMETRIC_GROUPS_ALT = prove
  (`!(s:A->bool) (t:B->bool) n.
         s HAS_SIZE n /\ t HAS_SIZE n
         ==> symmetric_group s isomorphic_group symmetric_group t`,
@@ -7527,7 +7384,7 @@ let PROJECTIVE_GENERAL_LINEAR_GROUP_2_MOD_3_ISOMORPHIC_S4 = prove
   EXISTS_TAC
    `symmetric_group(ring_lines (integer_mod_ring 3):(int^2->bool)->bool)` THEN
   REWRITE_TAC[PROJECTIVE_GENERAL_LINEAR_GROUP_2_MOD_3_SYMMETRIC] THEN
-  MATCH_MP_TAC ISOMORPHIC_SYMMETRIC_GROUPS THEN EXISTS_TAC `4` THEN
+  MATCH_MP_TAC ISOMORPHIC_SYMMETRIC_GROUPS_ALT THEN EXISTS_TAC `4` THEN
   REWRITE_TAC[PROJECTIVE_GENERAL_LINEAR_GROUP_2_MOD_3_SYMMETRIC;
               HAS_SIZE_NUMSEG_1]);;
 
@@ -7539,11 +7396,11 @@ let PROJECTIVE_GENERAL_LINEAR_GROUP_2_MOD_2_ISOMORPHIC_S3 = prove
   EXISTS_TAC
    `symmetric_group(ring_lines (integer_mod_ring 2):(int^2->bool)->bool)` THEN
   REWRITE_TAC[PROJECTIVE_GENERAL_LINEAR_GROUP_2_MOD_2_SYMMETRIC] THEN
-  MATCH_MP_TAC ISOMORPHIC_SYMMETRIC_GROUPS THEN EXISTS_TAC `3` THEN
+  MATCH_MP_TAC ISOMORPHIC_SYMMETRIC_GROUPS_ALT THEN EXISTS_TAC `3` THEN
   REWRITE_TAC[PROJECTIVE_GENERAL_LINEAR_GROUP_2_MOD_2_SYMMETRIC;
               HAS_SIZE_NUMSEG_1]);;
 
-let SOLVABLE_SYMMETRIC_GROUP = prove
+let SOLVABLE_SYMMETRIC_GROUP_ALT = prove
  (`!s:A->bool.
         FINITE s ==> (solvable_group(symmetric_group s) <=> CARD s <= 4)`,
   REPEAT STRIP_TAC THEN EQ_TAC THENL
@@ -7581,7 +7438,7 @@ let SOLVABLE_SYMMETRIC_GROUP = prove
       MATCH_MP_TAC(INST_TYPE [`:num->num`,`:B`] ISOMORPHIC_GROUP_TRANS) THEN
       EXISTS_TAC `symmetric_group(1..4)` THEN
       REWRITE_TAC[PROJECTIVE_GENERAL_LINEAR_GROUP_2_MOD_3_ISOMORPHIC_S4] THEN
-      MATCH_MP_TAC ISOMORPHIC_SYMMETRIC_GROUPS THEN EXISTS_TAC `4` THEN
+      MATCH_MP_TAC ISOMORPHIC_SYMMETRIC_GROUPS_ALT THEN EXISTS_TAC `4` THEN
       ASM_REWRITE_TAC[HAS_SIZE_NUMSEG_1; HAS_SIZE];
       DISCH_THEN(SUBST1_TAC o MATCH_MP ISOMORPHIC_GROUP_SOLVABILITY) THEN
       REWRITE_TAC[SOLVABLE_LINEAR_GROUPS_2_MOD_3]]]);;

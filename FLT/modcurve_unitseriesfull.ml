@@ -325,7 +325,7 @@ let DELTA_SERIES_NONZERO = prove
                                  (num_of_int(i - &1))
                           else &0`; `&1:int`] LAURENT_OF) THEN
   REWRITE_TAC[GSYM delta_series; FIELD_RATIONAL_FIELD;
-              RATIONAL_FIELD_CLAUSES; IN_ELIM_THM] THEN
+              RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM] THEN
   BETA_TAC THEN ANTS_TAC THENL
    [CONJ_TAC THENL
      [GEN_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[RATIONAL_NUM] THEN
@@ -337,7 +337,7 @@ let DELTA_SERIES_NONZERO = prove
   SIMP_TAC[RPOWSER_POW_COEFF_0; DEDEKIND_ETA_UNIT_0] THEN
   DISCH_TAC THEN
   DISCH_THEN(MP_TAC o AP_TERM `laurent_coeff rational_field (&1:int)`) THEN
-  ASM_SIMP_TAC[LRF_COEFF_0; FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES] THEN
+  ASM_SIMP_TAC[LRF_COEFF_0; FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT] THEN
   REAL_ARITH_TAC);;
 
 (* -------------------------------------------------------------------------- *)

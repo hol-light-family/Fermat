@@ -327,7 +327,7 @@ let CJ1_KILL = mg_jzero_descent_prove
                 (\d:num. (n:mgjd_cl->mgjd_cl) y)` THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC GROUP_SUM_EQ THEN ASM_SIMP_TAC[];
-      MATCH_MP_TAC GROUP_SUM_CONST THEN ASM_SIMP_TAC[]];
+      MATCH_MP_TAC GROUP_SUM_CONST_ALT THEN ASM_SIMP_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!w. w IN group_carrier (jone (k:B ring) h N)

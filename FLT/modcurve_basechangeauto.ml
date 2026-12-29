@@ -775,7 +775,7 @@ let LAURENT_BASE_CHANGE_AUTOMORPHISM_COVER =
     SUBGOAL_THEN `ring_unit rational_field (ring_of_int rational_field q)`
         ASSUME_TAC THENL
      [SIMP_TAC[FIELD_UNIT; FIELD_RATIONAL_FIELD; RING_OF_INT] THEN
-      REWRITE_TAC[RATIONAL_FIELD_OF_INT; RATIONAL_FIELD_CLAUSES] THEN
+      REWRITE_TAC[RATIONAL_FIELD_OF_INT; RATIONAL_FIELD_CLAUSES_ALT] THEN
       UNDISCH_TAC `~(q:int = &0)` THEN REWRITE_TAC[int_eq; int_of_num_th];
       ALL_TAC] THEN
     SUBGOAL_THEN `x = ring_mul rational_field (ring_of_int rational_field p)
@@ -786,12 +786,12 @@ let LAURENT_BASE_CHANGE_AUTOMORPHISM_COVER =
           inv(real_of_int q)`
       SUBST1_TAC THENL
        [MATCH_MP_TAC RING_RINV_UNIQUE THEN
-        REWRITE_TAC[RATIONAL_FIELD_OF_INT; RATIONAL_FIELD_CLAUSES; IN_ELIM_THM]
+        REWRITE_TAC[RATIONAL_FIELD_OF_INT; RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM]
             THEN
         SIMP_TAC[RATIONAL_CLOSED; INTEGER_REAL_OF_INT] THEN MATCH_MP_TAC
             REAL_MUL_RINV THEN
         UNDISCH_TAC `~(q:int = &0)` THEN REWRITE_TAC[int_eq; int_of_num_th];
-        REWRITE_TAC[RATIONAL_FIELD_OF_INT; RATIONAL_FIELD_CLAUSES; real_div]];
+        REWRITE_TAC[RATIONAL_FIELD_OF_INT; RATIONAL_FIELD_CLAUSES_ALT; real_div]];
       ALL_TAC] THEN
     MP_TAC(CONJUNCT1(MATCH_MP (ISPEC `rational_field` LAURENT_CONST)
         FIELD_RATIONAL_FIELD)) THEN
@@ -971,7 +971,7 @@ let LAURENT_BASE_CHANGE_AUTOMORPHISM_COVER =
           (a:(((1->num)->real)#((1->num)->real)->bool)->real) y IN ring_carrier
               rational_field` THEN
       DISCH_THEN(MP_TAC o SPEC `y:(((1->num)->real)#((1->num)->real)->bool)`)
-          THEN ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM];
+          THEN ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM];
       ALL_TAC] THEN
     SUBGOAL_THEN `!y:(((1->num)->real)#((1->num)->real)->bool). y IN t ==> y IN
         ring_carrier(f0:(((1->num)->real)#((1->num)->real)->bool) ring) /\

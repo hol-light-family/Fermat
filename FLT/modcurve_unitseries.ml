@@ -162,7 +162,7 @@ let USUMS_QNOME_SHIFTED_POWER_SERIES =
 
 let RING_HOMOMORPHISM_RATIONAL_COMPLEX_CX = prove
  (`ring_homomorphism(rational_field,complex_ring) Cx`,
-  REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+  REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
               COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
               CX_NEG; CX_ADD; CX_MUL]);;
 
@@ -368,7 +368,7 @@ let HASSUM_MODULAR_UNIT_SERIES_INV_QPARAM =
                                    (num_of_int(i - &1))
                             else &0`; `&1:int`] LAURENT_OF) THEN
     REWRITE_TAC[GSYM delta_series; FIELD_RATIONAL_FIELD;
-                RATIONAL_FIELD_CLAUSES; IN_ELIM_THM] THEN
+                RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM] THEN
     BETA_TAC THEN ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
     CONJ_TAC THENL
      [GEN_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[RATIONAL_NUM] THEN
@@ -857,7 +857,7 @@ let HASSUM_MODULAR_UNIT_SERIES_QPARAM =
                                      (num_of_int(i - &1))
                               else &0`; `&1:int`] LAURENT_OF) THEN
       REWRITE_TAC[GSYM delta_series; FIELD_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES; IN_ELIM_THM] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM] THEN
       BETA_TAC THEN ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
       CONJ_TAC THENL
        [GEN_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[RATIONAL_NUM] THEN

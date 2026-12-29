@@ -346,7 +346,7 @@ let HASSUM_DELTA_SERIES_COMPLEX_QPARAM =
                                    (num_of_int(i - &1))
                             else &0`; `&1:int`] LAURENT_OF) THEN
     REWRITE_TAC[GSYM delta_series; FIELD_RATIONAL_FIELD;
-                RATIONAL_FIELD_CLAUSES; IN_ELIM_THM] THEN
+                RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM] THEN
     BETA_TAC THEN ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
     CONJ_TAC THENL
      [GEN_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[RATIONAL_NUM] THEN
@@ -733,7 +733,7 @@ let LAURENT_THETA_JQ_POW6_COMPLEX =
                                    (num_of_int(i - &1))
                             else &0`; `&1:int`] LAURENT_OF) THEN
     REWRITE_TAC[GSYM delta_series; FIELD_RATIONAL_FIELD;
-                RATIONAL_FIELD_CLAUSES; IN_ELIM_THM] THEN
+                RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM] THEN
     BETA_TAC THEN ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
     CONJ_TAC THENL
      [GEN_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[RATIONAL_NUM] THEN

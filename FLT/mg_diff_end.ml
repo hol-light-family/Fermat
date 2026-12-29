@@ -244,7 +244,7 @@ let EXISTS_CUSP_FORM_COEFFMAP_DIFF_QEXP_X1_BAR_OF_MEM_REGULAR_DIFFS = prove
                  SL2_T_IN_CONGRUENCE_SUBGROUP_1] THEN
     SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
     ASSUME_TAC THENL
-     [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+     [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                   COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                   CX_NEG; CX_ADD; CX_MUL];
       ALL_TAC] THEN

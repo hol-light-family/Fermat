@@ -9428,7 +9428,7 @@ let GROUP_TATE_CORESTRICTION_TERM = prove
   MP_TAC(ISPECL
    [`G:K group`;
     `h:K->bool`;
-    `(t:num->K) n`] LEFT_COSETS_LEFT_MUL) THEN
+    `(t:num->K) n`] LEFT_COSETS_LEFT_MUL_ALT) THEN
   ANTS_TAC THENL [ASM_SIMP_TAC[LT]; STRIP_TAC] THEN
   FIRST_X_ASSUM(fun th -> GEN_REWRITE_TAC (LAND_CONV o RATOR_CONV o RAND_CONV)
                   [SYM th]) THEN

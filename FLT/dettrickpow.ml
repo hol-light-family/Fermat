@@ -57,7 +57,7 @@ let MODULE_DETERMINANT_TRICK_POWER = prove
        [ASM_MESON_TAC[]; ALL_TAC] THEN
       ASM_MESON_TAC[MODULE_0_SMUL];
       ALL_TAC] THEN
-    ASM_SIMP_TAC[GROUP_SUM_DELTA] THEN MESON_TAC[]) in
+    ASM_SIMP_TAC[GROUP_SUM_DELTA_ALT] THEN MESON_TAC[]) in
   let dtp_rel = prove
    (`!r G (e:A->B->B) b j d.
           module r (G,e) /\ ring_ideal r j /\ FINITE b /\
@@ -119,7 +119,7 @@ let MODULE_DETERMINANT_TRICK_POWER = prove
         ASM_CASES_TAC `w:B = z` THEN ASM_REWRITE_TAC[] THEN
         SUBGOAL_THEN `~(z:B = w)` (fun th -> REWRITE_TAC[th]) THENL
          [ASM_MESON_TAC[]; ASM_SMT_TAC[MODULE_0_SMUL]];
-        ASM_SIMP_TAC[GROUP_SUM_DELTA]];
+        ASM_SIMP_TAC[GROUP_SUM_DELTA_ALT]];
       ALL_TAC] THEN
     MP_TAC(ISPECL [`r:A ring`; `G:B group`; `e:A->B->B`; `b:B->bool`;
        `\w:B. ring_sub r (if z = w then d else ring_0 r) ((C:B->B->A) z w)`;

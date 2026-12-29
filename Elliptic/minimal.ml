@@ -171,10 +171,10 @@ let EC_RATIONAL_COV_INVARIANTS = prove
                  `a4:real`; `a6:real`; `u:real`; `r:real`; `s:real`;
                  `t:real`] EC_COV_INVARIANTS) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   DISCH_THEN(CONJUNCTS_THEN2 SUBST1_TAC (CONJUNCTS_THEN2 (K ALL_TAC)
     SUBST1_TAC)) THEN
-  ASM_SIMP_TAC[RATIONAL_FIELD_OPS; RATIONAL_CLOSED]);;
+  ASM_SIMP_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_CLOSED]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Changes of variables over Q: the coefficient formulas, rationality,       *)
@@ -200,8 +200,8 @@ let EC_RATIONAL_COV_EQ = prove
              u pow 6 * b6 = a6 + r * a4 + r pow 2 * a2 + r pow 3 - t * a3 -
                             t pow 2 - r * t * a1)`,
   REPEAT STRIP_TAC THEN
-  REWRITE_TAC[ec_cov; PAIR_EQ; RATIONAL_FIELD_CLAUSES] THEN
-  ASM_SIMP_TAC[RATIONAL_FIELD_OPS; RATIONAL_CLOSED] THEN
+  REWRITE_TAC[ec_cov; PAIR_EQ; RATIONAL_FIELD_CLAUSES_ALT] THEN
+  ASM_SIMP_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_CLOSED] THEN
   ASM_SIMP_TAC[GMIN_DIV_EQ; REAL_POW_EQ_0] THEN
   REPEAT(MATCH_MP_TAC(TAUT `(a <=> b) /\ (c <=> d) ==> (a /\ c <=> b /\ d)`)
          THEN CONJ_TAC) THEN
@@ -221,8 +221,8 @@ let GMIN_B_SCALE = prove
         u pow 8 * ec_b8(rational_field,b1,b2,b3,b4,b6) =
         ec_b8(rational_field,u * b1,u pow 2 * b2,u pow 3 * b3,
               u pow 4 * b4,u pow 6 * b6)`,
-  REWRITE_TAC[ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   REPEAT GEN_TAC THEN REPEAT CONJ_TAC THEN CONV_TAC REAL_RING);;
 
 let EC_RATIONAL_COV_B = prove
@@ -254,8 +254,8 @@ let EC_RATIONAL_COV_B = prove
   ASM_REWRITE_TAC[] THEN
   REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN DISCH_TAC THEN
   REWRITE_TAC[GMIN_B_SCALE] THEN ASM_REWRITE_TAC[] THEN
-  REWRITE_TAC[ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   REPEAT CONJ_TAC THEN CONV_TAC REAL_RING);;
 
 let EC_RATIONAL_COV_RATIONAL = prove
@@ -293,8 +293,8 @@ let EC_RATIONAL_COV_COMPOSE = prove
                  `t1:real`; `u2:real`; `r2:real`; `s2:real`; `t2:real`]
     EC_COV_COMPOSE) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
-  SIMP_TAC[RATIONAL_FIELD_OPS]);;
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
+  SIMP_TAC[RATIONAL_FIELD_OPS_ALT]);;
 
 let EC_RATIONAL_COV_INVERSE = prove
  (`!a1 a2 a3 a4 a6 u r s t b1 b2 b3 b4 b6.
@@ -313,8 +313,8 @@ let EC_RATIONAL_COV_INVERSE = prove
                  `a4:real`; `a6:real`; `u:real`; `r:real`; `s:real`;
                  `t:real`] EC_COV_INVERSE) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
-  ASM_SIMP_TAC[RATIONAL_FIELD_OPS]);;
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
+  ASM_SIMP_TAC[RATIONAL_FIELD_OPS_ALT]);;
 
 let ec_pminimal = new_definition
  `ec_pminimal p (a1,a2,a3,a4,a6) <=>
@@ -409,7 +409,7 @@ let EC_COV_REACHABLE = prove
                      `a4:real`; `a6:real`; `u:real`; `r:real`; `s:real`;
                      `t:real`] EC_COV_INVERSE) THEN
       ASM_SIMP_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                   RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+                   RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
       DISCH_TAC THEN
       MP_TAC(ISPECL [`rational_field`; `b1:real`; `b2:real`; `b3:real`;
                      `b4:real`; `b6:real`;
@@ -420,11 +420,11 @@ let EC_COV_REACHABLE = prove
         EC_COV_COMPOSE) THEN
       ANTS_TAC THENL
        [ASM_SIMP_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                     RATIONAL_FIELD_CLAUSES; REAL_INV_EQ_0] THEN
+                     RATIONAL_FIELD_CLAUSES_ALT; REAL_INV_EQ_0] THEN
         REPEAT CONJ_TAC THEN RATIONAL_TAC;
         ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN
-      SIMP_TAC[RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+      SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
       DISCH_TAC THEN
     MAP_EVERY EXISTS_TAC
        [`inv u * u':real`; `--(r * inv u pow 2) + inv u pow 2 * r':real`;
@@ -439,8 +439,8 @@ let EC_COV_REACHABLE = prove
                       `u':real`; `r':real`; `s':real`; `t':real`]
         EC_COV_COMPOSE) THEN
       ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                      RATIONAL_FIELD_CLAUSES] THEN
-      SIMP_TAC[RATIONAL_FIELD_OPS] THEN DISCH_TAC THEN
+                      RATIONAL_FIELD_CLAUSES_ALT] THEN
+      SIMP_TAC[RATIONAL_FIELD_OPS_ALT] THEN DISCH_TAC THEN
     MAP_EVERY EXISTS_TAC
        [`u * u':real`; `r + u pow 2 * r':real`; `s + u * s':real`;
         `t + u pow 2 * s * r' + u pow 3 * t':real`] THEN
@@ -473,7 +473,7 @@ let EC_RATIONAL_MODEL_REFL = prove
   MP_TAC(ISPECL [`rational_field`; `a1:real`; `a2:real`; `a3:real`;
                  `a4:real`; `a6:real`] EC_COV_ID) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES]);;
+                  RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let EC_RATIONAL_MODEL_TRANS = prove
  (`!a1 a2 a3 a4 a6 b1 b2 b3 b4 b6.

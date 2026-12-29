@@ -909,7 +909,7 @@ l (group_inv (special_linear_group integer_ring) k)`] CHM_H10) THEN
     MP_TAC(SPECL [`M:num`; `l:num`] CHM_CK) THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`(subgroup_generated (special_linear_group integer_ring)
         (congruence_subgroup_0 (M:num)))`; `(congruence_subgroup_0 (M:num) INTER
-        cohcarrier_gamma0_upper (l:num))`; `g:int^2^2`] LEFT_COSETS_LEFT_MUL)
+        cohcarrier_gamma0_upper (l:num))`; `g:int^2^2`] LEFT_COSETS_LEFT_MUL_ALT)
         THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC)
         in

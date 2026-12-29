@@ -6,10 +6,8 @@
 (* pullback-pushforward exchange and equal roof degrees from                 *)
 (* FLT/jonehecke_comm.ml), applied to the q-expansion maps on the            *)
 (* base-changed function fields of X_1(M) and X_1(M) INTER X_0(M l l').      *)
-(*                                                                            *)
 (* Theorem:                                                                  *)
 (*   HECKE_OPERATOR_ONE_BAR_COMM                                             *)
-(*                                                                            *)
 (* General lemmas and helpers (top-level): FRAG_CMUL_LCANCEL,                *)
 (* CURVE_CORRESPONDENCE_COMM_OF_ROOFS, HECKE_PIC0_ONE_BAR_HOMOMORPHISM,      *)
 (* HECKE_OPERATOR_ONE_BAR_COMM_OF_DIV_COMM,                                  *)
@@ -1395,7 +1393,7 @@ let HECKE_DIV_ONE_BAR_COMM = prove
     ASM_SIMP_TAC[FIELD_RATIONAL_FIELD; FIELD_IMP_NONTRIVIAL_RING] THEN
     DISCH_THEN(MP_TAC o MATCH_MP RING_CHAR_MONOMORPHIC_IMAGE) THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN
-    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT;
                 REAL_OF_NUM_EQ];
     ALL_TAC] THEN
   CONJ_TAC THENL

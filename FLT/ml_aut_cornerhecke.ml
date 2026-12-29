@@ -543,7 +543,7 @@ let MLHK_INTEGRAL_IN_IMAGE = prove
   MP_TAC(ISPECL
    [`integer_ring`; `Fr:W ring`; `Ar:P ring`; `Fr:W ring`;
     `ring_of_int (Fr:W ring)`; `jf:P->W`; `ring_of_int (Ar:P ring)`;
-    `\x:W. x`; `a:W`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+    `\x:W. x`; `a:W`] INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
   ASM_REWRITE_TAC[RING_HOMOMORPHISM_INTEGER_RING_OF_INT;
                   RING_HOMOMORPHISM_ID] THEN
   DISCH_THEN MATCH_MP_TAC THEN X_GEN_TAC `m:int` THEN DISCH_TAC THEN

@@ -12,5 +12,5 @@ let RATIONAL_FIELD_COMPLEX_EMBEDDINGS_OLD = prove
    !g x. g IN complex_embeddings(subfield_generated real_ring {}) /\
          x IN ring_carrier(subfield_generated real_ring {})
          ==> g x = Cx x`,
-  REWRITE_TAC[GSYM RATIONAL_FIELD_EQ_PRIME_SUBFIELD;
+  REWRITE_TAC[GSYM rational_field;
               RATIONAL_FIELD_COMPLEX_EMBEDDINGS]);;

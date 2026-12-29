@@ -1762,7 +1762,7 @@ let GROUP_REP_DESCENT_FINITE_FIELD_CHARPOLY =
                          ((tsum:B^N->B^N)
                             (lambda u. ring_mul l ((g:num->B) t)
                                ((w:B^N)$u))$i)):B^N`]
-      GROUP_SUM_SUBGROUP_GENERATED) THEN
+      GROUP_SUM_SUBGROUP_GENERATED_ALT) THEN
     REWRITE_TAC[ABELIAN_RING_VECTOR_GROUP; FINITE_NUMSEG_LT; IN_ELIM_THM] THEN
     ANTS_TAC THENL [CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC; ALL_TAC] THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN

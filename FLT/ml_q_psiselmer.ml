@@ -635,7 +635,7 @@ let MLXD_POINT_BASE =
   MP_TAC(ISPECL
    [`a:B ring`; `dual_numbers_ring (k:K ring)`;
     `ideal_pow (a:B ring) (ring_kernel (a,k:K ring) pa) (SUC 1)`;
-    `gp:B->K#K`] RING_QUOTIENT_LIFT) THEN
+    `gp:B->K#K`] RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[RING_IDEAL_IDEAL_POW] THEN
     FIRST_X_ASSUM(MP_TAC o check (fun th ->

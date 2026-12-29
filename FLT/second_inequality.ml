@@ -139,7 +139,7 @@
 (* is the ideles with a chosen representative of a coset of H_P at each P in *)
 (* S (RIGHT_COSET_CHOICE), one of H_inf at infinity and 1 elsewhere          *)
 (* (UNIT_IDELES_OUTSIDE_PRESCRIBED), indexed by a cartesian product          *)
-(* (CARD_CARTESIAN_PRODUCT).                                                 *)
+(* (CARD_CARTESIAN_PRODUCT_ALT).                                             *)
 (*                                                                           *)
 (* E0. For a tower k -> m -> e of number fields and an adele x of e,         *)
 (* N_{e/k}(x) = N_{m/k}(N_{e/m}(x)) for the idelic norms of                  *)
@@ -303,15 +303,14 @@
 (*                                                                           *)
 (* Uses: FLT/localfield_units.ml (the principal units and their indices,     *)
 (* HAS_SIZE_QUOTIENT_GROUP_TRANSVERSAL, the index of n-th powers and A1;     *)
-(* through it FLT/localfield.ml,                                             *)
-(* ANT/dedekind_valuation.ml, ANT/dedekind_struct.ml and                     *)
-(* Library/ring_groups.ml) and FLT/unit_ideles.ml (the ideles; through it    *)
-(* FLT/adele_ring.ml, FLT/ideles.ml, ANT/infinite_places.ml,                 *)
-(* ANT/ring_of_integers.ml and Multivariate/transcendentals.ml) and          *)
-(* FLT/localfield_unitcoh.ml (for CARD_CARTESIAN_PRODUCT of                  *)
-(* FLT/tate_lattices.ml, generic) and FLT/sidele_cohomology.ml (for B3:      *)
-(* NUMBER_FIELD_COMPLETION_GALOIS; through it                                *)
-(* FLT/adele_galois.ml, FLT/sunit_rank.ml, ANT/unit_theorem.ml and           *)
+(* through it FLT/localfield.ml, ANT/dedekind_valuation.ml,                  *)
+(* ANT/dedekind_struct.ml and Library/ring_groups.ml) and FLT/unit_ideles.ml *)
+(* (the ideles; through it FLT/adele_ring.ml, FLT/ideles.ml,                 *)
+(* ANT/infinite_places.ml, ANT/ring_of_integers.ml and                       *)
+(* Multivariate/transcendentals.ml) and FLT/localfield_unitcoh.ml (for       *)
+(* CARD_CARTESIAN_PRODUCT_ALT of FLT/tate_lattices.ml, generic) and          *)
+(* FLT/sidele_cohomology.ml (for B3: NUMBER_FIELD_COMPLETION_GALOIS; through *)
+(* it FLT/adele_galois.ml, FLT/sunit_rank.ml, ANT/unit_theorem.ml and        *)
 (* ANT/splitting_types.ml). E0 uses                                          *)
 (* DEDEKIND_ADIC_COMPLETION_FIELD_MAP_COMPOSE of FLT/localfield_absgal.ml,   *)
 (* loaded through FLT/adele_basechange.ml. And FLT/first_inequality.ml       *)
@@ -1811,7 +1810,7 @@ let NUMBER_FIELD_UNIT_IDELES_BOX_INDEX = prove
             (quotient_group
               (unit_group(fraction_ring
                  (adic_completion_ring (ring_of_integers (k:A ring)) P)))
-              (H P))`] CARD_CARTESIAN_PRODUCT) THEN
+              (H P))`] CARD_CARTESIAN_PRODUCT_ALT) THEN
     REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[]];
     (* the representatives are unit ideles outside S *)
     MAP_EVERY X_GEN_TAC

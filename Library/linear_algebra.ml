@@ -785,139 +785,6 @@ let MODULE_CAYLEY_HAMILTON = prove
   MATCH_MP_TAC MODULE_CAYLEY_HAMILTON_CHARPOLY THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
-(* If all entries of the matrix lie in an ideal j, every non-leading         *)
-(* coefficient of its characteristic polynomial lies in j: reduce mod j,     *)
-(* where the matrix becomes zero and the characteristic polynomial x^n.      *)
-(* ------------------------------------------------------------------------- *)
-
-let RING_CHARPOLY_COEFF_IDEAL = prove
- (`!r j b (a:B->B->A) i.
-        ring_ideal r j /\ FINITE b /\
-        (!y z. y IN b /\ z IN b ==> a y z IN j) /\ i < CARD b
-        ==> coeff i (ring_charpoly r b a) IN j`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o REWRITE_RULE[SUBSET] o
-    MATCH_MP RING_IDEAL_IMP_SUBSET) THEN
-  MP_TAC(ISPECL [`r:A ring`; `b:B->bool`; `a:B->B->A`] RING_CHARPOLY) THEN
-  REWRITE_TAC[POLY_RING; IN_ELIM_THM] THEN STRIP_TAC THEN
-  ASM_CASES_TAC `poly_deg r (ring_charpoly r b (a:B->B->A)) < i` THENL
-   [ASM_SIMP_TAC[COEFF_ABOVE_DEG; IN_RING_IDEAL_0]; ALL_TAC] THEN
-  ABBREV_TAC `q = quotient_ring r (j:A->bool)` THEN
-  SUBGOAL_THEN
-   `ring_homomorphism (r,poly_ring q (:1))
-      ((poly_const q:(A->bool)->(1->num)->(A->bool)) o
-       ring_coset r (j:A->bool))`
-  ASSUME_TAC THENL
-   [MATCH_MP_TAC RING_HOMOMORPHISM_COMPOSE THEN
-    EXISTS_TAC `q:(A->bool)ring` THEN EXPAND_TAC "q" THEN
-    ASM_SIMP_TAC[RING_HOMOMORPHISM_RING_COSET; RING_HOMOMORPHISM_POLY_CONST];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL [`r:A ring`; `poly_ring (q:(A->bool)ring) (:1)`;
-                 `(poly_const q:(A->bool)->(1->num)->(A->bool)) o
-                  ring_coset r (j:A->bool)`; `b:B->bool`;
-                 `a:B->B->A`; `poly_var (q:(A->bool)ring) one`]
-    RING_CHARPOLY_EXTEND) THEN
-  ASM_SIMP_TAC[POLY_VAR_UNIV] THEN
-  SUBGOAL_THEN
-   `ring_det (poly_ring q (:1)) b
-     (\y z. ring_sub (poly_ring q (:1))
-             (if y = z then poly_var q one else ring_0 (poly_ring q (:1)))
-             (((poly_const q:(A->bool)->(1->num)->(A->bool)) o ring_coset r j)
-              ((a:B->B->A) y z))) =
-    poly_pow q (poly_var (q:(A->bool)ring) one) (CARD b)`
-  SUBST1_TAC THENL
-   [TRANS_TAC EQ_TRANS
-     `ring_det (poly_ring q (:1)) b
-       (\y z:B. if y = z then poly_var (q:(A->bool)ring) one
-                else ring_0 (poly_ring q (:1)))` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC RING_DET_EQ THEN MAP_EVERY X_GEN_TAC [`y:B`; `z:B`] THEN
-      STRIP_TAC THEN REWRITE_TAC[o_THM] THEN
-      SUBGOAL_THEN `ring_coset r j ((a:B->B->A) y z) = ring_0 q`
-      SUBST1_TAC THENL
-       [EXPAND_TAC "q" THEN
-        ASM_SIMP_TAC[RING_COSET_EQ_IDEAL; QUOTIENT_RING] THEN
-        ASM_SIMP_TAC[RING_COSET_EQ; RING_0; RING_SUB_RZERO];
-        ALL_TAC] THEN
-      SUBGOAL_THEN
-       `(poly_const q:(A->bool)->(1->num)->(A->bool)) (ring_0 q) =
-        ring_0 (poly_ring q (:1))`
-      SUBST1_TAC THENL [REWRITE_TAC[POLY_CONST_0; POLY_RING]; ALL_TAC] THEN
-      MATCH_MP_TAC RING_SUB_RZERO THEN COND_CASES_TAC THEN
-      REWRITE_TAC[POLY_VAR_UNIV; RING_0];
-      W(MP_TAC o PART_MATCH (lhand o rand) RING_DET_DIAGONAL o lhand o snd) THEN
-      ASM_SIMP_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-      ASM_SIMP_TAC[RING_PRODUCT_CONST; POLY_VAR_UNIV; GSYM POLY_POW_ALT]];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL [`r:A ring`; `poly_ring (q:(A->bool)ring) (:1)`;
-                 `(poly_const q:(A->bool)->(1->num)->(A->bool)) o
-                  ring_coset r (j:A->bool)`;
-                 `\v:1. poly_var (q:(A->bool)ring) one`;
-                 `ring_charpoly r b (a:B->B->A)`] POLY_EXTEND_UNIVARIATE) THEN
-  ASM_REWRITE_TAC[POLY_VAR_UNIV; RING_CHARPOLY] THEN
-  DISCH_THEN SUBST1_TAC THEN
-  DISCH_THEN(MP_TAC o
-    AP_TERM `coeff (i:num):((1->num)->(A->bool))->(A->bool)`) THEN
-  REWRITE_TAC[COEFF_POLY_VARPOW] THEN
-  ASM_SIMP_TAC[ARITH_RULE `i < n ==> ~(i = n:num)`] THEN
-  SUBGOAL_THEN
-   `!k. ring_powerseries q (poly_pow q (poly_var (q:(A->bool)ring) one) k) /\
-        ring_coset r j (coeff k (ring_charpoly r b (a:B->B->A))) IN
-        ring_carrier q`
-  ASSUME_TAC THENL
-   [GEN_TAC THEN CONJ_TAC THENL
-     [MP_TAC(ISPECL [`poly_ring (q:(A->bool)ring) (:1)`;
-                     `poly_var (q:(A->bool)ring) one`; `k:num`] RING_POW) THEN
-      REWRITE_TAC[POLY_VAR_UNIV; GSYM POLY_POW_ALT; POLY_RING; IN_ELIM_THM] THEN
-      SIMP_TAC[RING_POLYNOMIAL_IMP_POWERSERIES];
-      EXPAND_TAC "q" THEN
-      MATCH_MP_TAC RING_HOMOMORPHISM_IN_CARRIER THEN
-      EXISTS_TAC `r:A ring` THEN ASM_SIMP_TAC[RING_HOMOMORPHISM_RING_COSET] THEN
-      ASM_SIMP_TAC[COEFF_IN_CARRIER; RING_POLYNOMIAL_IMP_POWERSERIES]];
-    ALL_TAC] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) COEFF_POLY_SUM o
-    lhand o lhand o snd) THEN
-  REWRITE_TAC[FINITE_NUMSEG] THEN ANTS_TAC THENL
-   [X_GEN_TAC `k:num` THEN DISCH_TAC THEN BETA_TAC THEN
-    REWRITE_TAC[o_THM; POLY_RING; GSYM POLY_POW_ALT] THEN
-    MATCH_MP_TAC RING_POLYNOMIAL_MUL THEN CONJ_TAC THENL
-     [ASM_REWRITE_TAC[RING_POLYNOMIAL_CONST];
-      MATCH_MP_TAC RING_POLYNOMIAL_POW THEN
-      MP_TAC(ISPECL [`q:(A->bool)ring`; `(:1)`; `one`] POLY_VAR) THEN
-      REWRITE_TAC[POLY_RING; IN_ELIM_THM; IN_UNIV] THEN SIMP_TAC[]];
-    DISCH_THEN SUBST1_TAC] THEN
-  SUBGOAL_THEN
-   `ring_sum q (0..poly_deg r (ring_charpoly r b (a:B->B->A)))
-     (\x. coeff i
-       (ring_mul (poly_ring q (:1))
-         (((poly_const q:(A->bool)->(1->num)->(A->bool)) o ring_coset r j)
-          (coeff x (ring_charpoly r b a)))
-         (ring_pow (poly_ring q (:1)) (poly_var q one) x))) =
-    ring_sum q (0..poly_deg r (ring_charpoly r b a))
-     (\x. if x = i then ring_coset r j (coeff x (ring_charpoly r b a))
-          else ring_0 q)`
-  SUBST1_TAC THENL
-   [MATCH_MP_TAC RING_SUM_EQ THEN X_GEN_TAC `k:num` THEN DISCH_TAC THEN
-    REWRITE_TAC[o_THM; POLY_RING; GSYM POLY_POW_ALT] THEN
-    ASM_SIMP_TAC[COEFF_POLY_LMUL; COEFF_POLY_VARPOW] THEN
-    COND_CASES_TAC THEN ASM_SIMP_TAC[RING_MUL_RID; RING_MUL_RZERO] THEN
-    ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  REWRITE_TAC[RING_SUM_DELTA; IN_NUMSEG; LE_0] THEN
-  ASM_SIMP_TAC[GSYM NOT_LT] THEN
-  EXPAND_TAC "q" THEN ASM_SIMP_TAC[QUOTIENT_RING] THEN
-  ASM_SIMP_TAC[RING_COSET_EQ; RING_0; COEFF_IN_CARRIER;
-               RING_POLYNOMIAL_IMP_POWERSERIES; RING_SUB_RZERO] THEN
-  SUBGOAL_THEN `ring_coset r j (ring_0 r) = ring_0 (q:(A->bool)ring)`
-   (fun th -> REWRITE_TAC[th]) THENL
-   [EXPAND_TAC "q" THEN ASM_SIMP_TAC[QUOTIENT_RING]; ALL_TAC] THEN
-  REWRITE_TAC[RING_SUM_DELTA; IN_NUMSEG; LE_0] THEN
-  ASM_SIMP_TAC[GSYM NOT_LT] THEN
-  EXPAND_TAC "q" THEN ASM_SIMP_TAC[QUOTIENT_RING] THEN
-  ASM_SIMP_TAC[RING_COSET_EQ; RING_0; COEFF_IN_CARRIER;
-               RING_POLYNOMIAL_IMP_POWERSERIES; RING_SUB_RZERO]);;
-
-(* ------------------------------------------------------------------------- *)
 (* Atiyah-Macdonald 2.4: if M is generated by a finite set b and h(M) is     *)
 (* contained in jM, then h satisfies a monic polynomial of degree CARD b     *)
 (* whose other coefficients lie in j.                                        *)
@@ -8223,7 +8090,7 @@ let MODULE_CHARPOLY_ISOMORPHISM = prove
 (* basis being the identity on the basis of s and 0 on that of t.            *)
 (* ------------------------------------------------------------------------- *)
 
-let GROUP_SUM_SUBGROUP_GENERATED = prove
+let GROUP_SUM_SUBGROUP_GENERATED_ALT = prove
  (`!G h k (f:K->A).
         abelian_group G /\ h subgroup_of G /\ FINITE k /\
         (!i. i IN k ==> f i IN h)
@@ -8265,7 +8132,7 @@ let MODULE_BASIS_SUBMODULE = prove
                        (\x. (e:A->B->B) (c x) x) =
                      group_sum V t (\x. e (c x) x)`
   ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED THEN
+   [REPEAT STRIP_TAC THEN MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED_ALT THEN
     ASM_REWRITE_TAC[] THEN X_GEN_TAC `x:B` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o check (fun th ->
       can (find_term ((=) `e:A->B->B`)) (concl th) &&

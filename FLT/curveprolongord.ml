@@ -2886,7 +2886,7 @@ let REGULAR_PROLONGATION_RESIDUE_PLACE_UNIQUE =
       `poly_extend(subring_generated k v,subring_generated k v) (I:A->A)
         (\u:1. curve_eval (k,l) (h:A->B) pl x)`;
       `curve_eval (k,l) (h:A->B) pl`; `e:B`]
-      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     REWRITE_TAC[] THEN ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`k:A ring`; `v:A->bool`; `curve_eval (k,l) (h:A->B) pl e`]
       VALUATION_SUBRING_INTEGRAL_ELEMENT) THEN

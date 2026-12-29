@@ -1029,7 +1029,7 @@ let LOCAL_EXTENSION_ARTIN_MAP_UNIQUE = prove
       `e:B#num->bool`; `(ph:B->B#num) z`;
       `(fw:(B->B)->B#num->B#num) o (f:A->B->B)`] LOCAL_ARTIN_MAP_UNIQUE) THEN
     REWRITE_TAC[o_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
-    ASM_REWRITE_TAC[IN_ABELIAN_GALOIS_SUBFIELDS] THEN
+    ASM_REWRITE_TAC[IN_FINITE_ABELIAN_SUBFIELDS] THEN
     SUBGOAL_THEN
      `ring_order (c:(B#num)ring) ((ph:B->B#num) z) = ring_order l z`
     SUBST1_TAC THENL
@@ -1091,8 +1091,8 @@ let LOCAL_EXTENSION_ARTIN_MAP_UNIQUE = prove
       ASSUME_TAC THENL
        [MP_TAC(ISPECL [`i:A->B`; `k:A ring`; `l:B ring`;
                        `ring_carrier(l:B ring)`; `m:B->bool`]
-          ABELIAN_GALOIS_SUBFIELDS_INTERMEDIATE) THEN
-        ASM_REWRITE_TAC[IN_ABELIAN_GALOIS_SUBFIELDS;
+          FINITE_ABELIAN_SUBFIELDS_INTERMEDIATE) THEN
+        ASM_REWRITE_TAC[IN_FINITE_ABELIAN_SUBFIELDS;
                         IN_FINITE_GALOIS_SUBFIELDS; CARRIER_SUBFIELD_OF;
                         SUBFIELD_GENERATED_RING_CARRIER] THEN
         ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN

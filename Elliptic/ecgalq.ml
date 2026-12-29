@@ -94,8 +94,8 @@ let QGA_RATIONAL_FIELD_HOMOMORPHISM_FRAC = prove
     ring_unit rational_field (ring_of_int rational_field n)`
   STRIP_ASSUME_TAC THENL
    [SIMP_TAC[FIELD_UNIT; FIELD_RATIONAL_FIELD; RING_OF_INT] THEN
-    REWRITE_TAC[RATIONAL_FIELD_OF_INT; RATIONAL_FIELD_CLAUSES] THEN
-    SIMP_TAC[RATIONAL_FIELD_OPS; RATIONAL_REAL_OF_INT] THEN
+    REWRITE_TAC[RATIONAL_FIELD_OF_INT; RATIONAL_FIELD_CLAUSES_ALT] THEN
+    SIMP_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_REAL_OF_INT] THEN
     ASM_REWRITE_TAC[REAL_OF_INT_CLAUSES];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[ring_div] THEN
@@ -162,7 +162,7 @@ let RATIONAL_FIELD_EMBEDDING_CHAR_0 = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `?h:real->A. ring_homomorphism(rational_field,k) h`
   MP_TAC THENL
-   [ONCE_REWRITE_TAC[RATIONAL_FIELD_PRIME_SUBFIELD_EQ] THEN
+   [ONCE_REWRITE_TAC[rational_field] THEN
     MATCH_MP_TAC PRIME_SUBFIELD_HOMOMORPHISM_EXISTS THEN
     ASM_REWRITE_TAC[FIELD_REAL_RING; REAL_RING_CHAR];
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `h:real->A` THEN DISCH_TAC THEN
@@ -178,7 +178,7 @@ let GALOIS_GROUP_RATIONAL = prove
   REPEAT GEN_TAC THEN DISCH_TAC THEN
   MATCH_MP_TAC GALOIS_GROUP_EQ_IMAGE THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP RATIONAL_FIELD_HOMOMORPHISM_IMAGE) THEN
-  SIMP_TAC[IMAGE_I; RATIONAL_FIELD_CLAUSES]);;
+  SIMP_TAC[IMAGE_I; RATIONAL_FIELD_CLAUSES_ALT]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Every element of the Galois group maps E[n] onto itself (its inverse is   *)
@@ -289,7 +289,7 @@ let QGA_RATIONAL_CURVE = prove
             a6 IN ring_carrier rational_field /\
             ~(ec_disc(rational_field,a1,a2,a3,a4,a6) =
               ring_0 rational_field)`,
-  SIMP_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES]);;
+  SIMP_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let EC_GALOIS_REP_HOMOMORPHISM_RATIONAL = prove
  (`!(k:A ring) h a1 a2 a3 a4 a6 n P Q.
@@ -2716,7 +2716,7 @@ let QGC_MODEL = prove
                  `real_of_int A3`; `real_of_int A4`; `real_of_int A6`]
     EC_COV_DISC_NZ) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   MP_TAC(ISPECL [`rational_field`; `A1:int`; `A2:int`; `A3:int`; `A4:int`;
                  `A6:int`] GXA_EC_DISC_INT_EQ) THEN
   REWRITE_TAC[RATIONAL_FIELD_OF_INT] THEN DISCH_THEN SUBST1_TAC THEN
@@ -2764,7 +2764,7 @@ let QGC_GALOIS_TRANSPORT = prove
                  `u:real`; `r:real`; `s:real`; `t:real`; `n:num`;
                  `P:(A#A)option`; `Q:(A#A)option`] EC_GALOIS_REP_COV) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   STRIP_TAC THEN
   MAP_EVERY EXISTS_TAC
    [`ec_cov_point k ((h:real->A) u,h r,h s,h t) P`;
@@ -2808,7 +2808,7 @@ let QGC_TATE_TRANSPORT = prove
                  `P:num->(A#A)option`; `Q:num->(A#A)option`]
     EC_TATE_REP_COV) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   STRIP_TAC THEN
   MAP_EVERY EXISTS_TAC
    [`ec_cov_point k ((h:real->A) u,h r,h s,h t) o (P:num->(A#A)option)`;
@@ -3118,8 +3118,8 @@ let QGF_REDUCE_COV = prove
    `ec_cov(rational_field,a1,a2,a3,a4,a6) (u,r,s,t) =
     (rational_field,b1,b2,b3,b4,b6)` THEN
   DISCH_THEN(MP_TAC o
-    REWRITE_RULE[ec_cov; PAIR_EQ; RATIONAL_FIELD_CLAUSES]) THEN
-  ASM_SIMP_TAC[RATIONAL_FIELD_OPS; RATIONAL_CLOSED] THEN
+    REWRITE_RULE[ec_cov; PAIR_EQ; RATIONAL_FIELD_CLAUSES_ALT]) THEN
+  ASM_SIMP_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_CLOSED] THEN
   ASM_SIMP_TAC[GMIN_DIV_EQ; REAL_POW_EQ_0] THEN
   STRIP_TAC THEN
   W(fun (asl,w) ->

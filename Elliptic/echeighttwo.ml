@@ -452,7 +452,7 @@ let SUB_WSER = prove
   MP_TAC(ISPECL [`k:A ring`; `g:num->(1->num)->A`; `s:num->bool`]
     POWSER_SUBST_HOMOMORPHISM) THEN ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `ec_wser (k:A ring) a b c`; `X:(num->num)->A`;
-                 `s:num->bool`] POWSER_COMPOSE_IN_CARRIER) THEN
+                 `s:num->bool`] POWSER_COMP_IN_CARRIER) THEN
   ASM_SIMP_TAC[EC_WSER_IN_CARRIER; EC_WSER_LOW] THEN STRIP_TAC THEN
   SUBGOAL_THEN
    `ec_tsform (powser_ring k s) (poly_const k a) (poly_const k b)
@@ -799,7 +799,7 @@ let EC_FGL_SUBST_CHORD = prove
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`k:A ring`; `ec_wser (k:A ring) a b c`;
                    `ring_neg (powser_ring k {0,1}) (ec_fgl (k:A ring) a b c)`;
-                   `{0,1}`] POWSER_COMPOSE_IN_CARRIER) THEN
+                   `{0,1}`] POWSER_COMP_IN_CARRIER) THEN
     ASM_SIMP_TAC[EC_WSER_IN_CARRIER];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1228,7 +1228,7 @@ let LSM_WCOMP = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   RULE_ASSUM_TAC(REWRITE_RULE[COEFF_0]) THEN REWRITE_TAC[COEFF_0] THEN
   MP_TAC(ISPECL [`f:A ring`; `ec_wser (f:A ring) a b c`; `z:(1->num)->A`;
-                 `(:1)`] POWSER_COMPOSE_IN_CARRIER) THEN
+                 `(:1)`] POWSER_COMP_IN_CARRIER) THEN
   MP_TAC(ISPECL [`f:A ring`; `a:A`; `b:A`; `c:A`] EC_WSER_LOW) THEN
   ASM_SIMP_TAC[EC_WSER_IN_CARRIER; COEFF_0] THEN
   DISCH_THEN(STRIP_ASSUME_TAC) THEN DISCH_THEN(STRIP_ASSUME_TAC) THEN
@@ -1651,7 +1651,7 @@ let LSM_WSER_NEG = prove
               (powser_comp f (ec_wser f a b c) z)`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[POWSER_RING_CLAUSES] THEN
   MP_TAC(ISPECL [`f:A ring`; `ec_wser (f:A ring) a b c`; `z:(1->num)->A`]
-    POWSER_COMPOSE_NEG_ARG) THEN
+    POWSER_COMP_NEG_ARG) THEN
   ASM_SIMP_TAC[EC_WSER_IN_CARRIER; EC_WSER_ODD]);;
 
 let LSM_WSER_ZERO = prove
@@ -2290,7 +2290,7 @@ let MUL_SUBST_COMPOSE = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `i:num` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`k:A ring`; `(g:num->(1->num)->A) i`; `z:(1->num)->A`;
-                   `(:1)`] POWSER_COMPOSE_IN_CARRIER) THEN
+                   `(:1)`] POWSER_COMP_IN_CARRIER) THEN
     ASM_SIMP_TAC[] THEN REWRITE_TAC[COEFF_0] THEN SIMP_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`k:A ring`; `g:num->(1->num)->A`; `s:num->bool`]
@@ -2339,9 +2339,9 @@ let MUL_SUBST_COMPOSE = prove
       SUBST1_TAC THENL [REWRITE_TAC[o_DEF]; ALL_TAC] THEN
       MATCH_MP_TAC RING_HOMOMORPHISM_COMPOSE THEN
       EXISTS_TAC `powser_ring (k:A ring) (:1)` THEN
-      ASM_SIMP_TAC[POWSER_COMPOSE_HOMOMORPHISM];
+      ASM_SIMP_TAC[POWSER_COMP_HOMOMORPHISM];
       MATCH_MP_TAC MUL_HOM_POLY_RESTRICT THEN ASM_REWRITE_TAC[];
-      ASM_SIMP_TAC[SUB_CONST; POWSER_COMPOSE_CONST];
+      ASM_SIMP_TAC[SUB_CONST; POWSER_COMP_CONST];
       X_GEN_TAC `i:num` THEN DISCH_TAC THEN
       ASM_SIMP_TAC[SUB_VAR]];
     ALL_TAC] THEN
@@ -2511,7 +2511,7 @@ let EC_LPOINT_MUL = prove
    [REWRITE_TAC[MUL_FMUL_0] THEN
     SUBGOAL_THEN `powser_comp f (poly_0 f) (z:(1->num)->A) = poly_0 f`
     SUBST1_TAC THENL
-     [REWRITE_TAC[poly_0] THEN MATCH_MP_TAC POWSER_COMPOSE_CONST THEN
+     [REWRITE_TAC[poly_0] THEN MATCH_MP_TAC POWSER_COMP_CONST THEN
       REWRITE_TAC[RING_0];
       REWRITE_TAC[ec_lpoint]];
     ALL_TAC] THEN
@@ -2519,7 +2519,7 @@ let EC_LPOINT_MUL = prove
     MUL_FMUL_BASIC) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`f:A ring`; `ec_fmul f a b c n:(1->num)->A`;
-                 `z:(1->num)->A`; `(:1)`] POWSER_COMPOSE_IN_CARRIER) THEN
+                 `z:(1->num)->A`; `(:1)`] POWSER_COMP_IN_CARRIER) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   SUBGOAL_THEN
    `coeff 0 (powser_comp f (ec_fmul f a b c n) (z:(1->num)->A)) =
@@ -2541,7 +2541,7 @@ let EC_LPOINT_MUL = prove
                  `poly_var f one:(1->num)->A`; `z:(1->num)->A`]
     MUL_FGL_COMP_COMPOSE) THEN
   ASM_REWRITE_TAC[POWSER_VAR_UNIV; COEFF_POLY_VAR; ARITH_EQ] THEN
-  DISCH_THEN SUBST1_TAC THEN ASM_SIMP_TAC[POWSER_COMPOSE_VAR]);;
+  DISCH_THEN SUBST1_TAC THEN ASM_SIMP_TAC[POWSER_COMP_VAR]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Part 3: the p-power Frobenius on Laurent points, pi G(z) = G(z^p),        *)
@@ -2575,7 +2575,7 @@ let MUL_WSER_FROB = prove
   MP_TAC(ISPECL [`f:A ring`; `p:num`] MUL_FROB_POWSER) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`f:A ring`; `ec_wser (f:A ring) a b c`; `z:(1->num)->A`;
-                 `(:1)`] POWSER_COMPOSE_IN_CARRIER) THEN
+                 `(:1)`] POWSER_COMP_IN_CARRIER) THEN
   ASM_SIMP_TAC[EC_WSER_IN_CARRIER; EC_WSER_LOW] THEN STRIP_TAC THEN
   SUBGOAL_THEN
    `!x. x IN ring_carrier f /\ ring_pow f x p = x
@@ -2644,7 +2644,7 @@ let EC_LPOINT_FROBENIUS = prove
     DISCH_THEN(ACCEPT_TAC o SYM);
     ALL_TAC] THEN
   MP_TAC(ISPECL [`f:A ring`; `ec_wser (f:A ring) a b c`; `z:(1->num)->A`;
-                 `(:1)`] POWSER_COMPOSE_IN_CARRIER) THEN
+                 `(:1)`] POWSER_COMP_IN_CARRIER) THEN
   ASM_SIMP_TAC[EC_WSER_IN_CARRIER] THEN STRIP_TAC THEN
   MP_TAC(ISPEC `f:A ring` LAURENT_FIELD) THEN ASM_REWRITE_TAC[] THEN
   STRIP_TAC THEN
@@ -2741,7 +2741,7 @@ let HT2_COMPOSE_FACTS = prove
             coeff 0 (powser_comp k g z) = coeff 0 g`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `g:(1->num)->A`; `z:(1->num)->A`; `(:1)`]
-    POWSER_COMPOSE_IN_CARRIER) THEN
+    POWSER_COMP_IN_CARRIER) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[] THEN UNDISCH_TAC `coeff 0 z = ring_0(k:A ring)` THEN
     REWRITE_TAC[COEFF_0];
@@ -2841,7 +2841,7 @@ let HT2_LPOINT_NEG = prove
     ALL_TAC] THEN
   COND_CASES_TAC THEN ASM_REWRITE_TAC[ec_neg] THEN
   MP_TAC(ISPECL [`f:A ring`; `ec_wser (f:A ring) a b c`; `z:(1->num)->A`]
-    POWSER_COMPOSE_NEG_ARG) THEN
+    POWSER_COMP_NEG_ARG) THEN
   ASM_SIMP_TAC[EC_WSER_IN_CARRIER; EC_WSER_ODD] THEN DISCH_TAC THEN
   MP_TAC(ISPEC `f:A ring` LRF_EMBED) THEN
   MP_TAC(ISPEC `f:A ring` LAURENT_FIELD) THEN ASM_REWRITE_TAC[] THEN

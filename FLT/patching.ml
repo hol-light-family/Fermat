@@ -10714,7 +10714,7 @@ let PATCHING_LEVEL_BIJECTIVE_AND_FREE_OF_SURJECTIVE = prove
   MP_TAC(ISPECL [`powser_ring (l:L ring) {i:num | i < r}`; `Tr:U ring`;
                  `ring_kernel(powser_ring (l:L ring) {i:num | i < r},
                               R:R ring) ps`;
-                 `(u:R->U) o (ps:((num->num)->L)->R)`] RING_QUOTIENT_LIFT) THEN
+                 `(u:R->U) o (ps:((num->num)->L)->R)`] RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[RING_IDEAL_RING_KERNEL; RING_EPIMORPHISM_IMP_HOMOMORPHISM] THEN
     REWRITE_TAC[ring_kernel; IN_ELIM_THM; o_THM] THEN
@@ -10890,7 +10890,7 @@ let PATCHING_DATUM_BIJECTIVE_AND_FREE_OF_SURJECTIVE_FIN = prove
    [`B:((num->num)->L) ring`; `Tr:U ring`;
     `ideal_generated (B:((num->num)->L) ring)
        {(ph':((num->num)->L)->(num->num)->L) (poly_var (l:L ring) i) | i < r}`;
-    `(u:R->U) o (ps':((num->num)->L)->R)`] RING_QUOTIENT_LIFT) THEN
+    `(u:R->U) o (ps':((num->num)->L)->R)`] RING_QUOTIENT_LIFT_VANISHING) THEN
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[RING_IDEAL_IDEAL_GENERATED] THEN
     MP_TAC(ISPECL

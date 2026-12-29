@@ -54,7 +54,7 @@
 (* group_zpow (unit_group R) x n), and so is every stable subgroup           *)
 (* (GROUP_MODULE_UNIT_GROUP_ACTION, GROUP_MODULE_UNIT_SUBGROUP_ACTION). A    *)
 (* finite product of finite sets has the product of the sizes as its size    *)
-(* (CARD_CARTESIAN_PRODUCT, CARD_PRODUCT_GROUP).                             *)
+(* (CARD_CARTESIAN_PRODUCT_ALT, CARD_PRODUCT_GROUP).                         *)
 (*                                                                           *)
 (* The Library's module of integers ring_module integer_ring is the inline   *)
 (* pair (integer_group, \n x. group_zpow integer_group x n)                  *)
@@ -154,8 +154,8 @@ needs "Library/hol_light_compat.ml";;
 (* GROUP_AUGMENTATION_SPAN_CYCLIC), which is componentwise.                  *)
 (* HAS_SIZE_QUOTIENT_GROUP_TWO_COSETS counts the cosets of a normal subgroup *)
 (* n when every element outside n is congruent to a fixed a outside n, and   *)
-(* CARD_CARTESIAN_PRODUCT is an induction on the index set, a family on i    *)
-(* INSERT k being a pair of a value at i and a family on k.                  *)
+(* CARD_CARTESIAN_PRODUCT_ALT is an induction on the index set, a family on  *)
+(* i INSERT k being a pair of a value at i and a family on k.                *)
 (* ------------------------------------------------------------------------- *)
 
 let HAS_SIZE_QUOTIENT_GROUP_TWO_COSETS = prove
@@ -189,7 +189,7 @@ let HAS_SIZE_QUOTIENT_GROUP_TWO_COSETS = prove
                  IN_INSERT; NOT_IN_EMPTY] THEN
     CONV_TAC NUM_REDUCE_CONV]);;
 
-let CARD_CARTESIAN_PRODUCT = prove
+let CARD_CARTESIAN_PRODUCT_ALT = prove
  (`!k (s:K->A->bool).
         FINITE k /\ (!i. i IN k ==> FINITE(s i))
         ==> FINITE(cartesian_product k s) /\
@@ -258,7 +258,7 @@ let CARD_PRODUCT_GROUP = prove
             CARD(group_carrier(product_group k G)) =
             nproduct k (\i. CARD(group_carrier(G i)))`,
   REWRITE_TAC[PRODUCT_GROUP] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MATCH_MP_TAC CARD_CARTESIAN_PRODUCT THEN ASM_REWRITE_TAC[]);;
+  MATCH_MP_TAC CARD_CARTESIAN_PRODUCT_ALT THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Coinduced modules: Shapiro's lemma for Tate cohomology, the support       *)
@@ -791,60 +791,6 @@ let GROUP_TATE_COHOMOLOGY_PERMUTATION_INTEGERS = prove
 (* and cancels.                                                              *)
 (* ------------------------------------------------------------------------- *)
 
-let FINITE_FINITELY_GENERATED_ABELIAN_GROUP_EXPONENT = prove
- (`!G:A group n.
-        abelian_group G /\ finitely_generated_group G /\ ~(n = 0) /\
-        (!x. x IN group_carrier G ==> group_pow G x n = group_id G)
-        ==> FINITE(group_carrier G)`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPEC `G:A group`
-    FINITELY_GENERATED_ABELIAN_GROUP_AS_PRODUCT_OF_INTEGER_MOD_GROUPS) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `m:num` (X_CHOOSE_THEN `d:num->num` ASSUME_TAC)) THEN
-  FIRST_ASSUM(fun th ->
-    REWRITE_TAC[MATCH_MP ISOMORPHIC_GROUP_FINITENESS th]) THEN
-  REWRITE_TAC[FINITE_PRODUCT_GROUP; FINITE_INTEGER_MOD_GROUP] THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `1..m` THEN
-    REWRITE_TAC[FINITE_NUMSEG] THEN SET_TAC[];
-    ALL_TAC] THEN
-  X_GEN_TAC `i:num` THEN DISCH_TAC THEN DISCH_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [ISOMORPHIC_GROUP_SYM]) THEN
-  REWRITE_TAC[isomorphic_group; GROUP_ISOMORPHISM] THEN
-  DISCH_THEN(X_CHOOSE_THEN `g:(num->int)->A` (CONJUNCTS_THEN2
-    (LABEL_TAC "hom")
-    (CONJUNCTS_THEN2 (LABEL_TAC "img") (LABEL_TAC "inj")))) THEN
-  ABBREV_TAC
-   `y = RESTRICTION (1..m) (\j:num. if j = i then &1:int else &0)` THEN
-  SUBGOAL_THEN
-   `(y:num->int) IN
-    group_carrier(product_group (1..m) (\i. integer_mod_group(d i)))`
-  ASSUME_TAC THENL
-   [EXPAND_TAC "y" THEN
-    REWRITE_TAC[PRODUCT_GROUP; RESTRICTION_IN_CARTESIAN_PRODUCT] THEN
-    X_GEN_TAC `j:num` THEN DISCH_TAC THEN COND_CASES_TAC THEN
-    ASM_REWRITE_TAC[] THENL
-     [ASM_REWRITE_TAC[INTEGER_MOD_GROUP; IN_UNIV];
-      MESON_TAC[GROUP_ID; INTEGER_MOD_GROUP]];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `group_pow (product_group (1..m) (\i. integer_mod_group(d i))) y n =
-    group_id (product_group (1..m) (\i. integer_mod_group(d i)))`
-  MP_TAC THENL
-   [USE_THEN "inj" MATCH_MP_TAC THEN ASM_SIMP_TAC[GROUP_POW; GROUP_ID] THEN
-    USE_THEN "hom" (fun th ->
-      ASM_SIMP_TAC[MATCH_MP GROUP_HOMOMORPHISM_POW th;
-                   MATCH_MP GROUP_HOMOMORPHISM_OF_ID th]) THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN
-    USE_THEN "img" (fun th -> REWRITE_TAC[SYM th]) THEN
-    MATCH_MP_TAC FUN_IN_IMAGE THEN ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  REWRITE_TAC[GROUP_POW_PRODUCT_GROUP; PRODUCT_GROUP] THEN
-  DISCH_THEN(MP_TAC o C AP_THM `i:num`) THEN
-  EXPAND_TAC "y" THEN ASM_REWRITE_TAC[RESTRICTION; integer_mod_group] THEN
-  REWRITE_TAC[GROUP_POW_INTEGER_GROUP; INTEGER_GROUP] THEN
-  ASM_REWRITE_TAC[INT_MUL_RID; INT_OF_NUM_EQ]);;
-
 let FINITE_FINITELY_GENERATED_ABELIAN_GROUP_TORSION = prove
  (`!G:A group.
         abelian_group G /\ finitely_generated_group G /\
@@ -986,7 +932,7 @@ let FINITE_GROUP_TATE_COHOMOLOGY_FINITELY_GENERATED = prove
                 (\g:K. x)` THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC GROUP_SUM_EQ THEN ASM_SIMP_TAC[];
-      MATCH_MP_TAC GROUP_SUM_CONST THEN ASM_REWRITE_TAC[]];
+      MATCH_MP_TAC GROUP_SUM_CONST_ALT THEN ASM_REWRITE_TAC[]];
     REWRITE_TAC[group_kernel; IN_ELIM_THM] THEN
     X_GEN_TAC `x:B` THEN STRIP_TAC THEN
     FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP GROUP_MODULE_ACTION) THEN
@@ -1021,7 +967,7 @@ let FINITE_GROUP_TATE_COHOMOLOGY_FINITELY_GENERATED = prove
       W(MP_TAC o PART_MATCH (lhand o rand) ABELIAN_GROUP_SUM_MUL o
         lhand o snd) THEN
       ASM_SIMP_TAC[FINITE_RESTRICT; GROUP_INV] THEN DISCH_THEN SUBST1_TAC THEN
-      ASM_SIMP_TAC[GROUP_SUM_CONST] THEN
+      ASM_SIMP_TAC[GROUP_SUM_CONST_ALT] THEN
       W(MP_TAC o PART_MATCH (lhand o rand) ABELIAN_GROUP_SUM_INV o
         rand o lhand o snd) THEN
       ASM_SIMP_TAC[FINITE_RESTRICT] THEN DISCH_THEN SUBST1_TAC THEN

@@ -386,8 +386,8 @@ let TATE_DISC_NOT_UNIT = prove
             ~(ec_disc(rational_field,a1,a2,a3,a4,a6) = --(&1))`,
   REPEAT GEN_TAC THEN REWRITE_TAC[INTEGER_AS_REAL_OF_INT] THEN
   DISCH_THEN(REPEAT_TCL CONJUNCTS_THEN (CHOOSE_THEN SUBST1_TAC)) THEN
-  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   REWRITE_TAC[REAL_OF_INT_CLAUSES] THEN REWRITE_TAC[SDU_DISC_INT]);;
 
 (* ------------------------------------------------------------------------- *)

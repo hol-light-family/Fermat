@@ -217,7 +217,7 @@ let FINITE_ALGEBRA_POINT_IN_VALUATION_SUBRING = prove
   MP_TAC(ISPECL [`subring_generated (k:A ring) R`; `s:B ring`;
                  `subring_generated (k:A ring) R`; `k:A ring`; `h:A->B`;
                  `I:A->A`; `I:A->A`; `p:B->A`; `x:B`]
-    INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+    INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
   REWRITE_TAC[I_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
   FIRST_X_ASSUM(STRIP_ASSUME_TAC o
     GEN_REWRITE_RULE I [algebra_homomorphism]) THEN

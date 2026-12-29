@@ -699,7 +699,7 @@ let MLCHP_PERIOD_TRANSFER_LEFT_COSETS = prove
       ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC; SIMP_TAC[]];
       MP_TAC(ISPECL
        [`subgroup_generated modular_group (G:int^2^2->bool)`;
-        `G':int^2^2->bool`; `x:int^2^2`] LEFT_COSETS_LEFT_MUL) THEN
+        `G':int^2^2->bool`; `x:int^2^2`] LEFT_COSETS_LEFT_MUL_ALT) THEN
       ASM_SIMP_TAC[CARRIER_SUBGROUP_GENERATED_SUBGROUP;
                    SUBGROUP_OF_SUBGROUP_GENERATED] THEN
       DISCH_THEN(ACCEPT_TAC o CONJUNCT1 o CONJUNCT2);

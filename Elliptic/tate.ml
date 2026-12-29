@@ -248,8 +248,8 @@ let TQN_PRIME = prove
            prime_ideal (ring_of_integers rational_field) (rat_prime p) /\
            ~(rat_prime p = {ring_0 rational_field}) /\
            ~(rat_prime p = {&0})`,
-  SIMP_TAC[RAT_PRIME_FACTS; NUMBER_FIELD_RATIONAL_FIELD_COMPAT;
-           GSYM(CONJUNCT1(CONJUNCT2 RATIONAL_FIELD_CLAUSES))]);;
+  SIMP_TAC[RAT_PRIME_FACTS; NUMBER_FIELD_RATIONAL_FIELD;
+           GSYM(CONJUNCT1(CONJUNCT2 RATIONAL_FIELD_CLAUSES_ALT))]);;
 
 let TATE_FORMS_NF = prove
  (`!p a1 a2 a3 a4 a6 n.
@@ -299,7 +299,7 @@ let TATE_DISCS_NF = prove
   SUBGOAL_THEN `~(p = 0) /\ ~(&p = &0)` STRIP_ASSUME_TAC THENL
    [ASM_MESON_TAC[PRIME_0; REAL_OF_NUM_EQ]; ALL_TAC] THEN
   REWRITE_TAC[nf_tate_pdisc; nf_cubic_disc; nf_tate_istar_dbl;
-              nf_tate_dbl8; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+              nf_tate_dbl8; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   REPEAT CONJ_TAC THENL
    [SUBGOAL_THEN
      `tate_pdisc p (a1,a2,a3,a4,a6) =
@@ -501,7 +501,7 @@ let EC_COV_PINT_RST = prove
     `a3:real`; `a4:real`; `a6:real`; `u:real`; `r:real`; `s:real`; `t:real`;
     `b1:real`; `b2:real`; `b3:real`; `b4:real`; `b6:real`]
     NF_COV_PINT_RST) THEN
-  ASM_SIMP_TAC[GSYM RAT_PINT_NF; IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES]);;
+  ASM_SIMP_TAC[GSYM RAT_PINT_NF; IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let EC_PMINIMAL_COV = prove
  (`!p a1 a2 a3 a4 a6 u r s t b1 b2 b3 b4 b6.
@@ -544,7 +544,7 @@ let EC_PCOV_PMINIMAL = prove
     `b1:real`; `b2:real`; `b3:real`; `b4:real`; `b6:real`]
     NF_PCOV_PMINIMAL) THEN
   ASM_SIMP_TAC[GSYM TATE_PCOV_NF; GSYM EC_PMINIMAL_NF;
-               RATIONAL_FIELD_CLAUSES]);;
+               RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let GMIN_PMINIMAL_PINT_U = prove
  (`!p a1 a2 a3 a4 a6 u r s t b1 b2 b3 b4 b6.
@@ -564,7 +564,7 @@ let GMIN_PMINIMAL_PINT_U = prove
     `b1:real`; `b2:real`; `b3:real`; `b4:real`; `b6:real`]
     NF_PMINIMAL_SCALE) THEN
   ASM_SIMP_TAC[GSYM RAT_PINT_NF; GSYM EC_PMINIMAL_NF; IN_RATIONAL_FIELD;
-               RATIONAL_FIELD_CLAUSES] THEN
+               RATIONAL_FIELD_CLAUSES_ALT] THEN
   SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -580,8 +580,8 @@ let GMIN_INTEGER_DISC = prove
         integer a1 /\ integer a2 /\ integer a3 /\ integer a4 /\ integer a6
         ==> integer(ec_disc(rational_field,a1,a2,a3,a4,a6))`,
   REPEAT STRIP_TAC THEN
-  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   INTEGER_CLOSED_TAC);;
 
 let EC_GLOBAL_MINIMAL_EXISTS = prove
@@ -594,9 +594,9 @@ let EC_GLOBAL_MINIMAL_EXISTS = prove
                 ec_global_minimal (b1,b2,b3,b4,b6)`,
   REWRITE_TAC[EC_RATIONAL_MODEL_NF; EC_GLOBAL_MINIMAL_NF] THEN
   REPEAT STRIP_TAC THEN MATCH_MP_TAC NF_EC_GLOBAL_MINIMAL_PID THEN
-  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT;
+  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD;
                   PID_RING_OF_INTEGERS_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES]);;
+                  RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let EC_GLOBAL_MINIMAL_INTEGER = prove
  (`!a1 a2 a3 a4 a6.
@@ -832,8 +832,8 @@ let TFF_DISC_RAT = prove
          (a1 pow 2 * a6 + &4 * a2 * a6 - a1 * a3 * a4 + a2 * a3 pow 2 -
           a4 pow 2) +
          &8 * (&2 * a4 + a1 * a3) pow 3 + &27 * (a3 pow 2 + &4 * a6) pow 2)`,
-  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   REAL_ARITH_TAC);;
 
 (* TNA_PMULT_TAC splits a conjunction of rat_pint and rat_pmult goals and   *)
@@ -1116,11 +1116,11 @@ let TP5_PORD_EQ_TAC m : tactic =
 
 let TP5_DISC_A_TAC =
   REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8;
-              RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+              RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC(RAND_CONV REAL_POLY_CONV) THEN TP5_PMULT_ASM_TAC;;
 
 let TP5_DISC_B_TAC =
-  REWRITE_TAC[ec_disc; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_disc; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC(RAND_CONV REAL_POLY_CONV) THEN TP5_PMULT_ASM_TAC;;
 
 (* ------------------------------------------------------------------------- *)
@@ -1177,8 +1177,8 @@ let TP5_B_RELATION = prove
         ec_b2(rational_field,a1,a2,a3,a4,a6) *
         ec_b6(rational_field,a1,a2,a3,a4,a6) -
         &4 * ec_b8(rational_field,a1,a2,a3,a4,a6)`,
-  REWRITE_TAC[ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC REAL_RING);;
 
 let TP5_II = prove
@@ -1195,7 +1195,7 @@ let TP5_II = prove
    `rat_pmult p 1 (ec_b4(rational_field,a1,a2,a3,a4,a6)) /\
     rat_pmult p 1 (ec_b8(rational_field,a1,a2,a3,a4,a6))`
   STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[ec_b4; ec_b8; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+   [REWRITE_TAC[ec_b4; ec_b8; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
     CONJ_TAC THEN TP5_PMULT_ASM_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1204,7 +1204,7 @@ let TP5_II = prove
     rat_pord p (ec_b6(rational_field,a1,a2,a3,a4,a6)) = 1`
   STRIP_ASSUME_TAC THENL
    [TP5_PORD_EQ_TAC `&4 * a6:real` THEN
-    REWRITE_TAC[ec_b6; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+    REWRITE_TAC[ec_b6; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
     CONV_TAC(RAND_CONV REAL_POLY_CONV) THEN TP5_PMULT_ASM_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1218,7 +1218,7 @@ let TP5_II = prove
     ASM_REWRITE_TAC[]] THEN
   MATCH_MP_TAC TP5_JINV_PINT THEN EXISTS_TAC `1` THEN
   ASM_REWRITE_TAC[ARITH] THEN
-  REWRITE_TAC[ec_c4; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_c4; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   TP5_PMULT_ASM_TAC);;
 
 let TP5_III = prove
@@ -1235,8 +1235,8 @@ let TP5_III = prove
     rat_pmult p 2 (ec_b6(rational_field,a1,a2,a3,a4,a6)) /\
     rat_pmult p 2 (ec_b8(rational_field,a1,a2,a3,a4,a6))`
   STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-                RATIONAL_FIELD_OPS] THEN
+   [REWRITE_TAC[ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+                RATIONAL_FIELD_OPS_ALT] THEN
     REPEAT CONJ_TAC THEN TP5_PMULT_ASM_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1282,7 +1282,7 @@ let TP5_III = prove
     ASM_REWRITE_TAC[]] THEN
   MATCH_MP_TAC TP5_JINV_PINT THEN EXISTS_TAC `1` THEN
   ASM_REWRITE_TAC[ARITH] THEN
-  REWRITE_TAC[ec_c4; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_c4; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   TP5_PMULT_ASM_TAC);;
 
 let TP5_IV = prove
@@ -1298,8 +1298,8 @@ let TP5_IV = prove
    `rat_pmult p 1 (ec_b4(rational_field,a1,a2,a3,a4,a6)) /\
     rat_pmult p 2 (ec_b6(rational_field,a1,a2,a3,a4,a6))`
   STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[ec_b4; ec_b6; RATIONAL_FIELD_CLAUSES;
-                RATIONAL_FIELD_OPS] THEN
+   [REWRITE_TAC[ec_b4; ec_b6; RATIONAL_FIELD_CLAUSES_ALT;
+                RATIONAL_FIELD_OPS_ALT] THEN
     REPEAT CONJ_TAC THEN TP5_PMULT_ASM_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -1331,7 +1331,7 @@ let TP5_IV = prove
     ASM_REWRITE_TAC[]] THEN
   MATCH_MP_TAC TP5_JINV_PINT THEN EXISTS_TAC `2` THEN
   ASM_REWRITE_TAC[ARITH] THEN
-  REWRITE_TAC[ec_c4; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_c4; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   TP5_PMULT_ASM_TAC);;
 
 (* ------------------------------------------------------------------------- *)
@@ -1386,8 +1386,8 @@ let TP5_ISTAR0 = prove
     ASM_REWRITE_TAC[]] THEN
   MATCH_MP_TAC TP5_JINV_PINT THEN EXISTS_TAC `2` THEN
   ASM_REWRITE_TAC[ARITH] THEN
-  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   TP5_PMULT_ASM_TAC);;
 
 (* ------------------------------------------------------------------------- *)
@@ -1412,8 +1412,8 @@ let TP5_C4_ISTAR = prove
   STRIP_ASSUME_TAC THENL
    [MATCH_MP_TAC TP5_EX_EXACT THEN ASM_REWRITE_TAC[ARITH]; ALL_TAC] THEN
   TP5_PORD_EQ_TAC `&16 * (a2:real) pow 2` THEN
-  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC(RAND_CONV REAL_POLY_CONV) THEN TP5_PMULT_ASM_TAC);;
 
 let TP5_ISTAR_ODD = prove
@@ -1613,8 +1613,8 @@ let TP5_IVSTAR = prove
     ASM_REWRITE_TAC[]] THEN
   MATCH_MP_TAC TP5_JINV_PINT THEN EXISTS_TAC `3` THEN
   ASM_REWRITE_TAC[ARITH] THEN
-  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   TP5_PMULT_ASM_TAC);;
 
 let TP5_IIISTAR = prove
@@ -1637,8 +1637,8 @@ let TP5_IIISTAR = prove
     ASM_REWRITE_TAC[]] THEN
   MATCH_MP_TAC TP5_JINV_PINT THEN EXISTS_TAC `3` THEN
   ASM_REWRITE_TAC[ARITH] THEN
-  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   TP5_PMULT_ASM_TAC);;
 
 let TP5_IISTAR = prove
@@ -1662,8 +1662,8 @@ let TP5_IISTAR = prove
     ASM_REWRITE_TAC[]] THEN
   MATCH_MP_TAC TP5_JINV_PINT THEN EXISTS_TAC `4` THEN
   ASM_REWRITE_TAC[ARITH] THEN
-  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   TP5_PMULT_ASM_TAC);;
 
 (* ------------------------------------------------------------------------- *)
@@ -1908,7 +1908,7 @@ let TATE_MODEL_KODAIRA_UNIQUE = prove
   MP_TAC(SPECL [`p:num`; `b1:real`; `b2:real`; `b3:real`; `b4:real`;
                 `b6:real`; `L:kodaira`] TATE_MODEL_KODAIRA_NF) THEN
   MP_TAC(SPEC `p:num` TQN_PRIME) THEN
-  ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES] THEN SIMP_TAC[]);;
+  ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT] THEN SIMP_TAC[]);;
 
 let TATE_MODEL_MINIMAL = prove
  (`!p a1 a2 a3 a4 a6 K.
@@ -1921,7 +1921,7 @@ let TATE_MODEL_MINIMAL = prove
                  `a3:real`; `a4:real`; `a6:real`; `K:kodaira`]
          NF_TATE_MODEL_MINIMAL) THEN
   ASM_SIMP_TAC[GSYM TATE_MODEL_KODAIRA_NF; GSYM EC_PMINIMAL_NF;
-               RATIONAL_FIELD_CLAUSES]);;
+               RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let TATE_MODEL_KODAIRA_EXISTS = prove
  (`!p a1 a2 a3 a4 a6.
@@ -1943,7 +1943,7 @@ let TATE_MODEL_KODAIRA_EXISTS = prove
   MP_TAC(ISPECL [`rational_field`; `rat_prime p`; `a1:real`; `a2:real`;
                  `a3:real`; `a4:real`; `a6:real`]
          NF_TATE_MODEL_KODAIRA_EXISTS) THEN
-  ASM_SIMP_TAC[GSYM EC_PMINIMAL_NF; RATIONAL_FIELD_CLAUSES] THEN
+  ASM_SIMP_TAC[GSYM EC_PMINIMAL_NF; RATIONAL_FIELD_CLAUSES_ALT] THEN
   REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN STRIP_TAC THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `rational r /\ rational s /\ rational t` STRIP_ASSUME_TAC
@@ -1971,8 +1971,8 @@ let EC_TATE_KODAIRA = prove
   ASM_SIMP_TAC[EC_KODAIRA_TYPE_NF; EC_TATE_KODAIRA_NF] THEN
   MATCH_MP_TAC NF_EC_TATE_KODAIRA THEN
   ASM_SIMP_TAC[TQN_PRIME] THEN
-  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES]);;
+  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
+                  RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let EC_TATE_KODAIRA_MODEL = prove
  (`!p a1 a2 a3 a4 a6 b1 b2 b3 b4 b6 K.
@@ -2140,7 +2140,7 @@ let TAS_JINV_MODEL = prove
   FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN
   MATCH_MP_TAC EC_COV_JINV THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES]);;
+                  RATIONAL_FIELD_CLAUSES_ALT]);;
 
 let EC_TATE_KODAIRA_5 = prove
  (`!p a1 a2 a3 a4 a6.
@@ -2468,8 +2468,8 @@ let rec TEX_PORD_CONV tm =
 (* ------------------------------------------------------------------------- *)
 
 let TEX_COV_CONV =
-  REWRITE_CONV[ec_cov; RATIONAL_FIELD_CLAUSES] THENC
-  SIMP_CONV[RATIONAL_FIELD_OPS; RATIONAL_CLOSED] THENC REAL_RAT_REDUCE_CONV;;
+  REWRITE_CONV[ec_cov; RATIONAL_FIELD_CLAUSES_ALT] THENC
+  SIMP_CONV[RATIONAL_FIELD_OPS_ALT; RATIONAL_CLOSED] THENC REAL_RAT_REDUCE_CONV;;
 
 let TEX_EVAL_CONV =
   REWRITE_CONV[tate_model_kodaira; KODAIRA_DISTINCT; KODAIRA_INJ; UNWIND_THM1;
@@ -2479,7 +2479,7 @@ let TEX_EVAL_CONV =
                tate_pdisc; tate_cubic_disc; tate_istar_disc; tate_disc8] THENC
   NUM_REDUCE_CONV THENC
   REWRITE_CONV[ec_disc; ec_c4; ec_b2; ec_b4; ec_b6; ec_b8;
-               RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THENC
+               RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THENC
   REAL_RAT_REDUCE_CONV THENC
   ONCE_DEPTH_CONV TEX_PORD_CONV THENC
   ONCE_DEPTH_CONV TEX_PMULT_CONV THENC

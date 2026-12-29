@@ -297,8 +297,8 @@ let EC_CURVE_J0 = prove
 
 let EC_DISC_J0 = prove
  (`!D. ec_disc(rational_field,&0,&0,&0,&0,D) = --(&432) * D pow 2`,
-  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC REAL_RING);;
 
 let EC_GROUP_J0 = prove
@@ -317,7 +317,7 @@ let EC_GROUP_J0 = prove
 
 let EC_NEG_J0 = prove
  (`!D x y. ec_neg(rational_field,&0,&0,&0,&0,D) (SOME(x,y)) = SOME(x,--y)`,
-  REWRITE_TAC[ec_neg; RATIONAL_FIELD_CLAUSES; option_INJ; PAIR_EQ] THEN
+  REWRITE_TAC[ec_neg; RATIONAL_FIELD_CLAUSES_ALT; option_INJ; PAIR_EQ] THEN
   REAL_ARITH_TAC);;
 
 let EC_ADD_J0 = prove
@@ -329,12 +329,12 @@ let EC_ADD_J0 = prove
                          else (y2 - y1) / (x2 - x1) in
                  SOME(l pow 2 - (x1 + x2),
                       --(l * (l pow 2 - (x1 + x2) - x1) + y1))`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[ec_add; RATIONAL_FIELD_CLAUSES] THEN
+  REPEAT STRIP_TAC THEN REWRITE_TAC[ec_add; RATIONAL_FIELD_CLAUSES_ALT] THEN
   REWRITE_TAC[REAL_MUL_LZERO; REAL_ADD_RID; REAL_ADD_LID] THEN
   COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-  REWRITE_TAC[RATIONAL_FIELD_OPS; REAL_MUL_RZERO; REAL_ADD_RID;
+  REWRITE_TAC[RATIONAL_FIELD_OPS_ALT; REAL_MUL_RZERO; REAL_ADD_RID;
               REAL_SUB_RZERO] THEN
-  ASM_SIMP_TAC[RATIONAL_FIELD_OPS; RATIONAL_CLOSED] THEN
+  ASM_SIMP_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_CLOSED] THEN
   REWRITE_TAC[LET_DEF; LET_END_DEF] THEN
   COND_CASES_TAC THEN ASM_REWRITE_TAC[option_INJ; PAIR_EQ] THEN
   CONV_TAC REAL_RING);;
@@ -1465,7 +1465,7 @@ let FLT3_CURVE_DECOMPOSE = prove
       ASM_REWRITE_TAC[CONJUNCT1(CONJUNCT2 ec_add); EC_CURVE_J0] THEN
       FIRST_X_ASSUM(MP_TAC o check (fun th ->
         is_eq(concl th) && rhs(concl th) = `NONE:(real#real)option`)) THEN
-      REWRITE_TAC[EC_ADD_EQ_NONE; RATIONAL_FIELD_CLAUSES; option_INJ;
+      REWRITE_TAC[EC_ADD_EQ_NONE; RATIONAL_FIELD_CLAUSES_ALT; option_INJ;
                   PAIR_EQ] THEN
       REAL_ARITH_TAC;
       MP_TAC(SPECL [`x:real`; `y:real`; a; b; `&6 * t`; `--(&2) * s`]
@@ -1525,8 +1525,8 @@ let FLT3_CURVE_DECOMPOSE = prove
 
 let FLT3_CURVE_DISC = prove
  (`ec_disc(rational_field,&0,&0,&0,&0,--(&432)) = --(&80621568)`,
-  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC REAL_RAT_REDUCE_CONV);;
 
 let FLT3_CURVE_GOOD = prove
@@ -1621,10 +1621,10 @@ let FLT3_CURVE_ADD = prove
          (SOME(&12,--(&36))) = NONE /\
    ec_add(rational_field,&0,&0,&0,&0,--(&432)) (SOME(&12,--(&36)))
          (SOME(&12,&36)) = NONE`,
-  REWRITE_TAC[ec_add; RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_add; RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
   CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  SIMP_TAC[RATIONAL_FIELD_OPS; RATIONAL_CLOSED] THEN
+  SIMP_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_CLOSED] THEN
   CONV_TAC REAL_RAT_REDUCE_CONV);;
 
 let EC_X3_MINUS_432_TORSION = prove

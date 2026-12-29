@@ -63,35 +63,6 @@ let RING_PRODUCT_POWSER_RING_UNIV = prove
     ALL_TAC] THEN
   ASM_SIMP_TAC[RING_PRODUCT_CLAUSES] THEN ASM_REWRITE_TAC[POWSER_RING]);;
 
-let POLY_MUL_ORDER = prove
- (`!(r:A ring) (p:(V->num)->A) q i j n.
-        ring_powerseries r p /\ ring_powerseries r q /\
-        (!m. monomial_deg m < i ==> p m = ring_0 r) /\
-        (!m. monomial_deg m < j ==> q m = ring_0 r) /\
-        monomial_deg n < i + j
-        ==> poly_mul r p q n = ring_0 r`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[poly_mul] THEN
-  MATCH_MP_TAC RING_SUM_EQ_0 THEN
-  REWRITE_TAC[FORALL_PAIR_THM; IN_ELIM_PAIR_THM] THEN
-  MAP_EVERY X_GEN_TAC [`m1:V->num`; `m2:V->num`] THEN
-  CONV_TAC(ONCE_DEPTH_CONV GEN_BETA_CONV) THEN
-  DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
-  ASM_CASES_TAC `INFINITE(monomial_vars(m1:V->num))` THENL
-   [ASM_SMT_TAC[ring_powerseries; RING_MUL_LZERO]; ALL_TAC] THEN
-  ASM_CASES_TAC `INFINITE(monomial_vars(m2:V->num))` THENL
-   [ASM_SMT_TAC[ring_powerseries; RING_MUL_RZERO]; ALL_TAC] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[INFINITE]) THEN
-  SUBGOAL_THEN `monomial_deg(n:V->num) = monomial_deg(m1:V->num) +
-                monomial_deg(m2:V->num)`
-  ASSUME_TAC THENL
-   [FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN MATCH_MP_TAC MONOMIAL_DEG_MUL THEN
-    ASM_REWRITE_TAC[monomial; SUBSET_UNIV];
-    ALL_TAC] THEN
-  ASM_CASES_TAC `monomial_deg(m1:V->num) < i` THENL
-   [ASM_SMT_TAC[ring_powerseries; RING_MUL_LZERO]; ALL_TAC] THEN
-  SUBGOAL_THEN `monomial_deg(m2:V->num) < j` ASSUME_TAC THENL
-   [ASM_ARITH_TAC; ASM_SMT_TAC[ring_powerseries; RING_MUL_RZERO]]);;
-
 let POWSER_PRODUCT_POW_ORDER =
   let lemma = prove
    (`!(r:A ring) (g:(W->num)->A) n m.

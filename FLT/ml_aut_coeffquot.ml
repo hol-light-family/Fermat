@@ -583,7 +583,7 @@ let MLQUOT_COR_FUN_RESTRICTION = prove
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ASM_SIMP_TAC[]]];
     ALL_TAC] THEN
   BINOP_TAC THENL
-   [MATCH_MP_TAC GROUP_SUM_CONST THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
+   [MATCH_MP_TAC GROUP_SUM_CONST_ALT THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`G:K group`; `h:K->bool`; `FST(M:B group#(A->B->B))`; `x:K`;
     `\q:K->bool. (act:K->B->B) x ((f:K->B)(group_inv G (hcoh_rep q)))`]

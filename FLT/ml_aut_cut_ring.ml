@@ -572,7 +572,7 @@ let mlci_point_tac_2 : tactic =
 let mlci_point_tac_3 : tactic =
   MLCM_CTX_TAC [mlcm_s_th; "O"; mlci_s_j] (fun ts ->
     MLCM_USE ["phom"] (fun ths -> MP_TAC(BETA_RULE(ISPECL
-      (ts @ [rand(concl(hd ths))]) RING_QUOTIENT_LIFT)))) THEN
+      (ts @ [rand(concl(hd ths))]) RING_QUOTIENT_LIFT_VANISHING)))) THEN
   ANTS_TAC THENL
    [MLCM_HYPS_TAC; DISCH_THEN(MLCM_LABELS ["jh"; "jv"])] THEN
   MLCM_CTX_TAC

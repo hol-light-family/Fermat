@@ -39,7 +39,7 @@ let RING_QUOTIENT_LIFT_IDEAL_POW = prove
                       (ring_coset a (ideal_pow a j m))
                       (ring_coset a (ideal_pow a j n) x) =
                     ring_coset a (ideal_pow a j m) x`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC RING_QUOTIENT_LIFT THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC RING_QUOTIENT_LIFT_VANISHING THEN
   SIMP_TAC[RING_HOMOMORPHISM_RING_COSET; RING_IDEAL_IDEAL_POW;
            QUOTIENT_RING_0] THEN
   X_GEN_TAC `x:A` THEN DISCH_TAC THEN

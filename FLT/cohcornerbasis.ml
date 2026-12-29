@@ -667,7 +667,7 @@ let COHCARRIER_I_DEG_HECKE_T_SUB_SMUL =
             (group_inv (special_linear_group integer_ring) a) = (a:int^2^2)`
         SUBST1_TAC THENL [ASM_SIMP_TAC[GROUP_INV_INV]; REWRITE_TAC[]];
         ALL_TAC] THEN
-      ASM_SIMP_TAC[GROUP_SUM_CONST; QH_INDEX_GAMMA_H_GAMMA_H] THEN
+      ASM_SIMP_TAC[GROUP_SUM_CONST_ALT; QH_INDEX_GAMMA_H_GAMMA_H] THEN
       ASM_SIMP_TAC[MATCH_MP MODULE_OF_NUM_SMUL
         (ASSUME `module (r:R ring) (V:B group,e:R->B->B)`)]) in
   let COHCARRIER_HECKE_T_SUB_POW_IN_SUBGROUP =

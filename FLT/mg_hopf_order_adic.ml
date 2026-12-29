@@ -196,7 +196,7 @@ let FUNCTION_ORDER_FREE_BASIS = prove
   SUBGOAL_THEN `n = CARD(N:X->bool)` SUBST_ALL_TAC THENL
    [ASM_ARITH_TAC; ALL_TAC] THEN
   EXISTS_TAC `b:num->X->W` THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC FUNCTIONS_INDEPENDENT_SPAN THEN ASM_REWRITE_TAC[]);;
+  MATCH_MP_TAC FUNCTIONS_INDEPENDENT_SPAN_ALT THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The dual functions of that basis. cf x i is the i-th coefficient of the   *)

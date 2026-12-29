@@ -264,7 +264,7 @@ let MODULE_INDEPENDENT_FAMILY_INJECTIVE = prove
       CONJ_TAC THEN COND_CASES_TAC THEN
       ASM_SIMP_TAC[GROUP_ID; GROUP_INV]];
     DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[GROUP_SUM_DELTA; GROUP_INV; GROUP_MUL_RINV]);;
+  ASM_SIMP_TAC[GROUP_SUM_DELTA_ALT; GROUP_INV; GROUP_MUL_RINV]);;
 
 (* ------------------------------------------------------------------------- *)
 (* A module endomorphism that acts on a finite set Xs by an integer matrix,  *)

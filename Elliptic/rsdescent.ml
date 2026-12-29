@@ -2447,7 +2447,7 @@ let RS_EXISTS_POLYNOMIAL_FAMILY = prove
       RING_MONOMORPHISM_EQ_0) THEN
     MP_TAC(ISPECL [`rational_field`; `k:A ring`; `h:real->A`; `b:real`]
       RING_MONOMORPHISM_EQ_0) THEN
-    ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES] THEN
+    ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT] THEN
     MESON_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`k:A ring`; `5`]
@@ -2741,8 +2741,8 @@ let TRM_EC_C4_INT = prove
         ec_c4(rational_field,real_of_int A1,real_of_int A2,real_of_int A3,
               real_of_int A4,real_of_int A6) =
         real_of_int(ec_c4(integer_ring,A1,A2,A3,A4,A6))`,
-  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS; INTEGER_RING; INTEGER_RING_POW;
+  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT; INTEGER_RING; INTEGER_RING_POW;
               INTEGER_RING_OF_NUM; ring_sub] THEN
   REWRITE_TAC[int_sub_th; int_add_th; int_mul_th; int_neg_th;
               int_of_num_th; int_pow_th] THEN
@@ -2753,8 +2753,8 @@ let TRM_EC_C6_INT = prove
         ec_c6(rational_field,real_of_int A1,real_of_int A2,real_of_int A3,
               real_of_int A4,real_of_int A6) =
         real_of_int(ec_c6(integer_ring,A1,A2,A3,A4,A6))`,
-  REWRITE_TAC[ec_c6; ec_b2; ec_b4; ec_b6; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS; INTEGER_RING; INTEGER_RING_POW;
+  REWRITE_TAC[ec_c6; ec_b2; ec_b4; ec_b6; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT; INTEGER_RING; INTEGER_RING_POW;
               INTEGER_RING_OF_NUM; ring_sub] THEN
   REWRITE_TAC[int_sub_th; int_add_th; int_mul_th; int_neg_th;
               int_of_num_th; int_pow_th] THEN

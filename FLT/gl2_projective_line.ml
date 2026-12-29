@@ -2170,7 +2170,7 @@ let PERMUTATION_AUGMENTATION_ABSOLUTELY_IRREDUCIBLE = prove
      [`FST(product_module xs (\x:P. ring_module (k:A ring)))`;
       `permutation_augmentation (xs:P->bool) (k:A ring)`; `su:K->bool`;
       `\gm:K. (act:K->(P->A)->(P->A)) gm f`]
-     GROUP_SUM_SUBGROUP_GENERATED) THEN
+     GROUP_SUM_SUBGROUP_GENERATED_ALT) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN X_GEN_TAC `s:K` THEN DISCH_TAC THEN
       USE_THEN "augact" MATCH_MP_TAC THEN ASM_SIMP_TAC[];
@@ -2733,7 +2733,7 @@ let PERMUTATION_HEART_ABSOLUTELY_IRREDUCIBLE = prove
      [`FST(product_module xs (\x:P. ring_module (k:A ring)))`;
       `permutation_augmentation (xs:P->bool) (k:A ring)`; `st:K->bool`;
       `\gm:K. (act:K->(P->A)->(P->A)) gm f`]
-     GROUP_SUM_SUBGROUP_GENERATED) THEN
+     GROUP_SUM_SUBGROUP_GENERATED_ALT) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN X_GEN_TAC `s:K` THEN DISCH_TAC THEN
       USE_THEN "augact" MATCH_MP_TAC THEN ASM_SIMP_TAC[];

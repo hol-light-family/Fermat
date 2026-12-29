@@ -127,14 +127,14 @@ let SWA_DISC_MAP_NZ = prove
   ASM_REWRITE_TAC[IN_RATIONAL_FIELD] THEN DISCH_THEN SUBST1_TAC THEN
   SUBGOAL_THEN `rational(ec_disc(rational_field,a1,a2,a3,a4,a6))`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-                RATIONAL_FIELD_OPS] THEN
+   [REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+                RATIONAL_FIELD_OPS_ALT] THEN
     RATIONAL_TAC;
     ALL_TAC] THEN
   MP_TAC(ISPECL [`rational_field`; `k:A ring`; `h:real->A`;
                  `ec_disc(rational_field,a1,a2,a3,a4,a6)`]
     RING_MONOMORPHISM_EQ_0) THEN
-  ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES]);;
+  ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT]);;
 
 (* ------------------------------------------------------------------------- *)
 (* A rational model of a nonsingular rational curve: the change of           *)
@@ -179,7 +179,7 @@ let SWA_MODEL_TORS_ISO = prove
                  `b2:real`; `b3:real`; `b4:real`; `b6:real`; `u:real`;
                  `r:real`; `s:real`; `t:real`] QGB_COV_SETTING) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `~(ec_disc(rational_field,b1,b2,b3,b4,b6) = &0)`
   ASSUME_TAC THENL
@@ -188,7 +188,7 @@ let SWA_MODEL_TORS_ISO = prove
                    `t:real`; `b1:real`; `b2:real`; `b3:real`; `b4:real`;
                    `b6:real`] EC_COV_DISC_NZ) THEN
     ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                    RATIONAL_FIELD_CLAUSES];
+                    RATIONAL_FIELD_CLAUSES_ALT];
     ASM_REWRITE_TAC[]] THEN
   MP_TAC(ISPECL [`k:A ring`; `h:real->A`; `a1:real`; `a2:real`; `a3:real`;
                  `a4:real`; `a6:real`] SWA_DISC_MAP_NZ) THEN
@@ -208,7 +208,7 @@ let SWA_MODEL_TORS_ISO = prove
                  `r:real`; `s:real`; `t:real`; `n:num`]
     EC_COV_GALOIS_EQUIVARIANT) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   MP_TAC(ISPECL [`k:A ring`; `h:real->A`] GALOIS_GROUP_RATIONAL) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   REWRITE_TAC[GROUP_ISOMORPHISM] THEN
@@ -241,8 +241,8 @@ let SWA_PSI3_DISC_NZ = prove
               ==> ~(ec_psi3 (rational_field,&0,&0,&0,A,B) x = &0))
          ==> ~(&4 * A pow 3 + &27 * B pow 2 = &0)`,
   REPEAT GEN_TAC THEN
-  REWRITE_TAC[ec_psi3; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_psi3; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   STRIP_TAC THEN DISCH_TAC THEN ASM_CASES_TAC `A = &0` THENL
    [FIRST_X_ASSUM(MP_TAC o SPEC `&0`) THEN REWRITE_TAC[RATIONAL_NUM] THEN
     UNDISCH_TAC `&4 * A pow 3 + &27 * B pow 2 = &0` THEN
@@ -315,8 +315,8 @@ let SWA_COMMON_DENOM = prove
 let SWA_SHORT_DISC_Q = prove
  (`!A B. ec_disc(rational_field,&0,&0,&0,A,B) =
          --(&16 * (&4 * A pow 3 + &27 * B pow 2))`,
-  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   CONV_TAC REAL_RING);;
 
 let SWA_SHORT_FORM_MAP = prove
@@ -338,7 +338,7 @@ let SWA_SHORT_FORM_MAP = prove
   ANTS_TAC THENL
    [ASM_REWRITE_TAC[IN_RATIONAL_FIELD] THEN RATIONAL_TAC;
     DISCH_THEN SUBST1_TAC] THEN
-  REWRITE_TAC[RATIONAL_FIELD_CLAUSES]);;
+  REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT]);;
 
 (* ------------------------------------------------------------------------- *)
 (* h maps a rational polynomial value to the ring sum of the images.         *)
@@ -508,7 +508,7 @@ let EC_THREE_FIVE_AUXILIARY_CURVE = prove
    [REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`rational_field`; `k:A ring`; `h:real->A`; `x:real`]
       RING_MONOMORPHISM_EQ_0) THEN
-    ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES];
+    ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT];
     ALL_TAC] THEN
   SUBGOAL_THEN `~(real_of_int a = &0) /\ ~(real_of_int b = &0)`
   STRIP_ASSUME_TAC THENL
@@ -644,7 +644,7 @@ let EC_THREE_FIVE_AUXILIARY_CURVE = prove
                    `real_of_int C6`; `3`; `j3:(A#A)option->(A#A)option`]
       EC_GALOIS_IRREDUCIBLE_ISO) THEN
     ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                    RATIONAL_FIELD_CLAUSES; RATIONAL_NUM;
+                    RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_NUM;
                     RATIONAL_REAL_OF_INT] THEN
     ANTS_TAC THENL
      [REWRITE_TAC[QGF_DISC_INT; GSYM int_of_num_th; GSYM int_eq] THEN
@@ -700,7 +700,7 @@ let EC_THREE_FIVE_AUXILIARY_CURVE = prove
   SUBGOAL_THEN `(h:real->A)(&0) = ring_0 k` MP_TAC THENL
    [MP_TAC(ISPECL [`rational_field`; `k:A ring`; `h:real->A`]
       RING_HOMOMORPHISM_0) THEN
-    ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES];
+    ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT];
     ALL_TAC] THEN
   REPEAT(DISCH_THEN(fun th -> RULE_ASSUM_TAC(REWRITE_RULE[th]))) THEN
   USE_THEN "i1" (fun th1 -> USE_THEN "i2" (fun th2 ->

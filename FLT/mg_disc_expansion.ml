@@ -60,43 +60,6 @@ type_invention_error := true;;
 (* Truncation of the product of a power series by a variable.                *)
 (* ------------------------------------------------------------------------- *)
 
-let POWSER_TRUNC_VAR_MUL = prove
- (`!(r:A ring) (i:V) p d.
-        ring_powerseries r p
-        ==> powser_trunc r (SUC d) (poly_mul r (poly_var r i) p) =
-            poly_mul r (poly_var r i) (powser_trunc r d p) /\
-            powser_trunc r 0 (poly_mul r (poly_var r i) p) = poly_0 r`,
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  SUBGOAL_THEN
-   `!m:V->num.
-        monomial_divides (monomial_var i) m
-        ==> (monomial (:V) (monomial_div m (monomial_var i))
-             ==> monomial_deg m =
-                 SUC(monomial_deg (monomial_div m (monomial_var i)))) /\
-            (~monomial (:V) (monomial_div m (monomial_var i))
-             ==> (p:(V->num)->A) (monomial_div m (monomial_var i)) =
-                 ring_0 r)`
-  ASSUME_TAC THENL
-   [X_GEN_TAC `m:V->num` THEN DISCH_TAC THEN CONJ_TAC THENL
-     [DISCH_TAC THEN
-      FIRST_ASSUM(fun th -> GEN_REWRITE_TAC (LAND_CONV o RAND_CONV)
-       [SYM(MATCH_MP MONOMIAL_DIV_LMUL th)]) THEN
-      ASM_SIMP_TAC[MONOMIAL_DEG_MUL; MONOMIAL_VAR; IN_UNIV;
-                   MONOMIAL_DEG_VAR] THEN
-      ARITH_TAC;
-      REWRITE_TAC[MONOMIAL] THEN
-      ASM_SMT_TAC[ring_powerseries; INFINITE]];
-    ALL_TAC] THEN
-  ASM_SIMP_TAC[POWSER_VAR_MUL; SVC_TRUNC_POWERSERIES] THEN
-  REWRITE_TAC[powser_trunc; FUN_EQ_THM; POLY_0] THEN
-  CONJ_TAC THEN X_GEN_TAC `m:V->num` THEN
-  ASM_CASES_TAC `monomial_divides (monomial_var (i:V)) m` THEN
-  ASM_REWRITE_TAC[COND_ID] THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `m:V->num`) THEN ASM_REWRITE_TAC[] THEN
-  ASM_CASES_TAC `monomial (:V) (monomial_div m (monomial_var (i:V)))` THEN
-  ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-  REWRITE_TAC[LE_SUC; COND_ID] THEN REWRITE_TAC[LE; NOT_SUC]);;
-
 (* A monomial whose quotient by a variable of s is a monomial in s.          *)
 let MONOMIAL_OF_DIV_VAR = prove
  (`!(s:V->bool) i m.

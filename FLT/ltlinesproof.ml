@@ -433,7 +433,7 @@ let LTLP_WEIGHT_ONE_LINE_PLUS = prove
    `~(ideal_norm (ring_of_integers rational_field) (N:real->bool) = 0)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC LTLP_IDEAL_NORM_NONZERO THEN
-    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT];
+    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD];
     ALL_TAC] THEN
   USE_THEN "fin" (fun th ->
     ABBREV_TAC(mk_eq(`e:num->bool`,rand(concl th)))) THEN
@@ -519,7 +519,7 @@ let LTLP_WEIGHT_ONE_LINE_MINUS = prove
    `~(ideal_norm (ring_of_integers rational_field) (N:real->bool) = 0)`
   ASSUME_TAC THENL
    [MATCH_MP_TAC LTLP_IDEAL_NORM_NONZERO THEN
-    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT];
+    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD];
     ALL_TAC] THEN
   USE_THEN "fin" (fun th ->
     ABBREV_TAC(mk_eq(`e:num->bool`,rand(concl th)))) THEN
@@ -661,7 +661,7 @@ let LTLP_PHI_BOUNDED = prove
   MP_TAC THENL
    [ASM_REWRITE_TAC[MULT_EQ_0; DE_MORGAN_THM] THEN
     MATCH_MP_TAC LTLP_IDEAL_NORM_NONZERO THEN
-    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT];
+    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD];
     ALL_TAC] THEN
   MP_TAC(SPECL
    [`ideal_norm (ring_of_integers rational_field) (N:real->bool)`; `D:num`]
@@ -741,7 +741,7 @@ let LTLP_RANKIN_OF_REALIZATION = prove
   MP_TAC THENL
    [ASM_REWRITE_TAC[MULT_EQ_0; DE_MORGAN_THM] THEN
     MATCH_MP_TAC LTLP_IDEAL_NORM_NONZERO THEN
-    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT];
+    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD];
     ALL_TAC] THEN
   MP_TAC(SPECL
    [`ideal_norm (ring_of_integers rational_field) (N:real->bool)`; `D:num`]

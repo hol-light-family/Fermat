@@ -285,13 +285,6 @@ let GROUP_CONJUGATION_POW = prove
         GROUP_HOMOMORPHISM_POW) THEN
   ASM_SIMP_TAC[GROUP_HOMOMORPHISM_CONJUGATION]);;
 
-let IN_NORMAL_SUBGROUP_CONJUGATION = prove
- (`!G n a x:A.
-        n normal_subgroup_of G /\ a IN group_carrier G /\ x IN n
-        ==> group_conjugation G a x IN n`,
-  REWRITE_TAC[NORMAL_SUBGROUP_CONJUGATION; SUBSET; FORALL_IN_IMAGE] THEN
-  MESON_TAC[]);;
-
 let GROUP_DIV_CONJUGATION_RPOW_NORMAL = prove
  (`!G l (x:A) h p.
         l normal_subgroup_of G /\

@@ -82,8 +82,8 @@ type_invention_error := true;;
 (* ========================================================================= *)
 
 (* ------------------------------------------------------------------------- *)
-(* Sums in a generated subgroup (GROUP_SUM_SUBGROUP_GENERATED without the    *)
-(* hypothesis that the generating set is a subgroup).                        *)
+(* Sums in a generated subgroup (GROUP_SUM_SUBGROUP_GENERATED_ALT without    *)
+(* the hypothesis that the generating set is a subgroup).                    *)
 (* ------------------------------------------------------------------------- *)
 
 let GROUP_SUM_SUBGROUP_GENERATED_GEN = prove
@@ -94,7 +94,7 @@ let GROUP_SUM_SUBGROUP_GENERATED_GEN = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL
    [`G:A group`; `group_carrier(subgroup_generated (G:A group) s)`;
-    `k:K->bool`; `f:K->A`] GROUP_SUM_SUBGROUP_GENERATED) THEN
+    `k:K->bool`; `f:K->A`] GROUP_SUM_SUBGROUP_GENERATED_ALT) THEN
   ASM_REWRITE_TAC[SUBGROUP_SUBGROUP_GENERATED;
                   SUBGROUP_GENERATED_BY_SUBGROUP_GENERATED]);;
 

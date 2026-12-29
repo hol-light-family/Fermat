@@ -1,13 +1,11 @@
 (* ========================================================================== *)
 (* q-integral echelon bases of finite Q-independent sets of Laurent series   *)
 (* over Q (the node-localized coefficient descent).                          *)
-(*                                                                            *)
 (* Laurent series over Q are laurent_field rational_field                    *)
 (* (FLT/laurentfield.ml) with the constants laurent_const rational_field     *)
 (* (FLT/modcurve_laurent.ml); q-integral means in rat_localized_at           *)
 (* rational_field q (FLT/qbar.ml); Q-independence is ring_independent over   *)
 (* laurent_const (Library/fieldtheory.ml).                                   *)
-(*                                                                            *)
 (* Six general lemmas; no new definitions, overloads or infix. Local copies: *)
 (* the rational forms of the coefficient of a constant multiple and of a     *)
 (* difference. Numeral priority: real, pinned after the needs;               *)
@@ -215,7 +213,7 @@ let RAT_LOCALIZED_AT_EXISTS_DIV_PRIME_POW_NOT_IN = prove
          ==> ?k. ~(c / &q pow k IN rat_localized_at rational_field q)`,
   REPEAT GEN_TAC THEN
   REWRITE_TAC[rat_localized_at; IN_ELIM_THM; RATIONAL_FIELD_OF_INT] THEN
-  SIMP_TAC[RATIONAL_FIELD_OPS; RATIONAL_INTEGER; INTEGER_REAL_OF_INT] THEN
+  SIMP_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_INTEGER; INTEGER_REAL_OF_INT] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2
     (X_CHOOSE_THEN `a:int` (X_CHOOSE_THEN `b:int` STRIP_ASSUME_TAC))
     ASSUME_TAC)) THEN
@@ -273,7 +271,7 @@ let RAT_LOCALIZED_AT_INV_IN_OF_DIV_PRIME_NOT_IN = prove
          ==> inv u IN rat_localized_at rational_field q`,
   REPEAT GEN_TAC THEN
   REWRITE_TAC[rat_localized_at; IN_ELIM_THM; RATIONAL_FIELD_OF_INT] THEN
-  SIMP_TAC[RATIONAL_FIELD_OPS; RATIONAL_INTEGER; INTEGER_REAL_OF_INT] THEN
+  SIMP_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_INTEGER; INTEGER_REAL_OF_INT] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2
     (X_CHOOSE_THEN `a:int` (X_CHOOSE_THEN `b:int` STRIP_ASSUME_TAC))
     ASSUME_TAC)) THEN
@@ -309,11 +307,11 @@ let LAURENT_RAT_LOCALIZED_MIN_COEFF = prove
   MP_TAC(ISPECL [`rational_field`; `q:num`] RAT_LOCALIZED_AT_DVR) THEN
   REWRITE_TAC[FIELD_RATIONAL_FIELD;
     (REWRITE_RULE[] (prove(`ring_char rational_field = 0`,
-    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT;
                 REAL_OF_NUM_EQ])))] THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(MP_TAC o CONJUNCT1) THEN
-  REWRITE_TAC[subring_of; RATIONAL_FIELD_CLAUSES] THEN STRIP_TAC THEN
+  REWRITE_TAC[subring_of; RATIONAL_FIELD_CLAUSES_ALT] THEN STRIP_TAC THEN
   SUBGOAL_THEN `?i0. ~(laurent_coeff rational_field i0 x = &0)`
   STRIP_ASSUME_TAC THENL
    [REWRITE_TAC[GSYM NOT_FORALL_THM] THEN DISCH_TAC THEN
@@ -321,7 +319,7 @@ let LAURENT_RAT_LOCALIZED_MIN_COEFF = prove
     REWRITE_TAC[] THEN MATCH_MP_TAC(ISPEC `rational_field` LAURENT_COEFF_EQ)
       THEN
     ASM_SIMP_TAC[LRF_COEFF_0; FIELD_RATIONAL_FIELD; RING_0;
-                 RATIONAL_FIELD_CLAUSES];
+                 RATIONAL_FIELD_CLAUSES_ALT];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `?k m. ~(laurent_coeff rational_field m x = &0) /\
@@ -369,7 +367,7 @@ let LAURENT_RAT_LOCALIZED_MIN_COEFF = prove
         THEN
     ASM_REWRITE_TAC[IN_ELIM_THM];
     ALL_TAC] THEN
-  ASM_SIMP_TAC[RATIONAL_FIELD_OPS; real_div] THEN
+  ASM_SIMP_TAC[RATIONAL_FIELD_OPS_ALT; real_div] THEN
   SUBGOAL_THEN
    `laurent_coeff rational_field m x * inv(laurent_coeff rational_field m0 x) =
     (laurent_coeff rational_field m x * inv(&q pow k0)) *
@@ -520,11 +518,11 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
   MP_TAC(ISPECL [`rational_field`; `q:num`] RAT_LOCALIZED_AT_DVR) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD;
     (REWRITE_RULE[] (prove(`ring_char rational_field = 0`,
-    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[RING_CHAR_EQ_0; RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT;
                 REAL_OF_NUM_EQ])))] THEN
   DISCH_THEN(MP_TAC o CONJUNCT1) THEN
   DISCH_THEN(fun th -> ASSUME_TAC th THEN MP_TAC th) THEN
-  REWRITE_TAC[subring_of; RATIONAL_FIELD_CLAUSES] THEN STRIP_TAC THEN
+  REWRITE_TAC[subring_of; RATIONAL_FIELD_CLAUSES_ALT] THEN STRIP_TAC THEN
   SUBGOAL_THEN
    `!(a:real) (b:real) (c:real). a IN rat_localized_at rational_field q /\
             b IN rat_localized_at rational_field q /\
@@ -532,7 +530,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
             ==> a - b * c IN rat_localized_at rational_field q`
   ASSUME_TAC THENL [REWRITE_TAC[real_sub] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPEC `rational_field` LAURENT_CONST) THEN
-  REWRITE_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES; IN_ELIM_THM] THEN
+  REWRITE_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN
    `!z m. z IN ring_carrier(laurent_field rational_field)
@@ -542,7 +540,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
     MP_TAC(ISPECL [`rational_field`;
       `z:(((1->num)->real)#((1->num)->real)->bool)`; `m:int`]
       LAURENT_COEFF_IN_CARRIER) THEN
-    ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES;
+    ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT;
                     IN_ELIM_THM];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -556,7 +554,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
     MP_TAC(ISPECL [`rational_field`; `c:real`;
       `z:(((1->num)->real)#((1->num)->real)->bool)`; `m:int`]
       LAURENT_COEFF_CONST_MUL_FIELD) THEN
-    ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES;
+    ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT;
                     IN_ELIM_THM];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -570,7 +568,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
    [REPEAT STRIP_TAC THEN REWRITE_TAC[ring_sub] THEN
     ASM_SIMP_TAC[LAURENT_COEFF_ADD; LAURENT_COEFF_NEG; RING_NEG;
                  FIELD_RATIONAL_FIELD] THEN
-    REWRITE_TAC[RATIONAL_FIELD_CLAUSES; real_sub];
+    REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT; real_sub];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!Y. FINITE Y
@@ -649,7 +647,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
      [EXPAND_TAC "s" THEN MATCH_MP_TAC RING_SPAN_SUM THEN
       X_GEN_TAC `j:num` THEN REWRITE_TAC[IN_ELIM_THM] THEN DISCH_TAC THEN
       MATCH_MP_TAC RING_SPAN_MUL THEN
-      ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM];
+      ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `s IN ring_carrier(laurent_field rational_field) /\
@@ -693,7 +691,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
         `e0:num->(((1->num)->real)#((1->num)->real)->bool)`;
         `\j. laurent_coeff rational_field ((kappa0:num->int) j) y`;
         `i:num`] LAURENT_COEFF_PIVOT_SUM) THEN
-      ASM_SIMP_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES;
+      ASM_SIMP_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT;
                    IN_ELIM_THM] THEN
       DISCH_THEN SUBST1_TAC THEN REAL_ARITH_TAC;
       ALL_TAC] THEN
@@ -710,7 +708,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
      [X_GEN_TAC `m:int` THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `m:int` o
         check (can (find_term ((=) `ring_div rational_field`)) o concl)) THEN
-      ASM_SIMP_TAC[RATIONAL_FIELD_OPS];
+      ASM_SIMP_TAC[RATIONAL_FIELD_OPS_ALT];
       ALL_TAC] THEN
     ABBREV_TAC
      `en = ring_mul (laurent_field rational_field)
@@ -738,7 +736,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
              (laurent_const rational_field) (y INSERT Y0)`
     ASSUME_TAC THENL
      [EXPAND_TAC "en" THEN MATCH_MP_TAC RING_SPAN_MUL THEN
-      ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM; RATIONAL_INV] THEN
+      ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM; RATIONAL_INV] THEN
       EXPAND_TAC "r" THEN MATCH_MP_TAC RING_SPAN_SUB THEN
       ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [MATCH_MP_TAC RING_SPAN_INC THEN ASM_REWRITE_TAC[IN_INSERT];
@@ -802,7 +800,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
          [MATCH_MP_TAC RING_SPAN_SUB THEN ASM_REWRITE_TAC[] THEN
           CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
           MATCH_MP_TAC RING_SPAN_MUL THEN
-          ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM];
+          ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM];
           X_GEN_TAC `m:int` THEN ASM_SIMP_TAC[]];
         ASM_SIMP_TAC[]];
       MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN STRIP_TAC THEN
@@ -865,7 +863,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
       MATCH_MP_TAC RING_SPAN_ADD THEN CONJ_TAC THENL
        [FIRST_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC;
         MATCH_MP_TAC RING_SPAN_MUL THEN
-        ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM]];
+        ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM]];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `ring_span (rational_field,laurent_field rational_field)
@@ -910,12 +908,12 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
         ASM_REWRITE_TAC[] THEN
         DISCH_THEN(MP_TAC o SPECL [`laurent_coeff rational_field p r`;
           `inv(laurent_coeff rational_field p r)`]) THEN
-        ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM; RATIONAL_INV;
+        ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM; RATIONAL_INV;
                      REAL_MUL_RINV] THEN
         DISCH_THEN(SUBST1_TAC o SYM) THEN
         MP_TAC(ISPECL [`rational_field`; `laurent_field rational_field`;
           `laurent_const rational_field`] RING_HOMOMORPHISM_1) THEN
-        ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES];
+        ASM_REWRITE_TAC[RATIONAL_FIELD_CLAUSES_ALT];
         ALL_TAC] THEN
       ASM_SIMP_TAC[RING_MUL_ASSOC; RATIONAL_INV; RING_MUL_LID];
       ALL_TAC] THEN
@@ -928,7 +926,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
      [EXPAND_TAC "s" THEN MATCH_MP_TAC RING_SPAN_SUM THEN
       X_GEN_TAC `j:num` THEN REWRITE_TAC[IN_ELIM_THM] THEN DISCH_TAC THEN
       MATCH_MP_TAC RING_SPAN_MUL THEN
-      ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM] THEN
+      ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM] THEN
       MATCH_MP_TAC RING_SPAN_INC THEN ASM_SIMP_TAC[] THEN
       REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN ASM_SMT_TAC[];
       ALL_TAC] THEN
@@ -948,7 +946,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
                 en` THEN
         DISCH_THEN(fun th -> GEN_REWRITE_TAC LAND_CONV [th]) THEN
         MATCH_MP_TAC RING_SPAN_MUL THEN
-        ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; IN_ELIM_THM];
+        ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; IN_ELIM_THM];
         ASM SET_TAC[]];
       ASM SET_TAC[]];
     ALL_TAC] THEN
@@ -970,7 +968,7 @@ let LAURENT_RAT_LOCALIZED_ECHELON = prove
     `e:num->(((1->num)->real)#((1->num)->real)->bool)`;
       `y:(((1->num)->real)#((1->num)->real)->bool)`] LAURENT_SPAN_PIVOT_REP)
         THEN
-  REWRITE_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES] THEN
+  REWRITE_TAC[FIELD_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT] THEN
   DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [ASM_SMT_TAC[RING_SPAN_SUBSET; SUBSET]; ASM SET_TAC[]]);;
 

@@ -619,7 +619,7 @@ let EC_TORSION_REDUCTION_DIVIDES_COPRIME = prove
    [ASM_SIMP_TAC[GSYM RAT_PINT_NF; GSYM RAT_PMULT_NF]; ALL_TAC] THEN
   MP_TAC(ISPECL [`rational_field`; `rat_prime q`; `a1:real`; `a2:real`;
                  `a3:real`; `a4:real`; `a6:real`] GWC_EC_REDUCE_GROUPS) THEN
-  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT] THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`q:num`; `a1:real`; `a2:real`; `a3:real`; `a4:real`;
                  `a6:real`] GPB_RAT_RESIDUE_CURVE_CARD) THEN
   ASM_REWRITE_TAC[] THEN
@@ -656,14 +656,14 @@ let EC_TORSION_REDUCTION_DIVIDES_COPRIME = prove
    [MP_TAC(ISPECL [`rational_field`; `rat_prime q`; `a1:real`; `a2:real`;
                    `a3:real`; `a4:real`; `a6:real`]
       NF_EC_REDUCE_GROUP_HOMOMORPHISM_GENERAL) THEN
-    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT];
+    ASM_REWRITE_TAC[NUMBER_FIELD_RATIONAL_FIELD];
     MAP_EVERY X_GEN_TAC [`P1:(real#real)option`; `P2:(real#real)option`] THEN
     STRIP_TAC THEN
     MP_TAC(ISPECL [`rational_field`; `rat_prime q`; `a1:real`; `a2:real`;
                    `a3:real`; `a4:real`; `a6:real`; `n:num`;
                    `P1:(real#real)option`; `P2:(real#real)option`]
       NF_EC_REDUCE_TORSION_INJECTIVE_GENERAL) THEN
-    ASM_SIMP_TAC[NUMBER_FIELD_RATIONAL_FIELD_COMPAT]]);;
+    ASM_SIMP_TAC[NUMBER_FIELD_RATIONAL_FIELD]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Galois-equivariant isomorphisms of E[n].                                  *)

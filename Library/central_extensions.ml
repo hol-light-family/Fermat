@@ -194,7 +194,7 @@ let GROUP_HOMOMORPHISM_TRANSFER = prove
       ==> group_sum H k (\i. group_mul H (u i) (v i)) = group_mul H c d`) THEN
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC ABELIAN_GROUP_SUM_MUL THEN ASM_SIMP_TAC[FINITE_RESTRICT];
-    MP_TAC(ISPECL [`G:A group`; `h:A->bool`; `b:A`] LEFT_COSETS_LEFT_MUL) THEN
+    MP_TAC(ISPECL [`G:A group`; `h:A->bool`; `b:A`] LEFT_COSETS_LEFT_MUL_ALT) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
     MP_TAC(ISPECL
      [`H:B group`; `left_coset (G:A group) b`;
@@ -256,7 +256,7 @@ let GROUP_TRANSFER_CENTRAL = prove
     SUBGOAL_THEN `group_mul G c (r:A) = group_mul G r c` SUBST1_TAC THENL
      [ASM_SIMP_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[GROUP_MUL_ASSOC; GROUP_INV; GROUP_MUL_LINV; GROUP_MUL_LID];
-    MATCH_MP_TAC GROUP_SUM_CONST THEN ASM_REWRITE_TAC[]]);;
+    MATCH_MP_TAC GROUP_SUM_CONST_ALT THEN ASM_REWRITE_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The classical consequence: if c is central in G and lies in a subgroup h  *)

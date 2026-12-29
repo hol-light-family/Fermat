@@ -76,62 +76,7 @@ let GROUP_MONOMORPHISM_KERNEL_CYCLIC = prove
   DISCH_THEN(SUBST1_TAC o MATCH_MP ISOMORPHIC_GROUP_CYCLICITY) THEN
   REWRITE_TAC[CYCLIC_GROUP_GENERATED]);;
 
-let QUOTIENT_GROUP_INTEGER_DIVIDES_HAS_SIZE = prove
- (`!(G:A group) (v:A->int) (f:num).
-        group_homomorphism(G,integer_group) v /\
-        (?z. z IN group_carrier G /\ v z = &1) /\ ~(f = 0)
-        ==> group_carrier
-             (quotient_group G {x | x IN group_carrier G /\ &f divides v x})
-            HAS_SIZE f`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC)
-    ASSUME_TAC) THEN
-  SUBGOAL_THEN
-   `group_homomorphism(G,integer_mod_group f) (\x:A. (v:A->int) x rem &f)`
-  ASSUME_TAC THENL
-   [UNDISCH_TAC `group_homomorphism(G,integer_group) (v:A->int)` THEN
-    REWRITE_TAC[GROUP_HOMOMORPHISM; INTEGER_GROUP] THEN
-    ASM_SIMP_TAC[INTEGER_MOD_GROUP; LE_1] THEN
-    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; IN_UNIV] THEN
-    DISCH_TAC THEN CONJ_TAC THENL
-     [X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-      ASM_SIMP_TAC[INT_REM_POS; INT_LT_REM; INT_OF_NUM_EQ; INT_OF_NUM_LT;
-                   LE_1];
-      ASM_SIMP_TAC[INT_ADD_REM]];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `group_kernel(G,integer_mod_group f) (\x:A. (v:A->int) x rem &f) =
-    {x | x IN group_carrier G /\ &f divides v x}`
-  (SUBST1_TAC o SYM) THENL
-   [REWRITE_TAC[group_kernel; INTEGER_MOD_GROUP; INT_REM_EQ_0]; ALL_TAC] THEN
-  FIRST_ASSUM(MP_TAC o MATCH_MP FIRST_GROUP_ISOMORPHISM_THEOREM) THEN
-  SUBGOAL_THEN
-   `group_image(G,integer_mod_group f) (\x:A. (v:A->int) x rem &f) =
-    group_carrier(integer_mod_group f)`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[group_image] THEN MATCH_MP_TAC SUBSET_ANTISYM THEN
-    CONJ_TAC THENL
-     [UNDISCH_TAC
-       `group_homomorphism(G,integer_mod_group f) (\x:A. (v:A->int) x rem &f)`
-      THEN SIMP_TAC[GROUP_HOMOMORPHISM];
-      ALL_TAC] THEN
-    ASM_SIMP_TAC[INTEGER_MOD_GROUP; LE_1; SUBSET; IN_ELIM_THM; IN_IMAGE] THEN
-    X_GEN_TAC `m:int` THEN STRIP_TAC THEN
-    EXISTS_TAC `group_pow G (z:A) (num_of_int m)` THEN
-    ASM_SIMP_TAC[GROUP_POW] THEN
-    MP_TAC(ISPECL [`G:A group`; `integer_group`; `v:A->int`]
-      GROUP_HOMOMORPHISM_POW) THEN
-    ASM_SIMP_TAC[GROUP_POW_INTEGER_GROUP; INT_OF_NUM_OF_INT; INT_MUL_RID] THEN
-    DISCH_THEN(K ALL_TAC) THEN CONV_TAC SYM_CONV THEN
-    MATCH_MP_TAC INT_REM_LT THEN ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  REWRITE_TAC[SUBGROUP_GENERATED_GROUP_CARRIER] THEN
-  DISCH_THEN(fun th ->
-    REWRITE_TAC[MATCH_MP ISOMORPHIC_GROUP_HAS_ORDER th]) THEN
-  ASM_SIMP_TAC[HAS_SIZE; FINITE_INTEGER_MOD_GROUP; ORDER_INTEGER_MOD_GROUP]);;
-
-let HAS_SIZE_GROUP_COSETS_TRANSVERSAL = prove
+let HAS_SIZE_GROUP_COSETS_TRANSVERSAL_ALT = prove
  (`!G (h:A->bool) (r:num->A) N.
      h subgroup_of G /\
      (!k. k < N ==> r k IN group_carrier G) /\
@@ -171,48 +116,3 @@ let HAS_SIZE_GROUP_COSETS_TRANSVERSAL = prove
     RIGHT_COSET_EQ) THEN
   ASM_SIMP_TAC[]);;
 
-let QUOTIENT_GROUP_SELECT_CLASS = prove
- (`!G n (v:A).
-        n normal_subgroup_of G /\ v IN group_carrier G
-        ==> (@y. y IN group_carrier(quotient_group G n) /\ v IN y) =
-            right_coset G n v`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SELECT_UNIQUE THEN
-  X_GEN_TAC `y:A->bool` THEN
-  SUBGOAL_THEN `(n:A->bool) subgroup_of G` ASSUME_TAC THENL
-   [ASM_MESON_TAC[normal_subgroup_of]; ALL_TAC] THEN
-  ASM_SIMP_TAC[QUOTIENT_GROUP_CARRIER; group_cosets; IN_ELIM_THM] THEN
-  EQ_TAC THENL
-   [DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC)
-      ASSUME_TAC) THEN
-    FIRST_X_ASSUM SUBST_ALL_TAC THEN
-    MP_TAC(ISPECL [`G:A group`; `n:A->bool`; `z:A`; `v:A`]
-      RIGHT_COSETS_EQ) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-    REWRITE_TAC[DISJOINT; GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN
-    EXISTS_TAC `v:A` THEN ASM_SIMP_TAC[IN_RIGHT_COSET_SELF];
-    DISCH_THEN SUBST1_TAC THEN ASM_SIMP_TAC[IN_RIGHT_COSET_SELF] THEN
-    EXISTS_TAC `v:A` THEN ASM_REWRITE_TAC[]]);;
-
-let GROUP_RIGHT_COSETS_SETMUL = prove
- (`!G h k:A->bool.
-        h subgroup_of G /\ k subgroup_of G
-        ==> {right_coset G h x | x | x IN group_setmul G h k} =
-            {right_coset G h x | x | x IN k}`,
-  REPEAT STRIP_TAC THEN GEN_REWRITE_TAC I [EXTENSION] THEN
-  REWRITE_TAC[IN_ELIM_THM; group_setmul] THEN
-  X_GEN_TAC `c:A->bool` THEN EQ_TAC THENL
-   [DISCH_THEN(X_CHOOSE_THEN `x:A` (CONJUNCTS_THEN2 MP_TAC SUBST1_TAC)) THEN
-    DISCH_THEN(X_CHOOSE_THEN `a:A` (X_CHOOSE_THEN `b:A` STRIP_ASSUME_TAC)) THEN
-    EXISTS_TAC `b:A` THEN ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN `(a:A) IN group_carrier G /\ (b:A) IN group_carrier G`
-    STRIP_ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBGROUP_OF_IMP_SUBSET; SUBSET]; ALL_TAC] THEN
-    ASM_SIMP_TAC[RIGHT_COSET_EQ; GROUP_MUL] THEN
-    ASM_SIMP_TAC[group_div; GSYM GROUP_MUL_ASSOC; GROUP_INV; GROUP_MUL_RINV;
-                 GROUP_MUL_RID];
-    DISCH_THEN(X_CHOOSE_THEN `b:A` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `b:A` THEN ASM_REWRITE_TAC[] THEN
-    MAP_EVERY EXISTS_TAC [`group_id G:A`; `b:A`] THEN
-    ASM_SIMP_TAC[IN_SUBGROUP_ID] THEN CONV_TAC SYM_CONV THEN
-    MATCH_MP_TAC GROUP_MUL_LID THEN
-    ASM_MESON_TAC[SUBGROUP_OF_IMP_SUBSET; SUBSET]]);;

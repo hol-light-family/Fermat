@@ -164,13 +164,13 @@ let POWSER_SQRT_COMPOSE = prove
             ring_add (powser_ring r s) (ring_1 (powser_ring r s)) g`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`r:A ring`; `u:(1->num)->A`; `g:(V->num)->A`; `s:V->bool`]
-    POWSER_COMPOSE_IN_CARRIER) THEN
+    POWSER_COMP_IN_CARRIER) THEN
   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [UNDISCH_TAC `(u:(1->num)->A) monomial_1 = ring_1 r` THEN
     REWRITE_TAC[coeff; monomial_1];
     ALL_TAC] THEN
   MP_TAC(ISPECL [`r:A ring`; `g:(V->num)->A`; `s:V->bool`]
-    POWSER_COMPOSE_HOMOMORPHISM) THEN
+    POWSER_COMP_HOMOMORPHISM) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`powser_ring (r:A ring) (:1)`;
                  `powser_ring (r:A ring) (s:V->bool)`;
@@ -191,7 +191,7 @@ let POWSER_SQRT_COMPOSE = prove
                  `\f. powser_comp (r:A ring) f (g:(V->num)->A)`]
     RING_HOMOMORPHISM_1) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-  AP_TERM_TAC THEN MATCH_MP_TAC POWSER_COMPOSE_VAR THEN
+  AP_TERM_TAC THEN MATCH_MP_TAC POWSER_COMP_VAR THEN
   ASM_MESON_TAC[POWSER_RING_MONO; SUBSET_UNIV]);;
 
 let SLICE_TRACE =

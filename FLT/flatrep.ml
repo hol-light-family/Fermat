@@ -4130,7 +4130,7 @@ let FLAT_GALOIS_MODULE_DESCENT_EMBEDDING = prove
      [`c:C ring`;
       `\i:num. RESTRICTION (group_carrier M)
                  (\x:V. (e:A->C)((e2:num->V->A) i x))`;
-      `group_carrier(M:V group)`] FUNCTIONS_INDEPENDENT_SPAN) THEN
+      `group_carrier(M:V group)`] FUNCTIONS_INDEPENDENT_SPAN_ALT) THEN
     ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
      [MAP_EVERY X_GEN_TAC [`i:num`; `x:V`] THEN STRIP_TAC THEN
       ASM_REWRITE_TAC[RESTRICTION] THEN

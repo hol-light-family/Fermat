@@ -87,8 +87,8 @@ let EC_REDUCE_C4 = prove
                   rat_reduce p a3,rat_reduce p a4,rat_reduce p a6) =
             rat_reduce p (ec_c4(rational_field,a1,a2,a3,a4,a6))`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES;
-              RATIONAL_FIELD_OPS] THEN
+  REWRITE_TAC[ec_c4; ec_b2; ec_b4; RATIONAL_FIELD_CLAUSES_ALT;
+              RATIONAL_FIELD_OPS_ALT] THEN
   W(fun (asl,w) ->
     MP_TAC(RAT_REDUCE_RULE (ASSUME `prime p`)
      (map ASSUME [`rat_pint p a1`; `rat_pint p a2`; `rat_pint p a3`;
@@ -319,7 +319,7 @@ let FREY_CURVE = prove
     is_eq(concl th) && lhs(concl th) = `B:int`)) THEN
   CONJ_TAC THENL
    [REWRITE_TAC[ec_cov; PAIR_EQ] THEN
-    SIMP_TAC[RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS; RATIONAL_CLOSED] THEN
+    SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT; RATIONAL_CLOSED] THEN
     REWRITE_TAC[int_sub_th; int_add_th; int_mul_th; int_neg_th;
                 int_of_num_th; int_pow_th] THEN
     CONV_TAC REAL_FIELD;
@@ -327,14 +327,14 @@ let FREY_CURVE = prove
   CONJ_TAC THENL [INT_ARITH_TAC; ALL_TAC] THEN
   CONJ_TAC THENL
    [REWRITE_TAC[ec_disc; ec_b2; ec_b4; ec_b6; ec_b8;
-                RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+                RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
     REWRITE_TAC[int_sub_th; int_add_th; int_mul_th; int_neg_th;
                 int_of_num_th; int_pow_th] THEN
     CONV_TAC REAL_RING;
     ALL_TAC] THEN
   CONJ_TAC THENL
    [REWRITE_TAC[ec_c4; ec_b2; ec_b4;
-                RATIONAL_FIELD_CLAUSES; RATIONAL_FIELD_OPS] THEN
+                RATIONAL_FIELD_CLAUSES_ALT; RATIONAL_FIELD_OPS_ALT] THEN
     REWRITE_TAC[int_sub_th; int_add_th; int_mul_th; int_neg_th;
                 int_of_num_th; int_pow_th] THEN
     CONV_TAC REAL_RING;

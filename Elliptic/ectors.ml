@@ -3687,7 +3687,7 @@ let EC_RATIONAL_TORSION_STRUCTURE = prove
                   prod_group (integer_mod_group m) (integer_mod_group n)`,
   REPEAT STRIP_TAC THEN MATCH_MP_TAC EC_SUBGROUP_TWO_CYCLIC THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT] THEN
   MP_TAC(ISPECL [`rational_field`; `a1:real`; `a2:real`; `a3:real`;
                  `a4:real`; `a6:real`] EC_GROUP_NONSINGULAR) THEN
   MP_TAC(ISPECL [`rational_field`; `a1:real`; `a2:real`; `a3:real`;
@@ -3695,7 +3695,7 @@ let EC_RATIONAL_TORSION_STRUCTURE = prove
   MP_TAC(ISPECL [`rational_field`; `a1:real`; `a2:real`; `a3:real`;
                  `a4:real`; `a6:real`] ABELIAN_EC_GROUP) THEN
   ASM_REWRITE_TAC[FIELD_RATIONAL_FIELD; IN_RATIONAL_FIELD;
-                  RATIONAL_FIELD_CLAUSES; ec_nonsingular] THEN
+                  RATIONAL_FIELD_CLAUSES_ALT; ec_nonsingular] THEN
   ABBREV_TAC `G = ec_group(rational_field,a1,a2,a3,a4,a6)` THEN
   REPEAT STRIP_TAC THENL
    [MP_TAC(ISPEC `G:((real#real)option)group` SUBGROUP_OF_TORSION) THEN

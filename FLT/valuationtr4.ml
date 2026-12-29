@@ -450,7 +450,7 @@ let DVR_VALUATION_SUBRING_EQ_AT_PRIME_AND_INERTIA_DEG_EQ_FINRANK =
         ASM_REWRITE_TAC[SUBSET_REFL];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`S:B ring`; `subring_generated Om (K:C->bool)`;
-                     `P:B->bool`; `red:B->C`] RING_QUOTIENT_LIFT) THEN
+                     `P:B->bool`; `red:B->C`] RING_QUOTIENT_LIFT_VANISHING) THEN
       ANTS_TAC THENL [ASM_SIMP_TAC[SUBRING_GENERATED]; ALL_TAC] THEN
       ABBREV_TAC `fq = ring_quotient_lift S (P:B->bool) (red:B->C)` THEN
       STRIP_TAC THEN

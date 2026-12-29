@@ -492,7 +492,7 @@ let JONE_COMPLEX_HECKE_REAL_TORUS = prove
   let mb0 = CONJUNCT2 bas in
   let rh = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV; CX_NEG; CX_ADD;
                 CX_MUL]) in
   let rules = MATCH_MP JONE_HECKE_MODULE_RULES

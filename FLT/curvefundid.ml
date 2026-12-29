@@ -486,10 +486,10 @@ let VALUATION_SUBRING_INTEGRAL_CLOSURE_FINITE = prove
     EQ_TAC THEN DISCH_TAC THENL
      [MP_TAC(ISPECL [`r:A ring`; `l:B ring`; `r:A ring`; `l:B ring`;
                      `f:A->B`; `h:A->B`; `I:A->A`; `I:B->B`; `x:B`]
-        INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN);
+        INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT);
       MP_TAC(ISPECL [`r:A ring`; `l:B ring`; `r:A ring`; `l:B ring`;
                      `h:A->B`; `f:A->B`; `I:A->A`; `I:B->B`; `x:B`]
-        INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN)] THEN
+        INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT)] THEN
     ASM_SIMP_TAC[RING_HOMOMORPHISM_I; I_THM];
     ALL_TAC] THEN
   ABBREV_TAC `ic = {x | integral_element (r,l) (h:A->B) x}` THEN
@@ -918,8 +918,8 @@ let CURVE_ORD_CENTRE = prove
 (* ------------------------------------------------------------------------- *)
 
 (* The Galois group of l' over l preserves the integral closure ic of the    *)
-(* restriction v in l' (INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN), so it acts  *)
-(* transitively on the maximal ideals of ic over M v                         *)
+(* restriction v in l' (INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT), so it   *)
+(* acts transitively on the maximal ideals of ic over M v                    *)
 (* (GALOIS_GROUP_TRANSITIVE_PRIME_IDEALS); an f moving the centre of w to    *)
 (* that of w' moves w to a place over v with the centre of w', which is w'   *)
 (* (CURVE_PLACE_CENTRE_INJ).                                                 *)
@@ -982,7 +982,7 @@ let CURVE_PLACE_GALOIS_TRANSITIVE = prove
     MP_TAC(ISPECL [`subring_generated l (v:B->bool)`; `l':C ring`;
                    `subring_generated l (v:B->bool)`; `l':C ring`;
                    `j:B->C`; `j:B->C`; `I:B->B`; `f:C->C`; `x:C`]
-      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN) THEN
+      INTEGRAL_ELEMENT_HOMOMORPHIC_IMAGE_GEN_ALT) THEN
     DISCH_THEN MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[RING_HOMOMORPHISM_I; I_THM] THEN
     CONJ_TAC THENL

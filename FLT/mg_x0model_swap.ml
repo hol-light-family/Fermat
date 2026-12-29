@@ -470,7 +470,7 @@ let X0NQ_ATKIN_LEHNER_BAR_MODULAR_UNIT = prove
   SUBGOAL_THEN
    `(&q:real) pow 12 =
     ring_pow rational_field (ring_of_num rational_field q) 12`
-  SUBST1_TAC THENL [REWRITE_TAC[RATIONAL_FIELD_OPS]; ALL_TAC] THEN
+  SUBST1_TAC THENL [REWRITE_TAC[RATIONAL_FIELD_OPS_ALT]; ALL_TAC] THEN
   ASM_SIMP_TAC[MATCH_MP RING_HOMOMORPHISM_POW
                 (ASSUME `ring_homomorphism(rational_field,k0) (hq:real->B)`);
                RING_OF_NUM;

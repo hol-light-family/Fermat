@@ -199,7 +199,7 @@ let W1_PARITY_AT_POINT = prove
    (zip ["mf"; "nz"; "vin"; "rel"; "pp"; "jw"] (CONJUNCTS th))) THEN
   SUBGOAL_THEN `ring_homomorphism (rational_field,complex_ring) Cx`
   (LABEL_TAC "hcx") THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV; CX_NEG; CX_ADD;
                 CX_MUL];
     ALL_TAC] THEN
@@ -489,7 +489,7 @@ let W1_PARITY_AT_POLE = prove
    (zip ["mf"; "nz"; "vin"; "rel"; "pp"; "jw"] (CONJUNCTS th))) THEN
   SUBGOAL_THEN `ring_homomorphism (rational_field,complex_ring) Cx`
   (LABEL_TAC "hcx") THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV; CX_NEG; CX_ADD;
                 CX_MUL];
     ALL_TAC] THEN
@@ -729,7 +729,7 @@ let W1_LBC_GAMMA1_EQ = prove
          (qexp_function_field_c rational_field (congruence_subgroup_1 M)) =
        qexp_function_field_c complex_ring (congruence_subgroup_1 M)`,
   GEN_TAC THEN MATCH_MP_TAC LAURENT_BASE_CHANGE_QEXP_FUNCTION_FIELD_C THEN
-  REWRITE_TAC[FIELD_COMPLEX_RING; ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+  REWRITE_TAC[FIELD_COMPLEX_RING; ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
               COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV; CX_NEG; CX_ADD;
               CX_MUL]);;
 

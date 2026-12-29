@@ -242,7 +242,7 @@ let FGG_W0 = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `ec_wgen (k:A ring) a1 a2 a3 a4 a6`;
                  `poly_var (k:A ring) v:(num->num)->A`; `(:num)`]
-    POWSER_COMPOSE_IN_CARRIER) THEN
+    POWSER_COMP_IN_CARRIER) THEN
   ASM_SIMP_TAC[EC_WGEN_IN_CARRIER; LRW_WGEN_LOW3; POWSER_VAR_UNIV;
                POLY_VAR_MONOMIAL_1]);;
 
@@ -689,11 +689,11 @@ let FGG_COMPOSE_NEG_VAR = prove
             ring_neg (powser_ring k (:V)) g`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`k:A ring`; `g:(V->num)->A`; `(:V)`]
-    POWSER_COMPOSE_HOMOMORPHISM) THEN
+    POWSER_COMP_HOMOMORPHISM) THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(MP_TAC o SPEC `poly_var k one:(1->num)->A` o
              MATCH_MP RING_HOMOMORPHISM_NEG) THEN
-  ASM_SIMP_TAC[POWSER_VAR_UNIV; POWSER_COMPOSE_VAR]);;
+  ASM_SIMP_TAC[POWSER_VAR_UNIV; POWSER_COMP_VAR]);;
 
 let FGG_NUMER_SHORT = prove
  (`!(R:B ring) l n a b2 c3.

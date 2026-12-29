@@ -696,7 +696,7 @@ let FREE_OF_TORSION_EQ_ANNIHILATOR_SMUL_LE = prove
     MP_TAC(ISPECL [`G:M group`; `PP:M->bool`; `bP:M->bool`;
       `\b:M. (smT:T->M->M) ((ht:L->T)
                (if b = p then ring_1 l else ring_0 l)) b`]
-      GROUP_SUM_SUBGROUP_GENERATED) THEN
+      GROUP_SUM_SUBGROUP_GENERATED_ALT) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN X_GEN_TAC `b:M` THEN DISCH_TAC THEN
       REWRITE_TAC[] THEN
@@ -834,7 +834,7 @@ let FREE_OF_TORSION_EQ_ANNIHILATOR_SMUL_LE = prove
                  CARRIER_SUBGROUP_GENERATED_SUBGROUP] THEN
     DISCH_THEN(X_CHOOSE_THEN `a:M->L` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `a:M->L` THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC GROUP_SUM_SUBGROUP_GENERATED_ALT THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `b:M` THEN DISCH_TAC THEN
     UNDISCH_TAC `submodule t (G,(smT:T->M->M)) PP` THEN
     REWRITE_TAC[submodule] THEN DISCH_THEN(MATCH_MP_TAC o CONJUNCT2) THEN
@@ -910,8 +910,8 @@ let FREE_OF_TORSION_EQ_ANNIHILATOR_SMUL_LE = prove
   SUBGOAL_THEN
    `ring_unit t (ring_det t (bP:M->bool) (\p q. (AA:M->M->T) (mm q) p))`
   (LABEL_TAC "GMU") THENL
-   [MATCH_MP_TAC LOCAL_RING_UNIT_RETRACTION THEN
-    MAP_EVERY EXISTS_TAC [`l:L ring`; `ht:L->T`; `y0:T->L`] THEN
+   [MATCH_MP_TAC(ISPECL [`l:L ring`; `t:T ring`; `ht:L->T`; `y0:T->L`]
+      LOCAL_RING_UNIT_RETRACTION) THEN
     ASM_REWRITE_TAC[RING_DET] THEN
     MP_TAC(ISPECL [`t:T ring`; `l:L ring`; `y0:T->L`; `bP:M->bool`;
                    `\(p:M) (q:M). (AA:M->M->T) ((mm:M->M) q) p`]

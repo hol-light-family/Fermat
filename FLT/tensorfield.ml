@@ -282,7 +282,7 @@ let MODULE_TENSOR_SUM_INDEPENDENT_EQ_0 =
         UNDISCH_TAC `!i j. i IN k /\ j IN k /\ (y:K->C) i = y j ==> i = j` THEN
         MESON_TAC[]];
       ASM_SIMP_TAC[]];
-    MATCH_MP_TAC GROUP_SUM_DELTA THEN ASM_SIMP_TAC[]]);;
+    MATCH_MP_TAC GROUP_SUM_DELTA_ALT THEN ASM_SIMP_TAC[]]);;
 
 let TENSOR_RING_SUM_INDEPENDENT_EQ_0 = prove
  (`!r s t (h:A->B) (k:A->C) i (c:K->B) (y:K->C).

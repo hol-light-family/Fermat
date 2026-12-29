@@ -92,7 +92,7 @@ let DIAMOND_AUT_H_BAR_INT_RATIO = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL];
     ALL_TAC] THEN

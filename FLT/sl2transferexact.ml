@@ -629,7 +629,7 @@ prove
     `\X. (D:K->K->B) (@y:K. y IN X) (group_inv G (@y:K. y IN X))`]
    fg8_sumtele)) THEN
   ANTS_TAC THENL
-   [MP_TAC(ISPECL [`G:K group`; `n:K->bool`; `g:K`] LEFT_COSETS_LEFT_MUL) THEN
+   [MP_TAC(ISPECL [`G:K group`; `n:K->bool`; `g:K`] LEFT_COSETS_LEFT_MUL_ALT) THEN
     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `X:K->bool` THEN DISCH_TAC THEN
     MP_TAC(ISPECL [`G:K group`; `n:K->bool`; `g:K`; `X:K->bool`]
@@ -695,7 +695,7 @@ let SL2_INTEGER_NONELLIPTIC_TRANSFER_SURJECTIVE =
              (\X. w (group_inv G (@y. y IN X)))`,
     REPEAT STRIP_TAC THEN
     MP_TAC(ISPECL [`G:K group`; `n:K->bool`; `group_inv G g:K`]
-      LEFT_COSETS_LEFT_MUL) THEN
+      LEFT_COSETS_LEFT_MUL_ALT) THEN
     ASM_SIMP_TAC[GROUP_INV] THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`V:B group`; `left_coset G (group_inv G g:K)`;
                    `\X. (w:K->B) (group_inv G (@y:K. y IN X))`;
@@ -743,7 +743,7 @@ let SL2_INTEGER_NONELLIPTIC_TRANSFER_SURJECTIVE =
       ASM_SIMP_TAC[RESTRICTION; GROUP_INV; LEFT_COSET_EQ_SUBGROUP] THEN
       SUBGOAL_THEN `group_inv G b IN n <=> (b:K) IN n` SUBST1_TAC THENL
        [ASM_SMT_TAC[subgroup_of; GROUP_INV_INV]; REFL_TAC];
-      MATCH_MP_TAC GROUP_SUM_DELTA THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN
+      MATCH_MP_TAC GROUP_SUM_DELTA_ALT THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN
       EXISTS_TAC `group_id G:K` THEN
       ASM_MESON_TAC[LEFT_COSET_ID; GROUP_ID; SUBGROUP_OF_IMP_SUBSET]]) in
   let fg8_sumhom = prove
@@ -1574,7 +1574,7 @@ let SL2_INTEGER_NONELLIPTIC_TRANSFER_KERNEL =
         SUBGOAL_THEN `group_mul G z b IN (n:K->bool)` ASSUME_TAC THENL
          [ASM_SMT_TAC[]; ALL_TAC] THEN
         ASM_SMT_TAC[subgroup_of; GROUP_MUL];
-        MATCH_MP_TAC GROUP_SUM_DELTA THEN ASM_SIMP_TAC[] THEN
+        MATCH_MP_TAC GROUP_SUM_DELTA_ALT THEN ASM_SIMP_TAC[] THEN
         REWRITE_TAC[IN_ELIM_THM] THEN EXISTS_TAC `group_inv G z:K` THEN
         ASM_SIMP_TAC[GROUP_INV]];
       X_GEN_TAC `z:K` THEN DISCH_TAC THEN

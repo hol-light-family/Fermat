@@ -6,7 +6,6 @@
 (* l-expanded FF(Gamma1 M), over any field l with a map from Q (by base      *)
 (* change to Q and C, an upper bound by the compositum and the index, a      *)
 (* lower bound by j(q^(lMl'))).                                              *)
-(*                                                                            *)
 (* Theorems:                                                                 *)
 (*   QEXPAND_IMAGE_INT_FORM_RATIOS_C_SUBSET                                  *)
 (*   RELFINRANK_X1_HECKE_COMPOSITUM_EQ_MUL                                   *)
@@ -752,7 +751,7 @@ let FORM_RATIO_FIELD_GAMMA1_SUBSET_QEXP_FUNCTION_FIELD_C = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL];
     ALL_TAC] THEN
@@ -1902,7 +1901,7 @@ let LAURENT_BASE_CHANGE_X1_HECKE_DEGREES = prove
 let RELFINRANK_X1_HECKE_COMPOSITUM_EQ_MUL =
   let CXHOM = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_IMAGE; IN_UNIV; CX_ADD;
                 CX_MUL; CX_NEG] THEN
     REWRITE_TAC[]) in

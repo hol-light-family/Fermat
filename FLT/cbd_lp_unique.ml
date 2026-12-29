@@ -1224,7 +1224,7 @@ let CBDLP2U_CYCLIC_EXTENSION_NOT_ID = prove
     ALL_TAC] THEN
   MP_TAC(ISPECL [`h:A->B`; `k:A ring`; `l:B ring`;
                  `extension_degree (k:A ring,l:B ring) h`]
-    GALOIS_GROUP_PRIME_DEGREE_NONTRIVIAL) THEN
+    GALOIS_GROUP_PRIME_DEGREE_NONTRIVIAL_ALT) THEN
   MP_TAC(ISPECL [`galois_group (k:A ring,l:B ring) h`;
                  `{group_id (galois_group (k:A ring,l:B ring) h)}`]
     TRIVIAL_GROUP_SUBGROUP_GENERATED_TRIVIAL) THEN

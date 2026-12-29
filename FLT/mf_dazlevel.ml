@@ -390,7 +390,7 @@ let INT_SERIES_C_RATIONAL_EQ_0_QCOEFF = prove
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL];
     ALL_TAC] THEN
@@ -451,7 +451,7 @@ let GAMMAH_SLASH_GAMMA0_RATIO_RATIONAL =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -721,7 +721,7 @@ let EXISTS_MONOID_HOM_GAMMA0_ALG_EQUIV_QEXP_FUNCTION_FIELD_C_GAMMAH_OF_CHAR_ZERO
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `ring_homomorphism(rational_field,complex_ring) Cx`
   ASSUME_TAC THENL
-   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+   [REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL];
     ALL_TAC] THEN

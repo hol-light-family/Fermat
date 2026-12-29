@@ -288,7 +288,7 @@ let mlcv_ring_tac : tactic =
                (MATCH_MP RING_HOMOMORPHISM_0 (el 4 ths)))));
     ALL_TAC] THEN
   MLCM_CTX_TAC [mlcm_s_th; "k"; mlci_s_j; mlcv_s_pt] (fun ts ->
-    MP_TAC(ISPECL ts RING_QUOTIENT_LIFT)) THEN
+    MP_TAC(ISPECL ts RING_QUOTIENT_LIFT_VANISHING)) THEN
   ANTS_TAC THENL [MLCM_HYPS_TAC; DISCH_THEN(LABEL_TAC "tie" o CONJUNCT2)] THEN
   MLCM_CTX_TAC
    ["O"; "k"; "pl"; mlcm_s_th; mlcm_s_ht; mlcv_s_pt; mlci_s_ta; mlci_s_sa;

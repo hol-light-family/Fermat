@@ -299,7 +299,7 @@ let COHCARRIER_HECKE_EIGENCLASS_RINGHOM_OF_KER_EQ =
                    `P:(K->A)->bool`; `s:num->bool`;
                    `\i. RESTRICTION G (\j:K. ring_mul k ((c:num->A) i)
                                                   ((h:num->K->A) i j))`]
-                  GROUP_SUM_SUBGROUP_GENERATED) THEN
+                  GROUP_SUM_SUBGROUP_GENERATED_ALT) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[ABELIAN_PRODUCT_GROUP; ABELIAN_RING_ADDITIVE_GROUP] THEN
       X_GEN_TAC `i:num` THEN DISCH_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN

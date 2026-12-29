@@ -1,7 +1,6 @@
 (* ========================================================================== *)
 (* Integers of the bottom coefficient field at a place over the prime q: the *)
 (* coefficient subring of the rationals and the residue map.                 *)
-(*                                                                            *)
 (* As in FLT/nodecoeffuniformizer.ml: k is any field with the valuation      *)
 (* subring v; the residue field of characteristic q is a field f with        *)
 (* ring_char f = q; the kernel condition (red c = 0 iff c is in the maximal  *)
@@ -10,7 +9,6 @@
 (* intermediate field is IMAGE hq (ring_carrier rational_field) for a ring   *)
 (* homomorphism hq from rational_field to k (as in the files on place        *)
 (* specializations).                                                         *)
-(*                                                                            *)
 (* One general lemma (an integer prime to q is a unit of v), no new          *)
 (* definitions, overloads or infix. Numeral priority: real, pinned after the *)
 (* needs; prioritize_real at the end, then the interface is restored.        *)
@@ -113,7 +111,7 @@ let RED_RESTRICT_BOT_EQ_ZERO_IFF_EXISTS_EQ_NAT_CAST_MUL =
    [SUBGOAL_THEN `!n. ring_of_int rational_field n = real_of_int n`
      (fun th -> REWRITE_TAC[GSYM th]) THENL
      [REWRITE_TAC[FORALL_INT_CASES; RING_OF_INT_OF_NUM; RING_OF_INT_NEG] THEN
-      REWRITE_TAC[RATIONAL_FIELD_OPS; RATIONAL_FIELD_CLAUSES; int_of_num_th;
+      REWRITE_TAC[RATIONAL_FIELD_OPS_ALT; RATIONAL_FIELD_CLAUSES_ALT; int_of_num_th;
                   int_neg_th];
       ASM_SMT_TAC[RING_HOMOMORPHISM_RING_OF_INT]];
     ALL_TAC] THEN
@@ -167,7 +165,7 @@ let RED_RESTRICT_BOT_EQ_ZERO_IFF_EXISTS_EQ_NAT_CAST_MUL =
      [`real_of_int a / real_of_int b`; `real_of_int b`]) THEN
     SIMP_TAC[RATIONAL_INTEGER; INTEGER_REAL_OF_INT; RATIONAL_CLOSED] THEN
     DISCH_THEN(SUBST1_TAC o SYM) THEN AP_TERM_TAC THEN
-    ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES; REAL_DIV_RMUL];
+    ASM_SIMP_TAC[RATIONAL_FIELD_CLAUSES_ALT; REAL_DIV_RMUL];
     ALL_TAC] THEN
   ASM_CASES_TAC `(&q:int) divides b` THENL
    [SUBGOAL_THEN `~((&q:int) divides a)` ASSUME_TAC THENL
@@ -210,7 +208,7 @@ let RED_RESTRICT_BOT_EQ_ZERO_IFF_EXISTS_EQ_NAT_CAST_MUL =
   ASSUME_TAC THENL
    [MP_TAC(ISPECL [`rational_field`; `k:A ring`; `hq:real->A`]
       RING_HOMOMORPHISM_MUL) THEN
-    ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES];
+    ASM_REWRITE_TAC[IN_RATIONAL_FIELD; RATIONAL_FIELD_CLAUSES_ALT];
     ALL_TAC] THEN
   SUBGOAL_THEN `rational(real_of_int a1 / real_of_int b)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[RATIONAL_CLOSED; RATIONAL_INTEGER; INTEGER_REAL_OF_INT];
@@ -248,7 +246,7 @@ let RED_RESTRICT_BOT_EQ_ZERO_IFF_EXISTS_EQ_NAT_CAST_MUL =
     EXISTS_TAC `real_of_int a1 / real_of_int b` THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `ring_of_num (k:A ring) q = (hq:real->A)(&q)` SUBST1_TAC THENL
-   [REWRITE_TAC[GSYM RATIONAL_FIELD_OPS] THEN
+   [REWRITE_TAC[GSYM RATIONAL_FIELD_OPS_ALT] THEN
     ASM_SMT_TAC[RING_HOMOMORPHISM_RING_OF_NUM];
     ALL_TAC] THEN
   FIRST_X_ASSUM(SUBST1_TAC o check (fun th -> lhs(concl th) = `c:A`)) THEN

@@ -6,7 +6,6 @@
 (* automorphism of the base-changed function field of X_1(M) INTER X_0(Mm)   *)
 (* intertwines both Hecke embeddings with the base-changed diamond           *)
 (* automorphism.                                                             *)
-(*                                                                            *)
 (* Theorems:                                                                 *)
 (*   EXISTS_IS_DIAMOND_AUT                                                   *)
 (*   EXISTS_ALG_EQUIV_INTERTWINES_ALONG_DIAMOND_AUT_BAR                      *)
@@ -1139,7 +1138,7 @@ let LAURENT_COEFFMAP_CX_INTEGRAL_RATIO =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -1216,7 +1215,7 @@ let QEXP_FUNCTION_FIELD_C_COEFFMAP_CX_RATIO =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -1337,7 +1336,7 @@ let QEXP_FUNCTION_FIELD_C_SLASH_PULL_RATIONAL =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -1544,7 +1543,7 @@ let QEXP_FUNCTION_FIELD_C_SLASH_PULL_HOM =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -1819,7 +1818,7 @@ let QEXP_FUNCTION_FIELD_C_SLASH_AUTOMORPHISM =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -2057,7 +2056,7 @@ let GAMMA1_SLASH_GAMMA0_RATIO_RATIONAL =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -2418,7 +2417,7 @@ let FORM_RATIO_SLASH_RATIONAL_OF_CMUL =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -2757,7 +2756,7 @@ let SLASH_AUT_EQ_DIAMOND_AUT_X1 =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove
@@ -3084,7 +3083,7 @@ let SLASH_AUT_QEXPAND_DIAMOND_AUT_X1 =
   (* FLT/modcurve_unitseries.ml *)
   let cxhom = prove
    (`ring_homomorphism(rational_field,complex_ring) Cx`,
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL]) in
   prove

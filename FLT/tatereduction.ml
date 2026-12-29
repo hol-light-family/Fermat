@@ -1667,7 +1667,7 @@ let MODULE_TRACE_SUBMODULE_QUOTIENT = prove
         ALL_TAC] THEN
       USE_THEN "cmat" (fun th ->
         REWRITE_TAC[MATCH_MP th (ASSUME `(y:B) IN bs`)]) THEN
-      W(MP_TAC o PART_MATCH (lhand o rand) GROUP_SUM_SUBGROUP_GENERATED o
+      W(MP_TAC o PART_MATCH (lhand o rand) GROUP_SUM_SUBGROUP_GENERATED_ALT o
         lhand o snd) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[] THEN X_GEN_TAC `z:B` THEN DISCH_TAC THEN

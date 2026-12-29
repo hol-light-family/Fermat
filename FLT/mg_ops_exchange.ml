@@ -653,7 +653,7 @@ let EXCHANGE_AUT_XH_PROPERTIES = mg_ops_exchange_prove
     ring_homomorphism(rational_field,complex_ring) Cx`
   STRIP_ASSUME_TAC THENL
    [SIMP_TAC[LAURENT_FIELD; FIELD_RATIONAL_FIELD; FIELD_COMPLEX_RING] THEN
-    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES;
+    REWRITE_TAC[ring_homomorphism; RATIONAL_FIELD_CLAUSES_ALT;
                 COMPLEX_RING_CLAUSES; SUBSET; IN_UNIV;
                 CX_NEG; CX_ADD; CX_MUL];
     ALL_TAC] THEN
